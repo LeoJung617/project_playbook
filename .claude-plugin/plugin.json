@@ -1,7 +1,7 @@
 {
   "name": "project-settings",
   "displayName": "project_settings",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "description": "프로젝트 개발 세팅: 단계별 스킬(세팅·정의·조사·구현 루프·회고), 설계 대비 리뷰어, 기존 테스트 보호와 빠른 검사 훅",
   "author": { "name": "LeoJung617" },
   "repository": "https://github.com/LeoJung617/project_settings",

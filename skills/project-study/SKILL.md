@@ -1,13 +1,14 @@
 ---
 name: project-study
-description: Time-boxed research of existing methods (papers, similar services, open source) for each question from PLAN.md's definition, judged adopt, adapt or build new. Use only when the user runs /project-study.
+description: Time-boxed research (step 3) of verified methods (papers, similar services, open source) for each root need N-1.. in PLAN.md, judged use as is, adapt or build new, written to STUDY.md with a summary in PLAN.md. Use only when the user runs /project-study.
 disable-model-invocation: true
 ---
-# 조사 (2단계)
+# 조사 (3단계)
 
-1. PLAN.md '1. 정의'에서 근원을 풀려면 답해야 할 질문을 뽑는다. 쓸 시간을 사용자와 먼저 정한다.
-2. 질문마다 후보를 찾는다: 논문(정량 결과와 조건), 유사 서비스(운영 사례), 오픈소스(최근 릴리스·라이선스). 원문을 열어 실제로 그 말을 하는지 확인한 것만 쓴다.
-3. 근거 강도를 붙인다: A 통제 실험·정량 연구 / B 공식 문서·대규모 조사 / C 사례·단일 리포트.
-4. 채택 / 변형 / 새로 만듦으로 판정하고 이유와 반대 근거를 한 줄씩 쓴다.
-5. PLAN.md '2. 조사' 표에 쓴다. 긴 노트는 별도 파일에 두고 링크만 남긴다.
-6. '새로 만듦'은 사용자 승인을 받는다. 다음은 `/project-plan`.
+1. PLAN.md 2장의 근원 니즈(N-번호)를 읽는다. 조사에 쓸 시간을 사용자와 먼저 정한다(작은 일 30분, 큰 일 하루 안팎).
+2. 계획 문서 폴더에 STUDY.md가 없으면 이 스킬 폴더의 `assets/STUDY.md`를 복사한다.
+3. 니즈마다 방법을 찾는다: 논문(정량 결과와 조건), 유사 서비스(운영 사례), 오픈소스(최근 릴리스·라이선스). 원문을 열어 실제로 그 말을 하는지 확인한 것만 쓴다.
+4. 검증 정도를 붙인다: A 검증됨 / B 유사 사례 있음 / C 근거 약함.
+5. "그대로 쓴다 / 고쳐 쓴다 / 새로 만든다"로 정하고 이유와 반대 근거를 한 줄씩 쓴다. 새로 만들면 기존 방법으로 안 되는 이유를 남긴다.
+6. STUDY.md에 니즈별로 쓰고, PLAN.md 3장 표에 한 줄씩 옮긴다.
+7. '새로 만든다'는 사용자 승인을 받는다. 다음은 `/project-plan`.

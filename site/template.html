@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>project_settings</title>
-<meta name="claude:search" content="Claude Code로 시스템과 게임을 개발할 때 따르는 단계별 체크리스트입니다. 0~7단계를 골라 항목을 체크하고 진행률을 보며, 전역·프로젝트 CLAUDE.md와 PLAN.md 템플릿을 복사할 수 있습니다. 진한 초록 머리띠에 단계 지도가 있는 체크리스트 도구로, 개발 런북이나 작업 절차서와 비슷합니다.">
+<meta name="claude:search" content="Claude Code로 시스템과 게임을 개발할 때 따르는 단계별 체크리스트입니다. 준비, 0~8단계, 회고를 골라 항목을 체크하고 진행률을 보며, 지시 파일과 PLAN·STUDY·DESIGN·PROGRESS 템플릿을 복사할 수 있습니다. 진한 초록 머리띠에 단계 지도가 있는 체크리스트 도구로, 개발 런북이나 작업 절차서와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -28,7 +28,7 @@ header p{color:var(--lime);max-width:68ch;margin:10px 0 0}
 label.proj{display:flex;gap:8px;align-items:center;color:var(--lime);font-size:15px}
 input#proj{font:16px Inter,"Noto Sans KR",sans-serif;padding:0 12px;min-height:44px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;width:13em}
 .total{margin-left:auto;font:700 15px "Inter Tight","Noto Sans KR",sans-serif;color:var(--lime)}
-.map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:26px;position:relative}
+.map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:26px;position:relative}
 .stp{background:#ffffff10;border:1px solid #ffffff30;border-radius:12px;color:#fff;text-align:left;padding:12px 10px 10px;cursor:pointer;font:inherit;min-height:104px;display:flex;flex-direction:column;gap:4px}
 .stp b{font:700 26px "Inter Tight",sans-serif;line-height:1}
 .stp span{font-size:14px;font-weight:600;line-height:1.25}
@@ -41,7 +41,7 @@ input#proj{font:16px Inter,"Noto Sans KR",sans-serif;padding:0 12px;min-height:4
 .stp[aria-current=true] small{color:#2c5a4e}.stp[aria-current=true] i{background:#00463c30}.stp[aria-current=true] i u{background:var(--deep)}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:13px;color:#cfe3d9}
 .stp:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-@media(max-width:1000px){.map{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.map{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:760px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
 .shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
@@ -135,7 +135,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
  <h2>어떤 일인가요</h2>
  <div class="kinds">
   <div class="path"><h3 id="l-title"></h3><ol id="l-steps"></ol><p class="where" id="l-note"></p></div>
-  <div class="path"><h3>여러 세션에 걸친 일 (새 프로젝트·큰 기능)</h3><ol><li>정의 → 조사 → 계획: 무엇을 왜, 어떤 방법으로, 어떤 순서와 기한으로.</li><li>기반: 실행·검사 명령과 뼈대.</li><li>구현 루프: 항목마다 테스트 → 구현 → 리뷰 → PLAN.md 갱신.</li><li>인수 → 회고: 정의 대비 판정, 배운 것을 세팅에 되돌리기.</li></ol><p class="where">아래 단계 지도에서 0부터 차례로. 결정과 상태는 PLAN.md에 남는다. 절차 이름: project-define부터.</p></div>
+  <div class="path"><h3>여러 세션에 걸친 일 (새 프로젝트·큰 기능)</h3><ol><li>0~2 정의 → 3 조사 → 4 개발 목록: 무엇을 왜, 어떤 방법으로, 어떤 항목(R)을 언제까지. PLAN.md·STUDY.md.</li><li>5 설계와 기반: 아키텍처와 기능 설계, 작업(T)과 기간, 실행·검사 명령과 뼈대. DESIGN.md·PROGRESS.md.</li><li>6 개발 → 7 검증: 항목마다 테스트 → 구현 → 리뷰, 작업 체크와 검증 표를 PROGRESS.md에.</li><li>8 결과물 → 회고: 승인해 내보내고, 배운 것을 세팅에 되돌리기.</li></ol><p class="where">아래 단계 지도에서 준비부터 차례로. 계획 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS)는 지시 파일이 가리키는 폴더(기본 docs/project/)에. 절차 이름: project-define부터.</p></div>
  </div>
 </div></section>
 
@@ -208,7 +208,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let st={proj:'',stage:0,tpl:0};
-const key=()=>'devpb:v2:'+(st.proj.trim()||'기본');
+const key=()=>'devpb:v3:'+(st.proj.trim()||'기본');
 let done=store.get(key())||{};
 const h=t=>{let x=5381;for(const c of t)x=(x*33^c.codePointAt(0))>>>0;return x.toString(36)};
 const items=p=>p.checks.map(t=>({id:p.id+'-'+h(t),t}));
