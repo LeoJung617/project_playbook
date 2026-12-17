@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "checked": "2026-12-17",
   "grades": {
     "A": "통제 실험·정량 연구",
@@ -20,8 +20,8 @@
     {
       "id": "tests-before-impl",
       "title": "테스트는 구현을 보기 전에, 스펙에서 따로 만든다",
-      "why": "코드를 보고 만든 테스트는 버그를 따라 한다. 결함 검출률 독립 생성 25% 대 코드 이후 생성 14%, 테스트 먼저 흐름이 평균 11.7% 더 잡았다.",
-      "grade": "A",
+      "why": "코드를 보고 만든 테스트는 버그를 따라 한다. 결함 검출률 독립 생성 25% 대 코드 이후 생성 14%, 테스트 먼저 흐름이 평균 11.7% 더 잡았다. 단, 함수 단위 벤치마크와 소형 모델 결과라 저자도 일반화에 한계를 밝혔다.",
+      "grade": "B",
       "src": [
         "test-order"
       ]
@@ -38,7 +38,7 @@
     {
       "id": "separate-evaluator",
       "title": "만든 쪽과 평가하는 쪽을 나눈다",
-      "why": "에이전트는 자기 작업을 일관되게 후하게 채점한다. 분리된 평가자가 Playwright로 실제 앱을 눌러 보며 고장 난 핵심 기능을 잡았다.",
+      "why": "에이전트는 자기 작업을 일관되게 후하게 채점한다. 분리된 평가자가 실제 앱을 눌러 보며 고장 난 핵심 기능을 잡았다. 단, 같은 글에서 더 강한 모델(Opus 4.6)로는 단계별 평가를 없애고 끝에 한 번만 평가했고, 평가자는 과제가 모델 능력의 경계에 있을 때 비용 대비 가치가 있다고 했다. 그래서 리뷰는 항목 끝에 한 번만 한다.",
       "grade": "B",
       "src": [
         "harness-2026",
@@ -58,7 +58,7 @@
     {
       "id": "plan-outcomes",
       "title": "계획은 결과물 수준으로, 구현 경로는 늦게 정한다",
-      "why": "Anthropic 실험에서 플래너가 세부 기술 사항까지 미리 정하면 '스펙의 오류가 이후 구현으로 번졌다'. 그래서 결과물과 상위 설계만 정하고 경로는 구현 시점에 찾게 했다. 무거운 스펙 도구도 같은 이유로 비판받는다.",
+      "why": "Anthropic 실험에서 플래너가 세부 기술 사항까지 미리 정하면 \"스펙의 오류가 이후 구현으로 번졌다\". 그래서 결과물과 상위 설계만 정하고 경로는 구현 시점에 찾게 했다. 별도로, 무거운 스펙 도구는 장황함과 리뷰 부담 때문에 작은 일에는 과하다는 비판을 받는다.",
       "grade": "B",
       "src": [
         "harness-2026",
@@ -93,6 +93,16 @@
         "veracode",
         "coderabbit"
       ]
+    },
+    {
+      "id": "right-size",
+      "title": "일의 크기에 맞춰 절차를 줄인다",
+      "why": "공식 가이드는 첫 평범한 프롬프트가 대개 잘 동작한다고 하고, 번거로운 절차는 그만둘 목록에 넣는다. 작은 일은 정의·조사·계획 없이 완료 검사 한 줄로 시작한다.",
+      "grade": "B",
+      "src": [
+        "cc-best",
+        "sdd"
+      ]
     }
   ],
   "phases": [
@@ -104,15 +114,17 @@
       "when": "컴퓨터당 한 번, 분기마다 점검",
       "goal": "모든 프로젝트에 공통으로 깔리는 안전장치와 습관을 한 번에 갖춘다.",
       "checks": [
-        "~/.claude/CLAUDE.md(전역)를 템플릿으로 만든다. 20줄 안팎.",
-        "~/.claude/settings.json에 비밀 파일 읽기 금지(.env, secrets/**)를 deny로, git push는 ask로 둔다. '절대 안 됨'은 deny로만 보장한다.",
+        "플러그인을 설치한다(README의 한 줄). 스킬·리뷰어·테스트 보호 훅이 함께 깔린다.",
+        "/project-setup으로 전역 CLAUDE.md(20줄 안팎)와 비밀 파일 deny, git push ask를 둔다. \"절대 안 됨\"은 deny로만 보장한다.",
+        "권한 확인이 잦으면 auto mode나 sandbox를 쓴다. 모든 것을 허용하는 설정은 쓰지 않는다.",
         "플러그인·MCP는 쓰는 것만 켠다. 연결된 MCP는 안 써도 매번 컨텍스트를 먹는다."
       ],
-      "action": "설치한 플러그인의 규칙과 전역 CLAUDE.md가 같은 말을 두 군데서 하지 않는지 본다. 충돌하면 모델이 아무거나 고른다.",
-      "setting": "templates/CLAUDE.global.md, templates/settings.user.json",
+      "action": "설치한 다른 플러그인·스킬과 같은 일을 두 번 시키지 않는지 본다. 이 세팅의 스킬은 직접 부를 때만 동작하므로 자동 호출 스킬과 부딪히지 않는다.",
+      "setting": "/project-setup (assets/CLAUDE.global.md, assets/settings.user.json)",
       "src": [
         "cc-best"
-      ]
+      ],
+      "skill": "project-setup"
     },
     {
       "id": "p1",
@@ -131,10 +143,11 @@
         "게임의 근원은 핵심 재미 가설이다('이 조작은 반복해도 재밌다'). 문장으로 적어 두고 3단계 첫 항목에서 프로토타입으로 확인한다."
       ],
       "action": "목적·결과물·기한·근원 문장은 직접 확정한다. 범위와 이유는 사람만 아는 정보다.",
-      "setting": "skills/define, templates/PLAN.md의 '1. 정의'",
+      "setting": "/project-define (assets/PLAN.md의 \"1. 정의\")",
       "src": [
         "cc-best"
-      ]
+      ],
+      "skill": "project-define"
     },
     {
       "id": "p2",
@@ -150,11 +163,10 @@
         "'새로 만듦'은 위험이 크므로, 핵심 가설을 확인하는 버리는 프로토타입을 3단계 첫 항목으로 넘긴다."
       ],
       "action": "'새로 만듦' 판정을 직접 승인한다. 비용과 위험이 가장 큰 결정이다.",
-      "setting": "skills/study, templates/PLAN.md의 '2. 조사'",
-      "src": [
-        "agentsmd",
-        "sdd"
-      ]
+      "setting": "/project-study (PLAN.md의 \"2. 조사\")",
+      "src": [],
+      "skill": "project-study",
+      "note": "이 단계를 직접 뒷받침하는 연구는 찾지 못했다. 이미 검증된 방법을 먼저 찾는 관행이며, 기간을 정해 비용을 제한한다."
     },
     {
       "id": "p3",
@@ -168,17 +180,16 @@
         "항목은 사용자가 확인할 수 있는 얇은 기능 단위(수직 슬라이스)로 쪼갠다. 항목 하나 = 세션 하나 = PR 하나.",
         "첫 항목은 가장 위험한 가설을 처음부터 끝까지 관통하는 가장 얇은 버전으로 정한다. 일찍 돌아가는 것을 보고 나머지 계획을 고친다.",
         "항목마다 기능 설계: 동작, 입출력·인터페이스, 상태와 예외, 완료 검사(통과/실패). 검사로 못 바꾸는 것은 '사람 확인'으로 표시한다.",
-        "우선순위(꼭 / 있으면 좋음 / 나중)와 기한을 붙인다. 기한이 밀리면 날짜보다 '나중' 항목을 먼저 덜어낸다.",
-        "장시간 무인 실행이면 목록을 feature_list.json으로도 둔다. Markdown보다 JSON이 덜 변조된다."
+        "우선순위(꼭 / 있으면 좋음 / 나중)와 기한을 붙인다. 기한이 밀리면 날짜보다 '나중' 항목을 먼저 덜어낸다."
       ],
       "action": "목록이 근원을 빠짐없이 덮는지, 하지 않을 것이 섞이지 않았는지, '꼭' 항목만으로 종료일 안에 끝나는지 본다.",
-      "setting": "templates/PLAN.md의 '3. 계획', templates/feature_list.json",
+      "setting": "/project-plan (PLAN.md의 \"3. 계획\")",
       "src": [
         "harness-2026",
         "harness-2025",
-        "dora",
-        "metr"
-      ]
+        "dora"
+      ],
+      "skill": "project-plan"
     },
     {
       "id": "p4",
@@ -190,20 +201,21 @@
       "goal": "전체 아키텍처와 코드에 드러나지 않는 결정을 정하고, 한 명령으로 실행·검사되는 뼈대와 검증 장치를 기능보다 먼저 만든다.",
       "checks": [
         "아키텍처: 구성 요소와 연결, 핵심 결정(무엇을 왜 골랐나, 버린 대안)만 적는다. 폴더 구조·세부 구현은 적지 않는다.",
-        "스택은 AI가 검증하기 쉬운 쪽: 타입 있는 언어, 헤드리스 실행이 되는 엔진, 표준 테스트 러너.",
-        "init.sh 한 줄로 실행, make check(테스트+타입+린트) 한 줄로 검사, 단일 테스트 실행 명령을 정해 프로젝트 CLAUDE.md에 적는다.",
-        "사용자처럼 확인하는 E2E 수단을 하나 정한다(웹은 Playwright).",
-        "Stop 훅으로 make check 통과 전에는 턴을 못 끝내게 하고, 기존 테스트·기준 데이터는 수정 금지로 둔다.",
-        "git, CI(같은 make check), main 브랜치 보호, 보안 검사(SAST·시크릿 스캔)를 켠다."
+        "스택은 AI가 검증하기 쉬운 쪽: 타입 있는 언어, 화면 없이 돌릴 수 있는 테스트, 표준 테스트 러너.",
+        "명령 세 개를 정해 프로젝트 지시 파일에 적는다: 실행, 전체 검사(테스트+타입+린트, CI와 같은 것), 테스트 하나. 도구(make, npm, gradle, 엔진 CLI)는 프로젝트에 맞춘다.",
+        "사용자처럼 확인하는 수단을 하나 정한다(웹은 브라우저 자동화, 게임은 입력 리플레이).",
+        "빠른 검사(타입·린트, 몇십 초)를 .claude/fast-check에 적어 턴 끝마다 돌게 한다. 테스트는 넣지 않는다(테스트 먼저 단계에서 막힌다).",
+        "폴더마다 다른 규칙은 .claude/rules에 paths를 붙여 해당 파일을 다룰 때만 읽히게 한다.",
+        "git, CI(같은 전체 검사), main 브랜치 보호, 보안 검사(SAST·시크릿 스캔)를 켠다."
       ],
       "game": [
         "게임 로직과 렌더링을 분리해 로직은 화면 없이 단위 테스트한다.",
-        "고정 시드, 고정 프레임 스텝(Godot --fixed-fps), 입력은 물리 틱 기준으로 기록해 결정적으로 만든다.",
-        "헤드리스 실행(Godot --headless --quit-after)과 입력 리플레이 + 스크린샷, 매 틱 상태값 기록으로 검사한다.",
-        "프레임 시간·드로 콜 상한을 검사 항목에 넣는다."
+        "고정 시드와 고정 시간 간격으로 돌리고 입력을 틱 기준으로 기록해 결정적으로 만든다.",
+        "로직 검사는 헤드리스 실행과 입력 리플레이, 매 틱 상태값 기록으로 한다. 헤드리스 모드는 화면을 그리지 않으므로 스크린샷 비교는 화면을 켠 실행에서 따로 한다.",
+        "성능 상한(프레임 시간 등)은 목표 기기를 정한 뒤 프로젝트에서 정한다."
       ],
       "action": "새 의존성이 실제로 존재하는 패키지인지 확인한다. LLM은 없는 패키지 이름을 지어낸다(상용 모델 5.2%, 오픈 모델 21.7%).",
-      "setting": "templates/CLAUDE.project.md, templates/settings.project.json, templates/agents/reviewer.md",
+      "setting": "/project-setup (assets/CLAUDE.project.md, assets/settings.project.json), 플러그인 훅",
       "src": [
         "cc-best",
         "harness-2025",
@@ -211,7 +223,8 @@
         "slopsquat",
         "veracode",
         "godot"
-      ]
+      ],
+      "skill": "project-setup"
     },
     {
       "id": "p5",
@@ -223,22 +236,24 @@
       "goal": "항목 하나씩 '실패하는 테스트 → 구현 → 검사 → 독립 리뷰 → 커밋'을 돌고, 바뀐 것은 그 시점에 PLAN.md에 반영한다.",
       "checks": [
         "항목의 기능 설계를 읽는다. 여러 파일을 건드리면 계획 모드로 코드 수준 구현 방법만 먼저 받고 읽은 뒤 진행한다.",
-        "완료 검사를 실패하는 테스트로 먼저 만든다. 구현 코드를 보고 테스트를 맞추지 않는다.",
+        "완료 검사를 실패하는 테스트로 먼저 만든다. 구현 코드를 보고 테스트를 맞추지 않는다. 기존 테스트 수정은 훅이 사람에게 묻는다.",
         "검사를 실제로 돌리고 실행한 명령과 출력을 증거로 남긴다. 고치는 동안은 실패한 테스트만 다시 돌린다.",
-        "만든 대화를 모르는 리뷰어(/code-review 또는 읽기 전용 reviewer)로 기능 설계 대비 빠진 것과 보안 문제만 보게 한다. 스타일 지적은 고치지 않는다.",
-        "항목 상태·실제 완료일·계획 변경(날짜·무엇·왜)을 코드와 같은 커밋으로 PLAN.md에 반영하고, 다음 항목 전에 /clear."
+        "구현한 대화를 모르는 리뷰로 끝낸다: 설계 대비 누락은 reviewer 에이전트, 버그는 /code-review. 스타일 지적은 고치지 않는다.",
+        "항목 상태·실제 완료일·계획 변경(날짜·무엇·왜)을 코드와 같은 커밋으로 PLAN.md에 반영하고, 다음 항목 전에 /clear.",
+        "무인으로 길게 돌릴 때는 /goal로 끝 조건을 주고 --max-budget-usd로 비용 상한을 건다."
       ],
       "game": [
         "'사람 확인' 항목은 직접 플레이해서 판정한다. AI는 '작동하는가'는 보지만 재미·손맛·난이도는 못 본다. 플레이 녹화를 리플레이 테스트로 남긴다."
       ],
       "action": "첫 1분을 본다. 방향이 틀리면 Esc. 두 번 고쳐도 틀리면 /clear 후 배운 것을 넣어 새로 지시한다. 변경이 정의(목적·근원·기한)를 건드리면 직접 결정한다.",
-      "setting": "skills/feature-loop",
+      "setting": "/project-loop, reviewer 에이전트",
       "src": [
         "test-order",
         "cc-best",
         "harness-2026",
         "coderabbit"
-      ]
+      ],
+      "skill": "project-loop"
     },
     {
       "id": "p6",
@@ -258,7 +273,7 @@
         "생성·외부 에셋의 출처와 라이선스 목록을 확인한다."
       ],
       "action": "정의와 결과를 나란히 놓고 직접 판정한다. 결과 요약 문장이 아니라 증거를 본다.",
-      "setting": "templates/PLAN.md의 '6. 결과'",
+      "setting": "PLAN.md의 \"6. 결과\"",
       "src": [
         "cc-best",
         "trifecta"
@@ -277,11 +292,12 @@
         "/doctor prompt-audit로 오래된 지시, 없는 파일 참조, 서로 충돌하는 지시를 찾는다."
       ],
       "action": "반영할 것만 골라 승인한다. 쌓기만 하지 않고 지우는 것도 같이 본다.",
-      "setting": "skills/retro",
+      "setting": "/project-retro",
       "src": [
         "cc-best",
         "cc-memory"
-      ]
+      ],
+      "skill": "project-retro"
     }
   ],
   "dont": [
@@ -321,7 +337,7 @@
     ],
     [
       "분기마다",
-      "/doctor prompt-audit, 안 쓰는 훅·MCP 정리, 전역 CLAUDE.md 줄 수 확인"
+      "/doctor prompt-audit, 안 쓰는 훅·MCP 정리, 전역 지시 파일 줄 수 확인"
     ],
     [
       "같은 실수를 두 번 본 즉시",
@@ -360,14 +376,9 @@
       "2026"
     ],
     "impossiblebench": [
-      "ImpossibleBench (ICLR 2026)",
+      "ImpossibleBench (arXiv)",
       "https://arxiv.org/html/2510.20270v1",
       "2025-10"
-    ],
-    "metr": [
-      "METR 2026 uplift update",
-      "https://metr.org/blog/2026-02-24-uplift-update/",
-      "2026-02-24"
     ],
     "dora": [
       "DORA AI Capabilities Model (Google)",
@@ -417,9 +428,40 @@
       "PLAN.md의 변경 이력도 여기 남는다"
     ],
     [
-      "CLAUDE.md",
+      "CLAUDE.md / AGENTS.md",
       "실행·검사 명령, 코드에서 안 보이는 규칙, 함정",
       "계획이나 진행 상황은 넣지 않는다"
     ]
+  ],
+  "light": {
+    "title": "작은 일 (한 세션 안에 끝나는 버그 수정·작은 기능)",
+    "steps": [
+      "요청을 구체적으로 쓴다: 무엇을, 어디서, 끝나면 어떻게 확인하나.",
+      "완료 검사를 실패하는 테스트(또는 확인 명령 한 줄)로 먼저 만든다.",
+      "구현하고 검사를 실제로 돌려 결과를 본다.",
+      "구현한 대화를 모르는 리뷰(/code-review)를 거쳐 커밋한다."
+    ],
+    "note": "PLAN.md는 여러 세션에 걸친 일에만 만든다. 실행: /project-loop (PLAN.md가 없으면 이 길로 간다)."
+  },
+  "install": [
+    {
+      "who": "Claude Code (Mac·Windows·Linux 같음)",
+      "cmd": "claude plugin install project-settings --marketplace LeoJung617/project_settings",
+      "note": "세션 안에서는 앞에 /를 붙여 /plugin install project-settings --marketplace LeoJung617/project_settings. 스킬 6개, reviewer 에이전트, 훅 2개가 함께 깔린다. 업데이트: claude plugin update project-settings"
+    },
+    {
+      "who": "다른 에이전트 (Codex, Cursor, Gemini CLI 등)",
+      "cmd": "npx skills add LeoJung617/project_settings -g",
+      "note": "스킬만 깔린다. 훅과 reviewer 에이전트는 Claude Code 전용이다. -g를 빼면 현재 프로젝트에만 깔린다."
+    },
+    {
+      "who": "설치 없이",
+      "note": "아래 \"템플릿\"에서 PLAN.md, 전역·프로젝트 지시 파일, settings를 복사해 붙여 넣는다."
+    }
+  ],
+  "after": [
+    "설치 뒤 처음 한 번: /project-setup (이 컴퓨터), 새 프로젝트마다: /project-setup (이 프로젝트)",
+    "스킬은 직접 부를 때만 동작한다. 자동으로 끼어들지 않으므로 다른 플러그인의 스킬과 부딪히지 않는다.",
+    "테스트 먼저·검증·리뷰를 다루는 다른 스킬이 있으면 /project-loop는 그 절차를 따르고 PLAN.md 연결만 맡는다."
   ]
 }

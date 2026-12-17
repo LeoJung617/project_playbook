@@ -1,9 +1,10 @@
 # AGENTS.md
 
-이 저장소(project_settings)는 프로젝트 개발 세팅(체크리스트·템플릿·스킬)입니다. 사람용 설명은 README.md.
+이 저장소(project_settings)는 프로젝트 개발 세팅입니다. Claude Code 플러그인이자 스킬 묶음이며, 사람용 설명은 README.md.
 
-- 원본: `catalog/playbook.json`, `templates/`, `skills/`. `site/index.html`은 `node build.js`가 만들며 직접 고치지 않습니다.
-- 바꾼 뒤 `node build.js`와 `node --test test/*.test.js`가 통과해야 합니다.
-- 규칙을 더하거나 바꿀 때는 근거(원문을 열어 확인한 링크, 또는 실제 사건)를 `sources`와 CHANGELOG.md에 남깁니다.
-- 특정 외부 도구·서비스를 전제로 한 내용은 넣지 않습니다. 어떤 프로젝트에서도 그대로 쓸 수 있어야 합니다.
-- 같은 지시를 두 곳에 쓰지 않습니다. 전역 CLAUDE.md 템플릿은 20줄 안팎을 넘기지 않습니다.
+- 원본: `catalog/playbook.json`, `skills/`(템플릿은 각 스킬의 `assets/`), `agents/`, `hooks/`, `.claude-plugin/`. `site/index.html`은 `node build.js`가 만들며 직접 고치지 않습니다.
+- 바꾼 뒤 `node build.js`, `node --test test/*.test.js`, `claude plugin validate .`가 통과해야 합니다.
+- 스킬은 단계에 연결하고(`phases[].skill`), 직접 부를 때만 동작하게 둡니다. 스킬이 가리키는 파일은 그 스킬 폴더 안에 둡니다.
+- 규칙을 더하거나 바꿀 때는 근거(원문을 열어 확인한 링크, 또는 실제 사건)를 `sources`와 CHANGELOG.md에 남깁니다. 근거가 없으면 `note`에 없다고 씁니다.
+- 특정 언어·엔진·OS·외부 서비스를 전제로 하지 않습니다. 명령은 역할(실행, 전체 검사, 테스트 하나)로 씁니다.
+- 같은 지시를 두 곳에 쓰지 않습니다. 전역 지시 파일 템플릿은 20줄을 넘기지 않습니다.

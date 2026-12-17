@@ -1,38 +1,69 @@
 # project_settings
 
-Claude Code로 시스템·게임을 개발할 때 프로젝트마다 쓰는 **개발 세팅과 단계별 체크리스트**입니다. 어떤 프로젝트에도 그대로 가져다 쓸 수 있도록 다른 도구나 서비스에 묶이지 않게 만들었습니다.
+AI 에이전트(Claude Code 등)로 시스템·게임을 개발할 때 쓰는 **개발 세팅과 단계별 체크리스트**입니다. 어떤 언어·엔진·OS의 프로젝트에도 그대로 쓸 수 있고, 다른 도구나 서비스에 묶이지 않습니다.
+
+화면으로 보기: `site/index.html`을 브라우저로 엽니다.
+
+## 설치
+
+| 환경 | 명령 | 깔리는 것 |
+| --- | --- | --- |
+| Claude Code (Mac·Windows·Linux) | `claude plugin install project-settings --marketplace LeoJung617/project_settings` | 스킬 6개, reviewer 에이전트, 훅 2개 |
+| Claude Code 세션 안 | `/plugin install project-settings --marketplace LeoJung617/project_settings` | 위와 같음 |
+| Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_settings -g` | 스킬만 (`-g`를 빼면 현재 프로젝트에만) |
+| 설치 없이 | 화면의 "템플릿"에서 복사 | 원하는 파일만 |
+
+업데이트는 `claude plugin update project-settings`, 지우기는 `claude plugin uninstall project-settings`.
 
 ## 쓰는 법
 
-| 하려는 일 | 어떻게 |
+| 일 | 어떻게 |
 | --- | --- |
-| 단계 보며 체크하기 | `site/index.html`을 열고 단계를 눌러 체크. 프로젝트 이름을 적으면 따로 저장 |
-| 새 컴퓨터 세팅 (0단계) | `templates/CLAUDE.global.md` → `~/.claude/CLAUDE.md`, `templates/settings.user.json`을 `~/.claude/settings.json`에 합치기, `skills/*`를 `~/.claude/skills/`에 복사 |
-| 새 프로젝트 시작 | `templates/PLAN.md`, `CLAUDE.project.md`(→ `CLAUDE.md`), `settings.project.json`(→ `.claude/settings.json`), `agents/reviewer.md`(→ `.claude/agents/`)를 복사 → `/define` → `/study` |
-| 항목 개발 | `/feature-loop` |
-| 끝내고 회고 | `/retro` |
+| 처음 한 번 (이 컴퓨터) | `/project-setup` → 전역 지시 파일과 비밀 파일 deny |
+| 새 프로젝트 | `/project-setup` → 실행·전체 검사·테스트 하나 명령, 프로젝트 지시 파일, 빠른 검사 훅(선택) |
+| 작은 일 (한 세션) | `/project-loop` 바로. 완료 검사 한 줄 → 실패하는 테스트 → 구현 → 리뷰 |
+| 여러 세션에 걸친 일 | `/project-define` → `/project-study` → `/project-plan` → 항목마다 `/project-loop` → `/project-retro` |
+
+플러그인으로 설치하면 스킬 이름 앞에 `project-settings:`가 붙어 보일 수 있습니다(예: `/project-settings:project-loop`).
 
 ## 단계
 
 0 환경 준비 → 1 정의 → 2 조사 → 3 계획 → 4 기반 → 5 구현 루프(항목마다) → 6 인수와 출시 → 7 회고
 
-| 단계 | 끝나면 남는 것 |
-| --- | --- |
-| 1 정의 | 목적·결과물·기한, 기대와 어려움, 근원, 하지 않을 것 |
-| 2 조사 | 질문별 판정(채택 / 변형 / 새로 만듦)과 근거 |
-| 3 계획 | 얇은 기능 단위 목록, 항목별 기능 설계·완료 검사·우선순위·기한 |
-| 4 기반 | 아키텍처 결정, 한 명령 실행·검사, 검증 장치 |
-| 5 구현 루프 | 항목별 코드·테스트·리뷰, PLAN.md 상태 갱신 |
-| 6 인수와 출시 | 정의 대비 판정, 승인된 결과물 |
-| 7 회고 | CLAUDE.md·훅·스킬·템플릿 변경 |
+| 단계 | 스킬 | 끝나면 남는 것 |
+| --- | --- | --- |
+| 0 환경 준비 | project-setup | 전역 지시 파일, deny 규칙 |
+| 1 정의 | project-define | 목적·결과물·기한, 기대와 어려움, 근원, 하지 않을 것 |
+| 2 조사 | project-study | 질문별 판정(채택 / 변형 / 새로 만듦)과 근거 |
+| 3 계획 | project-plan | 얇은 기능 단위 목록, 항목별 기능 설계·완료 검사·우선순위·기한 |
+| 4 기반 | project-setup | 아키텍처 결정, 실행·검사 명령, 검증 장치 |
+| 5 구현 루프 | project-loop | 항목별 코드·테스트·리뷰, PLAN.md 상태 |
+| 6 인수와 출시 | (화면 체크리스트) | 정의 대비 판정 |
+| 7 회고 | project-retro | 지시·훅·스킬 변경 |
+
+## 훅 (Claude Code 플러그인)
+
+| 훅 | 하는 일 | 켜기 / 끄기 |
+| --- | --- | --- |
+| 테스트 보호 | git에 이미 있는 테스트 파일을 고치려 하면 사람에게 묻는다. 새 테스트는 그대로 | 기본 켜짐. 끄려면 프로젝트에 `.claude/allow-test-edits` 파일 |
+| 빠른 검사 | 파일이 바뀐 턴이 끝날 때 빠른 검사를 돌리고, 실패하면 턴을 끝내지 못하게 한다 | 기본 꺼짐. 켜려면 `.claude/fast-check`에 명령 한 줄(타입·린트. 테스트는 넣지 않는다) |
+
+훅은 bash로 돕니다. Windows는 Git Bash가 있어야 하고, 없으면 훅만 건너뜁니다.
+
+## 다른 스킬과 함께 쓸 때
+
+- 이 세팅의 스킬은 모두 직접 부를 때만 동작합니다(`disable-model-invocation`). 자동으로 끼어들지 않으므로 다른 플러그인의 자동 스킬과 충돌하지 않습니다.
+- 테스트 먼저·완료 전 검증·코드 리뷰를 다루는 스킬(예: Superpowers)이 있으면 `/project-loop`는 그 절차를 따르고, PLAN.md와 연결하는 일만 맡습니다.
+- 세부 구현 계획(파일·함수 단위)은 항목을 구현할 때 그 항목만 만듭니다. 프로젝트 계획(PLAN.md)에는 동작 수준까지만 씁니다.
 
 ## 고치는 법
 
-원본은 `catalog/playbook.json`(단계·원칙·출처), `templates/`, `skills/`입니다. 고친 뒤:
+원본은 `catalog/playbook.json`(단계·원칙·출처), `skills/`, `agents/`, `hooks/`입니다. 고친 뒤:
 
 ```
 node build.js                # 검사 후 site/index.html 생성
-node --test test/*.test.js   # 검사
+node --test test/*.test.js   # 검사 (훅 동작 포함)
+claude plugin validate .     # 플러그인 형식 검사
 ```
 
-`catalog/playbook.json`의 `version`을 올리고 `CHANGELOG.md`에 날짜·바뀐 것·이유(근거 링크 또는 실제 사건)를 한 줄 적습니다.
+`catalog/playbook.json`과 `.claude-plugin/plugin.json`의 `version`을 함께 올리고 `CHANGELOG.md`에 날짜·바뀐 것·이유를 한 줄 적습니다.
