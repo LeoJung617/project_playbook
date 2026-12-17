@@ -15,8 +15,8 @@ BASE = https://raw.githubusercontent.com/LeoJung617/project_settings/main/
 나중에 사용자가 이름으로 부를 수 있게 아래 6개 폴더를 프로젝트의 스킬 폴더에 같은 이름으로 복사한다. Claude Code는 `.claude/skills/`, 그 밖의 에이전트는 `.agents/skills/`.
 - `skills/project-setup/SKILL.md` (+ `assets/` 4개 파일)
 - `skills/project-define/SKILL.md` (+ `assets/PLAN.md`)
-- `skills/project-study/SKILL.md`
-- `skills/project-plan/SKILL.md`
+- `skills/project-study/SKILL.md` (+ `assets/STUDY.md`)
+- `skills/project-plan/SKILL.md` (+ `assets/DESIGN.md`, `assets/PROGRESS.md`)
 - `skills/project-loop/SKILL.md`
 - `skills/project-retro/SKILL.md`
 
@@ -28,4 +28,4 @@ BASE = https://raw.githubusercontent.com/LeoJung617/project_settings/main/
 ## 4. 알리기
 만든 파일과 바꾼 파일을 표로 보여 주고, 다음에 이렇게 부르면 된다고 알린다.
 - 작은 일: "project-loop 절차대로 진행해 줘"
-- 여러 세션에 걸친 일: "project-define 절차대로 시작해 줘" → study → plan → 항목마다 loop → 끝나면 retro
+- 여러 세션에 걸친 일: "project-define 절차대로 시작해 줘" → study → plan → 항목(R)마다 loop → 끝나면 retro. 계획 문서는 PLAN·STUDY·DESIGN·PROGRESS 네 개다.
