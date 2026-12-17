@@ -1,8 +1,8 @@
 # project_settings
 
-AI 에이전트(Claude Code 등)로 시스템·게임을 개발할 때 쓰는 **개발 세팅과 단계별 체크리스트**입니다. 어떤 언어·엔진·OS의 프로젝트에도 그대로 쓸 수 있고, 다른 도구나 서비스에 묶이지 않습니다.
+AI 에이전트로 시스템·게임을 개발할 때 쓰는 **개발 세팅과 단계별 체크리스트**입니다. 시스템·게임, 언어·엔진·OS, 쓰는 에이전트와 상관없이 같은 흐름이고, 특정 에이전트에만 있는 기능은 "Claude Code에서는"처럼 따로 표시합니다.
 
-화면으로 보기: `site/index.html`을 브라우저로 엽니다.
+화면으로 보기: `site/index.html`을 브라우저로 엽니다. 위에서 아래로 설치 → 세팅 → 길 고르기 → 단계 → 회고 순서로 따라가게 되어 있습니다.
 
 ## 설치
 
@@ -11,7 +11,7 @@ AI 에이전트(Claude Code 등)로 시스템·게임을 개발할 때 쓰는 **
 | Claude Code (Mac·Windows·Linux) | `claude plugin install project-settings --marketplace LeoJung617/project_settings` | 스킬 6개, reviewer 에이전트, 훅 2개 |
 | Claude Code 세션 안 | `/plugin install project-settings --marketplace LeoJung617/project_settings` | 위와 같음 |
 | Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_settings -g` | 스킬만 (`-g`를 빼면 현재 프로젝트에만) |
-| 설치 없이 | 화면의 "템플릿"에서 복사 | 원하는 파일만 |
+| 설치 없이 (어떤 에이전트든) | 화면의 "템플릿과 절차"에서 복사 | 파일은 복사, 절차는 에이전트에게 붙여 넣고 "이 절차대로 진행해 줘" |
 
 업데이트는 `claude plugin update project-settings`, 지우기는 `claude plugin uninstall project-settings`.
 
@@ -19,12 +19,16 @@ AI 에이전트(Claude Code 등)로 시스템·게임을 개발할 때 쓰는 **
 
 | 일 | 어떻게 |
 | --- | --- |
-| 처음 한 번 (이 컴퓨터) | `/project-setup` → 전역 지시 파일과 비밀 파일 deny |
+| 처음 한 번 (이 컴퓨터) | `/project-setup` → 전역 지시 파일과 권한 규칙 |
 | 새 프로젝트 | `/project-setup` → 실행·전체 검사·테스트 하나 명령, 프로젝트 지시 파일, 빠른 검사 훅(선택) |
 | 작은 일 (한 세션) | `/project-loop` 바로. 완료 검사 한 줄 → 실패하는 테스트 → 구현 → 리뷰 |
 | 여러 세션에 걸친 일 | `/project-define` → `/project-study` → `/project-plan` → 항목마다 `/project-loop` → `/project-retro` |
 
 플러그인으로 설치하면 스킬 이름 앞에 `project-settings:`가 붙어 보일 수 있습니다(예: `/project-settings:project-loop`).
+
+## 시스템과 게임
+
+흐름은 같습니다. 게임은 AI가 "작동하는가"는 검사해도 재미·손맛은 못 보기 때문에, 단계 1·4·5·6에 "게임이면 더하기" 항목(핵심 재미 가설, 결정적 실행과 입력 리플레이, 직접 플레이 판정, 에셋 라이선스)이 붙습니다.
 
 ## 단계
 
@@ -32,14 +36,14 @@ AI 에이전트(Claude Code 등)로 시스템·게임을 개발할 때 쓰는 **
 
 | 단계 | 스킬 | 끝나면 남는 것 |
 | --- | --- | --- |
-| 0 환경 준비 | project-setup | 전역 지시 파일, deny 규칙 |
+| 0 환경 준비 | project-setup | 전역 지시 파일, 권한 규칙 |
 | 1 정의 | project-define | 목적·결과물·기한, 기대와 어려움, 근원, 하지 않을 것 |
 | 2 조사 | project-study | 질문별 판정(채택 / 변형 / 새로 만듦)과 근거 |
 | 3 계획 | project-plan | 얇은 기능 단위 목록, 항목별 기능 설계·완료 검사·우선순위·기한 |
 | 4 기반 | project-setup | 아키텍처 결정, 실행·검사 명령, 검증 장치 |
 | 5 구현 루프 | project-loop | 항목별 코드·테스트·리뷰, PLAN.md 상태 |
 | 6 인수와 출시 | (화면 체크리스트) | 정의 대비 판정 |
-| 7 회고 | project-retro | 지시·훅·스킬 변경 |
+| 7 회고 | project-retro | 지시 파일·권한·절차 변경 |
 
 ## 훅 (Claude Code 플러그인)
 
@@ -52,9 +56,9 @@ AI 에이전트(Claude Code 등)로 시스템·게임을 개발할 때 쓰는 **
 
 ## 다른 스킬과 함께 쓸 때
 
-- 이 세팅의 스킬은 모두 직접 부를 때만 동작합니다(`disable-model-invocation`). 자동으로 끼어들지 않으므로 다른 플러그인의 자동 스킬과 충돌하지 않습니다.
-- 테스트 먼저·완료 전 검증·코드 리뷰를 다루는 스킬(예: Superpowers)이 있으면 `/project-loop`는 그 절차를 따르고, PLAN.md와 연결하는 일만 맡습니다.
-- 세부 구현 계획(파일·함수 단위)은 항목을 구현할 때 그 항목만 만듭니다. 프로젝트 계획(PLAN.md)에는 동작 수준까지만 씁니다.
+- 이 세팅의 스킬은 모두 직접 부를 때만 동작합니다. 자동으로 끼어들지 않으므로 다른 플러그인의 자동 스킬과 충돌하지 않습니다.
+- 테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 있으면 `/project-loop`는 그 절차를 따르고, PLAN.md와 연결하는 일만 맡습니다.
+- 세부 구현 계획(파일·함수 단위)은 항목을 구현할 때 그 항목만 만듭니다. PLAN.md에는 동작 수준까지만 씁니다.
 
 ## 고치는 법
 

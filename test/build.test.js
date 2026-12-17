@@ -10,7 +10,7 @@ test('build passes validation and embeds data', () => {
   assert.ok(!html.includes('/*TEMPLATES*/null'));
 });
 test('global instruction file stays short', () => {
-  const n = fs.readFileSync(path.join(root, 'skills/project-setup/assets/CLAUDE.global.md'), 'utf8').trim().split('\n').length;
+  const n = fs.readFileSync(path.join(root, 'skills/project-setup/assets/global-instructions.md'), 'utf8').trim().split('\n').length;
   assert.ok(n <= 20, `전역 지시 파일 ${n}줄`);
 });
 test('site/index.html is up to date with catalog', () => {

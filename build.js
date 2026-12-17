@@ -5,13 +5,13 @@ const root = __dirname, r = p => fs.readFileSync(path.join(root, p), 'utf8');
 const D = JSON.parse(r('catalog/playbook.json'));
 const TPL = [
   ['PLAN.md', 'skills/project-define/assets/PLAN.md', '프로젝트 루트 PLAN.md (여러 세션에 걸친 일만)'],
-  ['전역 지시 파일', 'skills/project-setup/assets/CLAUDE.global.md', '~/.claude/CLAUDE.md (다른 에이전트는 그 에이전트의 전역 지시 파일)'],
-  ['프로젝트 지시 파일', 'skills/project-setup/assets/CLAUDE.project.md', '프로젝트 루트 CLAUDE.md (여러 에이전트를 쓰면 AGENTS.md에 두고 CLAUDE.md는 @AGENTS.md 한 줄)'],
-  ['전역 settings.json', 'skills/project-setup/assets/settings.user.json', '~/.claude/settings.json (기존 내용에 합친다)'],
-  ['프로젝트 settings.json', 'skills/project-setup/assets/settings.project.json', '프로젝트 .claude/settings.json (기존 내용에 합친다)'],
-  ['reviewer 에이전트', 'agents/reviewer.md', '플러그인에 포함. 수동이면 .claude/agents/reviewer.md'],
-  ['빠른 검사 훅', 'hooks/fast-check.sh', '플러그인에 포함. 켜려면 프로젝트 .claude/fast-check에 명령 한 줄'],
-  ['테스트 보호 훅', 'hooks/protect-tests.sh', '플러그인에 포함. 끄려면 프로젝트에 .claude/allow-test-edits 파일']
+  ['전역 지시 파일', 'skills/project-setup/assets/global-instructions.md', '에이전트의 전역 지시 파일 (Claude Code ~/.claude/CLAUDE.md, Codex ~/.codex/AGENTS.md)'],
+  ['프로젝트 지시 파일', 'skills/project-setup/assets/project-instructions.md', '프로젝트 루트 AGENTS.md (Claude Code도 쓰면 CLAUDE.md에 @AGENTS.md 한 줄)'],
+  ['권한 설정 (Claude Code 전역)', 'skills/project-setup/assets/claude-code-settings.user.json', '~/.claude/settings.json에 합친다. 다른 에이전트는 같은 뜻의 권한 설정을 둔다'],
+  ['권한 설정 (Claude Code 프로젝트)', 'skills/project-setup/assets/claude-code-settings.project.json', '프로젝트 .claude/settings.json에 합친다'],
+  ['리뷰어 (Claude Code)', 'agents/reviewer.md', '플러그인에 포함. 수동이면 .claude/agents/reviewer.md'],
+  ['빠른 검사 훅 (Claude Code)', 'hooks/fast-check.sh', '플러그인에 포함. 켜려면 프로젝트 .claude/fast-check에 명령 한 줄'],
+  ['테스트 보호 훅 (Claude Code)', 'hooks/protect-tests.sh', '플러그인에 포함. 끄려면 프로젝트에 .claude/allow-test-edits 파일']
 ];
 const errs = [];
 const ids = new Set();
@@ -48,6 +48,9 @@ const T = TPL.map(([name, file, where]) => {
   if (file.endsWith('.json')) try { JSON.parse(text) } catch { errs.push('JSON 아님 ' + file) }
   return { name, where, text };
 });
+// 설치 없이 쓰는 사람을 위해 스킬 본문을 '절차'로도 보여 준다.
+const order = D.phases.map(p => p.skill).filter((x, i, a) => x && a.indexOf(x) === i);
+for (const d of order) T.push({ name: '절차 /' + d, where: '설치 없이: 에이전트에게 붙여 넣고 "이 절차대로 진행해 줘". assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /' + d + ' 한 줄', text: r(`skills/${d}/SKILL.md`).replace(/^---[\s\S]*?---\n/, '').trim() + '\n', proc: true });
 if (errs.length) { console.error(errs.join('\n')); process.exit(1) }
 const safe = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const out = r('site/template.html').replace('/*DATA*/null', () => safe(D)).replace('/*TEMPLATES*/null', () => safe(T));
