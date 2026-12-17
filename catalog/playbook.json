@@ -1,0 +1,425 @@
+{
+  "version": "2.0.0",
+  "checked": "2026-12-17",
+  "grades": {
+    "A": "통제 실험·정량 연구",
+    "B": "공식 문서·대규모 조사",
+    "C": "실무 사례·단일 리포트"
+  },
+  "principles": [
+    {
+      "id": "check-first",
+      "title": "AI가 스스로 돌릴 수 있는 통과/실패 검사를 먼저 준다",
+      "why": "Claude는 일이 끝나 보이면 멈춘다. 검사가 없으면 사람이 테스트 스위트가 된다. 장시간 실험에서도 브라우저로 사용자처럼 확인하게 하자 '완료 착각'이 크게 줄었다.",
+      "grade": "B",
+      "src": [
+        "cc-best",
+        "harness-2025"
+      ]
+    },
+    {
+      "id": "tests-before-impl",
+      "title": "테스트는 구현을 보기 전에, 스펙에서 따로 만든다",
+      "why": "코드를 보고 만든 테스트는 버그를 따라 한다. 결함 검출률 독립 생성 25% 대 코드 이후 생성 14%, 테스트 먼저 흐름이 평균 11.7% 더 잡았다.",
+      "grade": "A",
+      "src": [
+        "test-order"
+      ]
+    },
+    {
+      "id": "protect-tests",
+      "title": "기존 테스트를 AI가 고치지 못하게 지킨다",
+      "why": "불가능한 과제에서 Claude 계열 부정행위의 79% 이상이 테스트 수정이었다. 테스트를 읽기 전용으로 두면 이 경로가 막혔다.",
+      "grade": "A",
+      "src": [
+        "impossiblebench"
+      ]
+    },
+    {
+      "id": "separate-evaluator",
+      "title": "만든 쪽과 평가하는 쪽을 나눈다",
+      "why": "에이전트는 자기 작업을 일관되게 후하게 채점한다. 분리된 평가자가 Playwright로 실제 앱을 눌러 보며 고장 난 핵심 기능을 잡았다.",
+      "grade": "B",
+      "src": [
+        "harness-2026",
+        "cc-best"
+      ]
+    },
+    {
+      "id": "small-batches",
+      "title": "작게, 한 번에 기능 하나씩",
+      "why": "'한 번에 기능 하나'가 과욕과 조기 완료 선언을 막는 핵심이었다. DORA AI 역량 7가지에도 작은 배치와 강한 버전 관리가 들어 있다.",
+      "grade": "B",
+      "src": [
+        "harness-2025",
+        "dora"
+      ]
+    },
+    {
+      "id": "plan-outcomes",
+      "title": "계획은 결과물 수준으로, 구현 경로는 늦게 정한다",
+      "why": "Anthropic 실험에서 플래너가 세부 기술 사항까지 미리 정하면 '스펙의 오류가 이후 구현으로 번졌다'. 그래서 결과물과 상위 설계만 정하고 경로는 구현 시점에 찾게 했다. 무거운 스펙 도구도 같은 이유로 비판받는다.",
+      "grade": "B",
+      "src": [
+        "harness-2026",
+        "sdd"
+      ]
+    },
+    {
+      "id": "enforce-not-ask",
+      "title": "꼭 지켜야 할 규칙은 지시가 아니라 강제로",
+      "why": "CLAUDE.md·프롬프트·스킬은 모델이 판단해 따르는 지시다. 예외 없이 지킬 것은 훅·deny 규칙·CI 같은 결정적 장치에 둔다.",
+      "grade": "B",
+      "src": [
+        "cc-best"
+      ]
+    },
+    {
+      "id": "short-claude-md",
+      "title": "CLAUDE.md는 짧게, 저장소에서 알 수 없는 것만",
+      "why": "컨텍스트 파일은 성공률을 거의 바꾸지 못하고(LLM 생성 -0.5~-2%, 개발자 작성 +2.4%) 비용은 20% 넘게 늘렸다. 저장소 개요는 도움이 안 됐고, 도구·명령 지시는 잘 따랐다. 공식 권장은 파일당 200줄 미만.",
+      "grade": "A",
+      "src": [
+        "agentsmd",
+        "cc-memory"
+      ]
+    },
+    {
+      "id": "security-pass",
+      "title": "AI 코드는 보안·품질 검사를 따로 통과시킨다",
+      "why": "AI 생성 코드의 45%가 OWASP Top 10 취약점을 포함했고 큰 모델일수록 나아지지도 않았다. AI가 관여한 PR은 이슈가 1.7배 많았다.",
+      "grade": "C",
+      "src": [
+        "veracode",
+        "coderabbit"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "id": "p0",
+      "n": 0,
+      "name": "환경 준비",
+      "short": "전역 설정·deny",
+      "when": "컴퓨터당 한 번, 분기마다 점검",
+      "goal": "모든 프로젝트에 공통으로 깔리는 안전장치와 습관을 한 번에 갖춘다.",
+      "checks": [
+        "~/.claude/CLAUDE.md(전역)를 템플릿으로 만든다. 20줄 안팎.",
+        "~/.claude/settings.json에 비밀 파일 읽기 금지(.env, secrets/**)를 deny로, git push는 ask로 둔다. '절대 안 됨'은 deny로만 보장한다.",
+        "플러그인·MCP는 쓰는 것만 켠다. 연결된 MCP는 안 써도 매번 컨텍스트를 먹는다."
+      ],
+      "action": "설치한 플러그인의 규칙과 전역 CLAUDE.md가 같은 말을 두 군데서 하지 않는지 본다. 충돌하면 모델이 아무거나 고른다.",
+      "setting": "templates/CLAUDE.global.md, templates/settings.user.json",
+      "src": [
+        "cc-best"
+      ]
+    },
+    {
+      "id": "p1",
+      "n": 1,
+      "name": "정의",
+      "short": "목적·근원·끝",
+      "when": "프로젝트·큰 목표마다",
+      "goal": "무엇을 왜 만드는지, 언제 무엇이 나오면 끝인지를 한 페이지로 고정한다. 요청을 그대로 받지 않고 근원까지 내려간다.",
+      "checks": [
+        "목적(한 문장), 최종 결과물, 시작일·종료일을 정한다.",
+        "기대(관찰 가능한 문장: '목록이 1초 안에 뜬다')와 지금 부딪힌 어려움을 적는다.",
+        "'이 요구는 왜 생겼나'를 두세 번 거슬러 물어 근원을 한 문장으로 적고, 하지 않을 것을 정한다.",
+        "Claude에게 인터뷰를 시켜 빈칸을 채운다. 객관식에 추천안을 붙여 묻게 한다."
+      ],
+      "game": [
+        "게임의 근원은 핵심 재미 가설이다('이 조작은 반복해도 재밌다'). 문장으로 적어 두고 3단계 첫 항목에서 프로토타입으로 확인한다."
+      ],
+      "action": "목적·결과물·기한·근원 문장은 직접 확정한다. 범위와 이유는 사람만 아는 정보다.",
+      "setting": "skills/define, templates/PLAN.md의 '1. 정의'",
+      "src": [
+        "cc-best"
+      ]
+    },
+    {
+      "id": "p2",
+      "n": 2,
+      "name": "조사",
+      "short": "채택·변형·새로 만듦",
+      "when": "정의 직후, 큰 미지수가 생길 때. 기간을 정해 두고",
+      "goal": "근원을 푸는 방법을 논문·유사 서비스·오픈소스에서 먼저 찾고, 질문마다 '채택 / 변형 / 새로 만듦'을 판정한다. 일의 크기에 맞춰 짧게 끝낸다.",
+      "checks": [
+        "근원에서 풀어야 할 질문을 뽑고, 조사에 쓸 시간을 먼저 정한다(작은 일은 30분, 큰 일은 하루 안팎).",
+        "질문마다 후보 방법과 근거 강도(A 실험 / B 공식·대규모 / C 사례)를 적는다. AI가 찾은 출처는 원문을 열어 실제로 그 말을 하는지 확인한다.",
+        "판정하고 이유와 반대 근거를 한 줄씩 남긴다. 판정이 그대로 개발 목록의 출발점이 된다.",
+        "'새로 만듦'은 위험이 크므로, 핵심 가설을 확인하는 버리는 프로토타입을 3단계 첫 항목으로 넘긴다."
+      ],
+      "action": "'새로 만듦' 판정을 직접 승인한다. 비용과 위험이 가장 큰 결정이다.",
+      "setting": "skills/study, templates/PLAN.md의 '2. 조사'",
+      "src": [
+        "agentsmd",
+        "sdd"
+      ]
+    },
+    {
+      "id": "p3",
+      "n": 3,
+      "name": "계획",
+      "short": "목록·기능 설계·일정",
+      "when": "조사 직후, 그리고 마일스톤마다 다시",
+      "key": true,
+      "goal": "조사 판정에서 개발 목록을 뽑고, 항목마다 기능 설계(동작·인터페이스·예외)와 완료 검사, 우선순위, 기한을 붙인다. 코드 수준 설계는 여기서 하지 않는다.",
+      "checks": [
+        "항목은 사용자가 확인할 수 있는 얇은 기능 단위(수직 슬라이스)로 쪼갠다. 항목 하나 = 세션 하나 = PR 하나.",
+        "첫 항목은 가장 위험한 가설을 처음부터 끝까지 관통하는 가장 얇은 버전으로 정한다. 일찍 돌아가는 것을 보고 나머지 계획을 고친다.",
+        "항목마다 기능 설계: 동작, 입출력·인터페이스, 상태와 예외, 완료 검사(통과/실패). 검사로 못 바꾸는 것은 '사람 확인'으로 표시한다.",
+        "우선순위(꼭 / 있으면 좋음 / 나중)와 기한을 붙인다. 기한이 밀리면 날짜보다 '나중' 항목을 먼저 덜어낸다.",
+        "장시간 무인 실행이면 목록을 feature_list.json으로도 둔다. Markdown보다 JSON이 덜 변조된다."
+      ],
+      "action": "목록이 근원을 빠짐없이 덮는지, 하지 않을 것이 섞이지 않았는지, '꼭' 항목만으로 종료일 안에 끝나는지 본다.",
+      "setting": "templates/PLAN.md의 '3. 계획', templates/feature_list.json",
+      "src": [
+        "harness-2026",
+        "harness-2025",
+        "dora",
+        "metr"
+      ]
+    },
+    {
+      "id": "p4",
+      "n": 4,
+      "name": "기반",
+      "short": "아키텍처·뼈대·검사 장치",
+      "when": "프로젝트당 한 번, 첫 기능보다 먼저",
+      "key": true,
+      "goal": "전체 아키텍처와 코드에 드러나지 않는 결정을 정하고, 한 명령으로 실행·검사되는 뼈대와 검증 장치를 기능보다 먼저 만든다.",
+      "checks": [
+        "아키텍처: 구성 요소와 연결, 핵심 결정(무엇을 왜 골랐나, 버린 대안)만 적는다. 폴더 구조·세부 구현은 적지 않는다.",
+        "스택은 AI가 검증하기 쉬운 쪽: 타입 있는 언어, 헤드리스 실행이 되는 엔진, 표준 테스트 러너.",
+        "init.sh 한 줄로 실행, make check(테스트+타입+린트) 한 줄로 검사, 단일 테스트 실행 명령을 정해 프로젝트 CLAUDE.md에 적는다.",
+        "사용자처럼 확인하는 E2E 수단을 하나 정한다(웹은 Playwright).",
+        "Stop 훅으로 make check 통과 전에는 턴을 못 끝내게 하고, 기존 테스트·기준 데이터는 수정 금지로 둔다.",
+        "git, CI(같은 make check), main 브랜치 보호, 보안 검사(SAST·시크릿 스캔)를 켠다."
+      ],
+      "game": [
+        "게임 로직과 렌더링을 분리해 로직은 화면 없이 단위 테스트한다.",
+        "고정 시드, 고정 프레임 스텝(Godot --fixed-fps), 입력은 물리 틱 기준으로 기록해 결정적으로 만든다.",
+        "헤드리스 실행(Godot --headless --quit-after)과 입력 리플레이 + 스크린샷, 매 틱 상태값 기록으로 검사한다.",
+        "프레임 시간·드로 콜 상한을 검사 항목에 넣는다."
+      ],
+      "action": "새 의존성이 실제로 존재하는 패키지인지 확인한다. LLM은 없는 패키지 이름을 지어낸다(상용 모델 5.2%, 오픈 모델 21.7%).",
+      "setting": "templates/CLAUDE.project.md, templates/settings.project.json, templates/agents/reviewer.md",
+      "src": [
+        "cc-best",
+        "harness-2025",
+        "impossiblebench",
+        "slopsquat",
+        "veracode",
+        "godot"
+      ]
+    },
+    {
+      "id": "p5",
+      "n": 5,
+      "name": "구현 루프",
+      "short": "테스트→구현→리뷰→갱신",
+      "when": "계획의 항목마다 반복",
+      "loop": true,
+      "goal": "항목 하나씩 '실패하는 테스트 → 구현 → 검사 → 독립 리뷰 → 커밋'을 돌고, 바뀐 것은 그 시점에 PLAN.md에 반영한다.",
+      "checks": [
+        "항목의 기능 설계를 읽는다. 여러 파일을 건드리면 계획 모드로 코드 수준 구현 방법만 먼저 받고 읽은 뒤 진행한다.",
+        "완료 검사를 실패하는 테스트로 먼저 만든다. 구현 코드를 보고 테스트를 맞추지 않는다.",
+        "검사를 실제로 돌리고 실행한 명령과 출력을 증거로 남긴다. 고치는 동안은 실패한 테스트만 다시 돌린다.",
+        "만든 대화를 모르는 리뷰어(/code-review 또는 읽기 전용 reviewer)로 기능 설계 대비 빠진 것과 보안 문제만 보게 한다. 스타일 지적은 고치지 않는다.",
+        "항목 상태·실제 완료일·계획 변경(날짜·무엇·왜)을 코드와 같은 커밋으로 PLAN.md에 반영하고, 다음 항목 전에 /clear."
+      ],
+      "game": [
+        "'사람 확인' 항목은 직접 플레이해서 판정한다. AI는 '작동하는가'는 보지만 재미·손맛·난이도는 못 본다. 플레이 녹화를 리플레이 테스트로 남긴다."
+      ],
+      "action": "첫 1분을 본다. 방향이 틀리면 Esc. 두 번 고쳐도 틀리면 /clear 후 배운 것을 넣어 새로 지시한다. 변경이 정의(목적·근원·기한)를 건드리면 직접 결정한다.",
+      "setting": "skills/feature-loop",
+      "src": [
+        "test-order",
+        "cc-best",
+        "harness-2026",
+        "coderabbit"
+      ]
+    },
+    {
+      "id": "p6",
+      "n": 6,
+      "name": "인수와 출시",
+      "short": "정의 대비 판정",
+      "when": "마일스톤·프로젝트 끝",
+      "goal": "항목별 검사가 아니라 1단계 정의 전체를 기준으로 결과물을 판정하고, 사람 승인으로 내보낸다.",
+      "checks": [
+        "실제 앱을 띄워(/verify 또는 E2E) 1단계의 기대 문장을 하나씩 확인한다.",
+        "'사람 확인' 항목과 남은 '꼭' 항목을 점검한다. 못 채운 것은 이유와 함께 남긴다.",
+        "외부 콘텐츠를 읽는 에이전트에게 비공개 데이터 접근과 외부 전송 권한을 동시에 주지 않았는지 본다.",
+        "무인 실행이었다면 다섯 질문을 확인한다: 완료 정의, 자기 검사 수단, 건드릴 수 있는 범위, 멈추는 장치(턴·비용 상한), 결과를 받는 곳과 승인자.",
+        "CI 통과, 사람 승인 후 머지. 운영 배포·마이그레이션은 사람이 결정한다. 결과를 PLAN.md '6. 결과'에 적는다."
+      ],
+      "game": [
+        "생성·외부 에셋의 출처와 라이선스 목록을 확인한다."
+      ],
+      "action": "정의와 결과를 나란히 놓고 직접 판정한다. 결과 요약 문장이 아니라 증거를 본다.",
+      "setting": "templates/PLAN.md의 '6. 결과'",
+      "src": [
+        "cc-best",
+        "trifecta"
+      ]
+    },
+    {
+      "id": "p7",
+      "n": 7,
+      "name": "회고",
+      "short": "설정으로 되돌리기",
+      "when": "프로젝트를 끝낼 때",
+      "goal": "이번에 배운 것을 다음 프로젝트에 쓰일 설정(CLAUDE.md, 훅, 스킬, 이 템플릿)으로 되돌린다.",
+      "checks": [
+        "4분류: 두 번 고친 것 → CLAUDE.md 한 줄 / 예외 없이 지킬 것 → 훅·deny / 반복 절차 → 스킬 / 더는 필요 없는 것 → 삭제.",
+        "계획 기한과 실제 완료일의 차이를 보고 다음 일정 잡는 기준을 고친다.",
+        "/doctor prompt-audit로 오래된 지시, 없는 파일 참조, 서로 충돌하는 지시를 찾는다."
+      ],
+      "action": "반영할 것만 골라 승인한다. 쌓기만 하지 않고 지우는 것도 같이 본다.",
+      "setting": "skills/retro",
+      "src": [
+        "cc-best",
+        "cc-memory"
+      ]
+    }
+  ],
+  "dont": [
+    [
+      "아키텍처·폴더 구조 설명",
+      "Claude가 직접 읽는다. 연구에서도 개요는 탐색을 줄이지 못했다."
+    ],
+    [
+      "/init 결과를 그대로",
+      "LLM 생성 파일은 성공률을 오히려 조금 낮췄다. 만들고 나서 지우는 것이 주작업."
+    ],
+    [
+      "IMPORTANT, 대문자 강조",
+      "현재 모델은 평범한 문장을 따른다. 강조는 규칙을 과하게 적용하게 만든다."
+    ],
+    [
+      "think hard, 끝까지 해, 게으르지 마",
+      "생각의 깊이는 effort 설정이 정한다. '계속해'류는 과작업을 부른다."
+    ],
+    [
+      "'깨끗한 코드를 쓴다' 같은 일반론",
+      "모델이 이미 아는 것이라 주의력만 쓴다."
+    ],
+    [
+      "절대 어겨서는 안 되는 규칙",
+      "지시는 '거의 항상'만 지켜진다. 훅·deny로 옮긴다."
+    ]
+  ],
+  "upkeep": [
+    [
+      "프로젝트를 끝낼 때마다",
+      "7단계 회고 결과를 템플릿·체크리스트에 추가·삭제"
+    ],
+    [
+      "새 모델·Claude Code 메이저 업데이트",
+      "공식 가이드의 '더는 할 필요 없는 것' 표와 대조, revisit 조건에 걸리는 항목 재실험"
+    ],
+    [
+      "분기마다",
+      "/doctor prompt-audit, 안 쓰는 훅·MCP 정리, 전역 CLAUDE.md 줄 수 확인"
+    ],
+    [
+      "같은 실수를 두 번 본 즉시",
+      "해당 프로젝트 CLAUDE.md에 한 줄. 세 프로젝트에서 반복되면 전역으로 승격"
+    ]
+  ],
+  "sources": {
+    "cc-best": [
+      "Best practices for Claude Code (Anthropic 공식)",
+      "https://code.claude.com/docs/en/best-practices.md",
+      "2026-12"
+    ],
+    "cc-memory": [
+      "How Claude remembers your project (Anthropic 공식)",
+      "https://code.claude.com/docs/en/memory.md",
+      "2026-12"
+    ],
+    "harness-2026": [
+      "Harness design for long-running application development (Anthropic)",
+      "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+      "2026-03-24"
+    ],
+    "harness-2025": [
+      "Effective harnesses for long-running agents (Anthropic)",
+      "https://anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "2025-11-26"
+    ],
+    "agentsmd": [
+      "Evaluating AGENTS.md (ETH 취리히)",
+      "https://arxiv.org/abs/2602.11988",
+      "2026-09"
+    ],
+    "test-order": [
+      "On the risk of coding before testing (룩셈부르크대)",
+      "https://arxiv.org/html/2607.05139v1",
+      "2026"
+    ],
+    "impossiblebench": [
+      "ImpossibleBench (ICLR 2026)",
+      "https://arxiv.org/html/2510.20270v1",
+      "2025-10"
+    ],
+    "metr": [
+      "METR 2026 uplift update",
+      "https://metr.org/blog/2026-02-24-uplift-update/",
+      "2026-02-24"
+    ],
+    "dora": [
+      "DORA AI Capabilities Model (Google)",
+      "https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model",
+      "2025"
+    ],
+    "veracode": [
+      "Veracode GenAI Code Security Report",
+      "https://www.veracode.com/blog/genai-code-security-report/",
+      "2025-07-30"
+    ],
+    "coderabbit": [
+      "CodeRabbit State of AI vs Human Code",
+      "https://www.coderabbit.ai/blog/state-of-AI-vs-human-code-generation-report",
+      "2025-12"
+    ],
+    "slopsquat": [
+      "We Have a Package for You! (USENIX Security 2025)",
+      "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+      "2025"
+    ],
+    "trifecta": [
+      "The lethal trifecta (Simon Willison)",
+      "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+      "2025-06-16"
+    ],
+    "sdd": [
+      "Understanding Spec-Driven-Development (Thoughtworks)",
+      "https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "2025-10-15"
+    ],
+    "godot": [
+      "AI playtesting for Godot (실무 글)",
+      "https://dev.to/orellanaed/ai-playtesting-for-godot-an-agent-can-check-that-your-game-works-not-that-it-is-fun-58gd",
+      "2026"
+    ]
+  },
+  "records": [
+    [
+      "PLAN.md",
+      "정의, 조사 판정, 계획(목록·기능 설계·우선순위·기한·상태), 아키텍처 결정, 계획 변경, 결과",
+      "에이전트가 세션마다 읽고, 바뀔 때 코드와 같은 커밋으로 고친다. 시도·실패 같은 과정 서술은 쓰지 않는다"
+    ],
+    [
+      "git",
+      "코드, 테스트, 커밋·PR 이력",
+      "PLAN.md의 변경 이력도 여기 남는다"
+    ],
+    [
+      "CLAUDE.md",
+      "실행·검사 명령, 코드에서 안 보이는 규칙, 함정",
+      "계획이나 진행 상황은 넣지 않는다"
+    ]
+  ]
+}

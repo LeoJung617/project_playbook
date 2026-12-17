@@ -1,0 +1,11 @@
+[
+  {
+    "id": "F1",
+    "category": "core",
+    "description": "<사용자가 관찰할 수 있는 동작 한 문장>",
+    "steps": ["<확인 절차 1>", "<확인 절차 2>"],
+    "check": "<통과/실패를 내는 명령>",
+    "human_check": false,
+    "passes": false
+  }
+]

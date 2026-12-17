@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": ["Edit(./tests/fixtures/**)"],
+    "ask": ["Bash(git push *)"]
+  },
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "make check 1>&2 || exit 2" } ] }
+    ]
+  }
+}

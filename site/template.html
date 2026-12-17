@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project_settings</title>
+<meta name="claude:search" content="Claude Code로 시스템과 게임을 개발할 때 따르는 단계별 체크리스트입니다. 0~7단계를 골라 항목을 체크하고 진행률을 보며, 전역·프로젝트 CLAUDE.md와 PLAN.md 템플릿을 복사할 수 있습니다. 진한 초록 머리띠에 단계 지도가 있는 체크리스트 도구로, 개발 런북이나 작업 절차서와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#14201c,#e8efe9);--mute:light-dark(#4f5f59,#a6b5ae);--line:light-dark(#dde5e1,#25312c);--card:light-dark(#f5f8f6,#17201c);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00704f,#7fe0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans KR",system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{color:var(--lime);max-width:68ch;margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.seg{display:inline-flex;border:1px solid #ffffff55;border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;color:#fff;font:600 15px Inter,"Noto Sans KR",sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+label.proj{display:flex;gap:8px;align-items:center;color:var(--lime);font-size:15px}
+input#proj{font:16px Inter,"Noto Sans KR",sans-serif;padding:0 12px;min-height:44px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;width:13em}
+.total{margin-left:auto;font:700 15px "Inter Tight","Noto Sans KR",sans-serif;color:var(--lime)}
+.map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:26px;position:relative}
+.stp{background:#ffffff10;border:1px solid #ffffff30;border-radius:12px;color:#fff;text-align:left;padding:12px 10px 10px;cursor:pointer;font:inherit;min-height:104px;display:flex;flex-direction:column;gap:4px}
+.stp b{font:700 26px "Inter Tight",sans-serif;line-height:1}
+.stp span{font-size:14px;font-weight:600;line-height:1.25}
+.stp small{font-size:13px;color:#cfe3d9;line-height:1.3}
+.stp i{display:block;height:4px;border-radius:2px;background:#ffffff30;margin-top:auto}
+.stp i u{display:block;height:100%;border-radius:2px;background:var(--lime)}
+.stp.key{border-color:var(--lime)}
+.stp.loop{background:#ffffff1c}
+.stp[aria-current=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.stp[aria-current=true] small{color:#2c5a4e}.stp[aria-current=true] i{background:#00463c30}.stp[aria-current=true] i u{background:var(--deep)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:13px;color:#cfe3d9}
+.stp:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:1000px){.map{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.shead .n{font:700 64px/1 "Inter Tight",sans-serif;color:var(--acc)}
+.shead h2{margin:0}
+.when{color:var(--mute);font-size:15px;margin:6px 0 0}
+.goal{font-size:18px;margin:16px 0 20px;max-width:70ch}
+ul.chk{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;padding:12px 4px;cursor:pointer;align-items:flex-start}
+ul.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--deep)}
+ul.chk li.done span{color:var(--mute);text-decoration:line-through}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--coral);color:#fff;border-radius:6px;padding:0 7px;margin-right:6px}
+aside .box{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+aside h3{font-size:15px;margin-bottom:6px;color:var(--acc)}
+aside .me{background:var(--lime);color:#14201c}
+aside .me h3{color:var(--deep)}
+aside p{margin:0}
+.nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{font:600 15px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+section.alt{background:var(--card)}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
+.pr div{border-top:1px solid var(--line);padding:14px 0}
+.pr h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
+.pr p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.g{flex:none;font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px;color:#fff;background:var(--deep)}
+.g.B{background:#3d7a68}.g.C{background:#8a9a93}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{font:600 14px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.code{position:relative}
+.code pre{background:#0f1a17;color:#e6f5c8;border-radius:14px;padding:18px 20px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;margin:0}
+.code .btn{position:absolute;top:10px;right:10px;background:var(--lime);color:var(--deep);border:0}
+.where{color:var(--mute);font-size:15px;margin:10px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.src{padding-left:20px;margin:0}ol.src li{margin:6px 0}
+footer{color:var(--mute);font-size:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.stp i u{transition:width .25s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>project_settings</h1>
+  <p>검사 장치를 기능보다 먼저 만들고, 만든 쪽과 검증하는 쪽을 나누고, 회고는 설정으로 되돌린다. Claude Code로 시스템·게임을 만들 때 단계마다 체크하세요.</p>
+  <div class="bar">
+   <div class="seg" role="group" aria-label="개발 종류">
+    <button id="m-sys" aria-pressed="true">시스템</button><button id="m-game" aria-pressed="false">게임</button>
+   </div>
+   <label class="proj" for="proj">프로젝트 <input id="proj" placeholder="이름을 적으면 따로 저장" autocomplete="off"></label>
+   <span class="total" id="total"></span>
+  </div>
+  <nav class="map" id="map" aria-label="단계 지도"></nav>
+  <div class="legend"><span>밝은 테두리 = 이 플레이북의 중심</span><span>진한 칸 = 항목마다 반복</span><span>막대 = 체크 진행률</span></div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="stage-sec"><div class="wrap stage">
+ <div>
+  <div class="shead"><span class="n" id="s-n"></span><div><h2 id="s-name"></h2><p class="when" id="s-when"></p></div></div>
+  <p class="goal" id="s-goal"></p>
+  <ul class="chk" id="s-checks"></ul>
+  <div class="nav"><button class="btn" id="prev">이전 단계</button><button class="btn pri" id="next">다음 단계</button><button class="btn" id="reset">이 단계 체크 지우기</button></div>
+ </div>
+ <aside>
+  <div class="box me"><h3>내가 할 일</h3><p id="s-action"></p></div>
+  <div class="box"><h3>설정에 반영</h3><p id="s-setting"></p></div>
+  <div class="box"><h3>근거</h3><p id="s-src"></p></div>
+ </aside>
+</div></section>
+
+<section class="band alt" id="principles"><div class="wrap">
+ <h2>모든 단계를 받치는 원칙</h2>
+ <div class="pr" id="pr"></div>
+ <p class="where" id="grades"></p>
+</div></section>
+
+<section class="band" id="records"><div class="wrap">
+ <h2>어디에 무엇을 기록하나</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>어디</th><th>무엇을</th><th>규칙</th></tr></thead><tbody id="rec"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="templates"><div class="wrap two">
+ <div>
+  <h2>템플릿</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="템플릿 고르기"></div>
+  <div class="code"><button class="btn" id="copy">복사</button><pre id="tpl"></pre></div>
+  <p class="where" id="tpl-where"></p>
+ </div>
+ <div>
+  <h2>CLAUDE.md에 넣지 말 것</h2>
+  <table><tbody id="dont"></tbody></table>
+ </div>
+</div></section>
+
+<section class="band" id="upkeep"><div class="wrap two">
+ <div>
+  <h2>언제 이 플레이북을 고치나</h2>
+  <table class="stack"><thead><tr><th>시점</th><th>할 일</th></tr></thead><tbody id="up"></tbody></table>
+ </div>
+ <div>
+  <h2>출처</h2>
+  <ol class="src" id="srcs"></ol>
+ </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const D=/*DATA*/null;
+const T=/*TEMPLATES*/null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let st={proj:'',mode:'sys',stage:0,tpl:0};
+const key=()=>'devpb:v1:'+(st.proj.trim()||'기본');
+let done=store.get(key())||{};
+const items=p=>{const a=p.checks.map((t,i)=>({id:p.id+'-c'+i,t}));if(st.mode==='game'&&p.game)p.game.forEach((t,i)=>a.push({id:p.id+'-g'+i,t,game:1}));return a};
+const prog=p=>{const a=items(p);return [a.filter(x=>done[x.id]).length,a.length]};
+const link=k=>{const s=D.sources[k];return s?`<a href="${esc(s[1])}">${esc(s[0])}</a>`:''};
+function drawMap(){
+ $('map').innerHTML=D.phases.map((p,i)=>{const [d,n]=prog(p);return `<button class="stp${p.key?' key':''}${p.loop?' loop':''}" data-i="${i}" aria-current="${i===st.stage}"><b>${p.n}</b><span>${esc(p.name)}</span><small>${esc(p.short)}</small><i><u style="width:${n?d/n*100:0}%"></u></i></button>`}).join('');
+ let d=0,n=0;D.phases.forEach(p=>{const r=prog(p);d+=r[0];n+=r[1]});
+ $('total').textContent=`전체 ${d}/${n} 체크 · ${n?Math.round(d/n*100):0}%`;
+}
+function drawStage(){
+ const p=D.phases[st.stage];
+ $('s-n').textContent=p.n;$('s-name').textContent=p.name;$('s-when').textContent=p.when;$('s-goal').textContent=p.goal;
+ $('s-checks').innerHTML=items(p).map(x=>`<li class="${done[x.id]?'done':''}"><label><input type="checkbox" data-id="${x.id}" ${done[x.id]?'checked':''}><span>${x.game?'<em class="tag">게임</em>':''}${esc(x.t)}</span></label></li>`).join('');
+ $('s-action').textContent=p.action;$('s-setting').textContent=p.setting;
+ $('s-src').innerHTML=p.src.map(link).join('<br>');
+ $('prev').disabled=st.stage===0;$('next').disabled=st.stage===D.phases.length-1;
+}
+function drawTpl(){
+ $('tabs').innerHTML=T.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===st.tpl}">${esc(t.name)}</button>`).join('');
+ $('tpl').textContent=T[st.tpl].text;$('tpl-where').textContent='놓는 곳: '+T[st.tpl].where;
+}
+function draw(){drawMap();drawStage();drawTpl();$('m-sys').setAttribute('aria-pressed',st.mode==='sys');$('m-game').setAttribute('aria-pressed',st.mode==='game')}
+function go(i,scroll){st.stage=Math.max(0,Math.min(D.phases.length-1,i));if(location.hash!=='#'+D.phases[st.stage].id)history.replaceState(null,'','#'+D.phases[st.stage].id);draw();if(scroll)$('stage-sec').scrollIntoView({block:'start'})}
+$('pr').innerHTML=D.principles.map(x=>`<div><h3><span class="g ${x.grade}">${x.grade}</span>${esc(x.title)}</h3><p>${esc(x.why)} ${x.src.map(link).join(' · ')}</p></div>`).join('');
+$('grades').textContent='근거 강도: '+Object.entries(D.grades).map(([k,v])=>k+' '+v).join(' · ');
+$('rec').innerHTML=D.records.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('dont').innerHTML=D.dont.map(r=>`<tr><td><b>${esc(r[0])}</b><br><span style="color:var(--mute)">${esc(r[1])}</span></td></tr>`).join('');
+$('up').innerHTML=D.upkeep.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+$('srcs').innerHTML=Object.values(D.sources).map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a> <span style="color:var(--mute)">${esc(s[2])}</span></li>`).join('');
+$('foot').textContent=`플레이북 v${D.version} · 근거 확인 ${D.checked} · 체크 상태는 이 브라우저에만 저장됩니다.`;
+$('map').addEventListener('click',e=>{const b=e.target.closest('.stp');if(b)go(+b.dataset.i,true)});
+$('s-checks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];store.set(key(),done);drawMap();e.target.closest('li').className=e.target.checked?'done':''});
+$('prev').addEventListener('click',()=>go(st.stage-1));$('next').addEventListener('click',()=>go(st.stage+1));
+$('reset').addEventListener('click',()=>{items(D.phases[st.stage]).forEach(x=>delete done[x.id]);store.set(key(),done);draw()});
+$('m-sys').addEventListener('click',()=>{st.mode='sys';store.set('devpb:mode','sys');draw()});
+$('m-game').addEventListener('click',()=>{st.mode='game';store.set('devpb:mode','game');draw()});
+$('proj').addEventListener('input',e=>{st.proj=e.target.value;store.set('devpb:proj',st.proj);done=store.get(key())||{};drawMap();drawStage()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.tpl=+b.dataset.t;drawTpl()}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(T[st.tpl].text);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='직접 선택해 복사'}setTimeout(()=>$('copy').textContent='복사',1500)});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(st.stage+1);if(e.key==='ArrowLeft')go(st.stage-1)});
+const fromHash=()=>{const i=D.phases.findIndex(p=>'#'+p.id===location.hash);return i<0?null:i};
+addEventListener('hashchange',()=>{const i=fromHash();if(i!==null&&i!==st.stage)go(i)});
+const start=s=>{st.mode=s.mode||store.get('devpb:mode')||'sys';st.proj=s.proj??store.get('devpb:proj')??'';st.tpl=s.tpl|0;$('proj').value=st.proj;done=store.get(key())||{};const h=fromHash();st.stage=h!==null?h:(s.stage|0);draw()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d||{})):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
