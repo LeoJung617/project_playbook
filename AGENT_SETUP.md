@@ -1,0 +1,31 @@
+# project_settings 세팅 지시 (에이전트용)
+
+사용자가 이 문서를 주며 세팅을 맡겼다. 아래를 순서대로 진행한다. 파일은 `BASE` 뒤에 경로를 붙여 읽는다.
+
+BASE = https://raw.githubusercontent.com/LeoJung617/project_settings/main/
+
+## 1. 세팅
+`skills/project-setup/SKILL.md`를 읽고 그 절차를 따른다. 그 절차가 말하는 `assets/` 파일은 `skills/project-setup/assets/` 아래에 있다.
+- `global-instructions.md`, `project-instructions.md`
+- `claude-code-settings.user.json`, `claude-code-settings.project.json` (Claude Code일 때만)
+
+이 컴퓨터 세팅이 이미 돼 있으면 건너뛰고 프로젝트 세팅만 한다.
+
+## 2. 절차를 프로젝트에 두기
+나중에 사용자가 이름으로 부를 수 있게 아래 6개 폴더를 프로젝트의 스킬 폴더에 같은 이름으로 복사한다. Claude Code는 `.claude/skills/`, 그 밖의 에이전트는 `.agents/skills/`.
+- `skills/project-setup/SKILL.md` (+ `assets/` 4개 파일)
+- `skills/project-define/SKILL.md` (+ `assets/PLAN.md`)
+- `skills/project-study/SKILL.md`
+- `skills/project-plan/SKILL.md`
+- `skills/project-loop/SKILL.md`
+- `skills/project-retro/SKILL.md`
+
+스킬을 지원하지 않는 에이전트면 프로젝트 지시 파일에 한 줄을 더한다: "단계 절차는 .agents/skills/<이름>/SKILL.md에 있다. 사용자가 이름을 부르면 읽고 따른다."
+
+## 3. 자동 검사 (Claude Code일 때만, 사용자에게 묻고)
+`hooks/protect-tests.sh`(기존 테스트 수정 시 묻기)와 `hooks/fast-check.sh`(턴 끝 빠른 검사)를 `.claude/hooks/`에 복사하고, `.claude/settings.json`의 `hooks`에 등록한다. 등록 형식은 `hooks/hooks.json`을 따르되 `${CLAUDE_PLUGIN_ROOT}/hooks/`를 `${CLAUDE_PROJECT_DIR}/.claude/hooks/`로 바꾼다.
+
+## 4. 알리기
+만든 파일과 바꾼 파일을 표로 보여 주고, 다음에 이렇게 부르면 된다고 알린다.
+- 작은 일: "project-loop 절차대로 진행해 줘"
+- 여러 세션에 걸친 일: "project-define 절차대로 시작해 줘" → study → plan → 항목마다 loop → 끝나면 retro

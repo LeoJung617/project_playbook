@@ -3,6 +3,7 @@
 이 저장소(project_settings)는 프로젝트 개발 세팅입니다. Claude Code 플러그인이자 스킬 묶음이며, 사람용 설명은 README.md.
 
 - 원본: `catalog/playbook.json`, `skills/`(템플릿은 각 스킬의 `assets/`), `agents/`, `hooks/`, `.claude-plugin/`. `site/index.html`은 `node build.js`가 만들며 직접 고치지 않습니다.
+- `AGENT_SETUP.md`는 설치 없이 에이전트에게 맡길 때 읽는 문서입니다. 스킬 내용을 옮겨 쓰지 않고 경로만 가리킵니다.
 - 바꾼 뒤 `node build.js`, `node --test test/*.test.js`, `claude plugin validate .`가 통과해야 합니다.
 - 스킬은 단계에 연결하고(`phases[].skill`), 직접 부를 때만 동작하게 둡니다. 스킬이 가리키는 파일은 그 스킬 폴더 안에 둡니다.
 - 규칙을 더하거나 바꿀 때는 근거(원문을 열어 확인한 링크, 또는 실제 사건)를 `sources`와 CHANGELOG.md에 남깁니다. 근거가 없으면 `note`에 없다고 씁니다.

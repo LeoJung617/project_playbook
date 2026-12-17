@@ -41,6 +41,8 @@ for (const d of skillDirs) {
 const plugin = JSON.parse(r('.claude-plugin/plugin.json'));
 JSON.parse(r('.claude-plugin/marketplace.json'));
 JSON.parse(r('hooks/hooks.json'));
+for (const m of r('AGENT_SETUP.md').matchAll(/`((?:skills|hooks)\/[^`]+)`/g)) if (!fs.existsSync(path.join(root, m[1]))) errs.push('AGENT_SETUP.md: 없는 파일 ' + m[1]);
+for (const d of skillDirs) if (!r('AGENT_SETUP.md').includes(`skills/${d}/SKILL.md`)) errs.push('AGENT_SETUP.md: 빠진 절차 ' + d);
 if (plugin.version !== D.version) errs.push(`plugin.json 버전 ${plugin.version} ≠ 카탈로그 ${D.version}`);
 const T = TPL.map(([name, file, where]) => {
   let text = '';

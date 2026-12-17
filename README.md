@@ -2,18 +2,29 @@
 
 AI 에이전트로 시스템·게임을 개발할 때 쓰는 **개발 세팅과 단계별 체크리스트**입니다. 시스템·게임, 언어·엔진·OS, 쓰는 에이전트와 상관없이 같은 흐름이고, 특정 에이전트에만 있는 기능은 "Claude Code에서는"처럼 따로 표시합니다.
 
-화면으로 보기: `site/index.html`을 브라우저로 엽니다. 위에서 아래로 설치 → 세팅 → 길 고르기 → 단계 → 회고 순서로 따라가게 되어 있습니다.
+화면으로 보기: `site/index.html`을 브라우저로 엽니다. 위에서 아래로 시작하기(두 길) → 어떤 일인가요 → 단계 → 원칙·템플릿 순서입니다.
 
-## 설치
+## 시작하기: 두 길 중 하나
+
+**A. 설치해서 스킬로 쓰기**
 
 | 환경 | 명령 | 깔리는 것 |
 | --- | --- | --- |
-| Claude Code (Mac·Windows·Linux) | `claude plugin install project-settings --marketplace LeoJung617/project_settings` | 스킬 6개, reviewer 에이전트, 훅 2개 |
-| Claude Code 세션 안 | `/plugin install project-settings --marketplace LeoJung617/project_settings` | 위와 같음 |
-| Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_settings -g` | 스킬만 (`-g`를 빼면 현재 프로젝트에만) |
-| 설치 없이 (어떤 에이전트든) | 화면의 "템플릿과 절차"에서 복사 | 파일은 복사, 절차는 에이전트에게 붙여 넣고 "이 절차대로 진행해 줘" |
+| Claude Code (Mac·Windows·Linux) | `claude plugin install project-settings --marketplace LeoJung617/project_settings` | 스킬 6개, 리뷰어, 자동 검사 훅 2개 |
+| Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_settings -g` | 스킬 6개 |
 
-업데이트는 `claude plugin update project-settings`, 지우기는 `claude plugin uninstall project-settings`.
+설치 뒤 `/project-setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/project-loop`, 여러 세션에 걸친 일은 `/project-define`부터. 업데이트 `claude plugin update project-settings`.
+
+**B. 에이전트에게 맡기기 (설치 없이)**
+
+쓰는 에이전트에게 이 문장을 붙여 넣습니다.
+
+```
+이 프로젝트에 project_settings를 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.
+https://raw.githubusercontent.com/LeoJung617/project_settings/main/AGENT_SETUP.md
+```
+
+에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 절차 6개를 프로젝트에 복사합니다. 이후 "project-loop 절차대로 진행해 줘"처럼 말로 부릅니다.
 
 ## 쓰는 법
 
