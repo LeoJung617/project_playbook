@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/LeoJung617/project_settings/main/AGENT_SETUP.m
 | DESIGN.md | 전체 아키텍처, R-번호별 기능 설계(동작 수준), 바뀐 곳 |
 | PROGRESS.md | R별 진도, 작업 T 체크 목록과 기간, 검증 표, 완성한 것 |
 
-PLAN은 "무엇을 언제까지"(약속), PROGRESS는 "어디까지 했나"(작업 일지)입니다. 완료 기준은 PLAN에만 쓰고 PROGRESS는 R-번호로 가리킵니다. 바꾼 이유는 계획 문서가 아니라 PR 설명(또는 쓰는 기억 도구)에 남깁니다.
+PLAN은 "무엇을 언제까지"(약속), PROGRESS는 "어디까지 했나"(작업 일지)입니다. 완료 기준은 PLAN에만 쓰고 PROGRESS는 R-번호로 가리킵니다.
 
 | 단계 | 스킬 | 끝나면 남는 것 |
 | --- | --- | --- |

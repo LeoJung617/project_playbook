@@ -215,7 +215,7 @@ const items=p=>p.checks.map(t=>({id:p.id+'-'+h(t),t}));
 const prog=p=>{const a=items(p);return [a.filter(x=>done[x.id]).length,a.length]};
 const link=k=>{const s=D.sources[k];return s?`<a href="${esc(s[1])}">${esc(s[0])}</a>`:''};
 function drawMap(){
- $('map').innerHTML=D.phases.map((p,i)=>{const [d,n]=prog(p);return `<button class="stp${p.key?' key':''}${p.loop?' loop':''}" data-i="${i}" aria-current="${i===st.stage}"><b>${p.n}</b><span>${esc(p.name)}</span><small>${esc(p.short)}</small><i><u style="width:${n?d/n*100:0}%"></u></i></button>`}).join('');
+ $('map').innerHTML=D.phases.map((p,i)=>{const [d,n]=prog(p);return `<button class="stp${p.key?' key':''}${p.loop?' loop':''}" data-i="${i}" aria-current="${i===st.stage}"><b>${p.n}</b><span${p.name.includes(p.n)?' hidden':''}>${esc(p.name)}</span><small>${esc(p.short)}</small><i><u style="width:${n?d/n*100:0}%"></u></i></button>`}).join('');
  let d=0,n=0;D.phases.forEach(p=>{const r=prog(p);d+=r[0];n+=r[1]});
  $('total').textContent=`전체 ${d}/${n} 체크 · ${n?Math.round(d/n*100):0}%`;
 }
