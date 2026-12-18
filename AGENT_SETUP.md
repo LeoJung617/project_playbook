@@ -4,6 +4,8 @@
 
 BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/main/
 
+이 문서를 로컬 사본이나 포크에서 읽었다면 BASE는 이 문서가 있는 폴더(또는 그 저장소 주소)다. 네트워크가 막혀도 그 폴더만으로 세팅할 수 있다.
+
 ## 1. 세팅
 `skills/playbook-setup/SKILL.md`를 읽고 그 절차를 따른다. 그 절차가 말하는 `assets/` 파일은 `skills/playbook-setup/assets/` 아래에 있다.
 - `global-instructions.md`, `project-instructions.md`

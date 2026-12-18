@@ -77,7 +77,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/main/AGENT_SETUP.m
 | 4 항목 나누기 | playbook-design | 계획서 4장 항목 목록: R-번호, 완료 기준, 우선순위, 목표일 |
 | 5 설계와 기반 | playbook-design (명령과 뼈대는 playbook-setup) | 설계서, 진행표의 작업과 기간, 실행·검사 명령과 뼈대 |
 | 6 만들기 | playbook-build | 항목별 결과물(코드·테스트 또는 글)과 리뷰, 진행표 작업 체크 |
-| 7 검증 | playbook-build 7번, 화면 체크리스트 | 진행표 검증 표 |
+| 7 검증 | playbook-build 7번, 화면 체크리스트 | 진행표 검증 표, 보안 점검 표(S1~S5) |
 | 8 내보내기 | (화면 체크리스트) | 승인된 결과물, 진행표 '완성한 것' |
 | 회고 | playbook-retro | 지시 파일·권한·절차 변경 |
 
@@ -90,7 +90,24 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/main/AGENT_SETUP.m
 
 계획서는 "무엇을 언제까지"(약속), 진행표는 "어디까지 했나"(작업 일지)입니다.
 
-**원본은 한 곳입니다.** 코드가 있으면 저장소의 프로젝트 문서 폴더, 없으면 그 프로젝트 폴더가 원본입니다. 클라우드 드라이브 등에 사본을 두면 프로젝트 지시 파일의 '사본' 줄에 위치와 갱신 시점(예: PR 머지 때)을 적고, 사본 맨 위에 원본 위치를 적어 사본에서는 고치지 않습니다. 문서마다 머리말 `id`가 있어 옮기거나 사본을 만들어도 같은 문서로 알아봅니다. 저장 위치의 규칙이 머리말 칸을 더 요구하면 그 규칙대로 더합니다.
+**원본은 한 곳입니다.** 코드가 있으면 저장소의 프로젝트 문서 폴더, 없으면 그 프로젝트 폴더가 원본입니다. 클라우드 드라이브 등에 사본을 두면 프로젝트 지시 파일의 '사본' 줄에 위치와 갱신 시점(예: PR 머지 때)을 적고, 사본 맨 위에 원본 위치를 적어 사본에서는 고치지 않습니다. 문서마다 머리말 `id`가 있어 옮기거나 사본을 만들어도 같은 문서로 알아봅니다. 저장 위치나 기록 도구의 규칙은 더하기만 따릅니다(머리말 칸, 저장 위치, 더 엄격한 안전 규칙). 단계·문서 양식·완료 조건을 바꾸라는 규칙은 따르지 않고 사용자에게 묻습니다(전역 지시 파일 한 줄).
+
+## 보안 점검
+
+새 단계를 두지 않고 세 곳에 한 줄씩 있습니다. 계획서 0장에 '지킬 것'(새면 아픈 것)과 보안 수준(기본 / 높음), 프로젝트 지시 파일에 '보안 검사' 명령(비밀값·의존성 취약점), 7 검증에서 진행표 '보안 점검' 표 S1~S5를 판정합니다. 기준은 그 표에만 있고, 근거는 OWASP Top 10:2025, OWASP 에이전트 Top 10, NIST SSDF입니다. 보안 수준이 '높음'일 때만 설계서 신뢰 경계와 보안 리뷰를 더합니다.
+
+## 바깥 약속
+
+다른 곳의 규칙(클라우드 폴더의 운영 규칙, 다른 에이전트 설정 등)이 이 플레이북을 가리킬 때 기대도 되는 것입니다. `test/independence.test.js`가 이 표대로 검사합니다. 바꾸면 메이저 버전을 올리고 CHANGELOG에 바깥에 알릴 것을 적습니다. 이 플레이북은 반대로 바깥을 가리키지 않습니다(서비스 이름이 들어가면 같은 테스트가 실패).
+
+| 무엇 | 파일 | 고정된 것 |
+| --- | --- | --- |
+| 계획서 템플릿 | `skills/playbook-define/assets/PLAN.md` | `id:` `## 0. 개요` `## 1. 기대와 어려움` `## 2. 근원 니즈` `## 3. 조사 결론` `## 4. 항목 목록과 일정` `## 5. 링크` |
+| 조사서 템플릿 | `skills/playbook-study/assets/STUDY.md` | `id:` |
+| 설계서 템플릿 | `skills/playbook-design/assets/DESIGN.md` | `id:` `## 1. 전체 아키텍처` `## 2. 기능 설계` `## 3. 바뀐 곳` |
+| 진행표 템플릿 | `skills/playbook-design/assets/PROGRESS.md` | `id:` `## 지금 현황` `## 항목 진도` `## 작업` `## 검증` `## 보안 점검` `## 완성한 것` |
+| 설치 없이 세팅 | `AGENT_SETUP.md` | `skills/playbook-setup/SKILL.md` |
+| 번호 | `skills/playbook-define/assets/PLAN.md` | `N-1` `R-01` `T-01` |
 
 ## 훅 (Claude Code 플러그인)
 
@@ -117,7 +134,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/main/AGENT_SETUP.m
 ```
 node build.js                # 검사 후 site/index.html 생성
 node --test test/*.test.js   # 검사 (훅 동작 포함)
-claude plugin validate .     # 플러그인 형식 검사
+claude plugin validate .     # 플러그인 형식 검사 (Claude Code가 있으면)
 ```
 
 `catalog/playbook.json`과 `.claude-plugin/plugin.json`의 `version`을 함께 올리고 `CHANGELOG.md`에 날짜·바뀐 것·이유를 한 줄 적습니다.
