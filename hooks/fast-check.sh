@@ -2,7 +2,9 @@
 # 턴을 끝내기 전에 프로젝트의 빠른 검사(타입·린트 등)를 돌린다.
 # 켜기: 프로젝트에 .claude/fast-check 파일을 만들고 명령 한 줄을 적는다. 파일이 없으면 아무것도 하지 않는다.
 # 바뀐 파일이 없으면(질문에만 답한 턴) 건너뛴다. 실패하면 출력과 함께 턴 종료를 막는다.
-cat >/dev/null
+# 이미 한 번 막아서 이어진 턴(stop_hook_active)이면 다시 막지 않는다. 이번 일과 상관없는 실패로 되풀이되지 않게.
+input=$(cat)
+printf '%s' "$input" | grep -q '"stop_hook_active"[[:space:]]*:[[:space:]]*true' && exit 0
 root="${CLAUDE_PROJECT_DIR:-$PWD}"
 cfg="$root/.claude/fast-check"
 [ -f "$cfg" ] || exit 0

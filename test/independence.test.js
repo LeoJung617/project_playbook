@@ -8,7 +8,13 @@ const walk = d => fs.readdirSync(path.join(root, d), { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
 // 특정 저장소·기록 서비스 이름. 이 플레이북은 "연결돼 있으면"으로만 쓴다.
-const banned = /google|drive|드라이브|notion|노션|obsidian|dropbox|onedrive|icloud|slack|jira|confluence|muninn|무닌|supabase|vercel/i;
+// 영어 이름은 낱말 경계로 본다('test-driven' 같은 일반 낱말에 걸리지 않게).
+const banned = /\b(google|drive|notion|obsidian|dropbox|onedrive|icloud|slack|jira|confluence|muninn|supabase|vercel)\b|드라이브|노션|무닌/i;
+
+test('금지어는 서비스 이름에만 걸린다', () => {
+  for (const t of ['Google Drive', 'drive 폴더', '노션에', 'Slack']) assert.ok(banned.test(t), t);
+  for (const t of ['test-driven', 'Spec-Driven-Development', 'driver', 'slacking']) assert.ok(!banned.test(t), t);
+});
 
 test('플레이북 본문에 특정 서비스 이름이 없다', () => {
   const D = JSON.parse(r('catalog/playbook.json'));

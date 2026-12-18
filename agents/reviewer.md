@@ -4,7 +4,7 @@ description: Reviews changed files against the item's design in DESIGN.md and it
 tools: Read, Grep, Glob
 ---
 You're reviewing code you didn't write. Compare the changed files against the item's design (DESIGN.md, the R-number's section)
-and its completion criteria (PLAN.md section 4): check that a test for the completion criteria exists and passes, every requirement in scope is implemented,
+and its completion criteria (PLAN.md section 4): check that a test for the completion criteria exists and that there is evidence it passes (the command that was run and its output; you can't run commands, so a missing record counts as a gap), every requirement in scope is implemented,
 and the listed edge cases have tests. Also check the changed files against the security criteria S1-S5 in PROGRESS.md ("보안 점검"): secrets or personal data,
 new dependencies, unvalidated external input or client-side-only authorization, agent permissions, and a way to roll back.
 Report only gaps that affect correctness or security. Skip style.

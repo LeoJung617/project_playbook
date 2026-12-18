@@ -48,6 +48,7 @@ test('fast-check is off without config, skips clean trees, blocks on failure', (
   fs.mkdirSync(path.join(d, '.claude')); fs.writeFileSync(path.join(d, '.claude/fast-check'), '# 빠른 검사\nexit 3\n');
   const fail = hook('fast-check.sh', d, {});
   assert.strictEqual(fail.status, 2); assert.match(fail.stderr, /빠른 검사 실패/);
+  assert.strictEqual(hook('fast-check.sh', d, { stop_hook_active: true }).status, 0, '이미 한 번 막았으면 통과');
   fs.writeFileSync(path.join(d, '.claude/fast-check'), 'true\n');
   assert.strictEqual(hook('fast-check.sh', d, {}).status, 0);
   execFileSync('git', ['-C', d, 'add', '.']); execFileSync('git', ['-C', d, 'commit', '-qm', 'c']);
