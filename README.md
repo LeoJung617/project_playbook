@@ -26,7 +26,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 https://raw.githubusercontent.com/LeoJung617/project_playbook/main/AGENT_SETUP.md
 ```
 
-에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 절차 6개를 프로젝트에 복사합니다. 이후 "playbook-build 절차대로 진행해 줘"처럼 말로 부릅니다.
+에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 절차 6개를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook-build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook-build 절차대로 진행해 줘"처럼 절차 이름을 말합니다.
 
 ## 쓰는 법
 

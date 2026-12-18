@@ -688,7 +688,7 @@
         },
         {
           "t": "시작",
-          "d": "말로 부른다: \"playbook-build 절차대로 진행해 줘\", \"playbook-define 절차대로 시작해 줘\"."
+          "d": "Claude Code는 슬래시로 부른다: /playbook-build, /playbook-define. 슬래시로 스킬을 부를 수 없는 에이전트는 이름을 말한다: \"playbook-build 절차대로 진행해 줘\"."
         }
       ]
     }

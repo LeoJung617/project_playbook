@@ -28,6 +28,6 @@ BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/main/
 `hooks/protect-tests.sh`(기존 테스트 수정 시 묻기)와 `hooks/fast-check.sh`(턴 끝 빠른 검사)를 `.claude/hooks/`에 복사하고, `.claude/settings.json`의 `hooks`에 등록한다. 등록 형식은 `hooks/hooks.json`을 따르되 `${CLAUDE_PLUGIN_ROOT}/hooks/`를 `${CLAUDE_PROJECT_DIR}/.claude/hooks/`로 바꾼다.
 
 ## 4. 알리기
-만든 파일과 바꾼 파일을 표로 보여 주고, 다음에 이렇게 부르면 된다고 알린다.
+만든 파일과 바꾼 파일을 표로 보여 주고, 다음에 이렇게 부르면 된다고 알린다. Claude Code면 슬래시로(`/playbook-build`), 슬래시로 스킬을 부를 수 없는 에이전트면 아래처럼 절차 이름을 말한다.
 - 작은 일: "playbook-build 절차대로 진행해 줘"
 - 여러 세션에 걸친 일: "playbook-define 절차대로 시작해 줘" → playbook-study → playbook-design → 항목(R)마다 playbook-build → 끝나면 playbook-retro. 프로젝트 문서는 PLAN(계획서)·STUDY(조사서)·DESIGN(설계서)·PROGRESS(진행표) 네 개다.
