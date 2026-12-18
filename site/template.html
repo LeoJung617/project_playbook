@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>project_settings</title>
-<meta name="claude:search" content="Claude Code로 시스템과 게임을 개발할 때 따르는 단계별 체크리스트입니다. 준비, 0~8단계, 회고를 골라 항목을 체크하고 진행률을 보며, 지시 파일과 PLAN·STUDY·DESIGN·PROGRESS 템플릿을 복사할 수 있습니다. 진한 초록 머리띠에 단계 지도가 있는 체크리스트 도구로, 개발 런북이나 작업 절차서와 비슷합니다.">
+<title>project_playbook</title>
+<meta name="claude:search" content="AI 에이전트로 시스템·게임 개발과 글·콘텐츠 프로젝트를 할 때 따르는 단계별 체크리스트입니다. 준비, 0~8단계, 회고를 골라 항목을 체크하고 진행률을 보며, 지시 파일과 PLAN·STUDY·DESIGN·PROGRESS 템플릿을 복사할 수 있습니다. 진한 초록 머리띠에 단계 지도가 있는 체크리스트 도구로, 개발 런북이나 작업 절차서와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -119,8 +119,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>project_settings</h1>
-  <p>AI 에이전트로 시스템·게임을 만들 때 쓰는 개발 세팅과 단계별 체크리스트. 어떤 언어·엔진·OS·에이전트에서도 같은 흐름입니다.</p>
+  <h1>project_playbook</h1>
+  <p>AI 에이전트와 프로젝트를 할 때 쓰는 세팅과 단계별 체크리스트. 시스템·게임 개발도, 글·콘텐츠처럼 코드 없는 결과물도, 어떤 언어·엔진·OS·에이전트에서도 같은 흐름입니다.</p>
   <nav class="jump" aria-label="바로 가기"><a href="#start">시작하기</a><a href="#kind">어떤 일인가요</a><a href="#stages">단계</a><a href="#principles">원칙</a><a href="#templates">템플릿</a></nav>
  </div>
 </header>
@@ -158,6 +158,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <div class="box"><h3>나오는 것</h3><p id="s-out"></p></div>
   <div class="box"><h3>부를 절차</h3><p id="s-setting"></p></div>
   <div class="box" id="b-game"><h3>게임이면 더하기</h3><ul id="s-game"></ul></div>
+  <div class="box" id="b-doc"><h3>코드 없는 결과물이면</h3><ul id="s-doc"></ul></div>
   <div class="box cc" id="b-cc"><h3>Claude Code에서는</h3><ul id="s-cc"></ul></div>
   <div class="box"><h3>근거</h3><p id="s-src"></p></div>
  </aside>
@@ -224,7 +225,7 @@ function drawStage(){
  $('s-n').textContent=p.n;$('s-name').textContent=p.name;$('s-when').textContent=p.when;$('s-goal').textContent=p.goal;
  $('s-checks').innerHTML=items(p).map(x=>`<li class="${done[x.id]?'done':''}"><label><input type="checkbox" data-id="${x.id}" ${done[x.id]?'checked':''}><span>${esc(x.t)}</span></label></li>`).join('');
  $('s-action').textContent=p.action;$('s-setting').textContent=p.setting;$('s-out').textContent=p.out;
- const ul=(id,box,a)=>{$(box).hidden=!(a&&a.length);$(id).innerHTML=(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')};ul('s-game','b-game',p.game);ul('s-cc','b-cc',p.cc);
+ const ul=(id,box,a)=>{$(box).hidden=!(a&&a.length);$(id).innerHTML=(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')};ul('s-game','b-game',p.game);ul('s-doc','b-doc',p.doc);ul('s-cc','b-cc',p.cc);
  $('next').textContent=st.stage<D.phases.length-1?`다음: ${D.phases[st.stage+1].n} ${D.phases[st.stage+1].name}`:'끝';
  $('s-src').innerHTML=p.src.map(link).join('<br>')+(p.note?`${p.src.length?'<br>':''}<span style="color:var(--mute)">${esc(p.note)}</span>`:'');
  $('prev').disabled=st.stage===0;$('next').disabled=st.stage===D.phases.length-1;
@@ -246,7 +247,7 @@ $('rec').innerHTML=D.records.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r
 $('dont').innerHTML=D.dont.map(r=>`<tr><td><b>${esc(r[0])}</b><br><span style="color:var(--mute)">${esc(r[1])}</span></td></tr>`).join('');
 $('up').innerHTML=D.upkeep.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
 $('srcs').innerHTML=Object.values(D.sources).map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a> <span style="color:var(--mute)">${esc(s[2])}</span></li>`).join('');
-$('foot').textContent=`project_settings v${D.version} · 근거 확인 ${D.checked} · 체크 상태는 이 브라우저에만 저장됩니다.`;
+$('foot').textContent=`project_playbook v${D.version} · 근거 확인 ${D.checked} · 체크 상태는 이 브라우저에만 저장됩니다.`;
 $('map').addEventListener('click',e=>{const b=e.target.closest('.stp');if(b)go(+b.dataset.i,true)});
 $('s-checks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];store.set(key(),done);drawMap();e.target.closest('li').className=e.target.checked?'done':''});
 $('prev').addEventListener('click',()=>go(st.stage-1));$('next').addEventListener('click',()=>go(st.stage+1));
