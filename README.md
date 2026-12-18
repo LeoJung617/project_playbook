@@ -26,7 +26,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 https://raw.githubusercontent.com/LeoJung617/project_playbook/main/AGENT_SETUP.md
 ```
 
-에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 절차 6개를 프로젝트에 복사합니다. 이후 "playbook-build 절차대로 진행해 줘"처럼 말로 부릅니다.
+에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 절차 6개를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook-build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook-build 절차대로 진행해 줘"처럼 절차 이름을 말합니다.
 
 ## 쓰는 법
 
@@ -114,8 +114,8 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/main/AGENT_SETUP.m
 
 | 훅 | 하는 일 | 켜기 / 끄기 |
 | --- | --- | --- |
-| 테스트 보호 | git에 이미 있는 테스트 파일을 고치려 하면 사람에게 묻는다. 새 테스트는 그대로 | 기본 켜짐. 끄려면 프로젝트에 `.claude/allow-test-edits` 파일 |
-| 빠른 검사 | 파일이 바뀐 턴이 끝날 때 빠른 검사를 돌리고, 실패하면 턴을 끝내지 못하게 한다 | 기본 꺼짐. 켜려면 `.claude/fast-check`에 명령 한 줄(타입·린트. 테스트는 넣지 않는다) |
+| 테스트 보호 | git에 이미 있는 테스트 파일을 고치려 하면 사람에게 묻는다. 새 테스트는 그대로. 편집 도구만 보므로 셸 명령(sed, rm 등)으로 바꾸는 것은 막지 못한다 | 기본 켜짐. 끄려면 프로젝트에 `.claude/allow-test-edits` 파일 |
+| 빠른 검사 | 파일이 바뀐 턴이 끝날 때 빠른 검사를 돌리고, 실패하면 턴을 끝내지 못하게 한다. 한 번 막은 뒤 이어진 턴에서는 다시 막지 않는다(이번 일과 상관없는 실패로 되풀이되지 않게) | 기본 꺼짐. 켜려면 `.claude/fast-check`에 명령 한 줄(타입·린트. 테스트는 넣지 않는다) |
 
 훅은 bash로 돕니다. Windows는 Git Bash가 있어야 하고, 없으면 훅만 건너뜁니다.
 
