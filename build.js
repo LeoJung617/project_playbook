@@ -4,14 +4,14 @@ const fs = require('fs'), path = require('path');
 const root = __dirname, r = p => fs.readFileSync(path.join(root, p), 'utf8');
 const D = JSON.parse(r('catalog/playbook.json'));
 const TPL = [
-  ['PLAN.md', 'skills/project-define/assets/PLAN.md', '계획 문서 폴더(기본 docs/project/)의 PLAN.md: 0 개요 · 1 기대와 어려움 · 2 근원 니즈 N · 3 조사 결론 · 4 개발 목록 R'],
-  ['STUDY.md', 'skills/project-study/assets/STUDY.md', '계획 문서 폴더의 STUDY.md: N-번호별 조사'],
-  ['DESIGN.md', 'skills/project-plan/assets/DESIGN.md', '계획 문서 폴더의 DESIGN.md: 전체 아키텍처, R-번호별 기능 설계, 바뀐 곳'],
-  ['PROGRESS.md', 'skills/project-plan/assets/PROGRESS.md', '계획 문서 폴더의 PROGRESS.md: R별 진도, 작업 T 체크 목록, 검증, 완성한 것'],
-  ['전역 지시 파일', 'skills/project-setup/assets/global-instructions.md', '에이전트의 전역 지시 파일 (Claude Code ~/.claude/CLAUDE.md, Codex ~/.codex/AGENTS.md)'],
-  ['프로젝트 지시 파일', 'skills/project-setup/assets/project-instructions.md', '프로젝트 루트 AGENTS.md (Claude Code도 쓰면 CLAUDE.md에 @AGENTS.md 한 줄)'],
-  ['권한 설정 (Claude Code 전역)', 'skills/project-setup/assets/claude-code-settings.user.json', '~/.claude/settings.json에 합친다. 다른 에이전트는 같은 뜻의 권한 설정을 둔다'],
-  ['권한 설정 (Claude Code 프로젝트)', 'skills/project-setup/assets/claude-code-settings.project.json', '프로젝트 .claude/settings.json에 합친다'],
+  ['PLAN.md', 'skills/playbook-define/assets/PLAN.md', '프로젝트 문서 폴더(기본 docs/project/)의 PLAN.md: 0 개요 · 1 기대와 어려움 · 2 근원 니즈 N · 3 조사 결론 · 4 항목 목록 R'],
+  ['STUDY.md', 'skills/playbook-study/assets/STUDY.md', '프로젝트 문서 폴더의 STUDY.md: N-번호별 조사'],
+  ['DESIGN.md', 'skills/playbook-design/assets/DESIGN.md', '프로젝트 문서 폴더의 DESIGN.md: 전체 아키텍처, R-번호별 기능 설계, 바뀐 곳'],
+  ['PROGRESS.md', 'skills/playbook-design/assets/PROGRESS.md', '프로젝트 문서 폴더의 PROGRESS.md: R별 진도, 작업 T 체크 목록, 검증, 완성한 것'],
+  ['전역 지시 파일', 'skills/playbook-setup/assets/global-instructions.md', '에이전트의 전역 지시 파일 (Claude Code ~/.claude/CLAUDE.md, Codex ~/.codex/AGENTS.md)'],
+  ['프로젝트 지시 파일', 'skills/playbook-setup/assets/project-instructions.md', '프로젝트 루트 AGENTS.md (Claude Code도 쓰면 CLAUDE.md에 @AGENTS.md 한 줄)'],
+  ['권한 설정 (Claude Code 전역)', 'skills/playbook-setup/assets/claude-code-settings.user.json', '~/.claude/settings.json에 합친다. 다른 에이전트는 같은 뜻의 권한 설정을 둔다'],
+  ['권한 설정 (Claude Code 프로젝트)', 'skills/playbook-setup/assets/claude-code-settings.project.json', '프로젝트 .claude/settings.json에 합친다'],
   ['리뷰어 (Claude Code)', 'agents/reviewer.md', '플러그인에 포함. 수동이면 .claude/agents/reviewer.md'],
   ['빠른 검사 훅 (Claude Code)', 'hooks/fast-check.sh', '플러그인에 포함. 켜려면 프로젝트 .claude/fast-check에 명령 한 줄'],
   ['테스트 보호 훅 (Claude Code)', 'hooks/protect-tests.sh', '플러그인에 포함. 끄려면 프로젝트에 .claude/allow-test-edits 파일']

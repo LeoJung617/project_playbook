@@ -1,9 +1,9 @@
 ---
-name: project-setup
-description: Set up this computer (once) or the current project (once per project) with the project_playbook baseline - short instruction files, permission rules, check commands, optional fast check. Use only when the user runs /project-setup.
+name: playbook-setup
+description: Playbook stage 세팅 (setup): set up this computer once, then each project once - short instruction files, permission rules, check commands, optional fast check. Use only when the user runs /playbook-setup.
 disable-model-invocation: true
 ---
-# 세팅 (준비, 5단계 기반)
+# 세팅 (이 컴퓨터 한 번, 프로젝트마다 한 번)
 
 이 스킬 폴더의 `assets/`에 템플릿이 있다. 기존 파일은 덮어쓰지 않고 합친다. 바꾸기 전에 무엇을 어디에 쓸지 표로 보여 주고 확인받는다.
 
@@ -17,7 +17,7 @@ disable-model-invocation: true
    - 실행 명령
    - 전체 검사 명령(테스트+타입+린트, CI와 같은 것)
    - 테스트 하나만 돌리는 명령
-2. `assets/project-instructions.md`를 채워 프로젝트 루트 `AGENTS.md`로 둔다. '계획 문서' 줄은 PLAN·STUDY·DESIGN·PROGRESS를 둘 폴더(기본 `docs/project/`, 저장소가 없으면 그 프로젝트 폴더). 이 폴더가 원본이다. 사본을 다른 곳에 두면 '사본' 줄에 위치와 갱신 시점을 적는다. Claude Code도 쓰면 `CLAUDE.md`에 `@AGENTS.md` 한 줄.
+2. `assets/project-instructions.md`를 채워 프로젝트 루트 `AGENTS.md`로 둔다. '프로젝트 문서' 줄은 PLAN·STUDY·DESIGN·PROGRESS를 둘 폴더(기본 `docs/project/`, 저장소가 없으면 그 프로젝트 폴더). 이 폴더가 원본이다. 사본을 다른 곳에 두면 '사본' 줄에 위치와 갱신 시점을 적는다. Claude Code도 쓰면 `CLAUDE.md`에 `@AGENTS.md` 한 줄.
 3. Claude Code면 `assets/claude-code-settings.project.json`을 `.claude/settings.json`에 합친다.
 4. 빠른 검사를 자동으로 돌릴지 묻는다. 쓰면 몇십 초 안에 끝나는 명령 한 줄(타입·린트, 테스트 제외)을 정한다. Claude Code 플러그인이면 `.claude/fast-check`에 적는다. 테스트를 넣으면 테스트를 먼저 쓰는 단계에서 막힌다.
-5. 여러 세션에 걸친 일이면 `/project-define`으로 계획 문서를 시작하라고 안내한다. 작은 일이면 바로 `/project-loop`.
+5. 여러 세션에 걸친 일이면 `/playbook-define`으로 프로젝트 문서를 시작하라고 안내한다. 작은 일이면 바로 `/playbook-build`.

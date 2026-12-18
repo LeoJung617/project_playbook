@@ -1,6 +1,6 @@
 ---
-name: project-retro
-description: At the end of a project or milestone, turn what was learned into changes to instructions, permission rules or automated checks, skills, and deletions. Use only when the user runs /project-retro.
+name: playbook-retro
+description: Playbook 회고 (retro): at the end of a project or milestone, turn what was learned into changes to instruction files, permission rules or automated checks, skills, and deletions. Use only when the user runs /playbook-retro.
 disable-model-invocation: true
 ---
 # 회고 (8단계 뒤)

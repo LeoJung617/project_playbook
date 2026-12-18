@@ -5,7 +5,7 @@
 BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/main/
 
 ## 1. 세팅
-`skills/project-setup/SKILL.md`를 읽고 그 절차를 따른다. 그 절차가 말하는 `assets/` 파일은 `skills/project-setup/assets/` 아래에 있다.
+`skills/playbook-setup/SKILL.md`를 읽고 그 절차를 따른다. 그 절차가 말하는 `assets/` 파일은 `skills/playbook-setup/assets/` 아래에 있다.
 - `global-instructions.md`, `project-instructions.md`
 - `claude-code-settings.user.json`, `claude-code-settings.project.json` (Claude Code일 때만)
 
@@ -13,12 +13,12 @@ BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/main/
 
 ## 2. 절차를 프로젝트에 두기
 나중에 사용자가 이름으로 부를 수 있게 아래 6개 폴더를 프로젝트의 스킬 폴더에 같은 이름으로 복사한다. Claude Code는 `.claude/skills/`, 그 밖의 에이전트는 `.agents/skills/`.
-- `skills/project-setup/SKILL.md` (+ `assets/` 4개 파일)
-- `skills/project-define/SKILL.md` (+ `assets/PLAN.md`)
-- `skills/project-study/SKILL.md` (+ `assets/STUDY.md`)
-- `skills/project-plan/SKILL.md` (+ `assets/DESIGN.md`, `assets/PROGRESS.md`)
-- `skills/project-loop/SKILL.md`
-- `skills/project-retro/SKILL.md`
+- `skills/playbook-setup/SKILL.md` (+ `assets/` 4개 파일)
+- `skills/playbook-define/SKILL.md` (+ `assets/PLAN.md`)
+- `skills/playbook-study/SKILL.md` (+ `assets/STUDY.md`)
+- `skills/playbook-design/SKILL.md` (+ `assets/DESIGN.md`, `assets/PROGRESS.md`)
+- `skills/playbook-build/SKILL.md`
+- `skills/playbook-retro/SKILL.md`
 
 스킬을 지원하지 않는 에이전트면 프로젝트 지시 파일에 한 줄을 더한다: "단계 절차는 .agents/skills/<이름>/SKILL.md에 있다. 사용자가 이름을 부르면 읽고 따른다."
 
@@ -27,5 +27,5 @@ BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/main/
 
 ## 4. 알리기
 만든 파일과 바꾼 파일을 표로 보여 주고, 다음에 이렇게 부르면 된다고 알린다.
-- 작은 일: "project-loop 절차대로 진행해 줘"
-- 여러 세션에 걸친 일: "project-define 절차대로 시작해 줘" → study → plan → 항목(R)마다 loop → 끝나면 retro. 계획 문서는 PLAN·STUDY·DESIGN·PROGRESS 네 개다.
+- 작은 일: "playbook-build 절차대로 진행해 줘"
+- 여러 세션에 걸친 일: "playbook-define 절차대로 시작해 줘" → playbook-study → playbook-design → 항목(R)마다 playbook-build → 끝나면 playbook-retro. 프로젝트 문서는 PLAN(계획서)·STUDY(조사서)·DESIGN(설계서)·PROGRESS(진행표) 네 개다.

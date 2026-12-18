@@ -1,11 +1,11 @@
 ---
-name: project-loop
-description: Build one item (steps 6-7) - failing test from the design, implement, run checks with evidence, independent review, update PROGRESS.md (and PLAN.md/DESIGN.md if they changed) in the same commit. Also the short path for small tasks without plan documents. Use only when the user runs /project-loop.
+name: playbook-build
+description: Playbook stages 6 만들기 and 7 검증 (build): build one item R - completion check first (failing test, or a checklist when the result is not code), make it, run checks with evidence, independent review, update PROGRESS.md (진행표) at the same time. Also the small-task path without project documents. Use only when the user runs /playbook-build.
 disable-model-invocation: true
 ---
-# 개발과 검증 (6~7단계)
+# 만들기와 검증 (6~7단계)
 
-계획 문서가 없거나 사용자가 작은 일이라고 하면 짧은 길로 간다: 요청을 완료 검사 한 줄로 바꿔 확인받고, 3~5만 한다.
+프로젝트 문서가 없거나 사용자가 작은 일이라고 하면 작은 일 방식으로 한다: 요청을 완료 검사 한 줄로 바꿔 확인받고, 3~5만 한다.
 
 결과물이 코드가 아니면(글·콘텐츠·조사) 3~5 대신: 완료 기준을 체크리스트로 확인받고 → 초안을 쓰고 → 이전 대화를 모르는 검토자가 체크리스트로 검토하고 → 사람 확인을 받는다. 사람이 쓴 원문은 고치지 않고 수정안을 따로 낸다. 6의 '같은 커밋'은 '그 작업이 끝난 때'로 읽는다.
 
@@ -17,6 +17,6 @@ disable-model-invocation: true
 6. 코드와 같은 커밋으로 PROGRESS.md를 고친다: 끝낸 작업 체크, 상태·진도·PR, '지금 현황'. 목록이나 목표일이 늘거나 바뀌면 PLAN.md 4장에 고치고 '추가·변경 날짜'를 적는다.
 7. 7단계: 항목의 작업이 다 끝나면 PROGRESS.md '검증' 표에 완료 기준, 결과(맞음·다름), 근거(테스트·PR 링크), 날짜를 쓰고 상태를 '완료'로. '사람 확인' 항목은 완료 처리하지 않고 확인할 것을 한 줄로 요청한다.
 
-테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 설치돼 있으면 3~5는 그 스킬의 절차를 따른다. 이 스킬은 1, 6, 7(계획 문서와의 연결)만 책임진다.
+테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 설치돼 있으면 3~5는 그 스킬의 절차를 따른다. 이 스킬은 1, 6, 7(프로젝트 문서와의 연결)만 책임진다.
 
 변경이 목적·근원 니즈·하지 않을 것·종료 기한을 건드리면 진행하지 말고 묻는다.
