@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "4.0.0",
   "checked": "2026-12-18",
   "grades": {
     "A": "검증됨: 통제 실험·정량 연구",
@@ -127,7 +127,7 @@
       "skill": "project-setup",
       "out": "전역 지시 파일, 권한 규칙",
       "cc": [
-        "설치: claude plugin install project-settings --marketplace LeoJung617/project_settings",
+        "설치: claude plugin install project-playbook --marketplace LeoJung617/project_playbook",
         "권한 확인이 잦으면 auto mode나 sandbox를 쓴다. 모든 것을 허용하는 설정은 쓰지 않는다.",
         "전역 지시 파일은 ~/.claude/CLAUDE.md, 권한은 ~/.claude/settings.json."
       ]
@@ -547,11 +547,11 @@
           "cmds": [
             [
               "Claude Code",
-              "claude plugin install project-settings --marketplace LeoJung617/project_settings"
+              "claude plugin install project-playbook --marketplace LeoJung617/project_playbook"
             ],
             [
               "Codex · Cursor · Gemini CLI 등",
-              "npx skills add LeoJung617/project_settings -g"
+              "npx skills add LeoJung617/project_playbook -g"
             ]
           ],
           "d": "Claude Code는 스킬 6개에 리뷰어와 자동 검사 훅까지 깔린다. 다른 에이전트는 스킬 6개만."
@@ -581,7 +581,7 @@
           "cmds": [
             [
               "",
-              "이 프로젝트에 project_settings를 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_settings/main/AGENT_SETUP.md"
+              "이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/main/AGENT_SETUP.md"
             ]
           ],
           "d": "웹 문서를 읽을 수 있는 에이전트면 어느 것이든 된다."

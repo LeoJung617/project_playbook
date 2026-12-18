@@ -1,8 +1,8 @@
-# project_settings 세팅 지시 (에이전트용)
+# project_playbook 세팅 지시 (에이전트용)
 
 사용자가 이 문서를 주며 세팅을 맡겼다. 아래를 순서대로 진행한다. 파일은 `BASE` 뒤에 경로를 붙여 읽는다.
 
-BASE = https://raw.githubusercontent.com/LeoJung617/project_settings/main/
+BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/main/
 
 ## 1. 세팅
 `skills/project-setup/SKILL.md`를 읽고 그 절차를 따른다. 그 절차가 말하는 `assets/` 파일은 `skills/project-setup/assets/` 아래에 있다.

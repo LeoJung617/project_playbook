@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Set up this computer (once) or the current project (once per project) with the project_settings baseline - short instruction files, permission rules, check commands, optional fast check. Use only when the user runs /project-setup.
+description: Set up this computer (once) or the current project (once per project) with the project_playbook baseline - short instruction files, permission rules, check commands, optional fast check. Use only when the user runs /project-setup.
 disable-model-invocation: true
 ---
 # 세팅 (준비, 5단계 기반)
