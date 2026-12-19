@@ -179,7 +179,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.0/AGENT_SETUP
 
 훅은 bash로 돕니다. Windows는 Git Bash가 있어야 하고, 없으면 훅만 건너뜁니다.
 
-권한 템플릿이 막는 것은 편집·읽기 도구로 비밀 파일(`.env`, `*.pem`, `*.key`, `~/.ssh`, `~/.aws` 등)을 읽는 것과, 안전장치를 끄는 파일(`.claude/allow-test-edits`, `~/.claude/fast-check-approved`)을 편집 도구로 고치는 것입니다. push는 확인받고, 세팅이 이 프로젝트의 배포·마이그레이션·삭제·게시 명령을 찾아 확인 목록에 더합니다. 셸 명령(`cat .env`, `touch`)까지 막지는 못하므로, 비밀값은 저장소 밖에 두는 것이 먼저입니다.
+권한 템플릿이 막는 것은 편집·읽기 도구로 비밀 파일(`.env`, `*.pem`, `*.key`, `~/.ssh`, `~/.aws` 등)을 읽는 것과, 안전장치를 끄는 파일(`.claude/allow-test-edits`, `~/.claude/fast-check-approved`)을 편집 도구로 고치는 것입니다. push와 권한 설정·빠른 검사 명령 파일을 고치는 것은 확인받고, 세팅이 이 프로젝트의 배포·마이그레이션·삭제·게시 명령을 찾아 확인 목록에 더합니다. 셸 명령(`cat .env`, `touch`)까지 막지는 못하므로, 비밀값은 저장소 밖에 두는 것이 먼저입니다.
 
 ## 다른 스킬과 함께 쓸 때
 
