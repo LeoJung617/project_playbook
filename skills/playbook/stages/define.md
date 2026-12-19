@@ -3,15 +3,21 @@
 The project documents folder is where the 'Project documents' line of the project instruction file points. If there is none, use `docs/project/` and add that line.
 
 1. If the folder has no PLAN.md, copy `assets/PLAN.md` from this skill folder and give it a new front-matter id. If it exists, read it.
-2. Section 0 Overview: ask for the purpose (one sentence), final deliverable, who it is for (readers, for writing and content), start date and deadline, what must be protected (what hurts if it leaks) and the security level (standard / high; high if it handles money, personal data or a live system), relevant laws and terms and the target region, operations (one-off / ongoing: who runs it, until when), and milestones (milestone, target date, what can be seen when it is done).
+2. Section 0 Overview: ask for the purpose (one sentence), final deliverable, who it is for (readers, for writing and content), start date and deadline, what must be protected (what hurts if it leaks) and the security level (standard / high; high if it handles money, personal data or a live system), relevant laws and terms and the target region, operations (one-off / ongoing: who runs it, until when), the glossary (words that mean something specific in this project, one meaning each; 'none' if nothing), and milestones (milestone, target date, what can be seen when it is done).
 3. Section 1: ask for expectations and current difficulties. Turn each expectation into an observable sentence and confirm it.
 4. Section 2: ask "why did this need arise?" two or three times back to find root needs, write them as N-1, N-2..., and decide what will not be done.
 5. Ask two to four questions at a time, multiple choice with a recommended option. The user decides. Mark sentences the agent drafted with `(inferred)` at the end and remove the mark once the user confirms.
 6. Write PLAN.md sections 0-2 and stop. Do not write solutions or the item list yet. Do not move to study without root needs. Next: `/playbook study`.
 
+## Common excuses
+
+- "The request is already clear; skip the root needs." → A first request often names a solution. Asking why two or three times finds what it must really solve.
+- "What to protect can be filled in later." → It decides how deep the security check goes. "none" is an answer; a blank is not.
+- "I'll write the expectations myself to save the user's time." → Drafts are fine, but they stay marked (inferred) until the user confirms.
+
 ## Before you finish
 
-- Section 0 Overview: purpose (one sentence), final deliverable, who it is for, start date and deadline, milestones (milestone, target date, what can be seen when it is done) are decided.
+- Section 0 Overview: purpose (one sentence), final deliverable, who it is for, start date and deadline, milestones (milestone, target date, what can be seen when it is done) are decided. The glossary lists this project's words with one meaning each ('none' if nothing).
 - Must protect: what this work handles that hurts if it leaks (secrets, personal data, money, live systems, visibility) and the security level (standard / high) are decided. If nothing, "none". This line sets how deep the security check goes at verification.
 - Laws and terms: what applies to this work (personal data, copyright, sector rules, AI, etc.) and the target region are written. If nothing, "none". Study checks the current official text and verification checks it again.
 - Operations: one-off, or kept running after delivery (who runs it, until when) is decided. If ongoing, design covers operations and lifecycle. If one-off, skip all operations fields.

@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews changed files against the item's design in DESIGN.md and its completion criteria in PLAN.md. Use after implementing an R item, before opening the PR.
+description: Reviews changed files against the item's design in DESIGN.md (if any) and its completion criteria in PLAN.md or the PR's completion check. Use after implementing an R item, before opening the PR.
 tools: Read, Grep, Glob
 ---
 You're reviewing code you didn't write. Compare the changed files against the item's design (DESIGN.md, the R-number's section)
@@ -8,4 +8,5 @@ and its completion criteria (PLAN.md section 4): check that a test for the compl
 and the listed edge cases have tests. Also check the changed files against the security criteria S1-S6 in PROGRESS.md ("Security check"): secrets or personal data,
 new dependencies, unvalidated external input or client-side-only authorization, agent permissions, a way to roll back, and current legal requirements (S6).
 If DESIGN.md has section 4 (Operations and lifecycle), new stored data, new external dependencies, or values that go stale over time (lists, thresholds, prices) without an O-number row there are gaps.
+If there is no DESIGN.md (a small job or a non-code deliverable), review against the completion check in the PR description or commit message, or the item's completion criteria in PLAN.md section 4; for a non-code deliverable, read the draft against that checklist instead of looking for tests.
 Report only gaps that affect correctness or security. Skip style. Write the report in the language the project documents are written in.

@@ -8,7 +8,7 @@
 
 # Project documents
 - Project documents: docs/project/ (PLAN.md: purpose, root needs, item list R / STUDY.md / DESIGN.md / PROGRESS.md: tasks T, progress, verification). This folder is the original.
-- Playbook: 7.0.0 (the version set up; update it when updating)
+- Playbook: 7.1.0 (the version set up; update it when updating)
 - Copies: <if copies live elsewhere, their location and refresh timing (e.g. on PR merge); delete if none>
 - Design and task breakdown go only into these documents. If another skill or tool tries to create separate design or task files, put that content into DESIGN.md and PROGRESS.md.
 

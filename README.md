@@ -14,7 +14,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 
 ```
 이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.0/AGENT_SETUP.md
 ```
 
 에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/AGENT_SETUP
 
 설치 뒤 `/playbook setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
 
-**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.0.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
+**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.1.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
 ## 업데이트
 
@@ -81,6 +81,8 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/AGENT_SETUP
 | 운영 | operations (one-off / ongoing) | 결과물을 내보낸 뒤에도 계속 돌리고 고치는 일(글·콘텐츠면 공개해 둔 채 고치는 일). 계획서 0장에서 '한 번 쓰고 끝 / 계속 운영'을 고른다 |
 | 낡는 것 (O-1) | what goes stale (O-1) | 시간이 지나면 맞지 않게 되는 것(시스템·데이터·바깥 기준). 설계서 4장에 신호·점검 주기·갱신 방법과 함께 |
 | 운영 점검 | operations check | O-번호마다 신호를 보고 그대로·갱신·문제를 남기는 일. 진행표 '운영 점검' 표 |
+| 용어집 | glossary | 계획서 0장에 이 프로젝트에서 특별한 뜻으로 쓰는 말을 한 뜻씩 적는 칸. 플레이북 자신의 말은 이 표에 |
+| 배운 것 | lessons | 진행표 '배운 것'. 항목을 만들다 걸린 함정 중 다음 항목도 걸릴 것을 한 줄씩. 항목을 시작할 때 읽고 회고가 모은다 |
 | 마일스톤 | milestone | 여러 항목을 묶은 중간 목표. 계획서 0장 큰 일정에 목표일과 끝나면 볼 수 있는 것을 적는다. 플레이북의 '단계'와 다른 말 |
 
 스킬은 `playbook` 하나이고, 단계마다 절차 파일이 하나씩 있습니다(`skills/playbook/stages/`). 단계 이름은 영어로 부릅니다(setup 세팅, define 정의, study 조사, design 설계, build 만들기·검증, retro 회고). 하나로 묶은 것은 설치·업로드·업데이트를 한 번에 하려는 것이고, 단계마다 파일을 나눈 것은 부른 단계의 절차만 읽게 하려는 것입니다. 단계와 스킬에 번호를 붙이지 않는 것은 계획서 장 번호(0~5)와 섞이지 않게 하려는 것입니다.
@@ -96,10 +98,10 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/AGENT_SETUP
 
 | 문서 | 담는 것 |
 | --- | --- |
-| PLAN.md (계획서) | 0 개요(목적·결과물·누구·기한·지킬 것·관련 법령·운영), 1 기대와 어려움, 2 근원 니즈, 3 조사 결론, 4 항목 목록과 일정(R·완료 기준·우선순위·목표일), 5 링크 |
+| PLAN.md (계획서) | 0 개요(목적·결과물·누구·기한·지킬 것·관련 법령·운영·용어집), 1 기대와 어려움, 2 근원 니즈, 3 조사 결론, 4 항목 목록과 일정(R·완료 기준·우선순위·목표일), 5 링크 |
 | STUDY.md (조사서) | N-번호별 검증된 방법과 결론(그대로·고쳐서·새로) |
 | DESIGN.md (설계서) | 전체 아키텍처, R-번호별 기능 설계(동작 수준), 바뀐 곳, 운영과 수명주기(O-번호, 계속 운영일 때) |
-| PROGRESS.md (진행표) | 지금 현황, 항목 진도, 작업 T 체크 목록과 기간, 검증 표, 보안 점검 표, 완성한 것, 운영 점검 표 |
+| PROGRESS.md (진행표) | 지금 현황(다음 세션에 넘기는 인수인계), 항목 진도, 작업 T 체크 목록과 기간, 배운 것, 검증 표, 보안 점검 표, 완성한 것, 운영 점검 표 |
 
 계획서는 "무엇을 언제까지"(약속), 진행표는 "어디까지 했나"(작업 일지)입니다.
 
@@ -132,7 +134,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/AGENT_SETUP
 | 계획서 템플릿 | `skills/playbook/assets/PLAN.md` | `id:` `## 0. Overview` `## 1. Expectations and difficulties` `## 2. Root needs` `## 3. Study conclusions` `## 4. Items and schedule` `## 5. Links` |
 | 조사서 템플릿 | `skills/playbook/assets/STUDY.md` | `id:` |
 | 설계서 템플릿 | `skills/playbook/assets/DESIGN.md` | `id:` `## 1. Architecture` `## 2. Feature design` `## 3. Changes` `## 4. Operations and lifecycle` |
-| 진행표 템플릿 | `skills/playbook/assets/PROGRESS.md` | `id:` `## Current status` `## Item progress` `## Tasks` `## Verification` `## Security check` `## Done` `## Operations check` |
+| 진행표 템플릿 | `skills/playbook/assets/PROGRESS.md` | `id:` `## Current status` `## Item progress` `## Tasks` `## Lessons` `## Verification` `## Security check` `## Done` `## Operations check` |
 | 설치 없이 세팅 | `AGENT_SETUP.md` | `skills/playbook/stages/setup.md` |
 | 번호 | `skills/playbook/assets/PLAN.md` | `N-1` `R-01` `T-01` |
 
@@ -156,6 +158,19 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/AGENT_SETUP
 - 기억·기록 도구는 필수가 아닙니다. 연결돼 있으면 그 도구의 지침대로 일의 시작·결정·끝을 남기고(전역 지시 파일 한 줄), PR 설명에는 그 기록의 링크나 id를 답니다. 이 플레이북은 특정 도구에 기대지 않습니다.
 - 다른 체계가 전역 지시 파일에 넣으라는 줄은 `/playbook setup`이 `# 연동` 제목 아래에 모읍니다.
 
+## 다른 플레이북과 무엇이 다른가
+
+공개된 코딩 에이전트용 플레이북·스킬 묶음(테스트 먼저·리뷰·작업 순서를 다루는 스킬 모음, 명세 중심 도구, 역할 에이전트 묶음 등)과 겹치는 부분이 있지만, 이 플레이북은 그 대신 쓰는 것이 아니라 **그 위에 얹는 프로젝트 층**입니다. 코드 한 줄을 어떻게 쓰느냐보다 "무엇을 왜 언제까지, 끝난 뒤 누가 어떻게 돌리나"를 프로젝트 문서 네 개로 붙잡습니다.
+
+| 이 플레이북이 맡는 것 | 다른 스킬에 맡기는 것 |
+| --- | --- |
+| 근원 니즈(N-번호)까지 내려가는 정의, 등급(A·B·C)을 매긴 조사 | 테스트 먼저, 완료 전 검증, 코드 리뷰의 세부 절차 |
+| 항목·완료 기준·일정(계획서 4장)과 진행표의 인수인계·배운 것 | 브레인스토밍, 파일 단위 구현 계획 |
+| 보안 점검 S1~S6과 관련 법령의 현행 원문 확인 | 언어·프레임워크별 요령 |
+| 운영과 수명주기(O-번호), 코드 없는 결과물(글·콘텐츠·조사)과 게임 | |
+
+**언제 다른 걸 쓰나.** 한두 시간짜리 버그 수정이나 기능 하나라면 이 플레이북의 작은 일 방식(`/playbook build`만)이나 다른 스킬 묶음 하나로 충분합니다. 여러 세션에 걸치고, 기한이 있고, 끝난 뒤에도 돌려야 하거나 코드가 아닌 결과물이 섞이면 이 플레이북을 쓰고 세부 절차는 다른 스킬에 맡깁니다. 효과는 `eval/TASKS.md`의 고정 과제(코드 하나, 코드 없는 것 하나)로 버전마다 같은 방식으로 재고 그 파일의 결과 기록에 남깁니다.
+
 ## 고치는 법
 
 원본은 `catalog/playbook.json`(화면 설명·원칙·출처), `skills/`(단계 규칙, 영어. 화면의 '이 단계가 끝나면 확인할 것'은 절차 파일 끝의 'Before you finish' 목록을 한국어로 옮긴 것으로 catalog의 `checks`·`finish`에 있다. 한쪽을 고치면 다른 쪽도 고치고, 항목 수가 다르면 build가 막는다), `agents/`, `hooks/`입니다. 고친 뒤:
@@ -166,7 +181,7 @@ node --test test/*.test.js   # 검사 (훅 동작 포함)
 claude plugin validate .     # 플러그인 형식 검사 (Claude Code가 있으면)
 ```
 
-`catalog/playbook.json`과 `.claude-plugin/plugin.json`의 `version`을 함께 올리고, 버전이 적힌 곳(README·AGENT_SETUP.md의 고정 주소, 프로젝트 지시 파일 템플릿의 'Playbook' 줄)을 맞춥니다(`node build.js`가 확인). `CHANGELOG.md` 맨 위에 `## 버전 (날짜)` 절을 더하고 영어로 네 줄을 씁니다: Changed(3줄 안), To do(플러그인 사용자 / 복사해 쓰는 사람 / 진행 중인 프로젝트 문서), Migration(없으면 "none"), Evidence(링크. 긴 이유는 PR 설명에). main에 머지되면 저장소의 작업 흐름이 `v버전` 태그와 릴리스를 만들고 화면을 다시 올립니다. 플레이북 자신의 정기 점검은 [UPKEEP.md](UPKEEP.md)입니다.
+`catalog/playbook.json`과 `.claude-plugin/plugin.json`의 `version`을 함께 올리고, 버전이 적힌 곳(README·AGENT_SETUP.md의 고정 주소, 프로젝트 지시 파일 템플릿의 'Playbook' 줄)을 맞춥니다(`node build.js`가 확인). `CHANGELOG.md` 맨 위에 `## 버전 (날짜)` 절을 더하고 영어로 네 줄을 씁니다: Changed(3줄 안), To do(플러그인 사용자 / 복사해 쓰는 사람 / 진행 중인 프로젝트 문서), Migration(없으면 "none"), Evidence(링크. 긴 이유는 PR 설명에). main에 머지되면 저장소의 작업 흐름이 `v버전` 태그와 릴리스를 만들고 화면을 다시 올립니다. 시운전 과제와 결과 기록은 [eval/TASKS.md](eval/TASKS.md)에 있습니다. 플레이북 자신의 정기 점검은 [UPKEEP.md](UPKEEP.md)입니다.
 
 ## 라이선스
 
