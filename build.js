@@ -38,6 +38,13 @@ for (const d of skillDirs) {
   const name = (s.match(/^---\nname: (.+)/) || [])[1];
   if (name !== d) errs.push(`skills/${d}: name이 폴더와 다름`);
   if (!/\ndescription: /.test(s)) errs.push(`skills/${d}: description 없음`);
+  // 엄격한 YAML 해석기(다른 에이전트의 설치 도구)도 읽게: 따옴표 없는 값에 ': '나 ' #'가 있거나 특수 문자로 시작하면 안 된다.
+  for (const l of (s.match(/^---\n([\s\S]*?)\n---/) || [, ''])[1].split('\n')) {
+    const v = (l.match(/^[\w-]+: (.*)$/) || [])[1];
+    if (v === undefined) { errs.push(`skills/${d}: 머리말 줄 형식 ${l}`); continue }
+    if (/^["']/.test(v)) { if (v[0] === '"') try { JSON.parse(v) } catch { errs.push(`skills/${d}: 머리말 따옴표 값이 깨짐`) } continue }
+    if (/: | #|^[&*!|>%@`{\[\]]/.test(v)) errs.push(`skills/${d}: 머리말 값은 따옴표로 감싼다(엄격한 YAML) ${l.slice(0, 40)}`);
+  }
   if (!/\ndisable-model-invocation: true\n/.test(s)) errs.push(`skills/${d}: 직접 부를 때만 동작해야 함(disable-model-invocation)`);
   if (!usedSkills.has(d)) errs.push(`skills/${d}: 어느 단계에도 연결되지 않음`);
   for (const m of s.matchAll(/`assets\/([^`]+)`/g)) if (!fs.existsSync(path.join(root, 'skills', d, 'assets', m[1]))) errs.push(`skills/${d}: 없는 파일 assets/${m[1]}`);
@@ -48,6 +55,13 @@ JSON.parse(r('hooks/hooks.json'));
 for (const m of r('AGENT_SETUP.md').matchAll(/`((?:skills|hooks)\/[^`]+)`/g)) if (!fs.existsSync(path.join(root, m[1]))) errs.push('AGENT_SETUP.md: 없는 파일 ' + m[1]);
 for (const d of skillDirs) if (!r('AGENT_SETUP.md').includes(`skills/${d}/SKILL.md`)) errs.push('AGENT_SETUP.md: 빠진 절차 ' + d);
 if (plugin.version !== D.version) errs.push(`plugin.json 버전 ${plugin.version} ≠ 카탈로그 ${D.version}`);
+// 버전이 적힌 곳(설치 없이 쓰는 주소, 세팅 버전 줄)은 카탈로그 버전과 같아야 한다.
+const tag = 'project_playbook/v' + D.version + '/';
+for (const f of ['AGENT_SETUP.md', 'README.md']) { const n = (r(f).match(/project_playbook\/(main|v[\d.]+)\//g) || []).filter(x => x !== tag); if (n.length) errs.push(`${f}: 고정 주소가 ${tag}가 아님 ${n[0]}`) }
+if ((JSON.stringify(D.start).match(/project_playbook\/(main|v[\d.]+)\//g) || []).some(x => x !== tag)) errs.push('catalog start: 고정 주소가 ' + tag + '가 아님');
+if (!r('skills/playbook-setup/assets/project-instructions.md').includes('- 플레이북: ' + D.version + ' ')) errs.push('project-instructions.md: 플레이북 버전 줄이 ' + D.version + '가 아님');
+if (!new RegExp('^## ' + D.version.replace(/\./g, '\\.') + ' ', 'm').test(r('CHANGELOG.md'))) errs.push('CHANGELOG.md: ## ' + D.version + ' 절 없음');
+for (const k of ['바뀐 것', '해야 할 것', '옮기는 법', '근거']) if (!r('CHANGELOG.md').split(/^## /m)[1].includes(`- ${k}:`)) errs.push(`CHANGELOG.md: 최신 절에 '${k}' 없음`);
 const T = TPL.map(([name, file, where]) => {
   let text = '';
   try { text = r(file) } catch { errs.push('템플릿 없음 ' + file) }

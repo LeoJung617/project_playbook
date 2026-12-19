@@ -1,7 +1,7 @@
 {
   "name": "project-playbook",
   "displayName": "project_playbook",
-  "version": "5.2.0",
+  "version": "6.0.0",
   "description": "프로젝트 플레이북: 단계별 스킬(세팅·정의·조사·설계·만들기·회고), 코드 없는 결과물 길, 설계 대비 리뷰어, 기존 테스트 보호와 빠른 검사 훅",
   "author": {
     "name": "LeoJung617"
@@ -12,5 +12,6 @@
     "tdd",
     "verification",
     "checklist"
-  ]
+  ],
+  "license": "MIT"
 }

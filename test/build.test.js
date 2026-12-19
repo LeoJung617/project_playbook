@@ -9,6 +9,14 @@ test('build passes validation and embeds data', () => {
   assert.ok(!html.includes('/*DATA*/null'));
   assert.ok(!html.includes('/*TEMPLATES*/null'));
 });
+test('skill front matter is strict YAML (other agents\' installers parse it)', () => {
+  for (const d of fs.readdirSync(path.join(root, 'skills'))) {
+    const fm = fs.readFileSync(path.join(root, 'skills', d, 'SKILL.md'), 'utf8').match(/^---\n([\s\S]*?)\n---/)[1];
+    const desc = fm.match(/^description: (.*)$/m)[1];
+    assert.ok(desc.startsWith('"'), `${d}: description은 따옴표로`);
+    assert.doesNotThrow(() => JSON.parse(desc), `${d}: description 따옴표가 깨짐`);
+  }
+});
 test('global instruction file stays short', () => {
   const n = fs.readFileSync(path.join(root, 'skills/playbook-setup/assets/global-instructions.md'), 'utf8').trim().split('\n').length;
   assert.ok(n <= 20, `전역 지시 파일 ${n}줄`);
@@ -27,7 +35,9 @@ function repo() {
   fs.writeFileSync(path.join(d, 'src.js'), 'x'); g('add', '.'); g('commit', '-qm', 'i');
   return d;
 }
-const hook = (name, d, input) => spawnSync('bash', [path.join(root, 'hooks', name)], { input: JSON.stringify(input), env: { ...process.env, CLAUDE_PROJECT_DIR: d }, encoding: 'utf8' });
+const hook = (name, d, input) => spawnSync('bash', [path.join(root, 'hooks', name)], { input: JSON.stringify(input), env: { ...process.env, CLAUDE_PROJECT_DIR: d, HOME: d + '-home' }, encoding: 'utf8' });
+const sha = s => require('node:crypto').createHash('sha256').update(s).digest('hex');
+const approve = (d, cmd) => { fs.mkdirSync(path.join(d + '-home', '.claude'), { recursive: true }); fs.appendFileSync(path.join(d + '-home', '.claude/fast-check-approved'), `${d} ${sha(cmd)}\n`) };
 
 test('protect-tests asks for existing tests only', () => {
   const d = repo();
@@ -41,15 +51,22 @@ test('protect-tests asks for existing tests only', () => {
   assert.strictEqual(hook('protect-tests.sh', d, { tool_input: { file_path: path.join(d, 'tests/a.test.js') } }).stdout, '');
 });
 
-test('fast-check is off without config, skips clean trees, blocks on failure', () => {
+test('fast-check is off without config, runs only an approved command, skips clean trees, blocks on failure', () => {
   const d = repo();
   fs.writeFileSync(path.join(d, 'src.js'), 'changed');
   assert.strictEqual(hook('fast-check.sh', d, {}).status, 0, '설정 없으면 통과');
   fs.mkdirSync(path.join(d, '.claude')); fs.writeFileSync(path.join(d, '.claude/fast-check'), '# 빠른 검사\nexit 3\n');
+  const unapproved = hook('fast-check.sh', d, {});
+  assert.strictEqual(unapproved.status, 0, '승인 전에는 돌리지 않는다'); assert.match(unapproved.stdout, /systemMessage/);
+  assert.ok(unapproved.stdout.includes(`${d} ${sha('exit 3')}`), '승인 줄을 알려 준다');
+  assert.doesNotThrow(() => JSON.parse(unapproved.stdout));
+  approve(d, 'exit 3');
   const fail = hook('fast-check.sh', d, {});
   assert.strictEqual(fail.status, 2); assert.match(fail.stderr, /빠른 검사 실패/);
   assert.strictEqual(hook('fast-check.sh', d, { stop_hook_active: true }).status, 0, '이미 한 번 막았으면 통과');
   fs.writeFileSync(path.join(d, '.claude/fast-check'), 'true\n');
+  assert.match(hook('fast-check.sh', d, {}).stdout, /systemMessage/, '명령이 바뀌면 다시 승인');
+  approve(d, 'true');
   assert.strictEqual(hook('fast-check.sh', d, {}).status, 0);
   execFileSync('git', ['-C', d, 'add', '.']); execFileSync('git', ['-C', d, 'commit', '-qm', 'c']);
   fs.writeFileSync(path.join(d, '.claude/fast-check'), 'exit 3\n');

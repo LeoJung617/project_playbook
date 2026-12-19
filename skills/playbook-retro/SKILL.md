@@ -1,11 +1,11 @@
 ---
 name: playbook-retro
-description: Playbook 회고 (retro): at the end of a project or milestone, turn what was learned into changes to instruction files, permission rules or automated checks, skills, and deletions. Use only when the user runs /playbook-retro.
+description: "Playbook 회고 (retro): at the end of a project or milestone, turn what was learned into changes to instruction files, permission rules or automated checks, skills, and deletions. Use only when the user runs /playbook-retro or names this procedure."
 disable-model-invocation: true
 ---
-# 회고 (8단계 뒤, 운영 중에는 점검 주기마다)
+# 회고 (마일스톤·프로젝트 끝, 운영 중에는 점검 주기마다)
 
-1. 모은다: PLAN.md 4장의 추가·변경 날짜와 목표일 대비 실제 완료일, DESIGN.md '3. 바뀐 곳', PROGRESS.md의 늦어짐·검증 '다름', PROGRESS.md '운영 점검'의 갱신·문제, PR 설명에 남긴 이유(기록 도구가 연결돼 있으면 그 결정·결과 기록), 사람이 고친 지점.
+1. 모은다: PLAN.md 4장의 추가·변경 날짜와 목표일 대비 실제 완료일, DESIGN.md '3. 바뀐 곳', PROGRESS.md의 늦어짐·검증 '다름', PROGRESS.md '운영 점검'의 갱신·문제, PR 설명에 남긴 이유(기록 도구가 연결돼 있으면 그 결정·결과 기록), 사람이 고친 지점. 코드 없는 결과물이면 PR·설계서 대신 진행표 검증 표의 검토 기록과 사람이 고친 곳에서 모은다.
 2. 각각을 하나로 분류한다.
    - 두 번 이상 고친 실수 → 프로젝트 지시 파일 한 줄(세 프로젝트에서 반복되면 전역 후보)
    - 예외 없이 지켜야 할 것 → 권한 규칙 또는 자동 검사(훅·CI)
