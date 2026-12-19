@@ -21,4 +21,4 @@ Read the procedure file for that stage from this skill folder and follow it. Tem
 
 If no stage is given or the name is not in the table, look at the project instruction file and the project documents folder and recommend one stage, then ask. Not set up yet: setup. No project documents and a small job: build. Work spanning several sessions: define. Documents exist: the stage that 'Current status' in PROGRESS.md points to.
 
-Language: the procedures and templates are in English. Talk to the user and write document content in the user's language. Keep template headings, front-matter ids and numbers (N-1, R-01, T-01, O-1, S1) exactly as they are, so other tools can find them.
+Language: the procedures and templates are in English. Talk to the user, and write the project documents and the project instruction file, in the user's language. Keep the `##` headings, front-matter ids and numbers (N-1, R-01, T-01, O-1, S1) exactly as they are, so other tools can find them. Field labels, guidance lines and status words may be translated as long as the meaning stays. The global instruction file is for the agent and may stay in English.

@@ -6,7 +6,7 @@ BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/
 
 BASE is pinned to a version tag, so you follow the same edition even if the original changes while you read. If you read this document from a local copy, a fork or an archive, BASE is the folder this document is in (or that repository's address). Setup works from that folder alone, even offline.
 
-Talk to the user in the user's language. The procedures and templates are in English; write document content in the user's language and keep template headings, ids and numbers as they are.
+Talk to the user in the user's language. The procedures and templates are in English; the language rule for documents is at the end of `skills/playbook/SKILL.md`.
 
 ## 1. Setup
 Read `skills/playbook/stages/setup.md` and follow it. The `assets/` files it mentions are under `skills/playbook/assets/`.

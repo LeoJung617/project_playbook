@@ -4,6 +4,7 @@
 - Single test: <command>
 - Security check: <secret scan + dependency vulnerability scan command. Included in the full check and CI>
 - Check like a user: <E2E or replay command; delete if none>
+- Completion check (non-code deliverable): <checklist and a reviewer who has not seen the conversation; delete for code>
 
 # Project documents
 - Project documents: docs/project/ (PLAN.md: purpose, root needs, item list R / STUDY.md / DESIGN.md / PROGRESS.md: tasks T, progress, verification). This folder is the original.

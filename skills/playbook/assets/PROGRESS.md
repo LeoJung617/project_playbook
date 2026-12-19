@@ -39,7 +39,7 @@ Judge at a milestone or project end (before delivery), based on 'Must protect' a
 | S5 | There is a way back: backup or rollback procedure and an approver before deploys, migrations or sends | | | |
 | S6 | The laws and terms in PLAN.md section 0 were rechecked against the current official text: effective date, latest amendment, upcoming amendments. A human check if legal judgment is needed. Rechecks during operations go to DESIGN.md section 4 as O-numbers | | | |
 
-- For a non-code deliverable, instead of S3: visibility (link sharing, publishing) was checked, and no one else's text, photos or real names are included without permission.
+- For a non-code deliverable, S1 is checked by reading the deliverable and its sources instead of a command; instead of S3: visibility (link sharing, publishing) was checked, and no one else's text, photos or real names are included without permission.
 - If high, add: check each of the ten OWASP Top 10:2025 items once, and get one security review from someone who has not seen the implementation conversation.
 
 ## Done
