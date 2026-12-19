@@ -9,7 +9,7 @@ const TPL = [
   ['DESIGN.md', 'skills/playbook/assets/DESIGN.md', '프로젝트 문서 폴더의 DESIGN.md: 전체 아키텍처, R-번호별 기능 설계, 바뀐 곳'],
   ['PROGRESS.md', 'skills/playbook/assets/PROGRESS.md', '프로젝트 문서 폴더의 PROGRESS.md: R별 진도, 작업 T 체크 목록, 검증, 완성한 것'],
   ['전역 지시 파일', 'skills/playbook/assets/global-instructions.md', '에이전트의 전역 지시 파일 (Claude Code ~/.claude/CLAUDE.md, Codex ~/.codex/AGENTS.md)'],
-  ['프로젝트 지시 파일', 'skills/playbook/assets/project-instructions.md', '프로젝트 루트 AGENTS.md (Claude Code도 쓰면 CLAUDE.md에 @AGENTS.md 한 줄)'],
+  ['프로젝트 지시 파일', 'skills/playbook/assets/project-instructions.md', '프로젝트 루트에 하나만: Claude Code만 쓰면 CLAUDE.md, 그 밖이나 여럿이면 AGENTS.md (이미 있는 쪽에 합친다)'],
   ['권한 설정 (Claude Code 전역)', 'skills/playbook/assets/claude-code-settings.user.json', '~/.claude/settings.json에 합친다. 다른 에이전트는 같은 뜻의 권한 설정을 둔다'],
   ['권한 설정 (Claude Code 프로젝트)', 'skills/playbook/assets/claude-code-settings.project.json', '프로젝트 .claude/settings.json에 합친다'],
   ['리뷰어 (Claude Code)', 'agents/reviewer.md', '플러그인에 포함. 수동이면 .claude/agents/reviewer.md'],
@@ -152,7 +152,7 @@ const md = s => String(s).replace(/\n/g, ' ');
 const llms = [`# project_playbook`, '', `> ${plugin.description}. v${D.version}.`, '',
   `AI 에이전트와 프로젝트를 단계별로(${P.map(p => p.name).join(' → ')}) 진행하는 플레이북이다. 코드 개발과 코드 없는 결과물(글·콘텐츠) 모두. 사람용 화면: index.html.`, '',
   `에이전트가 이 플레이북을 프로젝트에 적용하라는 요청을 받았다면, 설치 없이 아래 문서를 읽고 그대로 따른다(버전 태그로 고정된 주소):`, `${RAW}AGENT_SETUP.md`, '',
-  `## 설치`, ...D.start[0].steps[0].cmds.map(([w, c]) => `- ${md(w)}: \`${c}\``), `- 설치 뒤: \`/playbook setup\`, 작은 일은 \`/playbook build\`, 여러 세션에 걸친 일은 \`/playbook define\`부터. 슬래시로 스킬을 부를 수 없으면 "playbook의 <단계> 단계대로 진행해 줘".`, '',
+  `## 설치`, ...D.start.find(m => m.install).steps[0].cmds.map(([w, c]) => `- ${md(w)}: \`${c}\``), `- 설치 뒤: \`/playbook setup\`, 작은 일은 \`/playbook build\`, 여러 세션에 걸친 일은 \`/playbook define\`부터. 슬래시로 스킬을 부를 수 없으면 "playbook의 <단계> 단계대로 진행해 줘".`, '',
   `## 단계 (순서대로)`, ...P.map((p, i) => `${i + 1}. ${p.name} (\`/playbook ${p.stage}\`): ${md(p.goal)} 절차: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
   `## 템플릿`, ...T.filter(t => !t.proc).map(t => `- [${t.name}](${RAW}${t.file}): ${md(t.where)}`), '',
   `## 더 보기`, `- [README](${BLOB}README.md)`, `- [CHANGELOG](${BLOB}CHANGELOG.md): 버전마다 바뀐 것·해야 할 것·옮기는 법`, ''].join('\n');

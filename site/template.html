@@ -98,7 +98,7 @@ aside ul{margin:0;padding-left:18px}aside li{margin:4px 0}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kinds .path{background:var(--bg);border:0;margin:0}
 @media(max-width:860px){.modes,.kinds{grid-template-columns:minmax(0,1fr)}}
-.mode{border:2px solid var(--line);border-radius:18px;padding:22px 24px}
+.mode{border:2px solid var(--line);border-radius:18px;padding:22px 24px}.mode:first-child{border-color:var(--acc)}
 .mode h3{font-size:22px;margin-bottom:4px}.mode>p{color:var(--mute);margin:0 0 16px}
 .mode ol{list-style:none;counter-reset:m;padding:0;margin:0}
 .mode li{counter-increment:m;position:relative;padding:0 0 18px 44px}
@@ -136,7 +136,7 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
   <h1>project_playbook</h1>
   <p class="lede">AI 에이전트와 프로젝트를 단계별로 진행하는 플레이북입니다. 단계마다 체크리스트와 에이전트가 따르는 절차가 있고, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS)의 양식을 줍니다. 코드 개발도, 글·콘텐츠처럼 코드 없는 결과물도, 어떤 언어·엔진·OS·에이전트에서도 같은 흐름입니다.</p>
   <!--@flow-->
-  <div class="cta"><a class="pri" href="#start">설치하기</a><a href="#kind">어떻게 쓰나</a><a href="#stages">단계 보기</a><!--@repo-link--></div>
+  <div class="cta"><a class="pri" href="#start">시작하기</a><a href="#kind">어떻게 쓰나</a><a href="#stages">단계 보기</a><!--@repo-link--></div>
   <!--@agent-->
   <nav class="jump" aria-label="바로 가기"><a href="#start">시작하기</a><a href="#kind">어떤 일인가요</a><a href="#stages">단계</a><a href="#principles">원칙</a><a href="#records">기록</a><a href="#templates">템플릿·절차</a></nav>
  </div>
