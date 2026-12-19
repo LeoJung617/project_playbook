@@ -1,5 +1,5 @@
 {
-  "version": "6.0.2",
+  "version": "6.0.3",
   "checked": "2026-12-19",
   "grades": {
     "A": "검증됨: 통제 실험·정량 연구",
@@ -535,7 +535,31 @@
   ],
   "start": [
     {
-      "title": "A. 설치해서 스킬로 쓰기",
+      "title": "A. 에이전트에게 맡기기 (가장 쉬움)",
+      "sub": "설치할 것 없이, 프로젝트에서 쓰는 에이전트에게 아래 문장을 붙여 넣는다. 에이전트가 할 일을 표로 보여 주고 확인받은 뒤 세팅한다.",
+      "steps": [
+        {
+          "t": "붙여 넣기",
+          "cmds": [
+            [
+              "",
+              "이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP.md"
+            ]
+          ],
+          "d": "웹 문서를 읽을 수 있는 에이전트면 어느 것이든 된다. 주소는 버전 태그로 고정돼 있다. 업데이트도 같은 문서로: \"project_playbook을 업데이트해 줘\" + 새 버전 주소."
+        },
+        {
+          "t": "에이전트가 세팅",
+          "d": "지시 파일·권한 규칙·검사 명령을 두고, playbook 스킬 폴더를 프로젝트에 복사한 뒤, 무엇을 했는지 표로 보여 준다."
+        },
+        {
+          "t": "시작",
+          "d": "Claude Code는 슬래시로 부른다: /playbook build, /playbook define. 슬래시로 스킬을 부를 수 없는 에이전트는 이름을 말한다: \"playbook의 build 단계대로 진행해 줘\"."
+        }
+      ]
+    },
+    {
+      "title": "B. 내가 직접 설치해서 스킬로 쓰기",
       "sub": "명령 한 줄로 설치하고, 이후에는 /playbook 단계로 부른다.",
       "steps": [
         {
@@ -574,31 +598,8 @@
           "t": "시작",
           "d": "작은 일은 /playbook build, 여러 세션에 걸친 일은 /playbook define부터."
         }
-      ]
-    },
-    {
-      "title": "B. 에이전트에게 맡기기",
-      "sub": "설치 없이, 쓰는 에이전트에게 아래 문장을 붙여 넣는다.",
-      "steps": [
-        {
-          "t": "붙여 넣기",
-          "cmds": [
-            [
-              "",
-              "이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.2/AGENT_SETUP.md"
-            ]
-          ],
-          "d": "웹 문서를 읽을 수 있는 에이전트면 어느 것이든 된다. 주소는 버전 태그로 고정돼 있다. 업데이트도 같은 문서로: \"project_playbook을 업데이트해 줘\" + 새 버전 주소."
-        },
-        {
-          "t": "에이전트가 세팅",
-          "d": "지시 파일·권한 규칙·검사 명령을 두고, playbook 스킬 폴더를 프로젝트에 복사한 뒤, 무엇을 했는지 표로 보여 준다."
-        },
-        {
-          "t": "시작",
-          "d": "Claude Code는 슬래시로 부른다: /playbook build, /playbook define. 슬래시로 스킬을 부를 수 없는 에이전트는 이름을 말한다: \"playbook의 build 단계대로 진행해 줘\"."
-        }
-      ]
+      ],
+      "install": true
     }
   ]
 }
