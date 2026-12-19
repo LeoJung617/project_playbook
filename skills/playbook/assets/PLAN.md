@@ -26,6 +26,7 @@ title: <project name> PLAN
 
 ## 1. Expectations and difficulties
 - Expectations (observable sentences):
+- Quality needs (only those that apply: speed, accessibility, devices and browsers, languages; "none" if nothing):
 - Current difficulties:
 
 | Risk | Likelihood (H/M/L) | Impact (H/M/L) | Response (avoid / reduce / accept) | Signal that it is happening |

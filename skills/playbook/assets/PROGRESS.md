@@ -23,13 +23,19 @@ Status: waiting / in progress / verifying / done / on hold
 ## Next / blocked
 -
 
+## Decisions
+One row per decision that later work depends on (a choice between options, a change of plan). Not for what the documents already say.
+
+| Date | Decision | Options not taken | Reason |
+| --- | --- | --- | --- |
+
 ## Lessons
 One line per pitfall found while building that the next item could hit too: date, R-number, what happened → what to do. Read at the start of each item; retro collects them.
 -
 
 ## Verification
-| R-number | Result (matches / differs) | Evidence link (test, PR) | Date |
-| --- | --- | --- | --- |
+| R-number | Result (matches / differs) | Evidence link (test, PR) | Review (independent / self-review / human) | Date |
+| --- | --- | --- | --- | --- |
 
 ## Security check
 Judge at a milestone or project end (before delivery), based on 'Must protect' and the security level in PLAN.md section 0. If not applicable, write "not applicable" and why in the result.

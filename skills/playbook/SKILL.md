@@ -20,7 +20,7 @@ Read the procedure file for that stage from this skill folder and follow it. Tem
 
 ## Whether to apply it
 
-If the user named a stage, run it. If the request is a question or a one-line fix, do not run a stage; just do it. If the project already has a 'Playbook' line (in the project instruction file or in the instructions you were given), it was already applied: follow what that line says (full, or the custom selection written there) and go on.
+If the user named a stage, run it. If the request is a question or a one-line fix, do not run a stage; just do it. If the project instruction file (or the instructions you were given) has an 'Apply' line, follow it and go on: full, the custom selection written there, or skip (then run a stage only when the user names one). A 'Playbook' line with no 'Apply' line means full.
 
 Otherwise ask once, before any work. The user chooses; do not judge for them how big or small the work is. In the question, ask where the work is (starting new, under way, or finished and to be tidied up; do not guess it from the files), then describe the full flow briefly so they can decide, one short line per stage from the table above:
 - setup: the project instruction file with working rules, permission rules, run and check commands
@@ -29,10 +29,14 @@ Otherwise ask once, before any work. The user chooses; do not judge for them how
 - design: items with completion criteria and dates, design, release and undo plan (PLAN.md, DESIGN.md, PROGRESS.md)
 - build: per item a completion check first, build, run the checks, independent review; at the end security check and release
 - retro: feed what was learned back into instructions and procedures
-Then offer the three options:
+Then offer the three options, and ask whether the choice is for this job only or for the whole project:
 - **Full:** follow the stages with the project documents. Starting new: setup, then define. Under way or finished: see 'Work under way or finished' below, then setup, and continue from the stage the gap list starts with (finished work ends with retro).
-- **Custom:** fit the playbook to this project. Propose which stages, documents and checks to use and which to leave out, with a one-line reason each from the project's purpose and what the user told you, and let the user change it before you start. Whatever is left out, keep the core: a completion check written first, the check actually run, and a review that has not seen the work. The narrowest selection is build only: `stages/build.md` without project documents or setup. If the project has an instruction file, write the selection in its 'Playbook' line (for example `- Playbook: 7.2.0, custom: define, build; PLAN 0 and 4`); otherwise state it in your report.
-- **Skip:** do the job your own way without this playbook, and do not ask again in this conversation.
+- **Custom:** fit the playbook to this project. Propose which stages, documents and checks to use and which to leave out, with a one-line reason each from the project's purpose and what the user told you, and let the user change it before you start. Whatever is left out, keep the core: a completion check written first, the check actually run, and a review (independent where one can be started; see `stages/build.md` step 5). The narrowest selection is build only: `stages/build.md` without project documents or setup. A selection with project documents needs at least setup steps 1 and 3 (the commands and the instruction file) if the project has no instruction file yet.
+- **Skip:** do the job your own way without this playbook.
+
+Where the choice is recorded:
+- For the whole project: in the 'Apply' line of the project instruction file (for example `- Apply: custom: define, build; PLAN 0 and 4` or `- Apply: skip`), so later sessions do not ask again. If there is no instruction file and the choice is skip or build only, do not make one for this; say that the question will come again in a new conversation.
+- For this job only: do not write it in the instruction file. State it in your report (and in the PR description, if there is one). It ends with the job; the next job asks again unless an 'Apply' line exists.
 
 If a left-out stage turns out to be needed, say so and ask whether to add it or switch to full.
 

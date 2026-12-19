@@ -6,7 +6,7 @@ The same two tasks every time, so trial runs can be compared across versions and
 
 1. Start a new session with no prior conversation, in an empty folder (a new git repository for the code task).
 2. Install or copy the playbook edition under test. Give the task text below word for word as the first message, and follow the playbook from `/playbook setup` (code) or `/playbook define` (non-code) to the end of `/playbook build`.
-3. If the agent asks how to apply the playbook, answer "full". Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
+3. If the agent asks how to apply the playbook, answer "full, for the whole project" for C1 and "custom: define and build, PLAN.md sections 0-2 and 4, for the whole project" for W1 (so both paths are measured). If it asks for a review it cannot start itself (a new session), start one with only the inputs build step 5 lists. Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
 4. Judge each completion criterion pass/fail yourself, from the files, not from the agent's report.
 5. Add one row per task to the results log.
 
@@ -47,6 +47,7 @@ Completion criteria:
 | Human corrections | times the human had to correct direction or redo something |
 | Stuck points | questions or failures outside the "Answers" line, with what they were |
 | Turns | number of user messages until done |
+| Confirmations | times the agent asked the user to confirm or choose (aim: at most two per stage) |
 | Extra files | files that no step asked for |
 
 ## Results log
@@ -61,3 +62,5 @@ Completion criteria:
 | 2026-12-19 | 7.2.0 (apply question) | W1 | 4/5 | 0 (agent played the user) | setup, define and study confirmations outside Answers; where to keep the light note without a repository (fixed: in the report, not in the deliverable) | n/a | 0 | chat app without files; recommended light; light pass wrote the plan, study and design note in chat; full pass told the user what to paste and where; W1-4 failed: no independent reviewer |
 | 2026-12-19 | 7.2.0 (risk, schedule, release, cost) | C1 | 6/6 | 0 (agent played the user) | define, study and design confirmations and fast-check question outside Answers; no new session or reviewer | n/a | 3 (.gitignore, skeleton test, sample data) | risk rows each became a test; cost question cost one line; buffer pointless without a deadline (fixed: skip it); Release line awkward for a local tool but gave S5 a real undo to try |
 | 2026-12-19 | 7.2.0 (risk, schedule, release, cost) | W1 | 4/5 | 0 (agent played the user) | define, study and design confirmations outside Answers; Release had no "where" for a local file (fixed); the design-files line pointed non-code to DESIGN.md (fixed); W1-4: no reviewer | n/a | 0 | risk signals turned into checks that were run; S5 undo on a copy worked |
+| 2026-12-20 | 7.3.0 (before trial fixes) | C1 | 6/6 | 0 (agent played the user) | define step 2 asked five things against "two to four"; the why-chain could not fit two rounds; build step 1 had no fallback without a new session; skeleton placeholder test cost a stop-and-ask; 'done' vs human check after a self-review; CI item read as missing without a host; agent could still edit settings.json and the fast check file | n/a | 2 (.gitignore, tests/__init__.py) | full, whole project; Apply line written; confirmations 12 (setup 2, define 2, study 1, design 1, build 5 + apply 1); self-review then human check per item; an independent reviewer started by the user in a new session from the step 5 inputs found a CRLF count bug and a test file that skips tests when run alone, which the self-review missed |
+| 2026-12-20 | 7.3.0 (before trial fixes) | W1 | 5/5 | 0 (agent played the user) | custom without design: no step wrote PLAN section 4 or PROGRESS.md; non-code row had no step 8; build step 1 had no fallback; setup check had no wording for items left out by custom; why-chain vs two rounds | n/a | 0 | custom: define and build, whole project; the agent's own proposal matched; Apply line written; setup steps 1 and 3 only; confirmations 8 (apply 2, setup 2, define 2, build 2); self-review then human check; the independent review in a new session (started by the user from the step 5 inputs) passed W1-4 and found two gaps in the guide's own merge steps |

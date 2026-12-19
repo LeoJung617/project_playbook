@@ -2,7 +2,7 @@
 
 The user gave you this document to set up or update the playbook. For setup, do 1-4 in order; for an update, do 'Update'. Read files by appending their path to `BASE`.
 
-BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/
+BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.0/
 
 BASE is pinned to a version tag, so you follow the same edition even if the original changes while you read. If you read this document from a local copy, a fork or an archive, BASE is the folder this document is in (or that repository's address). Setup works from that folder alone, even offline.
 
@@ -25,7 +25,7 @@ If the agent does not support skills, add one line to the project instruction fi
 
 ## 3. Reviewer and automatic checks (Claude Code only)
 - Reviewer: copy `agents/reviewer.md` to `.claude/agents/reviewer.md`.
-- Hooks: copy `hooks/protect-tests.sh` (asks before existing tests are edited) and `hooks/fast-check.sh` (fast check at the end of a turn) to `.claude/hooks/`, and register them under `hooks` in `.claude/settings.json`. Use the format of `hooks/hooks.json`, replacing `${CLAUDE_PLUGIN_ROOT}/hooks/` with `${CLAUDE_PROJECT_DIR}/.claude/hooks/`. Whether to turn on the fast check was already decided in the setup procedure of step 1 (This project, step 4). If it is not turned on, that hook does nothing.
+- Hooks: copy `hooks/protect-tests.sh` (asks before existing tests are edited) and `hooks/fast-check.sh` (fast check at the end of a turn) to `.claude/hooks/`, and register them under `hooks` in `.claude/settings.json`. Use the format of `hooks/hooks.json`, replacing `${CLAUDE_PLUGIN_ROOT}/hooks/` with `${CLAUDE_PROJECT_DIR}/.claude/hooks/`. Whether to turn on the fast check was already decided in the setup procedure of step 1 (This project, step 5). If it is not turned on, that hook does nothing.
 
 ## 4. Report
 Show a table of the files you created and changed, and tell the user how it runs next: the skill starts by itself when they begin a new project, feature or deliverable, and they can also call a stage directly: in Claude Code with a slash (`/playbook build`); in agents that cannot call skills with a slash, by naming the stage as below.
