@@ -1,20 +1,20 @@
-# 정의 (계획서 0~2장)
+# Define (PLAN.md sections 0-2)
 
-프로젝트 문서 폴더는 프로젝트 지시 파일의 '프로젝트 문서' 줄이 가리키는 곳이다. 없으면 `docs/project/`로 정하고 그 줄을 더한다.
+The project documents folder is where the 'Project documents' line of the project instruction file points. If there is none, use `docs/project/` and add that line.
 
-1. 폴더에 PLAN.md가 없으면 이 스킬 폴더의 `assets/PLAN.md`를 복사하고 머리말 id를 새로 만든다. 있으면 읽는다.
-2. 0장 개요: 목적(한 문장), 최종 결과물, 누구를 위해(글·콘텐츠면 독자), 시작일·종료 기한, 지킬 것(새면 아픈 것)과 보안 수준(기본 / 높음, 돈·개인정보·운영 시스템을 다루면 높음), 관련 법령·약관과 대상 지역, 운영(한 번 쓰고 끝 / 계속 운영: 누가 맡나, 언제까지), 큰 일정(마일스톤·목표일·끝나면 볼 수 있는 것)을 묻는다.
-3. 1장: 기대와 지금의 어려움을 묻는다. 기대는 관찰 가능한 문장으로 바꿔 확인받는다.
-4. 2장: "이 요구는 왜 생겼나"를 두세 번 거슬러 물어 근원 니즈를 N-1, N-2…로 적고, 하지 않을 것을 정한다.
-5. 한 번에 2~4개씩, 객관식에 추천안을 붙여 묻는다. 확정은 사용자가 한다. 에이전트가 쓴 초안 문장은 끝에 `(추론)`을 붙이고, 사용자가 확인하면 지운다.
-6. PLAN.md 0~2장에 쓰고 멈춘다. 해결책과 목록은 아직 쓰지 않는다. 근원을 정하지 않은 채 조사로 넘어가지 않는다. 다음은 `/playbook study`.
+1. If the folder has no PLAN.md, copy `assets/PLAN.md` from this skill folder and give it a new front-matter id. If it exists, read it.
+2. Section 0 Overview: ask for the purpose (one sentence), final deliverable, who it is for (readers, for writing and content), start date and deadline, what must be protected (what hurts if it leaks) and the security level (standard / high; high if it handles money, personal data or a live system), relevant laws and terms and the target region, operations (one-off / ongoing: who runs it, until when), and milestones (milestone, target date, what can be seen when it is done).
+3. Section 1: ask for expectations and current difficulties. Turn each expectation into an observable sentence and confirm it.
+4. Section 2: ask "why did this need arise?" two or three times back to find root needs, write them as N-1, N-2..., and decide what will not be done.
+5. Ask two to four questions at a time, multiple choice with a recommended option. The user decides. Mark sentences the agent drafted with `(inferred)` at the end and remove the mark once the user confirms.
+6. Write PLAN.md sections 0-2 and stop. Do not write solutions or the item list yet. Do not move to study without root needs. Next: `/playbook study`.
 
-## 끝내기 전 확인
+## Before you finish
 
-- 0 개요: 목적(한 문장), 최종 결과물, 누구를 위해, 시작일·종료 기한, 큰 일정(마일스톤·목표일·끝나면 볼 수 있는 것)을 정한다.
-- 지킬 것: 이 일이 다루는 것 중 새면 아픈 것(비밀값, 개인정보, 돈, 운영 중인 시스템, 공개 범위)과 보안 수준(기본 / 높음)을 정한다. 없으면 "없음". 이 줄이 검증 때 보안 점검의 깊이를 정한다.
-- 관련 법령·약관: 이 일에 걸리는 것(개인정보, 저작권, 업종 규제, AI 등)과 대상 지역을 적는다. 없으면 "없음". 조사에서 현행 원문을 확인하고 검증 때 다시 본다.
-- 운영: 한 번 쓰고 끝인지, 끝난 뒤에도 계속 운영하는지(누가 맡나, 언제까지) 정한다. '계속 운영'이면 설계 단계에서 운영과 수명주기를 설계한다. 한 번 쓰고 끝이면 운영 칸은 모두 건너뛴다.
-- 1 기대와 어려움: 기대는 관찰 가능한 문장으로('목록이 1초 안에 뜬다'), 지금 부딪힌 어려움을 적는다.
-- 2 근원 니즈: '이 요구는 왜 생겼나'를 두세 번 거슬러 물어 N-1, N-2…로 적고, 하지 않을 것을 정한다. 근원 없이 조사로 넘어가지 않는다.
-- 에이전트에게 인터뷰를 시켜 빈칸을 채운다. 객관식에 추천안을 붙여 묻게 하고, 에이전트 초안에는 (추론)을 달게 한다.
+- Section 0 Overview: purpose (one sentence), final deliverable, who it is for, start date and deadline, milestones (milestone, target date, what can be seen when it is done) are decided.
+- Must protect: what this work handles that hurts if it leaks (secrets, personal data, money, live systems, visibility) and the security level (standard / high) are decided. If nothing, "none". This line sets how deep the security check goes at verification.
+- Laws and terms: what applies to this work (personal data, copyright, sector rules, AI, etc.) and the target region are written. If nothing, "none". Study checks the current official text and verification checks it again.
+- Operations: one-off, or kept running after delivery (who runs it, until when) is decided. If ongoing, design covers operations and lifecycle. If one-off, skip all operations fields.
+- Section 1 Expectations and difficulties: expectations are observable sentences ('the list loads within 1 second'); the current difficulties are written.
+- Section 2 Root needs: 'why did this need arise?' was asked two or three times back, written as N-1, N-2..., and what will not be done is decided. Do not move to study without root needs.
+- The blanks were filled by interviewing the user: multiple choice with a recommended option, and agent drafts marked (inferred).

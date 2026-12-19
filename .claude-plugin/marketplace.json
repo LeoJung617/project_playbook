@@ -1,6 +1,6 @@
 {
   "name": "project-playbook",
-  "description": "project_playbook: 프로젝트 플레이북",
+  "description": "project_playbook: a project playbook for AI agents",
   "owner": {
     "name": "LeoJung617"
   },
@@ -8,7 +8,7 @@
     {
       "name": "project-playbook",
       "source": "./",
-      "description": "playbook 스킬(단계별 절차), 프로젝트 문서 양식, 설계 대비 리뷰어, 기존 테스트 보호와 빠른 검사 훅"
+      "description": "playbook skill (one procedure per stage), project document templates, a design-based reviewer, hooks that protect existing tests and run a fast check"
     }
   ]
 }

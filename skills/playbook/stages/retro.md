@@ -1,18 +1,18 @@
-# 회고 (마일스톤·프로젝트 끝, 운영 중에는 점검 주기마다)
+# Retro (at a milestone or project end; during operations, every check cycle)
 
-1. 모은다: PLAN.md 4장의 추가·변경 날짜와 목표일 대비 실제 완료일, DESIGN.md '3. 바뀐 곳', PROGRESS.md의 늦어짐·검증 '다름', PROGRESS.md '운영 점검'의 갱신·문제, PR 설명에 남긴 이유(기록 도구가 연결돼 있으면 그 결정·결과 기록), 사람이 고친 지점. 코드 없는 결과물이면 PR·설계서 대신 진행표 검증 표의 검토 기록과 사람이 고친 곳에서 모은다.
-2. 각각을 하나로 분류한다.
-   - 두 번 이상 고친 실수 → 프로젝트 지시 파일 한 줄(세 프로젝트에서 반복되면 전역 후보)
-   - 예외 없이 지켜야 할 것 → 권한 규칙 또는 자동 검사(훅·CI)
-   - 반복되는 절차 → 스킬
-   - 더는 필요 없는 지시·훅 → 삭제
-3. 지시 파일에서 오래된 지시, 없는 파일 참조, 서로 충돌하는 지시를 찾아 더한다(Claude Code는 `/doctor prompt-audit`). 프로젝트 문서에서 한 번도 채우지 않은 칸·표도 찾아 삭제 후보로 더한다.
-4. 계속 운영이면 설계서 4장(코드 없는 결과물이면 진행표 '운영 점검' 위 O-번호 표)을 본다: 놓친 변화는 O-번호로 더하고, 기록이 쌓여 여러 번 그대로였던 줄은 점검 주기를 늘리고, 사람이 손으로 되풀이한 점검은 자동 검사로 옮길 후보로 올린다. O-번호를 고치면 설계서 '3. 바뀐 곳'(없으면 진행표 '지금 현황')에 날짜와 함께 남긴다. 운영 중에는 점검 주기마다 이 단계만 짧게 한다.
-5. 표로 보여 주고 확인받은 것만 반영한다.
+1. Collect: the added/changed dates in PLAN.md section 4 and actual completion dates against target dates, DESIGN.md '3. Changes', delays and 'differs' results in PROGRESS.md, updates and problems in PROGRESS.md 'Operations check', reasons left in PR descriptions (if a record-keeping tool is connected, its decision and result records), and the places a human corrected. For a non-code deliverable, collect from the review records in the verification table and the places a human corrected instead of PRs and the design doc.
+2. Put each into one class.
+   - A mistake fixed twice or more → one line in the project instruction file (if it repeats in three projects, a candidate for the global file)
+   - Something that must hold without exception → a permission rule or an automatic check (hook, CI)
+   - A repeated procedure → a skill
+   - An instruction or hook no longer needed → delete
+3. Find stale instructions, references to missing files and conflicting instructions in the instruction files and add them (in Claude Code, `/doctor prompt-audit`). Also find fields and tables in the project documents that were never filled and add them as deletion candidates.
+4. If operations are ongoing, look at DESIGN.md section 4 (for a non-code deliverable, the O-number table above 'Operations check' in PROGRESS.md): add missed changes as O-numbers, lengthen the cycle for rows that stayed 'unchanged' many times, and raise checks a human repeated by hand as candidates for automatic checks. When O-numbers change, record it with the date in DESIGN.md '3. Changes' (if none, PROGRESS.md 'Current status'). During operations, do only this step, briefly, every check cycle.
+5. Show it as a table and apply only what the user confirms.
 
-## 끝내기 전 확인
+## Before you finish
 
-- 4분류: 두 번 고친 것 → 지시 파일 한 줄 / 예외 없이 지킬 것 → 권한 규칙·자동 검사 / 반복 절차 → 스킬 / 더는 필요 없는 것 → 삭제.
-- PLAN.md 종료 기한과 실제 완료일의 차이를 보고 다음 일정 잡는 기준을 고친다.
-- 지시 파일에서 오래된 지시, 없는 파일 참조, 서로 충돌하는 지시를 찾는다. 프로젝트 문서에서 한 번도 채우지 않은 칸·표는 삭제 후보로 올린다.
-- 계속 운영이면 DESIGN.md 4장을 고친다: 놓친 변화는 O-번호로 더하고, 여러 번 그대로였던 줄은 주기를 늘리고, 손으로 되풀이한 점검은 자동 검사 후보로 올린다.
+- Four classes: fixed twice → one line in the instruction file / must hold without exception → permission rule or automatic check / repeated procedure → skill / no longer needed → delete.
+- The gap between the PLAN.md deadline and the actual completion date was reviewed and the rule for setting the next schedule was adjusted.
+- Stale instructions, references to missing files and conflicting instructions in the instruction files were looked for. Fields and tables in the project documents that were never filled were raised as deletion candidates.
+- If operations are ongoing, DESIGN.md section 4 was updated: missed changes added as O-numbers, cycles lengthened for rows that stayed unchanged many times, checks repeated by hand raised as automatic-check candidates.

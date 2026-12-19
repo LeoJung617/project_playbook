@@ -1,37 +1,37 @@
-# 플레이북 정기 점검 (UPKEEP)
+# Playbook upkeep (UPKEEP)
 
-이 플레이북도 '계속 운영'하는 결과물입니다. 그래서 플레이북이 다른 프로젝트에 요구하는 것과 같은 방식으로 점검합니다. 낡는 것을 O-번호로 두고, 정한 주기마다 신호를 보고, 갱신은 사람이 승인한 것만 합니다. 예약 실행(매월)은 "UPKEEP.md를 읽고 '점검 절차'를 따른다"만 알면 됩니다. 절차는 이 파일 한 곳에만 둡니다.
+This playbook is itself an 'ongoing' deliverable, so it is checked the same way it asks other projects to be: what goes stale has O-numbers, the signal is checked every cycle, and only updates a human approved are made. A scheduled run (monthly) only needs to know "read UPKEEP.md and follow 'Check procedure'". The procedure lives only in this file.
 
-## 낡는 것
+## What goes stale
 
-| O | 무엇 | 낡았다는 신호 | 주기 | 갱신 방법과 승인자 |
+| O | What | Stale signal | Cycle | How to update and who approves |
 | --- | --- | --- | --- | --- |
-| O-1 | 설치 경로: README의 설치 명령 두 개, claude.ai용 릴리스 zip, 에이전트에게 맡기는 문장 | 빈 폴더에서 그대로 실행했을 때 실패하거나 경고가 나옴 | 매월 | 고치는 PR. 저장소 주인 승인 |
-| O-2 | 근거: `catalog/playbook.json`의 `sources` | 새 판이 나옴, 링크가 깨짐, 내용이 바뀌거나 철회됨 | 매월(링크), 분기(내용) | 바꿀 줄과 새 링크를 제안. 저장소 주인 승인 |
-| O-3 | 에이전트 기능: 스킬 머리말 형식, 훅 입력·출력, 권한 설정 형식, 슬래시 호출 | 공식 문서의 변경 기록에 이 플레이북이 쓰는 기능이 바뀌었거나 없어짐 | 매월 | 맞추는 PR. 저장소 주인 승인 |
-| O-4 | 일하는 방식: 단계·체크·원칙 | 아래 읽을거리에서 원문으로 확인된 새 방식, 또는 모델이 기본으로 하게 되어 더는 지시할 필요가 없는 일 | 매월 훑기, 반영은 회고 때 | 추가·삭제 후보로 제안. 저장소 주인 승인 |
+| O-1 | Install paths: the two install commands in README, the release zip for claude.ai, the sentence that hands setup to an agent | Running them as written in an empty folder fails or warns | monthly | A fixing PR. Repository owner approves |
+| O-2 | Evidence: `sources` in `catalog/playbook.json` | A new edition, a broken link, changed or retracted content | monthly (links), quarterly (content) | Propose the rows to change and new links. Repository owner approves |
+| O-3 | Agent features: skill front-matter format, hook input and output, permission settings format, slash invocation | The official changelog shows a feature this playbook uses changed or was removed | monthly | A PR to match. Repository owner approves |
+| O-4 | Way of working: stages, checks, principles | A new approach confirmed in the original among the reading list below, or something models now do by default so it no longer needs an instruction | skim monthly, apply at retro | Propose as add/remove candidates. Repository owner approves |
 
-## 읽을거리 (O-4)
+## Reading list (O-4)
 
-저장소 주인이 고칩니다. 회고 때 쓸모없던 곳은 지우고 새로 더합니다.
-- 쓰는 에이전트들의 공식 문서: 모범 사례, 변경 기록, 엔지니어링 글
-- Simon Willison 블로그 (에이전트 보안, 도구 사용)
-- martinfowler.com의 생성형 AI 코딩 연재 (명세 중심 개발, 하네스)
-- OWASP GenAI 보안 프로젝트, NIST 소프트웨어 개발 지침의 새 판
-- 다른 에이전트의 지시 파일 관례(AGENTS.md 등)
+The repository owner edits this. At retro, delete what was not useful and add new ones.
+- Official documentation of the agents in use: best practices, changelogs, engineering posts
+- Simon Willison's blog (agent security, tool use)
+- The generative AI coding series on martinfowler.com (spec-driven development, harnesses)
+- OWASP GenAI Security Project, new editions of NIST secure software development guidance
+- Instruction file conventions of other agents (AGENTS.md, etc.)
 
-## 점검 절차
+## Check procedure
 
-1. O-1: 임시 폴더 두 개에서 README의 설치 명령을 그대로 실행하고, 에이전트에게 맡기는 문장대로 빈 프로젝트를 세팅해 본다. 실패나 경고를 그대로 적는다.
-2. O-2: `sources`의 링크를 모두 연다. 열리지 않거나 새 판이 있으면 적는다. 분기 첫 달이면 내용도 다시 읽고, 플레이북이 인용한 말이 아직 맞는지 본다.
-3. O-3: 쓰는 에이전트의 공식 변경 기록을 지난 점검 날짜부터 읽고, 위 O-3의 기능이 바뀌었는지 본다.
-4. O-4: 읽을거리를 지난 점검 날짜부터 훑는다. 원문을 열어 실제로 그 말을 하는지 확인한 것만 후보로 쓴다. 원문을 열지 못했으면 그렇게 적는다.
-5. 후보마다 한 줄로: 무엇, 근거 링크, 바뀔 파일, 버전 영향(패치/마이너/메이저), 지우는 것이면 왜 더는 필요 없는지.
-6. 아래 '점검 기록'에 한 줄을 더하고, 그 한 줄만 바꾼 초안 PR을 연다. 후보는 PR 설명에 표로 쓴다. 후보가 없으면 "이번 달 그대로"라고 쓴다. 규칙·스킬·화면은 고치지 않고, 머지하지 않는다.
-7. 저장소 주인이 PR에서 고른 후보만 다음 작업에서 고친다. 고칠 때는 AGENTS.md의 규칙(근거, CHANGELOG, 시운전)을 따른다.
+1. O-1: in two temporary folders, run the README install commands as written, and set up an empty project with the hand-to-an-agent sentence. Record failures and warnings as they are.
+2. O-2: open every link in `sources`. Record those that do not open or have a new edition. In the first month of a quarter, also reread the content and check the playbook's quotes still hold.
+3. O-3: read the official changelogs of the agents in use since the last check date and see whether the O-3 features changed.
+4. O-4: skim the reading list since the last check date. Write as candidates only what you confirmed by opening the original. If you could not open it, say so.
+5. One line per candidate: what, evidence link, files to change, version impact (patch / minor / major), and, for a removal, why it is no longer needed.
+6. Add one row to 'Check log' below, and open a draft PR that changes only that row. Put the candidates as a table in the PR description. If there are none, write "unchanged this month". Do not change rules, skills or the page, and do not merge.
+7. Only candidates the repository owner picks in the PR are fixed in later work, following the rules in AGENTS.md (evidence, CHANGELOG, trial run).
 
-## 점검 기록
+## Check log
 
-| 날짜 | O-1 | O-2 | O-3 | O-4 후보 수 | PR |
+| Date | O-1 | O-2 | O-3 | O-4 candidates | PR |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-18 | `npx skills add` 실패(스킬 머리말) → 6.0.0에서 고침 | 그대로 | 그대로 | 0 | 6.0.0 PR |
+| 2026-12-18 | `npx skills add` failed (skill front matter) → fixed in 6.0.0 | unchanged | unchanged | 0 | 6.0.0 PR |

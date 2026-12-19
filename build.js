@@ -21,8 +21,8 @@ const ids = new Set();
 const skillDirs = fs.readdirSync(path.join(root, 'skills'));
 const stageFiles = fs.readdirSync(path.join(root, 'skills/playbook/stages')).map(f => f.replace(/\.md$/, ''));
 const usedStages = new Set();
-// 화면 체크리스트는 단계 절차 파일의 '## 끝내기 전 확인'(과 '## 마일스톤·프로젝트 끝에 확인') 목록을 그대로 읽는다. 규칙은 절차 파일 한 곳에만 쓴다.
-const CHECK_H = '끝내기 전 확인', FINISH_H = '마일스톤·프로젝트 끝에 확인';
+// 절차 파일(영어)의 '## Before you finish'(와 '## At a milestone or project end') 목록이 원본이다. 화면은 catalog의 checks·finish(한국어 번역)를 보여 주고, 항목 수가 같은지 여기서 검사한다.
+const CHECK_H = 'Before you finish', FINISH_H = 'At a milestone or project end';
 const listUnder = (text, head) => { const m = text.match(new RegExp('^## ' + head + '\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))', 'm')); return m ? m[1].split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2).trim()) : [] };
 const stageChecks = st => { let t = ''; try { t = r(`skills/playbook/stages/${st}.md`) } catch { } return { checks: listUnder(t, CHECK_H), finish: listUnder(t, FINISH_H) } };
 D.phases.forEach((p, i) => {
@@ -30,8 +30,10 @@ D.phases.forEach((p, i) => {
   if (typeof p.n !== 'string' || !p.n) errs.push(`${p.id}: n(단계 표시) 없음`);
   if (D.phases.some((q, j) => j !== i && q.n === p.n)) errs.push(`${p.id}: 단계 표시 ${p.n} 중복`);
   for (const k of ['name', 'short', 'when', 'goal', 'action', 'setting']) if (!p[k]) errs.push(`${p.id}: ${k} 없음`);
-  Object.assign(p, stageChecks(p.stage));
-  if (!p.checks.length) errs.push(`${p.id}: stages/${p.stage}.md에 '## ${CHECK_H}' 목록 없음`);
+  const en = stageChecks(p.stage); p.checks = p.checks || []; p.finish = p.finish || [];
+  if (!en.checks.length) errs.push(`${p.id}: stages/${p.stage}.md에 '## ${CHECK_H}' 목록 없음`);
+  if (en.checks.length !== p.checks.length) errs.push(`${p.id}: 화면 checks ${p.checks.length}개 ≠ stages/${p.stage}.md '${CHECK_H}' ${en.checks.length}개 (둘 다 고친다)`);
+  if (en.finish.length !== p.finish.length) errs.push(`${p.id}: 화면 finish ${p.finish.length}개 ≠ stages/${p.stage}.md '${FINISH_H}' ${en.finish.length}개 (둘 다 고친다)`);
   if (!(p.src || []).length && !p.note) errs.push(`${p.id}: 출처도 근거 없음 메모도 없음`);
   (p.src || []).forEach(s => { if (!D.sources[s]) errs.push(`${p.id}: 없는 출처 ${s}`) });
   if (!p.stage || !stageFiles.includes(p.stage)) errs.push(`${p.id}: 없는 단계 절차 ${p.stage}`); else usedStages.add(p.stage);
@@ -66,7 +68,7 @@ if (skillDirs.join() !== 'playbook') errs.push('skills/에는 playbook 하나만
 const ACCOUNT_KEYS = ['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'];
 const accountSkill = r('skills/playbook/SKILL.md')
   .replace(/^(argument-hint|disable-model-invocation): .*\n/gm, '')
-  .replace('단계: $ARGUMENTS', '단계: 사용자가 말한 단계');
+  .replace('Stage: $ARGUMENTS', 'Stage: the stage the user named');
 {
   const fm = (accountSkill.match(/^---\n([\s\S]*?)\n---/) || [, ''])[1];
   for (const l of fm.split('\n')) { const k = l.split(':')[0]; if (!ACCOUNT_KEYS.includes(k)) errs.push('계정 사본: 규격에 없는 머리말 ' + k) }
@@ -85,11 +87,11 @@ if (plugin.version !== D.version) errs.push(`plugin.json 버전 ${plugin.version
 const tag = 'project_playbook/v' + D.version + '/';
 for (const f of ['AGENT_SETUP.md', 'README.md']) { const n = (r(f).match(/project_playbook\/(main|v[\d.]+)\//g) || []).filter(x => x !== tag); if (n.length) errs.push(`${f}: 고정 주소가 ${tag}가 아님 ${n[0]}`) }
 if ((JSON.stringify(D.start).match(/project_playbook\/(main|v[\d.]+)\//g) || []).some(x => x !== tag)) errs.push('catalog start: 고정 주소가 ' + tag + '가 아님');
-if (!r('skills/playbook/assets/project-instructions.md').includes('- 플레이북: ' + D.version + ' ')) errs.push('project-instructions.md: 플레이북 버전 줄이 ' + D.version + '가 아님');
+if (!r('skills/playbook/assets/project-instructions.md').includes('- Playbook: ' + D.version + ' ')) errs.push('project-instructions.md: 플레이북 버전 줄이 ' + D.version + '가 아님');
 if (!new RegExp('^## ' + D.version.replace(/\./g, '\\.') + ' ', 'm').test(r('CHANGELOG.md'))) errs.push('CHANGELOG.md: ## ' + D.version + ' 절 없음');
-for (const k of ['바뀐 것', '해야 할 것', '옮기는 법', '근거']) if (!r('CHANGELOG.md').split(/^## /m)[1].includes(`- ${k}:`)) errs.push(`CHANGELOG.md: 최신 절에 '${k}' 없음`);
+for (const k of ['Changed', 'To do', 'Migration', 'Evidence']) if (!r('CHANGELOG.md').split(/^## /m)[1].includes(`- ${k}:`)) errs.push(`CHANGELOG.md: 최신 절에 '${k}' 없음`);
 // 단계 수를 문장에 박지 않는다: 단계를 더하거나 빼도 화면·안내가 어긋나지 않게(README의 지난 버전 안내는 예외).
-for (const f of ['site/template.html', 'catalog/playbook.json', 'AGENT_SETUP.md', 'build.js', 'skills/playbook/SKILL.md']) { const m = r(f).match(/(다섯|여섯|일곱|여덟)\s?단계|단계\s?(다섯|여섯|일곱|여덟)/); if (m) errs.push(`${f}: 단계 수를 문장에 박지 않는다 '${m[0]}'`) }
+for (const f of ['site/template.html', 'catalog/playbook.json', 'AGENT_SETUP.md', 'AGENTS.md', 'skills/playbook/SKILL.md']) { const m = r(f).match(/(다섯|여섯|일곱|여덟)\s?단계|단계\s?(다섯|여섯|일곱|여덟)|\b(five|six|seven|eight) stages\b/i); if (m) errs.push(`${f}: 단계 수를 문장에 박지 않는다 '${m[0]}'`) }
 const T = TPL.map(([name, file, where]) => {
   let text = '';
   try { text = r(file) } catch { errs.push('템플릿 없음 ' + file) }
@@ -146,15 +148,16 @@ for (const [k, v] of Object.entries(S)) { if (!out.includes(`<!--@${k}-->`)) err
 if (/<!--@[\w-]+-->/.test(out)) errs.push('template.html: 채우지 않은 자리 ' + out.match(/<!--@[\w-]+-->/)[0]);
 if (errs.length) { console.error(errs.join('\n')); process.exit(1) }
 fs.writeFileSync(path.join(root, 'site/index.html'), out);
-// 에이전트용 짧은 요약(llms.txt 관례). 같은 원본(catalog·plugin)에서 만들어 따로 고칠 곳이 없다.
+// 에이전트용 짧은 요약(llms.txt 관례, 영어). 같은 원본(plugin·절차 파일 제목)에서 만들어 따로 고칠 곳이 없다.
 const md = s => String(s).replace(/\n/g, ' ');
+const title = st => (r(`skills/playbook/stages/${st}.md`).match(/^# (.+)$/m) || [, st])[1];
 const llms = [`# project_playbook`, '', `> ${plugin.description}. v${D.version}.`, '',
-  `AI 에이전트와 프로젝트를 단계별로(${P.map(p => p.name).join(' → ')}) 진행하는 플레이북이다. 코드 개발과 코드 없는 결과물(글·콘텐츠) 모두. 사람용 화면: index.html.`, '',
-  `에이전트가 이 플레이북을 프로젝트에 적용하라는 요청을 받았다면, 설치 없이 아래 문서를 읽고 그대로 따른다(버전 태그로 고정된 주소):`, `${RAW}AGENT_SETUP.md`, '',
-  `## 설치`, ...D.start.find(m => m.install).steps[0].cmds.map(([w, c]) => `- ${md(w)}: \`${c}\``), `- 설치 뒤: \`/playbook setup\`, 작은 일은 \`/playbook build\`, 여러 세션에 걸친 일은 \`/playbook define\`부터. 슬래시로 스킬을 부를 수 없으면 "playbook의 <단계> 단계대로 진행해 줘".`, '',
-  `## 단계 (순서대로)`, ...P.map((p, i) => `${i + 1}. ${p.name} (\`/playbook ${p.stage}\`): ${md(p.goal)} 절차: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
-  `## 템플릿`, ...T.filter(t => !t.proc).map(t => `- [${t.name}](${RAW}${t.file}): ${md(t.where)}`), '',
-  `## 더 보기`, `- [README](${BLOB}README.md)`, `- [CHANGELOG](${BLOB}CHANGELOG.md): 버전마다 바뀐 것·해야 할 것·옮기는 법`, ''].join('\n');
+  `A playbook for running a project with an AI agent stage by stage (${P.map(p => p.stage).join(' → ')}), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing page (index.html) is in Korean.`, '',
+  `If you were asked to apply this playbook to a project, read and follow this document without installing anything (pinned to a version tag):`, `${RAW}AGENT_SETUP.md`, '',
+  `## Install`, `- Claude Code: \`claude plugin install project-playbook --marketplace LeoJung617/project_playbook\``, `- Other agents (Codex, Cursor, Gemini CLI, ...): \`npx skills add LeoJung617/project_playbook -g\``, `- After installing: \`/playbook setup\`; a small job: \`/playbook build\`; work spanning several sessions: start with \`/playbook define\`. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".`, '',
+  `## Stages (in order)`, ...P.map((p, i) => `${i + 1}. ${p.stage} — ${title(p.stage)}: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
+  `## Templates`, ...['PLAN.md', 'STUDY.md', 'DESIGN.md', 'PROGRESS.md', 'global-instructions.md', 'project-instructions.md'].map(f => `- ${RAW}skills/playbook/assets/${f}`), `- Claude Code reviewer: ${RAW}agents/reviewer.md`, '',
+  `## More`, `- [CHANGELOG](${BLOB}CHANGELOG.md): per version, what changed, what to do, how to migrate`, `- [README (Korean)](${BLOB}README.md)`, ''].join('\n');
 fs.writeFileSync(path.join(root, 'site/llms.txt'), llms);
 if (process.argv.includes('--account')) {
   const dist = path.join(root, 'dist');

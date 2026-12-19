@@ -1,42 +1,42 @@
-# 만들기·검증 (항목마다, 끝에 검증과 내보내기)
+# Build and verify (for each item; verification and delivery at the end)
 
-프로젝트 문서가 없거나 사용자가 작은 일이라고 하면 작은 일 방식으로 한다: 요청을 완료 검사 한 줄로 바꿔 확인받고, 3~5만 한다. 비밀값이나 의존성을 건드리면 두 가지만 본다: S1 저장소·결과물·로그에 비밀값과 개인정보가 없다, S2 새 의존성·도구·연결은 실제로 있고 유지되며 알려진 취약점이 없다. 끝나면 커밋하고, 진행표가 없으므로 완료 검사와 결과(실행한 명령과 출력)를 PR 설명이나 커밋 메시지에 남긴다.
+If there are no project documents, or the user says it is a small job, work the small-job way: turn the request into a one-line completion check, confirm it, and do only steps 3-5. If secrets or dependencies are touched, check just two things: S1 no secrets or personal data in the repository, deliverables or logs; S2 new dependencies, tools and connections actually exist, are maintained and have no known vulnerabilities. When done, commit; since there is no PROGRESS.md, record the completion check and the result (commands run and their output) in the PR description or commit message.
 
-결과물이 코드가 아니면(글·콘텐츠·조사) 3~5 대신: 완료 기준을 체크리스트로 확인받고 → 초안을 쓰고 → 이전 대화를 모르는 검토자가 체크리스트로 검토하고 → 사람 확인을 받는다. 검토 결과는 진행표 검증 표의 근거 칸에 지적 요약과 날짜로 남긴다. 사람이 쓴 원문은 고치지 않고 수정안을 따로 낸다. 6의 '같은 커밋'은 '그 작업이 끝난 때'로 읽는다.
+If the deliverable is not code (writing, content, research), instead of 3-5: confirm the completion criteria as a checklist → write a draft → a reviewer who has not seen the conversation reviews it against the checklist → get a human check. Record the review in the evidence column of the verification table in PROGRESS.md as a summary of the findings with the date. Do not edit text a human wrote; propose changes separately. Read 'the same commit' in step 6 as 'when that task is finished'.
 
-1. PROGRESS.md에서 이번 R-번호와 작업(T)을, DESIGN.md에서 그 기능 설계를, PLAN.md 4장에서 완료 기준을 읽는다. 상태를 '진행'으로 바꾼다.
-2. 여러 파일을 건드리면 코드 수준 구현 방법을 짧게 먼저 보여 준다. 기능 설계와 다르게 가야 하면 DESIGN.md를 먼저 고치고 '3. 바뀐 곳'에 날짜·무엇·R-번호를 남긴다.
-3. 완료 기준을 실패하는 테스트로 먼저 만들고 기대한 이유로 실패하는 것을 확인한다(명령 오류로 실패한 것은 아니다). 구현 코드를 보고 테스트를 맞추지 않는다. 기존 테스트가 틀렸다고 보이면 멈추고 묻는다. 버리는 프로토타입이면 테스트 대신 확인 방법을 한 줄로 정한다.
-4. 구현한다. 고치는 동안은 실패한 테스트만 다시 돌리고, 끝에 전체 검사를 돌린다. 실패는 기존 문제·불안정·내 변경 중 무엇인지 가린다.
-5. 구현한 대화를 모르는 리뷰에 맡긴다. 기능 설계 대비 빠진 것은 설계를 기준으로 보는 리뷰어(Claude Code는 `reviewer` 에이전트: 플러그인에 들어 있고, 설치 없이 세팅했으면 `.claude/agents/reviewer.md`), 버그는 리뷰 도구나 새 세션. 정확성·보안 지적만 고친다. 새 세션이나 리뷰어를 띄울 수 없으면 리뷰하지 못했다고 진행표에 적고 사람 리뷰를 요청한다.
-6. 코드와 같은 커밋으로 PROGRESS.md를 고친다: 끝낸 작업 체크, 상태·진도·PR, '지금 현황'. 목록이나 목표일이 늘거나 바뀌면 PLAN.md 4장에 고치고 '추가·변경 날짜'를 적는다.
-7. 검증: 항목의 작업이 다 끝나면 PROGRESS.md '검증' 표에 R-번호, 결과(맞음·다름), 근거(테스트·PR 링크), 날짜를 쓰고 상태를 '완료'로. '사람 확인' 항목은 완료 처리하지 않고 확인할 것을 한 줄로 요청한다. 마일스톤·프로젝트 끝에는 PLAN.md 1장의 기대 문장을 실제 결과물로 하나씩 확인하고 PROGRESS.md '보안 점검' 표를 판정한다. 계획서 0장 운영이 '계속 운영'이면 내보내기 전에 O-번호마다 점검을 한 번 실제로 돌려 보고 '운영 점검'에 남긴다(리허설): 신호를 실제로 본다(장치가 아직 없으면 손으로 보고 그렇게 적는다), 갱신 절차는 사본에서 한 번 해 본다(운영 자료를 바꾸려면 사람 승인), 백업이 있으면 복구 한 번. 리허설에서 결과물을 고쳤으면 그 항목의 완료 기준을 다시 판정한다.
-8. 내보내기(마일스톤·프로젝트 끝): 사람 승인 뒤 머지·게시한다. 승인을 받을 수 없으면 '사람 승인 대기'로 남기고 멈춘다. PROGRESS.md '완성한 것'에 결과물 링크와 날짜를 쓰고, PLAN.md 0장 종료 기한과 실제 완료일을 나란히 적는다. 계속 운영이면 맡는 사람과 첫 점검 날짜를 '운영 점검'의 '다음 점검'에 쓰고 일정이나 예약 실행에 넣는다(넣을 수 없으면 날짜와 할 일을 사람에게 한 줄로 요청한다).
-9. 운영 중 점검에서 갱신이 필요하면 작은 일로 한다. 갱신이 목적·근원 니즈를 건드리면 `/playbook define`부터 새 마일스톤으로 연다.
+1. Read this R-number and its tasks (T) in PROGRESS.md, its feature design in DESIGN.md, and its completion criteria in PLAN.md section 4. Set the status to 'in progress'.
+2. If several files are touched, first show a short code-level approach. If you must depart from the feature design, update DESIGN.md first and record the date, what and R-number in '3. Changes'.
+3. Turn the completion criteria into failing tests first and confirm they fail for the expected reason (a failure from a command error does not count). Do not fit tests to the implementation. If an existing test looks wrong, stop and ask. For a throwaway prototype, decide a one-line way to check instead of tests.
+4. Implement. While fixing, re-run only the failing tests; at the end run the full check. For each failure, tell whether it is a pre-existing problem, flakiness or your change.
+5. Hand it to a review that has not seen the implementation conversation. For gaps against the feature design, a reviewer that reviews against the design (in Claude Code the `reviewer` agent: included in the plugin, or `.claude/agents/reviewer.md` when set up without installing); for bugs, a review tool or a new session. Fix only correctness and security findings. If no new session or reviewer can be started, write in PROGRESS.md that it was not reviewed and ask for a human review.
+6. In the same commit as the code, update PROGRESS.md: tick finished tasks, status, progress, PR, 'Current status'. If the list or target dates grow or change, update PLAN.md section 4 and write the 'added/changed' date.
+7. Verify: when all tasks of the item are done, write the R-number, result (matches / differs), evidence (test or PR link) and date in the 'Verification' table of PROGRESS.md and set the status to 'done'. Do not mark 'human check' items done; ask in one line for what needs checking. At a milestone or project end, check each expectation sentence of PLAN.md section 1 against the real deliverable and judge the 'Security check' table in PROGRESS.md. If PLAN.md section 0 operations is 'ongoing', before delivery run each O-number check once for real and record it in 'Operations check' (rehearsal): actually look at the signal (if the mechanism does not exist yet, look by hand and say so), try the update procedure once on a copy (changing live data needs human approval), and if there are backups, restore once. If the rehearsal changed the deliverable, judge that item's completion criteria again.
+8. Delivery (milestone or project end): merge or publish after human approval. If approval cannot be obtained, leave it as 'waiting for human approval' and stop. Write the deliverable link and date in 'Done' in PROGRESS.md, and put the PLAN.md section 0 deadline and the actual completion date side by side. If ongoing, write the owner and the first check date in 'Next check' of 'Operations check' and put it in a calendar or scheduled run (if you cannot, ask the human in one line with the date and what to do).
+9. If an operations check finds an update is needed, do it as a small job. If the update touches the purpose or root needs, open a new milestone from `/playbook define`.
 
-테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 설치돼 있으면 3~5는 그 스킬의 절차를 따른다. 이 단계는 1, 6~9(프로젝트 문서와의 연결)만 책임진다.
+If other skills for test-first, verification before completion or code review are installed, steps 3-5 follow those skills. This stage is responsible only for 1 and 6-9 (the link to the project documents).
 
-변경이 목적·근원 니즈·하지 않을 것·종료 기한을 건드리면 진행하지 말고 묻는다.
+If a change touches the purpose, root needs, what will not be done, or the deadline, do not proceed; ask.
 
-## 끝내기 전 확인
+## Before you finish
 
-- PROGRESS.md의 이번 R과 작업, DESIGN.md의 기능 설계, PLAN.md 4장의 완료 기준을 읽는다. 여러 파일을 건드리면 코드 수준 구현 방법만 먼저 받아 읽은 뒤 진행한다.
-- 완료 기준을 실패하는 테스트로 먼저 만든다. 구현 코드를 보고 테스트를 맞추지 않는다. 기존 테스트는 사람 확인 없이 고치지 않는다.
-- 검사를 실제로 돌리고 실행한 명령과 출력을 증거로 남긴다. 고치는 동안은 실패한 테스트만 다시 돌린다.
-- 구현한 대화를 모르는 리뷰로 끝낸다: 설계 대비 누락은 설계를 기준으로 보는 리뷰어, 버그는 리뷰 도구나 새 세션. 스타일 지적은 고치지 않는다.
-- 코드와 같은 커밋으로 고친다: PROGRESS.md(작업 체크·상태·진도·PR), 설계가 바뀌면 DESIGN.md '바뀐 곳', 목록·목표일이 바뀌면 PLAN.md 4장. 다음 항목 전에 대화를 비운다.
-- 무인으로 길게 돌릴 때는 끝 조건과 비용 상한을 먼저 건다.
-- 항목이 끝나면 PROGRESS.md 검증 표에 R-번호, 결과(맞음·다름), 근거(테스트·PR 링크), 날짜를 쓴다.
+- This R and its tasks in PROGRESS.md, the feature design in DESIGN.md and the completion criteria in PLAN.md section 4 were read. When several files are touched, the code-level approach was shown first.
+- The completion criteria became failing tests first. Tests were not fitted to the implementation. Existing tests were not changed without a human check.
+- Checks were actually run, and the commands run and their output are kept as evidence. While fixing, only the failing tests were re-run.
+- It ended with a review that has not seen the implementation conversation: a reviewer against the design for gaps, a review tool or new session for bugs. Style findings were not fixed.
+- In the same commit as the code: PROGRESS.md (task ticks, status, progress, PR), DESIGN.md '3. Changes' if the design changed, PLAN.md section 4 if the list or target dates changed. Clear the conversation before the next item.
+- For long unattended runs, an end condition and a cost limit were set first.
+- When the item is done, the PROGRESS.md verification table has the R-number, result (matches / differs), evidence (test or PR link) and date.
 
-## 마일스톤·프로젝트 끝에 확인
+## At a milestone or project end
 
-- 실제 앱을 띄워(E2E 또는 직접) PLAN.md 1장의 기대 문장을 하나씩 확인한다.
-- 보안 점검: PROGRESS.md "보안 점검" 표의 S1~S6(비밀값, 의존성, 외부 입력과 권한, 에이전트 권한 조합, 되돌리기, 관련 법령의 현행 원문)를 판정하고 근거를 남긴다. 기준은 표에만 있다. 계획서 0장 보안 수준이 "높음"이면 표 아래 "높음이면 더하기"까지 한다.
-- 운영 리허설: 계속 운영이면 DESIGN.md 4장 O-번호마다 점검을 한 번 실제로 돌려 본다: 신호를 실제로 보고(장치가 아직 없으면 손으로), 갱신 절차는 사본에서 한 번(운영 자료를 바꾸려면 사람 승인), 백업이 있으면 복구 한 번. 리허설에서 결과물을 고쳤으면 완료 기준을 다시 판정한다. 결과를 PROGRESS.md '운영 점검'에 남긴다. 한 번도 돌려 보지 않은 점검은 없는 것으로 본다.
-- '사람 확인' 항목과 남은 '꼭' 항목을 점검한다. 못 채운 것은 이유와 함께 남긴다.
-- 무인 실행이었다면 다섯 질문을 확인한다: 완료 정의, 자기 검사 수단, 건드릴 수 있는 범위, 멈추는 장치(턴·비용 상한), 결과를 받는 곳과 승인자.
-- CI 통과, 사람 승인 후 머지. 운영 배포·마이그레이션은 사람이 결정한다.
-- PROGRESS.md '완성한 것'에 결과물 링크와 날짜를 쓰고 '지금 현황'을 고친다.
-- PLAN.md 0장 종료 기한과 실제 완료일을 나란히 적어 회고에 넘긴다.
-- 계속 운영이면 운영 순환을 켠다: 맡는 사람과 첫 점검 날짜를 PROGRESS.md '운영 점검'의 '다음 점검'에 쓰고, 그 날짜를 사람의 일정이나 예약 실행에 넣는다(에이전트가 넣을 수 없으면 날짜와 할 일을 사람에게 한 줄로 요청한다). 사람이 손으로 되풀이할 점검은 가능하면 자동 검사로 바꾼다.
-- 운영 순환: 점검 주기마다 O-번호의 신호를 본다 → 그대로면 다음 점검 날짜만 / 갱신이 필요하면 작은 일로 /playbook build(갱신도 보안 점검을 거친다) / 목적·근원 니즈가 바뀌었으면 /playbook define부터 새 마일스톤 → 점검 주기마다 회고 4번으로 목록과 주기를 고친다.
+- The real app was started (E2E or by hand) and each expectation sentence in PLAN.md section 1 was checked.
+- Security check: S1-S6 in the PROGRESS.md "Security check" table (secrets, dependencies, external input and authorization, agent permission combinations, rollback, current text of relevant laws) were judged with evidence. The criteria live only in that table. If the PLAN.md section 0 security level is "high", the "If high, add" items below the table were done too.
+- Operations rehearsal: if ongoing, each O-number check in DESIGN.md section 4 was run once for real: the signal actually looked at (by hand if the mechanism does not exist yet), the update procedure tried once on a copy (changing live data needs human approval), a restore done once if there are backups. If the rehearsal changed the deliverable, the completion criteria were judged again. Results are in PROGRESS.md 'Operations check'. A check never run counts as not existing.
+- 'Human check' items and remaining 'must' items were reviewed. What could not be met is recorded with the reason.
+- If it ran unattended, five questions were checked: definition of done, self-check means, scope it may touch, stop mechanisms (turn and cost limits), where results go and who approves.
+- CI passed, merged after human approval. Production deploys and migrations are decided by a human.
+- 'Done' in PROGRESS.md has the deliverable link and date, and 'Current status' is updated.
+- The PLAN.md section 0 deadline and the actual completion date are side by side for the retro.
+- If ongoing, the operations cycle is on: the owner and first check date are in 'Next check' of PROGRESS.md 'Operations check', and that date is in the human's calendar or a scheduled run (if the agent cannot add it, the human was asked in one line with the date and what to do). Checks a human would repeat by hand were turned into automatic checks where possible.
+- Operations cycle: every check cycle, look at each O-number's signal → unchanged: just the next check date / update needed: a small job with /playbook build (updates also go through the security check) / purpose or root needs changed: a new milestone from /playbook define → every check cycle, adjust the list and cycles with retro step 4.

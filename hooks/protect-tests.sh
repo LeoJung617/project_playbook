@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# 기존 테스트 파일(git에 이미 있는 것)을 고치려 하면 사람에게 묻는다. 새 테스트는 막지 않는다.
-# 끄기: 프로젝트에 .claude/allow-test-edits 파일을 만든다.
+# Asks the human before an existing test file (already in git) is edited. New tests are not blocked.
+# Turn off: create .claude/allow-test-edits in the project.
 input=$(cat)
 file=$(printf '%s' "$input" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)
 [ -z "$file" ] && exit 0
@@ -11,5 +11,5 @@ case "$file" in
   *) exit 0 ;;
 esac
 git -C "$root" ls-files --error-unmatch -- "$file" >/dev/null 2>&1 || exit 0
-printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"기존 테스트 수정입니다. 테스트가 틀렸다면 이유를 먼저 사용자에게 설명하세요. 통과시키려고 고치는 것이면 거절하세요."}}'
+printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"This edits an existing test. If the test is wrong, explain why to the user first. If the edit is only to make it pass, refuse."}}'
 exit 0

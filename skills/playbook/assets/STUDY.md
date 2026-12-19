@@ -1,26 +1,26 @@
 ---
-id: <처음 만들 때 ULID 26자(만들 도구가 없으면 날짜시각과 무작위 대문자·숫자로 26자). 옮기거나 사본을 만들어도 바꾸지 않는다>
-title: <프로젝트 이름> 조사서 (STUDY)
+id: <ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying>
+title: <project name> STUDY
 ---
-# <프로젝트 이름> 조사서 (STUDY)
+# <project name> STUDY
 
-> 근원 니즈(PLAN.md 2장)마다 이미 검증된 방법을 먼저 찾는다. 결론은 PLAN.md 3장에 한 줄로 옮긴다.
+> For each root need (PLAN.md section 2), look for methods already proven first. Copy the conclusion into PLAN.md section 3 as one line. Write the content in the user's language.
 
-## N-번호별 조사
+## Study by N-number
 
-### N-1 <니즈>
-- 검증된 방법: <논문·서비스·오픈소스> (출처 링크, 핵심 2~3줄, 검증 정도 A / B / C)
-- 우리 상황에 맞나: 맞는 점 / 안 맞는 점
-- 결론: 그대로 쓴다 / 고쳐 쓴다 / 새로 만든다 (새로 만들면 기존 방법으로 안 되는 이유 한 줄)
-- 반대 근거:
+### N-1 <need>
+- Proven method: <paper, service, open source> (source link, 2-3 key lines, evidence grade A / B / C)
+- Fits our situation: what fits / what does not
+- Conclusion: adopt / adapt / build new (if new, one line on why existing methods do not work)
+- Counter-evidence:
 
-검증 정도: A 검증됨(통제 실험·정량 연구) / B 유사 사례 있음(공식 문서·대규모 조사·운영 사례) / C 근거 약함(단일 리포트 또는 없음)
+Evidence grade: A verified (controlled experiments, quantitative studies) / B precedent exists (official documentation, large surveys, operating cases) / C weak evidence (a single report or none)
 
-## 관련 법령 (계획서 0장에 있을 때만)
-| 법령·약관 | 설계에 영향을 주는 의무 (보관 기한, 동의, 고지, 표시) | 시행일·최근 개정·곧 시행될 개정 | 원문 링크 | 확인한 날 |
+## Laws (only when listed in PLAN.md section 0)
+| Law or terms | Obligations that affect the design (retention, consent, notice, labeling) | Effective date, latest amendment, upcoming amendments | Official text link | Date checked |
 | --- | --- | --- | --- | --- |
 
-원문을 열지 못했거나 보도로만 확인했으면 그렇게 적고 계획서 0장 줄을 '사람 확인'으로 남긴다.
+If the original could not be opened or was confirmed only through news reports, say so and leave the PLAN.md section 0 line as 'human check'.
 
-## 출처 목록
+## Sources
 1.

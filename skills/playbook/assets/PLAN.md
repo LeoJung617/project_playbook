@@ -1,53 +1,53 @@
 ---
-id: <처음 만들 때 ULID 26자(만들 도구가 없으면 날짜시각과 무작위 대문자·숫자로 26자). 옮기거나 사본을 만들어도 바꾸지 않는다>
-title: <프로젝트 이름> 계획서 (PLAN)
+id: <ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying>
+title: <project name> PLAN
 ---
-# <프로젝트 이름> 계획서 (PLAN)
+# <project name> PLAN
 
-> 무엇을, 왜, 언제까지. 확정된 것만 쓴다.
-> 같은 구조: PLAN.md · STUDY.md · DESIGN.md · PROGRESS.md. 번호: 근원 니즈 N-1, 항목 R-01, 작업 T-01.
+> What, why, and by when. Write only what is decided. Write the content in the user's language; keep the headings, ids and numbers as they are.
+> Same structure: PLAN.md · STUDY.md · DESIGN.md · PROGRESS.md. Numbers: root need N-1, item R-01, task T-01.
 
-## 0. 개요
-- 목적:
-- 최종 결과물:
-- 누구를 위해:
-- 시작일:
-- 종료 기한:
-- 지킬 것 (새면 아픈 것: 비밀값·개인정보·돈·운영 중인 시스템·공개 범위, 없으면 "없음"):
-- 보안 수준: 기본 / 높음
-- 관련 법령·약관 (개인정보·저작권·업종 규제·AI 등 이 일에 걸리는 것과 대상 지역, 없으면 "없음"):
-- 운영: 한 번 쓰고 끝 / 계속 운영 (글·콘텐츠면 공개해 둔 채 고침. 누가 맡나, 언제까지)
+## 0. Overview
+- Purpose:
+- Final deliverable:
+- For whom:
+- Start date:
+- Deadline:
+- Must protect (what hurts if it leaks: secrets, personal data, money, live systems, visibility; "none" if nothing):
+- Security level: standard / high
+- Laws and terms (personal data, copyright, sector rules, AI, etc. that apply, and the target region; "none" if nothing):
+- Operations: one-off / ongoing (for writing and content: kept public and corrected. Who runs it, until when)
 
-| 마일스톤 | 목표일 | 끝나면 볼 수 있는 것 |
+| Milestone | Target date | What can be seen when done |
 | --- | --- | --- |
 | | | |
 
-## 1. 기대와 어려움
-- 기대 (관찰 가능한 문장):
-- 지금 부딪힌 어려움:
+## 1. Expectations and difficulties
+- Expectations (observable sentences):
+- Current difficulties:
 
-## 2. 근원 니즈
-| N-번호 | 그 요구가 생긴 진짜 이유와 필요 | 사람 확인 |
+## 2. Root needs
+| N-number | The real reason and need behind the request | Human check |
 | --- | --- | --- |
 | N-1 | | |
 
-- 하지 않을 것:
+- Will not do:
 
-## 3. 조사 결론
-| N-번호 | 찾은 방법 | 검증 정도 | 그대로·고쳐서·새로 | 근거 (STUDY.md 링크) |
+## 3. Study conclusions
+| N-number | Method found | Evidence grade | Adopt / adapt / build new | Basis (STUDY.md link) |
 | --- | --- | --- | --- | --- |
 | N-1 | | A / B / C | | |
 
-검증 정도: A 검증됨(통제 실험·정량 연구) / B 유사 사례 있음(공식 문서·대규모 조사·운영 사례) / C 근거 약함(단일 리포트 또는 없음)
+Evidence grade: A verified (controlled experiments, quantitative studies) / B precedent exists (official documentation, large surveys, operating cases) / C weak evidence (a single report or none)
 
-## 4. 항목 목록과 일정
-| R-번호 | 무엇 | 근거 (N-번호) | 완료 기준 (통과/실패) | 우선순위 | 목표일 | 추가·변경 날짜 |
+## 4. Items and schedule
+| R-number | What | Basis (N-number) | Completion criteria (pass/fail) | Priority | Target date | Added/changed date |
 | --- | --- | --- | --- | --- | --- | --- |
-| R-01 | <가장 위험한 가설을 처음부터 끝까지 관통하는 가장 얇은 버전> | N-1 | | 꼭 | | |
+| R-01 | <the thinnest version that runs end to end through the riskiest hypothesis> | N-1 | | must | | |
 
-우선순위: 꼭 / 있으면 좋음 / 나중
+Priority: must / nice to have / later
 
-## 5. 링크
+## 5. Links
 - [STUDY.md](STUDY.md) · [DESIGN.md](DESIGN.md) · [PROGRESS.md](PROGRESS.md)
-- 저장소:
-- 관련 폴더:
+- Repository:
+- Related folders:

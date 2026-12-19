@@ -1,21 +1,21 @@
-# 명령
-- 실행: <명령>
-- 전체 검사: <명령>   (테스트 + 타입 + 린트, CI와 같은 것)
-- 테스트 하나: <명령>
-- 보안 검사: <비밀값 검사 + 의존성 취약점 검사 명령. 전체 검사·CI에 포함>
-- 사용자처럼 확인: <E2E·리플레이 명령, 없으면 지운다>
+# Commands
+- Run: <command>
+- Full check: <command>   (tests + types + lint, same as CI)
+- Single test: <command>
+- Security check: <secret scan + dependency vulnerability scan command. Included in the full check and CI>
+- Check like a user: <E2E or replay command; delete if none>
 
-# 프로젝트 문서
-- 프로젝트 문서: docs/project/ (PLAN.md 계획서: 목적·근원·항목 목록 R / STUDY.md 조사서 / DESIGN.md 설계서 / PROGRESS.md 진행표: 작업 T·진도·검증). 이 폴더가 원본이다.
-- 플레이북: 6.0.3 (세팅한 버전. 업데이트하면 고친다)
-- 사본: <다른 곳에 사본을 두면 위치와 갱신 시점(예: PR 머지 때), 없으면 지운다>
-- 설계와 할 일 나누기는 이 문서들에만 쓴다. 다른 스킬·도구가 설계·할 일 파일을 따로 만들려 하면 그 내용을 DESIGN.md·PROGRESS.md에 넣는다.
+# Project documents
+- Project documents: docs/project/ (PLAN.md: purpose, root needs, item list R / STUDY.md / DESIGN.md / PROGRESS.md: tasks T, progress, verification). This folder is the original.
+- Playbook: 7.0.0 (the version set up; update it when updating)
+- Copies: <if copies live elsewhere, their location and refresh timing (e.g. on PR merge); delete if none>
+- Design and task breakdown go only into these documents. If another skill or tool tries to create separate design or task files, put that content into DESIGN.md and PROGRESS.md.
 
-# 완료 조건
-- 완료 = 그 R 항목의 완료 기준(PLAN.md 4장)이 통과하고 PROGRESS.md 검증 표에 근거가 있다. '사람 확인' 항목은 스스로 완료 처리하지 않는다.
+# Done
+- Done = the completion criteria of that R item (PLAN.md section 4) pass and the PROGRESS.md verification table has evidence. Never mark 'human check' items done yourself.
 
-# 코드에서 안 보이는 규칙
-- <팀이 정한 것, 따라 하면 안 되는 옛 패턴, 안 쓰는 것처럼 보이지만 살아 있는 폴더>
+# Rules not visible in the code
+- <team decisions, old patterns not to copy, folders that look unused but are alive>
 
-# 함정
-- <환경 변수, 외부 서비스, 두 번 이상 고친 실수>
+# Pitfalls
+- <environment variables, external services, mistakes fixed twice or more>
