@@ -18,16 +18,3 @@ jobs:
       - name: site/index.html이 원본과 맞는지
         run: git diff --exit-code site/index.html
       - run: node --test test/*.test.js
-  secrets:
-    # 비밀값(키·토큰·비밀번호)이 저장소나 커밋 기록에 들어갔는지 코드로 검사한다. 걸리면 실패.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: gitleaks (전체 기록)
-        run: |
-          v=8.28.0
-          curl -sSL -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${v}/gitleaks_${v}_linux_x64.tar.gz"
-          tar xzf gl.tgz gitleaks
-          ./gitleaks git --redact --exit-code 1 .

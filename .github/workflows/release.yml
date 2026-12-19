@@ -22,8 +22,8 @@ jobs:
             awk -v h="## ${v#v} " 'index($0,h)==1{p=1;next} /^## /{if(p)exit} p' CHANGELOG.md > notes.md
             gh release create "$v" --target "$GITHUB_SHA" --title "$v" --notes-file notes.md
           fi
-          # claude.ai 계정에 올리는 zip(스킬 폴더 하나). 계정에서는 슬래시 대신 말로 부르므로 disable-model-invocation 줄을 뺀다.
+          # claude.ai 계정에 올리는 zip(스킬 폴더 하나). 계정용 사본은 build.js --account가 만든다(규격 밖 머리말 줄을 뺌).
           # 주소: https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip
-          mkdir -p dist && cp -r skills/playbook dist/ && sed -i '/^disable-model-invocation: true$/d' dist/playbook/SKILL.md
+          node build.js --account
           (cd dist && zip -qr ../playbook.zip playbook)
           gh release upload "$v" playbook.zip --clobber
