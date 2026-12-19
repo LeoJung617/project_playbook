@@ -6,8 +6,7 @@ const root = path.join(__dirname, '..');
 test('build passes validation and embeds data', () => {
   execFileSync('node', [path.join(root, 'build.js')]);
   const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
-  assert.ok(!html.includes('/*DATA*/null'));
-  assert.ok(!html.includes('/*TEMPLATES*/null'));
+  assert.ok(!/<!--@[\w-]+-->/.test(html), '채우지 않은 자리가 남음');
 });
 test('skill front matter is strict YAML (other agents\' installers parse it)', () => {
   for (const d of fs.readdirSync(path.join(root, 'skills'))) {
@@ -24,7 +23,23 @@ test('global instruction file stays short', () => {
 test('site/index.html is up to date with catalog', () => {
   const p = JSON.parse(fs.readFileSync(path.join(root, 'catalog/playbook.json'), 'utf8'));
   const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
-  assert.ok(html.includes(`"version":"${p.version}"`));
+  assert.ok(html.includes(`project_playbook v${p.version}`));
+});
+// 웹 문서를 가져오는 에이전트는 대개 스크립트를 돌리지 않는다. 스크립트를 빼고 읽어도 설치 길·단계·체크 항목·적용 문서 주소가 다 있어야 한다.
+test('site is readable without scripts (agents) and links the setup document', () => {
+  const p = JSON.parse(fs.readFileSync(path.join(root, 'catalog/playbook.json'), 'utf8'));
+  const un = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
+  const text = un(html.replace(/<[^>]+>/g, ' '));
+  const setup = `https://raw.githubusercontent.com/LeoJung617/project_playbook/v${p.version}/AGENT_SETUP.md`;
+  assert.ok(html.includes(`href="${setup}"`), '적용 문서 링크 없음');
+  for (const m of p.start) for (const s of m.steps) for (const [, c] of s.cmds || []) assert.ok(text.includes(c), '설치 명령 없음 ' + c.slice(0, 30));
+  for (const ph of p.phases) {
+    assert.ok(html.includes(`id="${ph.id}"`), '단계 없음 ' + ph.id);
+    for (const t of [...ph.checks, ...(ph.finish || [])]) assert.ok(text.includes(t), `${ph.id}: 체크 항목 없음 ${t.slice(0, 30)}`);
+  }
+  const llms = fs.readFileSync(path.join(root, 'site/llms.txt'), 'utf8');
+  assert.ok(llms.startsWith('# project_playbook') && llms.includes(setup), 'llms.txt에 적용 문서 주소 없음');
 });
 
 function repo() {

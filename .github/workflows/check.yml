@@ -15,6 +15,6 @@ jobs:
         with:
           node-version: 22
       - run: node build.js
-      - name: site/index.html이 원본과 맞는지
-        run: git diff --exit-code site/index.html
+      - name: site/(화면·llms.txt)가 원본과 맞는지
+        run: git diff --exit-code site/
       - run: node --test test/*.test.js

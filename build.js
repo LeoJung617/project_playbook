@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// catalog/playbook.json + skills/ + agents/ → site/index.html (검사 후 생성). 외부 패키지 없음.
+// catalog/playbook.json + skills/ + agents/ → site/index.html, site/llms.txt (검사 후 생성). 외부 패키지 없음.
 const fs = require('fs'), path = require('path');
 const root = __dirname, r = p => fs.readFileSync(path.join(root, p), 'utf8');
 const D = JSON.parse(r('catalog/playbook.json'));
@@ -87,14 +87,67 @@ const T = TPL.map(([name, file, where]) => {
   let text = '';
   try { text = r(file) } catch { errs.push('템플릿 없음 ' + file) }
   if (file.endsWith('.json')) try { JSON.parse(text) } catch { errs.push('JSON 아님 ' + file) }
-  return { name, where, text };
+  return { name, file, where, text };
 });
 // 설치 없이 쓰는 사람을 위해 스킬 본문을 '절차'로도 보여 준다.
-for (const p of D.phases) if (p.stage) T.push({ name: '절차 /playbook ' + p.stage, where: '설치 없이: 에이전트에게 붙여 넣고 "이 절차대로 진행해 줘". assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook ' + p.stage + ' 한 줄', text: r(`skills/playbook/stages/${p.stage}.md`).trim() + '\n', proc: true });
+for (const p of D.phases) if (p.stage) { const file = `skills/playbook/stages/${p.stage}.md`; T.push({ name: '절차 /playbook ' + p.stage, file, where: '설치 없이: 에이전트에게 붙여 넣고 "이 절차대로 진행해 줘". assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook ' + p.stage + ' 한 줄', text: r(file).trim() + '\n', proc: true }) }
 if (errs.length) { console.error(errs.join('\n')); process.exit(1) }
-const safe = o => JSON.stringify(o).replace(/</g, '\\u003c');
-const out = r('site/template.html').replace('/*DATA*/null', () => safe(D)).replace('/*TEMPLATES*/null', () => safe(T));
+
+// 화면: 내용을 모두 HTML로 미리 쓴다. 스크립트를 돌리지 않고 읽는 에이전트(웹 문서 가져오기)도 사람과 같은 내용을 본다.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const REPO = plugin.repository.replace(/\/$/, '');
+const RAW = REPO.replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/v' + D.version + '/';
+const BLOB = REPO + '/blob/v' + D.version + '/';
+const h = t => { let x = 5381; for (const c of t) x = (x * 33 ^ c.codePointAt(0)) >>> 0; return x.toString(36) }; // 체크 id: 옛 화면과 같아 저장된 체크가 이어진다
+const link = k => { const s = D.sources[k]; return s ? `<a href="${esc(s[1])}">${esc(s[0])}</a>` : '' };
+const code = (c, lab = '') => `<div class="code"><button class="btn copy" type="button"${lab ? ` aria-label="${esc(lab)} 복사"` : ''}>복사</button><pre>${/^https:\/\/\S+$/.test(c) ? `<a href="${esc(c)}">${esc(c)}</a>` : esc(c)}</pre></div>`;
+const ul = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
+const box = (t, inner, cls = 'box') => `<div class="${cls}"><h3>${t}</h3>${inner}</div>`;
+const P = D.phases;
+const S = {};
+S.flow = `<p class="flow-line" aria-label="단계 순서">${P.map((p, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<a href="#${p.id}">${esc(p.name)}</a>`).join('')}</p>`;
+S['repo-link'] = `<a href="${REPO}">GitHub 저장소</a>`;
+S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 템플릿은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
+S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol></div>`).join('');
+S.light = `<div class="path"><h3>${esc(D.light.title)}</h3><ol>${ul(D.light.steps)}</ol><p class="where">${esc(D.light.note)}</p></div>`;
+S.map = P.map(p => `<a class="stp${p.key ? ' key' : ''}${p.loop ? ' loop' : ''}" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small><i><u></u></i></a>`).join('');
+S.stages = P.map((p, i) => {
+  const items = [...p.checks, ...(p.finish || [])];
+  const checks = items.map((t, j) => (j === p.checks.length ? `<li class="sub">마일스톤·프로젝트 끝에</li>` : '') + `<li><label><input type="checkbox" data-id="${p.id}-${h(t)}"><span>${esc(t)}</span></label></li>`).join('');
+  const prev = P[i - 1], next = P[i + 1];
+  const nav = `<div class="nav">${prev ? `<a class="btn" href="#${prev.id}">이전: ${esc(prev.name)}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">다음: ${esc(next.name)}</a>` : ''}<button class="btn reset" type="button" hidden>이 단계 체크 지우기</button></div>`;
+  const src = p.src.map(link).join('<br>') + (p.note ? `${p.src.length ? '<br>' : ''}<span style="color:var(--mute)">${esc(p.note)}</span>` : '');
+  return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p><ul class="chk">${checks}</ul>${nav}</div><aside>`
+    + box('내가 할 일', `<p>${esc(p.action)}</p>`, 'box me') + box('나오는 것', `<p>${esc(p.out)}</p>`)
+    + box('부를 절차', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원본</a></p>`)
+    + (p.game?.length ? box('게임이면 더하기', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('코드 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
+    + (p.cc?.length ? box('Claude Code에서는', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + box('근거', `<p>${src}</p>`) + `</aside></article>`;
+}).join('\n');
+S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}">${x.grade}</span>${esc(x.title)}</h3><p>${esc(x.why)} ${x.src.map(link).join(' · ')}</p></div>`).join('');
+S.grades = '근거 강도: ' + esc(Object.entries(D.grades).map(([k, v]) => k + ' ' + v).join(' · '));
+S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을">${esc(x[1])}</td><td data-l="규칙">${esc(x[2])}</td></tr>`).join('');
+const tabBtn = (t, i) => `<button type="button" aria-pressed="false" aria-controls="tpl-${i}">${esc(t.name)}</button>`;
+S.templates = `<div class="tabs" id="tabs" role="group" aria-label="템플릿 고르기"><div class="tgroup">파일</div>${T.map((t, i) => t.proc ? '' : tabBtn(t, i)).join('')}<div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣는다)</div>${T.map((t, i) => t.proc ? tabBtn(t, i) : '').join('')}</div>`
+  + T.map((t, i) => `<div class="pane" id="tpl-${i}"><h3>${esc(t.name)}</h3>${code(t.text, t.name)}<p class="where">놓는 곳: ${esc(t.where)} · <a href="${RAW}${t.file}">원본 파일</a></p></div>`).join('');
+S.dont = D.dont.map(x => `<tr><td><b>${esc(x[0])}</b><br><span style="color:var(--mute)">${esc(x[1])}</span></td></tr>`).join('');
+S.upkeep = D.upkeep.map(x => `<tr><td data-l="시점"><b>${esc(x[0])}</b></td><td data-l="할 일">${esc(x[1])}</td></tr>`).join('');
+S.sources = Object.values(D.sources).map(s => `<li><a href="${esc(s[1])}">${esc(s[0])}</a> <span style="color:var(--mute)">${esc(s[2])}</span></li>`).join('');
+S.foot = `<nav aria-label="저장소 문서"><a href="${REPO}">GitHub</a><a href="${BLOB}README.md">README</a><a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a><a href="${BLOB}CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="${BLOB}LICENSE">MIT</a></nav><p>project_playbook v${esc(D.version)} · 근거 확인 ${esc(D.checked)} · 체크 상태는 이 브라우저에만 저장됩니다.</p>`;
+let out = r('site/template.html');
+for (const [k, v] of Object.entries(S)) { if (!out.includes(`<!--@${k}-->`)) errs.push('template.html: 자리 없음 ' + k); out = out.replace(`<!--@${k}-->`, () => v) }
+if (/<!--@[\w-]+-->/.test(out)) errs.push('template.html: 채우지 않은 자리 ' + out.match(/<!--@[\w-]+-->/)[0]);
+if (errs.length) { console.error(errs.join('\n')); process.exit(1) }
 fs.writeFileSync(path.join(root, 'site/index.html'), out);
+// 에이전트용 짧은 요약(llms.txt 관례). 같은 원본(catalog·plugin)에서 만들어 따로 고칠 곳이 없다.
+const md = s => String(s).replace(/\n/g, ' ');
+const llms = [`# project_playbook`, '', `> ${plugin.description}. v${D.version}.`, '',
+  `AI 에이전트와 프로젝트를 여섯 단계로 진행하는 플레이북이다. 코드 개발과 코드 없는 결과물(글·콘텐츠) 모두. 사람용 화면: index.html.`, '',
+  `에이전트가 이 플레이북을 프로젝트에 적용하라는 요청을 받았다면, 설치 없이 아래 문서를 읽고 그대로 따른다(버전 태그로 고정된 주소):`, `${RAW}AGENT_SETUP.md`, '',
+  `## 설치`, ...D.start[0].steps[0].cmds.map(([w, c]) => `- ${md(w)}: \`${c}\``), `- 설치 뒤: \`/playbook setup\`, 작은 일은 \`/playbook build\`, 여러 세션에 걸친 일은 \`/playbook define\`부터. 슬래시로 스킬을 부를 수 없으면 "playbook의 <단계> 단계대로 진행해 줘".`, '',
+  `## 단계 (순서대로)`, ...P.map((p, i) => `${i + 1}. ${p.name} (\`/playbook ${p.stage}\`): ${md(p.goal)} 절차: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
+  `## 템플릿`, ...T.filter(t => !t.proc).map(t => `- [${t.name}](${RAW}${t.file}): ${md(t.where)}`), '',
+  `## 더 보기`, `- [README](${BLOB}README.md)`, `- [CHANGELOG](${BLOB}CHANGELOG.md): 버전마다 바뀐 것·해야 할 것·옮기는 법`, ''].join('\n');
+fs.writeFileSync(path.join(root, 'site/llms.txt'), llms);
 if (process.argv.includes('--account')) {
   const dist = path.join(root, 'dist');
   fs.rmSync(dist, { recursive: true, force: true });

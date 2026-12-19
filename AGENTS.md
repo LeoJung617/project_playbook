@@ -2,7 +2,7 @@
 
 이 저장소(project_playbook, 옛 이름 project_settings)는 프로젝트 플레이북입니다(코드 개발과 글·콘텐츠처럼 코드 없는 결과물). Claude Code 플러그인이자 스킬 묶음이며, 사람용 설명은 README.md.
 
-- 원본: `catalog/playbook.json`, `skills/`(템플릿은 각 스킬의 `assets/`), `agents/`, `hooks/`, `.claude-plugin/`. `site/index.html`은 `node build.js`가 만들며 직접 고치지 않습니다.
+- 원본: `catalog/playbook.json`, `skills/`(템플릿은 각 스킬의 `assets/`), `agents/`, `hooks/`, `.claude-plugin/`. `site/index.html`·`site/llms.txt`는 `node build.js`가 만들며(화면 틀은 `site/template.html`) 직접 고치지 않습니다.
 - `AGENT_SETUP.md`는 설치 없이 에이전트에게 맡길 때 읽는 문서입니다. 스킬 내용을 옮겨 쓰지 않고 경로만 가리킵니다.
 - 바꾼 뒤 `node build.js`, `node --test test/*.test.js`가 통과해야 합니다(node만 있으면 됩니다). Claude Code가 있으면 `claude plugin validate .`도.
 - README의 '바깥 약속'(템플릿 경로, 장 제목, 머리말 id)은 다른 곳의 규칙이 기대는 것입니다. 바꾸면 메이저 버전을 올리고 CHANGELOG에 바깥에 알릴 것을 씁니다.
