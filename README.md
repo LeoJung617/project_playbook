@@ -21,7 +21,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP.md
 ```
 
-에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후에는 새 프로젝트·기능·결과물을 시작할 때 에이전트가 알아서 플레이북을 씁니다(질문이나 한 줄 수정에는 끼어들지 않습니다). 직접 부를 수도 있습니다: Claude Code에서는 `/playbook build`처럼 슬래시로, 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 공통 지침을 사람이 따로 붙여 넣을 일은 없습니다. 모든 프로젝트에 같은 일하는 규칙은 세팅 때 에이전트가 프로젝트 지시 파일(CLAUDE.md 또는 AGENTS.md)에 넣습니다. 파일을 쓸 수 없는 대화 앱(claude.ai·데스크톱 앱의 대화)에서만 에이전트가 채운 내용을 보여 주고, 사람이 그 앱의 지침 칸(프로젝트 지침, 또는 설정 → 지침)에 붙여 넣습니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
+에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후에는 프로젝트·기능·결과물을 시작하거나, 진행 중인 일에 적용하거나, 끝난 일을 정리할 때 에이전트가 알아채고 먼저 묻습니다: **전체 적용**(단계와 프로젝트 문서대로), **가볍게**(문서 없이 계획·조사·설계를 몇 줄 메모로 확인받고 바로 만들기), **안 씀**. 코드인지가 아니라 일의 크기로 권합니다. 질문이나 한 줄 수정에는 끼어들지 않습니다. 전체 적용을 고르면 에이전트가 환경을 먼저 말합니다: 파일과 명령을 쓸 수 있는 곳(CLI·IDE)은 모두 세팅, 파일만 쓸 수 있으면 지시 파일과 문서만, 파일을 못 쓰는 대화 앱이면 붙여 넣기 안내. 직접 부를 수도 있습니다: Claude Code에서는 `/playbook build`처럼 슬래시로, 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 공통 지침을 사람이 따로 붙여 넣을 일은 없습니다. 모든 프로젝트에 같은 일하는 규칙은 세팅 때 에이전트가 프로젝트 지시 파일(CLAUDE.md 또는 AGENTS.md)에 넣습니다. 파일을 쓸 수 없는 대화 앱(claude.ai·데스크톱 앱의 대화)에서만 에이전트가 채운 내용을 보여 주고, 사람이 그 앱의 지침 칸(프로젝트 지침, 또는 설정 → 지침)에 붙여 넣습니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
 
 **B. 내가 직접 설치해서 스킬로 쓰기**
 
@@ -49,7 +49,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP
 | 일 | 어떻게 |
 | --- | --- |
 | 새 프로젝트 | `/playbook setup` → 실행·전체 검사·테스트 하나·보안 검사 명령, 권한 규칙, 일하는 규칙이 들어간 프로젝트 지시 파일 하나(Claude Code만 쓰면 `CLAUDE.md`, 그 밖이나 여럿이면 `AGENTS.md`, 이미 있는 쪽에 합침), 빠른 검사 훅(선택) |
-| 작은 일 (한 세션) | `/playbook build` 바로. 완료 검사 한 줄 → 실패하는 테스트 → 구현 → 리뷰 |
+| 작은 일 (한 세션, 가볍게 적용) | `/playbook build` 바로. 계획·조사·설계 메모 몇 줄 확인 → 실패하는 테스트(글이면 체크리스트) → 구현 → 리뷰. 문서와 세팅 없음 |
 | 여러 세션에 걸친 일 | `/playbook define` → `/playbook study` → `/playbook design` → 항목(R)마다 `/playbook build` → `/playbook retro` |
 
 스킬은 `playbook` 하나이고, 뒤에 단계 이름을 붙여 부릅니다(`/playbook setup`, `/playbook define`, `/playbook study`, `/playbook design`, `/playbook build`, `/playbook retro`). 단계 없이 `/playbook`만 부르면 지금 할 단계를 추천합니다. 플러그인으로 설치하면 앞에 `project-playbook:`가 붙어 보일 수 있습니다(예: `/project-playbook:playbook build`).
@@ -72,6 +72,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP
 | --- | --- | --- |
 | 플레이북 | playbook | 이 저장소 전체: 단계, 문서 양식, 스킬, 검사 장치 |
 | 세팅 | setup | 프로젝트를 준비하는 단계(`/playbook setup`) |
+| 적용 방식 | how to apply (full / light / skip) | 스킬이 켜지면 처음에 묻는 것. 전체 적용 = 단계와 프로젝트 문서, 가볍게 = 작은 일 방식(문서 없이 계획·조사·설계 메모), 안 씀 = 이 대화에서 다시 묻지 않음. 코드인지가 아니라 크기로 고른다 |
 | 일하는 규칙 | working rules | 프로젝트 지시 파일 끝의 절(소통·검증·문서와 기록·범위와 안전). 모든 프로젝트에 같고 세팅이 그대로 넣는다. 7.1.1까지의 전역 지시 파일을 대신한다 |
 | 프로젝트 문서 | project documents | 아래 네 문서를 함께 부르는 말. 프로젝트 지시 파일의 '프로젝트 문서' 줄이 가리키는 폴더(기본 `docs/project/`)에 둔다 |
 | 계획서 | PLAN (PLAN.md) | PLAN.md. 무엇을 왜 언제까지 |

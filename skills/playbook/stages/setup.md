@@ -2,6 +2,12 @@
 
 The templates are in this skill folder's `assets/`. Do not overwrite existing files; merge into them. Before changing anything, show a table of what goes where and get confirmation. The playbook's instructions go into the project instruction file: there is no separate instruction file for this computer and nothing for the user to paste, except where you cannot write files (below).
 
+## Which environment
+First tell which of these you are in, and say it to the user, because what setup can do differs:
+- Files and commands (a terminal, an IDE, a desktop app working on a project folder with commands): all steps below.
+- Files but no commands: the instruction file and the project documents only. Commands you cannot run are written as 'not run here' and checked by the user; skip the hooks and the fast check.
+- No files (a chat app): 'No file access' below.
+
 ## No file access
 If you cannot write files (for example, a chat app with no project folder), you cannot make the instruction file. Tell the user so before any other stage. Do steps 1 and 2 below with them, but instead of writing the file, show the filled `assets/project-instructions.md` in one block (the table and confirmation above still apply) and ask them to paste it where their app keeps standing instructions for this work (that project's instructions, or the account-wide instructions in its settings). Until they have, follow it in this conversation, and keep the project documents in a form they can save (documents or files they keep); the 'Project documents' line says where they keep them. Skip steps 3-5, and mark permission rules 'not applicable (no file access)' in the setup check.
 
@@ -17,7 +23,7 @@ If you cannot write files (for example, a chat app with no project folder), you 
 3. Put "no reading secret files" and "confirm before push" into the agent's permission settings for this project (if it only has user-wide settings, there). For Claude Code, merge `assets/claude-code-settings.project.json` into `.claude/settings.json`.
 4. Ask whether to run a fast check automatically (ask this here only; recommend yes when the project has a type check or lint that finishes in tens of seconds, no for a non-code deliverable). If yes, pick a one-line command that finishes in tens of seconds (types, lint; no tests). With tests in it, the test-first step gets blocked. For Claude Code, whether installed as a plugin or with copied hooks, write it in `.claude/fast-check`. The hook does not trust a command just because it is in a repository file: show the command to the user, get confirmation, then add the approval line the hook prints on its first run to the user's `~/.claude/fast-check-approved`. If the command changes, it must be approved again.
 5. Commit the setup changes on their own, before the first job, so they can be reviewed and undone separately (without a repository, skip this).
-6. For work spanning several sessions, tell the user to start the project documents with `/playbook define`. For a small job, go straight to `/playbook build`.
+6. Go on to the next stage as SKILL.md says for full (starting: `/playbook define`; under way or finished: as described there).
 
 ## Setup check (once, at the end)
 Show the items below as a present / missing table. Give a one-line reason for each missing one. This table alone tells whether the playbook runs as intended without any other service.
