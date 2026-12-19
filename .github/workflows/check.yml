@@ -1,0 +1,20 @@
+# PR과 main에서 플레이북 검사(빌드·테스트)를 돌린다. main 보호의 필수 검사로 쓴다.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.js
+      - name: site/index.html이 원본과 맞는지
+        run: git diff --exit-code site/index.html
+      - run: node --test test/*.test.js
