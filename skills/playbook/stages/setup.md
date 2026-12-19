@@ -1,38 +1,38 @@
-# 세팅 (이 컴퓨터 한 번, 프로젝트마다 한 번)
+# Setup (once per computer, once per project)
 
-이 스킬 폴더의 `assets/`에 템플릿이 있다. 기존 파일은 덮어쓰지 않고 합친다. 바꾸기 전에 무엇을 어디에 쓸지 표로 보여 주고 확인받는다.
+The templates are in this skill folder's `assets/`. Do not overwrite existing files; merge into them. Before changing anything, show a table of what goes where and get confirmation.
 
-## 이 컴퓨터 (처음 한 번)
-1. `assets/global-instructions.md`를 지금 쓰는 에이전트의 전역 지시 파일에 합친다(Claude Code는 `~/.claude/CLAUDE.md`, Codex는 `~/.codex/AGENTS.md`, 그 밖은 그 에이전트의 문서를 따른다).
-2. 비밀 파일 읽기 금지와 push 확인을 그 에이전트의 권한 설정에 둔다. Claude Code면 `assets/claude-code-settings.user.json`을 `~/.claude/settings.json`에 합친다.
-3. 사용자가 쓰는 다른 체계(저장소 규칙, 기억 도구 등)가 전역 지시 파일에 넣으라는 줄이 있으면 `# 연동` 제목 아래에 모은다. 같은 뜻의 줄이 이미 있으면 더하지 않는다. 단계·프로젝트 문서 양식·완료 조건을 바꾸는 줄은 넣지 않고 사용자에게 알린다.
+## This computer (first time only)
+1. Merge `assets/global-instructions.md` into the global instruction file of the agent in use (Claude Code: `~/.claude/CLAUDE.md`, Codex: `~/.codex/AGENTS.md`, others: follow that agent's documentation).
+2. Put "no reading secret files" and "confirm before push" into that agent's permission settings. For Claude Code, merge `assets/claude-code-settings.user.json` into `~/.claude/settings.json`.
+3. If another system the user relies on (repository rules, a memory tool, etc.) asks for lines in the global instruction file, gather them under a `# Integrations` heading. Do not add a line whose meaning is already there. Do not add lines that change the stages, the project document templates or the completion conditions; tell the user instead.
 
-## 이 프로젝트
-1. 저장소를 보고 명령 네 개를 찾는다. 없으면 사용자와 정한다. 결과물이 코드가 아니면(글·콘텐츠·조사) 명령 대신 완료를 확인하는 방법(체크리스트, 이전 대화를 모르는 검토자)을 정한다.
-   - 실행 명령
-   - 전체 검사 명령(테스트+타입+린트, CI와 같은 것)
-   - 테스트 하나만 돌리는 명령
-   - 보안 검사 명령(비밀값 검사, 의존성 취약점 검사). 전체 검사와 CI에 넣는다
-   맞는 도구가 없으면 그 명령 칸에 "없음: 이유"를 적고 세팅 점검 표에 없음으로 남긴다. CI가 없으면 전체 검사에 넣는 것으로 충분하다. 뼈대가 없으면 이 명령들이 실제로 도는 가장 작은 뼈대를 만든다.
-2. `assets/project-instructions.md`를 채워 프로젝트 지시 파일 하나로 둔다. 파일은 쓰는 에이전트에 맞춰 하나만 만든다: Claude Code만 쓰면 `CLAUDE.md`, 그 밖의 에이전트를 쓰거나 여럿을 함께 쓰면 `AGENTS.md`(Claude Code도 `CLAUDE.md`가 없으면 `AGENTS.md`를 읽는다). 이미 둘 중 하나가 있으면 새로 만들지 않고 그 파일에 합친다. '프로젝트 문서' 줄은 PLAN·STUDY·DESIGN·PROGRESS를 둘 폴더(기본 `docs/project/`, 저장소가 없으면 그 프로젝트 폴더). 이 폴더가 원본이다. 사본을 다른 곳에 두면 '사본' 줄에 위치와 갱신 시점을 적는다. '플레이북' 줄에는 세팅한 플레이북 버전을 적는다(업데이트할 때 어디서부터 옮길지 정하는 기준). `AGENTS.md`를 쓰는데 그 Claude Code가 `AGENTS.md`를 읽지 못할 때만(옛 판 등) `CLAUDE.md`에 `@AGENTS.md` 한 줄을 둔다. 같은 내용을 두 파일에 쓰지 않는다.
-3. Claude Code면 `assets/claude-code-settings.project.json`을 `.claude/settings.json`에 합친다.
-4. 빠른 검사를 자동으로 돌릴지 묻는다(이 질문은 여기 한 곳에서만 한다). 쓰면 몇십 초 안에 끝나는 명령 한 줄(타입·린트, 테스트 제외)을 정한다. 테스트를 넣으면 테스트를 먼저 쓰는 단계에서 막힌다. Claude Code면 플러그인이든 설치 없이 훅을 복사했든 `.claude/fast-check`에 적는다. 훅은 저장소 파일에 적힌 명령을 그대로 믿지 않으므로, 명령을 사용자에게 보여 주고 확인받은 뒤 훅이 처음 돌 때 알려 주는 승인 줄을 사용자의 `~/.claude/fast-check-approved`에 더한다. 명령이 바뀌면 다시 승인해야 돈다.
-5. 여러 세션에 걸친 일이면 `/playbook define`으로 프로젝트 문서를 시작하라고 안내한다. 작은 일이면 바로 `/playbook build`.
+## This project
+1. Look at the repository and find four commands. If missing, decide them with the user. If the deliverable is not code (writing, content, research), decide how completion is checked instead (a checklist, a reviewer who has not seen the conversation).
+   - run command
+   - full check command (tests + types + lint, same as CI)
+   - single test command
+   - security check command (secret scan, dependency vulnerability scan). Include it in the full check and CI
+   If no suitable tool exists, write "none: reason" in that command's field and record it as missing in the setup check table. Without CI, including it in the full check is enough. If there is no skeleton, build the smallest skeleton on which these commands actually run.
+2. Fill `assets/project-instructions.md` and keep it as one project instruction file. Make only one file, matching the agents in use: Claude Code only → `CLAUDE.md`; other agents, or several together → `AGENTS.md` (Claude Code also reads `AGENTS.md` when there is no `CLAUDE.md`). If either already exists, merge into it instead of creating a new one. The 'Project documents' line is the folder for PLAN, STUDY, DESIGN and PROGRESS (default `docs/project/`; without a repository, the project folder). This folder is the original. If copies live elsewhere, write their location and refresh timing in the 'Copies' line. Write the playbook version you set up in the 'Playbook' line (the starting point for future updates). Only when using `AGENTS.md` with a Claude Code that cannot read it (old versions, etc.), put a single line `@AGENTS.md` in `CLAUDE.md`. Never write the same content in both files.
+3. For Claude Code, merge `assets/claude-code-settings.project.json` into `.claude/settings.json`.
+4. Ask whether to run a fast check automatically (ask this here only; recommend yes when the project has a type check or lint that finishes in tens of seconds, no for a non-code deliverable). If yes, pick a one-line command that finishes in tens of seconds (types, lint; no tests). With tests in it, the test-first step gets blocked. For Claude Code, whether installed as a plugin or with copied hooks, write it in `.claude/fast-check`. The hook does not trust a command just because it is in a repository file: show the command to the user, get confirmation, then add the approval line the hook prints on its first run to the user's `~/.claude/fast-check-approved`. If the command changes, it must be approved again.
+5. For work spanning several sessions, tell the user to start the project documents with `/playbook define`. For a small job, go straight to `/playbook build`.
 
-## 세팅 점검 (끝에 한 번)
-아래를 있음 / 없음 표로 보여 준다. 없음은 이유를 한 줄로 적는다. 이 표만으로 다른 서비스 없이 플레이북이 기준대로 도는지 판단한다.
-- 전역 지시 파일, 권한 규칙(비밀 파일 읽기 금지, push 확인)
-- 프로젝트 지시 파일: 명령 네 개(또는 코드 없는 결과물의 확인 방법), '프로젝트 문서' 폴더
-- 프로젝트 문서 폴더가 실제로 있고 쓸 수 있다
+## Setup check (once, at the end)
+Show the items below as a present / missing table. Give a one-line reason for each missing one. This table alone tells whether the playbook runs as intended without any other service.
+- Global instruction file, permission rules (no reading secret files, confirm before push)
+- Project instruction file: the four commands (or, for a non-code deliverable, how completion is checked), the 'Project documents' folder
+- The project documents folder exists and is writable
 
-## 끝내기 전 확인
+## Before you finish
 
-- 위 "시작하기"의 두 길 중 하나로 에이전트에게 맡기거나(A) 이 플레이북을 직접 설치한다(B).
-- 전역 지시 파일을 템플릿으로 만든다. 20줄 안팎.
-- 비밀 파일 읽기는 권한 규칙으로 막고, push처럼 밖으로 나가는 명령은 확인받게 한다. "절대 안 됨"은 지시가 아니라 권한 규칙으로만 보장한다.
-- 쓰지 않는 플러그인·확장·외부 도구 연결은 끈다. 연결만 돼 있어도 매번 컨텍스트를 먹는다.
-- 스택은 AI가 검증하기 쉬운 쪽: 타입 있는 언어, 화면 없이 돌릴 수 있는 테스트, 표준 테스트 러너.
-- 명령 네 개를 정해 프로젝트 지시 파일에 적는다: 실행, 전체 검사(테스트+타입+린트, CI와 같은 것), 테스트 하나, 보안 검사. 도구(make, npm, gradle, 엔진 CLI)는 프로젝트에 맞춘다.
-- 사용자처럼 확인하는 수단을 하나 정한다(웹은 브라우저 자동화, 게임은 입력 리플레이).
-- 빠른 검사(타입·린트, 몇십 초)를 에이전트가 턴을 끝낼 때마다 자동으로 돌게 한다. 테스트는 넣지 않는다(테스트 먼저 단계에서 막힌다).
-- git과 CI(같은 전체 검사)를 켠다. main 브랜치 보호는 여럿이 함께 쓰거나 남이 따라 쓰는 저장소일 때 켠다(혼자 쓰면 선택). 보안 검사 명령(비밀값 검사, 의존성 취약점 검사)을 정해 프로젝트 지시 파일에 적고 전체 검사와 CI에 넣는다.
+- The playbook was applied in one of two ways: AGENT_SETUP.md handed to an agent (A), or installed directly (B).
+- The global instruction file was made from the template. About 20 lines.
+- Reading secret files is blocked by permission rules, and commands that go outside (such as push) require confirmation. "Never" is guaranteed only by permission rules, not by instructions.
+- Unused plugins, extensions and external tool connections are turned off. Even when idle, a connection costs context every time.
+- The stack favors what AI can verify easily: typed languages, tests that run without a screen, a standard test runner.
+- The four commands are in the project instruction file: run, full check (tests + types + lint, same as CI), single test, security check. Tools (make, npm, gradle, engine CLI) fit the project.
+- One way to check like a user is chosen (browser automation for the web, input replay for games).
+- A fast check (types, lint, tens of seconds) runs automatically each time the agent ends a turn. No tests in it (they block the test-first step).
+- git and CI (the same full check) are on. Main branch protection is on when several people share the repository or others follow it (optional when working alone). The security check command (secret scan, dependency vulnerability scan) is in the project instruction file and in the full check and CI.

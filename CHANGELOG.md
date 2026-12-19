@@ -1,8 +1,15 @@
 # CHANGELOG
 
-버전마다 네 줄입니다. **해야 할 것**은 쓰는 방식별로(플러그인 / 복사해 쓰는 사람 / 진행 중인 프로젝트 문서), **옮기는 법**은 기존 것을 어떻게 맞추는지, **근거**는 원문 링크나 실제 사건입니다. 긴 이유는 그 버전의 PR 설명에 있습니다. 내 버전은 프로젝트 지시 파일의 '플레이북' 줄에서 보고, 그보다 새 절을 아래에서 위로 따라 합니다. 에이전트에게는 "project_playbook을 업데이트해 줘"와 AGENT_SETUP.md 주소를 주면 같은 일을 합니다.
+Four lines per version. **To do** is split by how you use it (plugin / copied files / project documents in progress), **Migration** says how to bring existing things in line, **Evidence** is a link to the original or a real incident. Long reasons are in that version's PR description. Find your version in the 'Playbook' line of the project instruction file (before 7.0.0: '플레이북'), then follow the newer sections from bottom to top. Or give an agent "update project_playbook" with the AGENT_SETUP.md address and it does the same. Sections before 7.0.0 are in Korean, with the keys 바뀐 것 (Changed), 해야 할 것 (To do), 옮기는 법 (Migration), 근거 (Evidence).
 
-메이저 = 바깥 약속(README '바깥 약속' 표)이나 쓰는 사람에게 보이는 구조가 바뀜, 마이너 = 칸·규칙을 더함, 패치 = 고침.
+Major = the external contract (README '바깥 약속' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
+
+## 7.0.0 (2026-12-19)
+- Changed: Every agent-facing instruction is now in English: the stage procedures, SKILL.md, the four document templates, the global and project instruction templates, AGENT_SETUP.md, AGENTS.md, UPKEEP.md, hook messages, the plugin description and llms.txt. Agents talk to the user and write document content in the user's language; template headings, ids and numbers stay as they are. The Korean page and README stay Korean; the page's per-stage check lists are Korean translations kept in `catalog/playbook.json` (`checks`, `finish`), and the build fails if their item count differs from the procedure's 'Before you finish' list.
+- Tell outside: the template section headings changed (external contract). PLAN: 0. 개요 → 0. Overview, 1. 기대와 어려움 → 1. Expectations and difficulties, 2. 근원 니즈 → 2. Root needs, 3. 조사 결론 → 3. Study conclusions, 4. 항목 목록과 일정 → 4. Items and schedule, 5. 링크 → 5. Links. DESIGN: 1. 전체 아키텍처 → 1. Architecture, 2. 기능 설계 → 2. Feature design, 3. 바뀐 곳 → 3. Changes, 4. 운영과 수명주기 → 4. Operations and lifecycle. PROGRESS: 지금 현황 → Current status, 항목 진도 → Item progress, 작업 → Tasks, 검증 → Verification, 보안 점검 → Security check, 완성한 것 → Done, 운영 점검 → Operations check. Paths, section numbers, `id:` and N/R/T/O numbers are unchanged. Rules elsewhere that quote the Korean headings need updating.
+- To do: plugin → `claude plugin update project-playbook`. Copied files → replace the `playbook` skill folder, `.claude/agents/reviewer.md` and the hooks with this edition. Project documents in progress → optional: rename the headings with the table above (content stays). Old Korean headings still work, because the procedures refer to sections by number and meaning. Change the instruction file line `- 플레이북: <version>` to `- Playbook: 7.0.0`.
+- Migration: rename headings only if you want (table above); never translate content the user wrote.
+- Evidence: user request 2026-12-19 (agent-facing instructions in English; the explanation stays on the Korean page). The comparison with other public playbooks the same day found the Korean-only text limits who can use it.
 
 ## 6.0.3 (2026-12-19)
 - 바뀐 것: 프로젝트 지시 파일을 쓰는 에이전트에 맞춰 하나만 만든다(Claude Code만 쓰면 CLAUDE.md, 그 밖이나 여럿이면 AGENTS.md, 이미 있는 쪽에 합침). 예전에는 늘 AGENTS.md를 만들고 Claude Code면 CLAUDE.md에 `@AGENTS.md` 한 줄을 더 만들었다. 시작하기 순서를 A 에이전트에게 맡기기, B 직접 설치로 바꿈.

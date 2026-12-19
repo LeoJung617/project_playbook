@@ -1,42 +1,42 @@
 ---
-id: <처음 만들 때 ULID 26자(만들 도구가 없으면 날짜시각과 무작위 대문자·숫자로 26자). 옮기거나 사본을 만들어도 바꾸지 않는다>
-title: <프로젝트 이름> 설계서 (DESIGN)
+id: <ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying>
+title: <project name> DESIGN
 ---
-# <프로젝트 이름> 설계서 (DESIGN)
+# <project name> DESIGN
 
-> 동작 수준까지만 쓴다. 파일·함수 단위 구현 방법은 그 항목을 구현할 때 정한다.
+> Write down to behavior level only. File- and function-level implementation is decided when that item is built. Write the content in the user's language.
 
-## 1. 전체 아키텍처
-- 큰 부품과 연결 (그림이나 목록):
-- 데이터 흐름:
-- 쓰는 기술과 외부 서비스:
-- 신뢰 경계 (계획서 0장 보안 수준이 "높음"일 때만): 외부 입력이 들어오는 곳, 비밀값이 있는 곳, 누가 무엇을 할 수 있나
-- 실행·전체 검사·테스트 하나 명령은 프로젝트 지시 파일(AGENTS.md 등)에 둔다.
+## 1. Architecture
+- Major parts and connections (diagram or list):
+- Data flow:
+- Technologies and external services used:
+- Trust boundaries (only when the PLAN.md section 0 security level is "high"): where external input enters, where secrets live, who can do what
+- The run, full check and single test commands live in the project instruction file (AGENTS.md etc.).
 
-## 2. 기능 설계
+## 2. Feature design
 
-### R-01 <이름>
-- 누가 언제 쓰나 (사용 흐름·화면):
-- 입력과 출력:
-- 규칙과 예외:
-- 저장하는 데이터:
-- 완료 기준을 확인하는 방법 (검증 방법):
-- 사람 확인: 아니오
+### R-01 <name>
+- Who uses it and when (usage flow, screens):
+- Input and output:
+- Rules and exceptions:
+- Stored data:
+- How the completion criteria are checked (verification method):
+- Human check: no
 
-## 3. 바뀐 곳
-| 날짜 | 무엇이 바뀌었나 | 관련 R-번호 |
+## 3. Changes
+| Date | What changed | Related R-number |
 | --- | --- | --- |
 
-## 4. 운영과 수명주기
-> 계획서 0장 운영이 "계속 운영"일 때만 쓴다. 시간이 지나면 낡는 것마다 O-번호 한 줄. 점검 결과는 PROGRESS.md '운영 점검'에 남긴다.
+## 4. Operations and lifecycle
+> Only when PLAN.md section 0 operations is "ongoing". One O-number row per thing that goes stale over time. Check results go to 'Operations check' in PROGRESS.md.
 
-| O-번호 | 무엇 | 종류 | 낡았다는 신호 (어떻게 알아채나) | 점검 주기 | 갱신 방법과 승인자 |
+| O-number | What | Kind | Stale signal (how we notice) | Check cycle | How to update and who approves |
 | --- | --- | --- | --- | --- | --- |
-| O-1 | <예: 추적하는 종목 10개> | 바깥 기준 | <예: 거래대금 상위 30에서 빠진 종목이 생김> | <매월> | <후보 목록을 만들어 사람이 승인> |
+| O-1 | <e.g. the 10 tracked stocks> | external standard | <e.g. a stock drops out of the top 30 by trading value> | <monthly> | <draft a candidate list; a human approves> |
 
-종류: 시스템(의존성·런타임·외부 API·모델의 지원 종료와 취약점) / 데이터(만들기→보관→갱신→보관 기한→파기, 백업과 복구) / 바깥 기준(시간이 지나면 맞지 않게 되는 목록·기준값·요금·법령)
+Kind: system (end of support and vulnerabilities of dependencies, runtimes, external APIs, models) / data (create → keep → update → retention limit → delete, backup and restore) / external standard (lists, thresholds, prices, laws that stop matching over time)
 
-- 돌아가는지 아는 신호와 알림 받는 곳 (건강 검사, 오류, 데이터가 마지막으로 갱신된 때):
-- 바깥 기준 값(목록·기준값·요금)은 코드와 테스트에서 떼어 설정·데이터로 둔다. 갱신이 코드 변경이 되지 않고, 테스트가 운영 자료에 기대지 않게.
-- 맡는 사람:
-- 운영을 끝낼 때 (지원 종료를 알리는 방법, 데이터 파기, 되돌릴 수 없는 것):
+- Signals that it is running and where alerts go (health check, errors, when the data was last updated):
+- Keep external standard values (lists, thresholds, prices) out of code and tests, as settings or data, so an update is not a code change and tests do not depend on live data.
+- Owner:
+- When operations end (how end of support is announced, data deletion, what cannot be undone):

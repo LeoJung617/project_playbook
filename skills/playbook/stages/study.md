@@ -1,18 +1,18 @@
-# 조사 (계획서 3장, 조사서)
+# Study (PLAN.md section 3, STUDY.md)
 
-1. PLAN.md 2장의 근원 니즈(N-번호)를 읽는다. 조사에 쓸 시간을 사용자와 먼저 정한다(작은 일 30분, 큰 일 하루 안팎).
-2. 프로젝트 문서 폴더에 STUDY.md가 없으면 이 스킬 폴더의 `assets/STUDY.md`를 복사하고 머리말 id를 새로 만든다.
-3. 니즈마다 방법을 찾는다: 논문(정량 결과와 조건), 유사 서비스(운영 사례), 오픈소스(최근 릴리스·라이선스). 원문을 열어 실제로 그 말을 하는지 확인한 것만 쓴다. 원문을 열지 못한 방법은 그렇게 적고 C로 매긴다.
-   계획서 0장에 관련 법령·약관이 있으면 현행 원문(시행일, 최근 개정, 곧 시행될 개정)을 열어 설계에 영향을 주는 의무(보관 기한, 동의, 고지, 표시)를 조사서 '관련 법령' 표에 확인한 날과 함께 적는다. 원문을 열지 못했으면 그렇게 적고 사람 확인으로 남긴다.
-4. 검증 정도를 붙인다: A 검증됨 / B 유사 사례 있음 / C 근거 약함.
-5. "그대로 쓴다 / 고쳐 쓴다 / 새로 만든다"로 정하고 이유와 반대 근거를 한 줄씩 쓴다. 새로 만들면 기존 방법으로 안 되는 이유를 남긴다.
-6. STUDY.md에 니즈별로 쓰고, PLAN.md 3장 표에 한 줄씩 옮긴다.
-7. '새로 만든다'는 사용자 승인을 받는다. 다음은 `/playbook design`.
+1. Read the root needs (N-numbers) in PLAN.md section 2. Agree on the time for study with the user first (small job 30 minutes, large job about a day).
+2. If the project documents folder has no STUDY.md, copy `assets/STUDY.md` from this skill folder and give it a new front-matter id.
+3. For each need, look for methods: papers (quantitative results and conditions), similar services (operating cases), open source (recent releases, license). Write only what you confirmed by opening the original and seeing that it says so. If you could not open the original, say so and grade it C.
+   If PLAN.md section 0 lists laws or terms, open the current official text (effective date, latest amendment, upcoming amendments) and write the obligations that affect the design (retention period, consent, notice, labeling) in the 'Laws' table of STUDY.md with the date you checked. If you could not open the original, say so and leave it for a human check.
+4. Grade the evidence: A verified / B precedent exists / C weak evidence.
+5. Decide "adopt / adapt / build new" and write one line each for the reason and the counter-evidence. If building new, record why existing methods do not work.
+6. Write STUDY.md per need, and copy one line per need into the table in PLAN.md section 3.
+7. 'Build new' needs the user's approval. Next: `/playbook design`.
 
-## 끝내기 전 확인
+## Before you finish
 
-- N-번호마다 풀어야 할 질문을 뽑고, 조사에 쓸 시간을 먼저 정한다(작은 일은 30분, 큰 일은 하루 안팎).
-- 방법마다 출처 링크와 검증 정도(A 검증됨 / B 유사 사례 있음 / C 근거 약함)를 적는다. AI가 찾은 출처는 원문을 열어 실제로 그 말을 하는지 확인한다.
-- 결론과 이유, 반대 근거를 한 줄씩 남긴다. '새로 만든다'면 기존 방법으로 안 되는 이유도. 결론이 그대로 항목 목록의 출발점이 된다.
-- '새로 만든다'는 위험이 크므로, 핵심 가설을 확인하는 버리는 프로토타입을 첫 항목(R-01)으로 넘긴다.
-- 계획서 0장에 관련 법령·약관이 있으면 현행 원문(시행일, 최근 개정, 곧 시행될 개정)을 열어 설계에 영향을 주는 의무(보관 기한, 동의, 고지, 표시)를 조사서 '관련 법령' 표에 확인한 날과 함께 적는다. 원문을 열지 못했으면 그렇게 적고 사람 확인으로 남긴다.
+- For each N-number, the questions to answer were listed and the study time was set first (30 minutes for a small job, about a day for a large one).
+- Each method has a source link and an evidence grade (A verified / B precedent exists / C weak evidence). Sources found by AI were opened to confirm they actually say it.
+- The conclusion, reason and counter-evidence each have one line. For 'build new', also why existing methods do not work. The conclusions are the starting point of the item list.
+- 'Build new' is high risk, so a throwaway prototype that tests the core hypothesis goes to the first item (R-01).
+- If PLAN.md section 0 lists laws or terms, the current official text (effective date, latest amendment, upcoming amendments) was opened and the obligations that affect the design (retention, consent, notice, labeling) are in the 'Laws' table of STUDY.md with the date checked. If the original could not be opened, that is written and left for a human check.

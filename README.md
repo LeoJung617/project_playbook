@@ -2,7 +2,7 @@
 
 > 버전마다 바뀐 것과 쓰던 프로젝트에서 할 일은 [CHANGELOG.md](CHANGELOG.md)에 있습니다(아래 '업데이트'). 옛 이름 project_settings로 설치한 플러그인은 `claude plugin uninstall project-settings` 뒤 다시 설치합니다.
 
-AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(일하는 순서, 프로젝트 문서 양식, 검사 장치)입니다. 시스템·게임 개발도, 글·콘텐츠처럼 코드 없는 결과물도 같은 흐름이고, 언어·엔진·OS·쓰는 에이전트와 상관없습니다. 특정 에이전트에만 있는 기능은 "Claude Code에서는"처럼 따로 표시합니다.
+AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(일하는 순서, 프로젝트 문서 양식, 검사 장치)입니다. 시스템·게임 개발도, 글·콘텐츠처럼 코드 없는 결과물도 같은 흐름이고, 언어·엔진·OS·쓰는 에이전트와 상관없습니다. 특정 에이전트에만 있는 기능은 "Claude Code에서는"처럼 따로 표시합니다. 에이전트가 따르는 절차·템플릿·세팅 문서는 영어이고(문서 내용은 쓰는 사람의 언어로 씁니다), 사람용 설명은 한국어 화면과 이 README입니다.
 
 화면으로 보기: **https://leojung617.github.io/project_playbook/** (main과 자동으로 맞춰집니다. 저장소를 받았다면 `site/index.html`을 브라우저로 열어도 같습니다). 위에서 아래로 시작하기(두 길) → 어떤 일인가요 → 단계 → 원칙·템플릿 순서입니다. 내용은 스크립트 없이도 읽히게 미리 써 두어, 에이전트에게 화면 주소를 줘도 됩니다(에이전트용 요약은 같은 곳의 `llms.txt`).
 
@@ -14,7 +14,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 
 ```
 이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.0.0/AGENT_SETUP.md
 ```
 
 에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
@@ -30,14 +30,14 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP
 
 설치 뒤 `/playbook setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
 
-**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v6.0.3.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
+**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.0.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
 ## 업데이트
 
-버전마다 [CHANGELOG.md](CHANGELOG.md)에 바뀐 것, 해야 할 것, 옮기는 법이 있습니다. 쓰는 버전은 프로젝트 지시 파일의 '플레이북' 줄에 적혀 있습니다.
+버전마다 [CHANGELOG.md](CHANGELOG.md)에 바뀐 것, 해야 할 것, 옮기는 법이 있습니다. 쓰는 버전은 프로젝트 지시 파일의 'Playbook' 줄(6.x까지는 '플레이북' 줄)에 적혀 있습니다.
 
 - 플러그인: `claude plugin update project-playbook`, 그다음 아래 에이전트 문장으로 프로젝트 문서를 옮깁니다.
-- 에이전트에게 맡기기: "project_playbook을 업데이트해 줘" + 새 버전의 AGENT_SETUP.md 주소. 에이전트가 '플레이북' 줄 다음 버전부터 '해야 할 것'과 '옮기는 법'을 모아 표로 보여 주고, 확인받은 뒤 고칩니다.
+- 에이전트에게 맡기기: "project_playbook을 업데이트해 줘" + 새 버전의 AGENT_SETUP.md 주소. 에이전트가 'Playbook' 줄 다음 버전부터 To do(해야 할 것)와 Migration(옮기는 법)을 모아 표로 보여 주고, 확인받은 뒤 고칩니다.
 - 손으로: 위 CHANGELOG에서 내 버전보다 새 절의 '해야 할 것'을 차례로 합니다.
 
 ## 쓰는 법
@@ -63,25 +63,25 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP
 
 ## 용어
 
-한 낱말은 한 뜻으로만 씁니다. 특히 "계획"은 PLAN.md(계획서)에만 씁니다.
+한 낱말은 한 뜻으로만 씁니다. 특히 "계획"은 PLAN.md(계획서)에만 씁니다. 에이전트용 절차·템플릿은 영어이므로 영어 낱말도 이 표 하나로 맞춥니다(영어에서 "plan"은 PLAN.md에만).
 
-| 말 | 뜻 |
-| --- | --- |
-| 플레이북 | 이 저장소 전체: 단계, 문서 양식, 스킬, 검사 장치 |
-| 세팅 | 이 컴퓨터와 프로젝트를 준비하는 단계(`/playbook setup`) |
-| 프로젝트 문서 | 아래 네 문서를 함께 부르는 말. 프로젝트 지시 파일의 '프로젝트 문서' 줄이 가리키는 폴더(기본 `docs/project/`)에 둔다 |
-| 계획서 | PLAN.md. 무엇을 왜 언제까지 |
-| 조사서 | STUDY.md. 근원 니즈마다 검증된 방법 |
-| 설계서 | DESIGN.md. 아키텍처와 항목마다의 기능 설계 |
-| 진행표 | PROGRESS.md. 항목 진도, 작업 체크, 검증 표 |
-| 근원 니즈 (N-1) | 요구가 생긴 진짜 이유. 계획서 2장 |
-| 항목 (R-01) | 사용자가 확인할 수 있는 결과물 한 단위(기능 하나, 글 한 편). 모은 것이 항목 목록, 계획서 4장 |
-| 작업 (T-01) | 항목을 만들기 위한 할 일. 진행표에만 |
-| 완료 기준 | 항목이 끝났는지 통과/실패로 판정하는 문장. 계획서 4장에만 쓰고 다른 문서는 R-번호로 가리킨다 |
-| 운영 | 결과물을 내보낸 뒤에도 계속 돌리고 고치는 일(글·콘텐츠면 공개해 둔 채 고치는 일). 계획서 0장에서 '한 번 쓰고 끝 / 계속 운영'을 고른다 |
-| 낡는 것 (O-1) | 시간이 지나면 맞지 않게 되는 것(시스템·데이터·바깥 기준). 설계서 4장에 신호·점검 주기·갱신 방법과 함께 |
-| 운영 점검 | O-번호마다 신호를 보고 그대로·갱신·문제를 남기는 일. 진행표 '운영 점검' 표 |
-| 마일스톤 | 여러 항목을 묶은 중간 목표. 계획서 0장 큰 일정에 목표일과 끝나면 볼 수 있는 것을 적는다. 플레이북의 '단계'와 다른 말 |
+| 말 | 영어 | 뜻 |
+| --- | --- | --- |
+| 플레이북 | playbook | 이 저장소 전체: 단계, 문서 양식, 스킬, 검사 장치 |
+| 세팅 | setup | 이 컴퓨터와 프로젝트를 준비하는 단계(`/playbook setup`) |
+| 프로젝트 문서 | project documents | 아래 네 문서를 함께 부르는 말. 프로젝트 지시 파일의 '프로젝트 문서' 줄이 가리키는 폴더(기본 `docs/project/`)에 둔다 |
+| 계획서 | PLAN (PLAN.md) | PLAN.md. 무엇을 왜 언제까지 |
+| 조사서 | STUDY (STUDY.md) | STUDY.md. 근원 니즈마다 검증된 방법 |
+| 설계서 | DESIGN (DESIGN.md) | DESIGN.md. 아키텍처와 항목마다의 기능 설계 |
+| 진행표 | PROGRESS (PROGRESS.md) | PROGRESS.md. 항목 진도, 작업 체크, 검증 표 |
+| 근원 니즈 (N-1) | root need (N-1) | 요구가 생긴 진짜 이유. 계획서 2장 |
+| 항목 (R-01) | item (R-01) | 사용자가 확인할 수 있는 결과물 한 단위(기능 하나, 글 한 편). 모은 것이 항목 목록, 계획서 4장 |
+| 작업 (T-01) | task (T-01) | 항목을 만들기 위한 할 일. 진행표에만 |
+| 완료 기준 | completion criteria | 항목이 끝났는지 통과/실패로 판정하는 문장. 계획서 4장에만 쓰고 다른 문서는 R-번호로 가리킨다 |
+| 운영 | operations (one-off / ongoing) | 결과물을 내보낸 뒤에도 계속 돌리고 고치는 일(글·콘텐츠면 공개해 둔 채 고치는 일). 계획서 0장에서 '한 번 쓰고 끝 / 계속 운영'을 고른다 |
+| 낡는 것 (O-1) | what goes stale (O-1) | 시간이 지나면 맞지 않게 되는 것(시스템·데이터·바깥 기준). 설계서 4장에 신호·점검 주기·갱신 방법과 함께 |
+| 운영 점검 | operations check | O-번호마다 신호를 보고 그대로·갱신·문제를 남기는 일. 진행표 '운영 점검' 표 |
+| 마일스톤 | milestone | 여러 항목을 묶은 중간 목표. 계획서 0장 큰 일정에 목표일과 끝나면 볼 수 있는 것을 적는다. 플레이북의 '단계'와 다른 말 |
 
 스킬은 `playbook` 하나이고, 단계마다 절차 파일이 하나씩 있습니다(`skills/playbook/stages/`). 단계 이름은 영어로 부릅니다(setup 세팅, define 정의, study 조사, design 설계, build 만들기·검증, retro 회고). 하나로 묶은 것은 설치·업로드·업데이트를 한 번에 하려는 것이고, 단계마다 파일을 나눈 것은 부른 단계의 절차만 읽게 하려는 것입니다. 단계와 스킬에 번호를 붙이지 않는 것은 계획서 장 번호(0~5)와 섞이지 않게 하려는 것입니다.
 
@@ -129,10 +129,10 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP
 
 | 무엇 | 파일 | 고정된 것 |
 | --- | --- | --- |
-| 계획서 템플릿 | `skills/playbook/assets/PLAN.md` | `id:` `## 0. 개요` `## 1. 기대와 어려움` `## 2. 근원 니즈` `## 3. 조사 결론` `## 4. 항목 목록과 일정` `## 5. 링크` |
+| 계획서 템플릿 | `skills/playbook/assets/PLAN.md` | `id:` `## 0. Overview` `## 1. Expectations and difficulties` `## 2. Root needs` `## 3. Study conclusions` `## 4. Items and schedule` `## 5. Links` |
 | 조사서 템플릿 | `skills/playbook/assets/STUDY.md` | `id:` |
-| 설계서 템플릿 | `skills/playbook/assets/DESIGN.md` | `id:` `## 1. 전체 아키텍처` `## 2. 기능 설계` `## 3. 바뀐 곳` `## 4. 운영과 수명주기` |
-| 진행표 템플릿 | `skills/playbook/assets/PROGRESS.md` | `id:` `## 지금 현황` `## 항목 진도` `## 작업` `## 검증` `## 보안 점검` `## 완성한 것` `## 운영 점검` |
+| 설계서 템플릿 | `skills/playbook/assets/DESIGN.md` | `id:` `## 1. Architecture` `## 2. Feature design` `## 3. Changes` `## 4. Operations and lifecycle` |
+| 진행표 템플릿 | `skills/playbook/assets/PROGRESS.md` | `id:` `## Current status` `## Item progress` `## Tasks` `## Verification` `## Security check` `## Done` `## Operations check` |
 | 설치 없이 세팅 | `AGENT_SETUP.md` | `skills/playbook/stages/setup.md` |
 | 번호 | `skills/playbook/assets/PLAN.md` | `N-1` `R-01` `T-01` |
 
@@ -158,7 +158,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP
 
 ## 고치는 법
 
-원본은 `catalog/playbook.json`(화면 설명·원칙·출처), `skills/`(단계 규칙. 화면의 '이 단계가 끝나면 확인할 것'은 절차 파일 끝의 '끝내기 전 확인'을 그대로 읽는다), `agents/`, `hooks/`입니다. 고친 뒤:
+원본은 `catalog/playbook.json`(화면 설명·원칙·출처), `skills/`(단계 규칙, 영어. 화면의 '이 단계가 끝나면 확인할 것'은 절차 파일 끝의 'Before you finish' 목록을 한국어로 옮긴 것으로 catalog의 `checks`·`finish`에 있다. 한쪽을 고치면 다른 쪽도 고치고, 항목 수가 다르면 build가 막는다), `agents/`, `hooks/`입니다. 고친 뒤:
 
 ```
 node build.js                # 검사 후 site/index.html·site/llms.txt 생성
@@ -166,7 +166,7 @@ node --test test/*.test.js   # 검사 (훅 동작 포함)
 claude plugin validate .     # 플러그인 형식 검사 (Claude Code가 있으면)
 ```
 
-`catalog/playbook.json`과 `.claude-plugin/plugin.json`의 `version`을 함께 올리고, 버전이 적힌 곳(README·AGENT_SETUP.md의 고정 주소, 프로젝트 지시 파일 템플릿의 '플레이북' 줄)을 맞춥니다(`node build.js`가 확인). `CHANGELOG.md` 맨 위에 `## 버전 (날짜)` 절을 더하고 네 줄을 씁니다: 바뀐 것(3줄 안), 해야 할 것(플러그인 사용자 / 복사해 쓰는 사람 / 진행 중인 프로젝트 문서), 옮기는 법(없으면 "없음"), 근거(링크. 긴 이유는 PR 설명에). main에 머지되면 저장소의 작업 흐름이 `v버전` 태그와 릴리스를 만들고 화면을 다시 올립니다. 플레이북 자신의 정기 점검은 [UPKEEP.md](UPKEEP.md)입니다.
+`catalog/playbook.json`과 `.claude-plugin/plugin.json`의 `version`을 함께 올리고, 버전이 적힌 곳(README·AGENT_SETUP.md의 고정 주소, 프로젝트 지시 파일 템플릿의 'Playbook' 줄)을 맞춥니다(`node build.js`가 확인). `CHANGELOG.md` 맨 위에 `## 버전 (날짜)` 절을 더하고 영어로 네 줄을 씁니다: Changed(3줄 안), To do(플러그인 사용자 / 복사해 쓰는 사람 / 진행 중인 프로젝트 문서), Migration(없으면 "none"), Evidence(링크. 긴 이유는 PR 설명에). main에 머지되면 저장소의 작업 흐름이 `v버전` 태그와 릴리스를 만들고 화면을 다시 올립니다. 플레이북 자신의 정기 점검은 [UPKEEP.md](UPKEEP.md)입니다.
 
 ## 라이선스
 

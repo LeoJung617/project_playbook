@@ -36,10 +36,8 @@ test('site is readable without scripts (agents) and links the setup document', (
   for (const m of p.start) for (const s of m.steps) for (const [, c] of s.cmds || []) assert.ok(text.includes(c), '설치 명령 없음 ' + c.slice(0, 30));
   for (const ph of p.phases) {
     assert.ok(html.includes(`id="${ph.id}"`), '단계 없음 ' + ph.id);
-    const md = fs.readFileSync(path.join(root, 'skills/playbook/stages', ph.stage + '.md'), 'utf8');
-    const items = (md.split(/^## 끝내기 전 확인\n/m)[1] || '').split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2).trim());
-    assert.ok(items.length, `${ph.stage}.md: '끝내기 전 확인' 목록 없음`);
-    for (const t of items) assert.ok(text.includes(t), `${ph.id}: 체크 항목 없음 ${t.slice(0, 30)}`);
+    assert.ok(ph.checks.length, `${ph.id}: 화면 확인 목록 없음`);
+    for (const t of [...ph.checks, ...(ph.finish || [])]) assert.ok(text.includes(t), `${ph.id}: 체크 항목 없음 ${t.slice(0, 30)}`);
   }
   const llms = fs.readFileSync(path.join(root, 'site/llms.txt'), 'utf8');
   assert.ok(llms.startsWith('# project_playbook') && llms.includes(setup), 'llms.txt에 적용 문서 주소 없음');
@@ -50,18 +48,20 @@ test('adding a stage needs only its procedure file, catalog entry and SKILL.md r
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pb-'));
   fs.cpSync(root, d, { recursive: true, filter: s => !s.includes(`${path.sep}.git`) && !s.includes(`${path.sep}node_modules`) });
   const st = path.join(d, 'skills/playbook/stages');
-  fs.writeFileSync(path.join(st, 'extra.md'), '# 시험 단계\n\n1. 한다.\n\n## 끝내기 전 확인\n\n- 시험 단계의 확인 줄\n');
+  fs.writeFileSync(path.join(st, 'extra.md'), '# Trial stage\n\n1. Do it.\n\n## Before you finish\n\n- The trial stage check line\n');
   const sk = path.join(d, 'skills/playbook/SKILL.md');
   fs.writeFileSync(sk, fs.readFileSync(sk, 'utf8').replace('| retro |', '| extra | `stages/extra.md` | 시험 |\n| retro |'));
   const cf = path.join(d, 'catalog/playbook.json'), c = JSON.parse(fs.readFileSync(cf, 'utf8'));
-  c.phases.push({ ...c.phases.at(-1), id: 'extra', n: '시험', name: '시험', stage: 'extra', setting: '/playbook extra', key: false, loop: false });
+  c.phases.push({ ...c.phases.at(-1), id: 'extra', n: '시험', name: '시험', stage: 'extra', setting: '/playbook extra', key: false, loop: false, checks: ['시험 단계의 확인 줄'], finish: [] });
   fs.writeFileSync(cf, JSON.stringify(c));
   execFileSync('node', [path.join(d, 'build.js')], { stdio: 'pipe' });
   const html = fs.readFileSync(path.join(d, 'site/index.html'), 'utf8');
   assert.strictEqual((html.match(/class="stp/g) || []).length, c.phases.length, '단계 지도 칸 수');
-  assert.ok(html.includes('시험 단계의 확인 줄'), '절차 파일의 확인 목록이 화면에');
+  assert.ok(html.includes('시험 단계의 확인 줄'), '확인 목록이 화면에');
+  c.phases.at(-1).checks = []; fs.writeFileSync(cf, JSON.stringify(c));
+  assert.throws(() => execFileSync('node', [path.join(d, 'build.js')], { stdio: 'pipe' }), '화면 목록과 절차 파일 목록 수가 다르면 build가 막는다');
   assert.ok(!/repeat\(\d+,/.test(html.match(/\.map\{[^}]*\}/)[0]), '단계 지도가 칸 수를 고정하지 않는다');
-  assert.ok(fs.readFileSync(path.join(d, 'site/llms.txt'), 'utf8').includes('시험'), 'llms.txt 단계 목록');
+  assert.ok(fs.readFileSync(path.join(d, 'site/llms.txt'), 'utf8').includes('extra — Trial stage'), 'llms.txt 단계 목록');
 });
 
 function repo() {
@@ -99,7 +99,7 @@ test('fast-check is off without config, runs only an approved command, skips cle
   assert.doesNotThrow(() => JSON.parse(unapproved.stdout));
   approve(d, 'exit 3');
   const fail = hook('fast-check.sh', d, {});
-  assert.strictEqual(fail.status, 2); assert.match(fail.stderr, /빠른 검사 실패/);
+  assert.strictEqual(fail.status, 2); assert.match(fail.stderr, /Fast check failed/);
   assert.strictEqual(hook('fast-check.sh', d, { stop_hook_active: true }).status, 0, '이미 한 번 막았으면 통과');
   fs.writeFileSync(path.join(d, '.claude/fast-check'), 'true\n');
   assert.match(hook('fast-check.sh', d, {}).stdout, /systemMessage/, '명령이 바뀌면 다시 승인');

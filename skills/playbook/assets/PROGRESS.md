@@ -1,52 +1,52 @@
 ---
-id: <처음 만들 때 ULID 26자(만들 도구가 없으면 날짜시각과 무작위 대문자·숫자로 26자). 옮기거나 사본을 만들어도 바꾸지 않는다>
-title: <프로젝트 이름> 진행표 (PROGRESS)
+id: <ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying>
+title: <project name> PROGRESS
 ---
-# <프로젝트 이름> 진행표 (PROGRESS)
+# <project name> PROGRESS
 
-> PLAN·STUDY·DESIGN에서 확정된 항목 목록(R)을 작업(T)으로 쪼개 기간을 잡고, 일할 때마다 체크한다. 완료 기준은 다시 쓰지 않고 R-번호로 가리킨다.
+> Split the item list (R) decided in PLAN, STUDY and DESIGN into tasks (T) with dates, and tick them as you work. Do not rewrite completion criteria; refer to the R-number. Write the content in the user's language.
 
-## 지금 현황
-(세 줄, 마지막 고친 날짜)
+## Current status
+(three lines, date last edited)
 
-## 항목 진도
-| R-번호 | 목표일 | 상태 | 진도 | 늦어짐 | PR |
+## Item progress
+| R-number | Target date | Status | Progress | Delay | PR |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | | 대기 | 0/0 | | |
+| R-01 | | waiting | 0/0 | | |
 
-상태: 대기 / 진행 / 검증중 / 완료 / 보류
+Status: waiting / in progress / verifying / done / on hold
 
-## 작업
+## Tasks
 ### R-01
-- [ ] T-01 <할 일> (<시작>~<끝>)
+- [ ] T-01 <task> (<start>~<end>)
 
-## 다음 할 일 / 막힌 점
+## Next / blocked
 -
 
-## 검증
-| R-번호 | 결과 (맞음·다름) | 근거 링크 (테스트·PR) | 날짜 |
+## Verification
+| R-number | Result (matches / differs) | Evidence link (test, PR) | Date |
 | --- | --- | --- | --- |
 
-## 보안 점검
-계획서 0장 '지킬 것'과 보안 수준을 보고, 마일스톤·프로젝트 끝(내보내기 전)에 판정한다. 해당 없으면 결과에 "해당 없음"과 이유.
+## Security check
+Judge at a milestone or project end (before delivery), based on 'Must protect' and the security level in PLAN.md section 0. If not applicable, write "not applicable" and why in the result.
 
-| # | 기준 (통과/실패) | 결과 | 근거 링크 | 날짜 |
+| # | Criterion (pass/fail) | Result | Evidence link | Date |
 | --- | --- | --- | --- | --- |
-| S1 | 저장소·결과물·로그에 비밀값과 개인정보가 없다 (보안 검사 명령 결과) | | | |
-| S2 | 새 의존성·도구·연결은 실제로 있고 유지되며, 알려진 취약점이 없다 | | | |
-| S3 | 외부 입력(사용자 입력, 파일, 웹, 다른 에이전트 출력)은 검증하고, 권한 확인은 서버 쪽에서 한다 | | | |
-| S4 | 에이전트에게 비공개 데이터 접근, 외부 콘텐츠 읽기, 외부 전송을 한꺼번에 주지 않았고, 권한은 그 일에 필요한 만큼만이다 | | | |
-| S5 | 되돌리는 방법이 있다: 배포·마이그레이션·발송 전 백업이나 되돌리기 절차, 승인자 | | | |
-| S6 | 계획서 0장 관련 법령·약관을 현행 원문에서 다시 확인했다: 시행일, 최근 개정, 곧 시행될 개정. 법률 판단이 필요하면 사람 확인. 운영 중 다시 보기는 설계서 4장 O-번호로 | | | |
+| S1 | No secrets or personal data in the repository, deliverables or logs (security check command result) | | | |
+| S2 | New dependencies, tools and connections actually exist, are maintained and have no known vulnerabilities | | | |
+| S3 | External input (user input, files, web, other agents' output) is validated, and authorization is checked server-side | | | |
+| S4 | The agent was not given private data access, external content reading and external sending all at once, and permissions are only what the job needs | | | |
+| S5 | There is a way back: backup or rollback procedure and an approver before deploys, migrations or sends | | | |
+| S6 | The laws and terms in PLAN.md section 0 were rechecked against the current official text: effective date, latest amendment, upcoming amendments. A human check if legal judgment is needed. Rechecks during operations go to DESIGN.md section 4 as O-numbers | | | |
 
-- 코드 없는 결과물이면 S3 대신: 공개 범위(링크 공유, 게시)를 확인했고, 남의 글·사진·실명이 허락 없이 들어가지 않았다.
-- 높음이면 더하기: OWASP Top 10:2025 열 항목을 한 번씩 확인하고, 구현한 대화를 모르는 보안 리뷰를 한 번 받는다.
+- For a non-code deliverable, S1 is checked by reading the deliverable and its sources instead of a command; instead of S3: visibility (link sharing, publishing) was checked, and no one else's text, photos or real names are included without permission.
+- If high, add: check each of the ten OWASP Top 10:2025 items once, and get one security review from someone who has not seen the implementation conversation.
 
-## 완성한 것
+## Done
 -
 
-## 운영 점검
-설계서 4장 O-번호마다 점검한 날 한 줄. 코드 없는 결과물이면 설계서 대신 이 표 위에 설계서 4장과 같은 O-번호 표를 둔다. 내보내기 전에 O-번호마다 한 번 실제로 돌려 본다(리허설). 계속 운영이 아니면 지운다.
+## Operations check
+One row per O-number per check day from DESIGN.md section 4. For a non-code deliverable, put the same O-number table as DESIGN.md section 4 above this table instead. Before delivery, run each O-number once for real (rehearsal). Delete this section if operations are not ongoing.
 
-| 날짜 | O-번호 | 결과 (그대로 / 갱신 / 보류: 신호가 울렸지만 아직 안 고침) | 한 일과 근거 링크 | 다음 점검 |
+| Date | O-number | Result (unchanged / updated / pending: signal fired but not fixed yet) | What was done and evidence link | Next check |
 | --- | --- | --- | --- | --- |

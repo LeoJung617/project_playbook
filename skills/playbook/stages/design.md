@@ -1,21 +1,21 @@
-# 설계 (항목 나누기, 기능 설계, 작업)
+# Design (item list, feature design, tasks)
 
-1. PLAN.md 0~3장과 STUDY.md를 읽는다.
-2. 항목 나누기: 사용자가 확인할 수 있는 얇은 기능 단위로 항목 목록을 쪼갠다. 항목 하나 = 세션 하나 = PR 하나. 결과물이 코드가 아니면 쓸 글·만들 결과물 하나가 항목 하나다. 항목마다 R-번호, 무엇, 근거(N-번호), 완료 기준(통과/실패), 우선순위(꼭 / 있으면 좋음 / 나중), 목표일.
-3. 첫 항목(R-01)은 가장 위험한 가설(조사에서 '새로 만든다'가 있으면 그것)을 처음부터 끝까지 관통하는 가장 얇은 버전이다.
-4. '꼭' 항목만으로 종료 기한 안에 끝나는지 계산해 보여 준다. 사용자 확인 뒤 PLAN.md 4장에 쓴다.
-5. 설계서: 결과물이 코드가 아니면 DESIGN.md를 만들지 않는다(구성·양식은 PLAN.md 4장 항목의 '무엇'·완료 기준에). 이 단락 끝의 O-번호 표만 보고 6으로 간다. 프로젝트 문서 폴더에 DESIGN.md가 없으면 이 스킬 폴더의 `assets/DESIGN.md`를 복사하고 머리말 id를 새로 만든다. 1장 전체 아키텍처, 2장 R-번호마다 기능 설계를 쓴다. 동작 수준까지만 쓰고 코드 수준(파일·함수 단위)은 쓰지 않는다. 검사로 판정할 수 없으면 '사람 확인: 예'. 계획서 0장 보안 수준이 '높음'이면 1장에 신뢰 경계를 쓴다. 0장 운영이 '계속 운영'이면 4장에 시간이 지나면 낡는 것(시스템·데이터·바깥 기준)을 O-번호로 쓴다: 낡았다는 신호, 점검 주기, 갱신 방법과 승인자. 신호를 보는 장치(검사·알림)와 갱신 절차가 새로 필요하면 PLAN.md 4장에 R 항목으로 더한다(첫 점검 날짜 전에 필요하면 '꼭', 손 점검으로 버틸 수 있으면 '있으면 좋음'). 결과물이 코드가 아니어도 계속 운영하는 것이면 낡는 것(수치·링크·법령)을 진행표 '운영 점검' 위에 같은 O-번호 표로 적는다.
-6. PROGRESS.md가 없으면 `assets/PROGRESS.md`를 복사하고 머리말 id를 새로 만든다. R마다 '항목 진도' 한 줄과, 작업 T-01…을 기간과 함께 체크 목록으로 쓴다. 완료 기준은 옮겨 쓰지 않고 R-번호로 가리킨다.
-7. 실행·검사 명령과 뼈대가 아직 없으면 만들기 전에 `/playbook setup`의 '이 프로젝트'를 먼저 한다. 첫 항목이 끝나면 결과를 보고 목록을 다시 본다.
+1. Read PLAN.md sections 0-3 and STUDY.md.
+2. Split into items: cut the item list into thin feature units the user can check. One item = one session = one PR. If the deliverable is not code, one piece of writing or one deliverable is one item. Each item has an R-number, what, basis (N-number), completion criteria (pass/fail), priority (must / nice to have / later), and target date.
+3. The first item (R-01) is the thinnest version that runs end to end through the riskiest hypothesis (the 'build new' conclusion from study, if any).
+4. Calculate and show whether the 'must' items alone fit before the deadline. After the user confirms, write PLAN.md section 4.
+5. Design doc: if the deliverable is not code, do not create DESIGN.md (structure and format go into 'what' and the completion criteria of the items in PLAN.md section 4). Read only the O-number note at the end of this step and go to 6. If the project documents folder has no DESIGN.md, copy `assets/DESIGN.md` from this skill folder and give it a new front-matter id. Write section 1 architecture and section 2 feature design per R-number. Write down to behavior level only, not code level (files, functions). If a check cannot decide it, 'Human check: yes'. If the PLAN.md section 0 security level is 'high', write trust boundaries in section 1. If PLAN.md section 0 operations is 'ongoing', write in section 4 what goes stale over time (systems, data, external standards) as O-numbers: the signal that it is stale, check cycle, how to update and who approves. If a new mechanism to watch the signal (a check, an alert) or a new update procedure is needed, add it as an R item in PLAN.md section 4 ('must' if needed before the first check date, 'nice to have' if a manual check can cover it). For an ongoing non-code deliverable, write what goes stale (figures, links, laws) in the same O-number table above 'Operations check' in PROGRESS.md.
+6. If there is no PROGRESS.md, copy `assets/PROGRESS.md` and give it a new front-matter id. For each R write one 'Item progress' row and tasks T-01... as a checklist with dates. Do not copy completion criteria; refer to the R-number.
+7. If the run and check commands and the skeleton do not exist yet, do 'This project' of `/playbook setup` before building. After the first item, look at the result and review the list again.
 
-## 끝내기 전 확인
+## Before you finish
 
-- 항목은 사용자가 확인할 수 있는 얇은 기능 단위(수직 슬라이스)로 쪼갠다. 항목 하나 = 세션 하나 = PR 하나.
-- 첫 항목(R-01)은 가장 위험한 가설을 처음부터 끝까지 관통하는 가장 얇은 버전으로 정한다. 일찍 돌아가는 것을 보고 나머지 목록을 고친다.
-- 항목마다 완료 기준을 통과/실패로 판정할 수 있게 쓴다. 검사로 못 바꾸는 것은 '사람 확인'으로 표시한다.
-- 우선순위(꼭 / 있으면 좋음 / 나중)와 목표일을 붙인다. 기한이 밀리면 날짜보다 '나중' 항목을 먼저 덜어낸다. 나중에 늘거나 바뀌면 그 자리에 추가·변경 날짜를 적는다.
-- DESIGN.md 1장 아키텍처: 큰 부품과 연결, 데이터 흐름, 쓰는 기술과 외부 서비스. 폴더 구조·세부 구현은 적지 않는다.
-- 계획서 0장 보안 수준이 "높음"이면 DESIGN.md 1장에 신뢰 경계를 쓴다: 외부 입력이 들어오는 곳, 비밀값이 있는 곳, 누가 무엇을 할 수 있나.
-- DESIGN.md 2장 기능 설계: R-번호마다 사용 흐름, 입력과 출력, 규칙과 예외, 저장하는 데이터, 완료 기준 확인 방법. 코드 수준(파일·함수 단위)은 그 항목을 구현할 때 정한다.
-- 계속 운영이면 DESIGN.md 4장 운영과 수명주기: 시간이 지나면 낡는 것(시스템: 의존성·런타임·외부 API의 지원 종료 / 데이터: 만들기→보관→갱신→보관 기한→파기, 백업과 복구 / 바깥 기준: 추적 목록·기준값·요금·법령)을 O-번호로 적고, 낡았다는 신호, 점검 주기, 갱신 방법과 승인자를 정한다. 신호를 보는 장치(검사·알림)와 갱신 절차가 새로 필요하면 PLAN.md 4장에 R 항목으로 더한다(첫 점검 날짜 전에 필요하면 '꼭', 손 점검으로 버틸 수 있으면 '있으면 좋음'). 바깥 기준 값은 코드와 테스트에서 떼어 설정·데이터로 둔다.
-- PROGRESS.md: R마다 작업 T-01…을 기간과 함께 체크 목록으로 쪼갠다. 완료 기준은 옮겨 쓰지 않고 R-번호로 가리킨다.
+- Items are thin feature units the user can check (vertical slices). One item = one session = one PR.
+- The first item (R-01) is the thinnest version that runs end to end through the riskiest hypothesis. Seeing it run early, adjust the rest of the list.
+- Each item's completion criteria can be judged pass/fail. What a check cannot decide is marked 'human check'.
+- Priority (must / nice to have / later) and target dates are attached. When the deadline slips, drop 'later' items before moving dates. When the list grows or changes later, the added/changed date is written in place.
+- DESIGN.md section 1 architecture: major parts and connections, data flow, technologies and external services used. No folder structure or implementation details.
+- If the PLAN.md section 0 security level is "high", DESIGN.md section 1 has trust boundaries: where external input enters, where secrets live, who can do what.
+- DESIGN.md section 2 feature design: per R-number, the usage flow, input and output, rules and exceptions, stored data, how the completion criteria are checked. Code level (files, functions) is decided when that item is built.
+- If ongoing, DESIGN.md section 4 operations and lifecycle: what goes stale over time (systems: end of support for dependencies, runtimes, external APIs / data: create → keep → update → retention limit → delete, backup and restore / external standards: tracked lists, thresholds, prices, laws) is written as O-numbers with the stale signal, check cycle, how to update and who approves. A new mechanism to watch the signal (check, alert) or a new update procedure is added as an R item in PLAN.md section 4 ('must' if needed before the first check date, 'nice to have' if a manual check can cover it). External standard values are kept out of code and tests, as settings or data.
+- PROGRESS.md: per R, tasks T-01... are split into a checklist with dates. Completion criteria are not copied; the R-number is referenced.

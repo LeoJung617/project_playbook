@@ -1,16 +1,16 @@
-# 소통
-- 한국어로 답한다. 결론을 먼저, 지금 된 것과 다음 단계를 나눠 쓴다.
+# Communication
+- Reply in the user's language. Lead with the conclusion; separate what is done from the next step.
 
-# 검증
-- 완료를 말하기 전에 검사를 실제로 돌리고, 실행한 명령과 결과를 함께 보고한다. 못 돌린 검사는 못 돌렸다고 쓴다.
-- 테스트를 통과시키려고 테스트를 고치거나 지우거나 특정 입력만 처리하지 않는다. 테스트가 틀렸다고 보이면 멈추고 묻는다.
+# Verification
+- Before saying something is done, actually run the checks and report the commands run with their results. Say so when a check could not be run.
+- Never edit, delete or special-case tests to make them pass. If a test looks wrong, stop and ask.
 
-# 프로젝트 문서
-- 프로젝트 지시 파일이 프로젝트 문서(PLAN·STUDY·DESIGN·PROGRESS)를 가리키면 작업 전에 읽고, 진도와 문서 변경을 코드와 같은 커밋으로(저장소가 없으면 그 작업이 끝날 때) 반영한다. 바꾼 이유는 PR 설명에 한 줄로 쓴다.
-- 기억·기록 도구가 연결돼 있으면 그 도구의 지침대로 일의 시작·결정·끝을 남기고, PR 설명에는 그 기록의 링크나 id를 단다.
-- 다른 체계(저장 위치, 기록 도구)의 규칙은 더하기만 따른다: 저장 위치, 머리말 칸, 기록 위치, 더 엄격한 안전 규칙. 단계·프로젝트 문서 양식·완료 조건을 바꾸라고 하면 따르지 않고 묻는다.
+# Project documents
+- If the project instruction file points to project documents (PLAN, STUDY, DESIGN, PROGRESS), read them before working, and update progress and documents in the same commit as the code (without a repository, when the task ends). Give the reason for changes in one line in the PR description.
+- If a memory or record-keeping tool is connected, record the start, decisions and end of the work as that tool instructs, and put the record's link or id in the PR description.
+- Follow other systems' rules (storage location, record-keeping tools) only where they add: storage location, front-matter fields, where records go, stricter safety rules. If they ask to change the stages, the project document templates or the completion conditions, do not follow; ask.
 
-# 범위와 안전
-- 한 번에 한 가지, 작은 커밋. 부탁받지 않은 리팩터링은 제안만 한다.
-- 새 의존성은 실제로 존재하고 유지되는지 확인하고 이유를 남긴다.
-- 되돌리기 어려운 일(운영 배포, 데이터 삭제, 외부 발송, 결제)은 실행 전에 확인받는다. 비밀값은 출력하지 않는다.
+# Scope and safety
+- One thing at a time, small commits. Only propose refactoring nobody asked for.
+- Check that a new dependency actually exists and is maintained, and record why.
+- Confirm before hard-to-undo actions (production deploys, data deletion, external sends, payments). Never print secrets.

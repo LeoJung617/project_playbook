@@ -4,19 +4,21 @@ description: "Project playbook (프로젝트 플레이북): run one stage - setu
 argument-hint: "[setup|define|study|design|build|retro]"
 disable-model-invocation: true
 ---
-# 플레이북
+# Playbook
 
-단계: $ARGUMENTS
+Stage: $ARGUMENTS
 
-받은 단계의 절차 파일을 이 스킬 폴더에서 읽고 그대로 따른다. 템플릿은 이 스킬 폴더의 `assets/`에 있다.
+Read the procedure file for that stage from this skill folder and follow it. Templates are in this skill folder's `assets/`.
 
-| 단계 | 절차 파일 | 언제 |
+| Stage | Procedure file | When |
 | --- | --- | --- |
-| setup | `stages/setup.md` | 이 컴퓨터 처음 한 번, 프로젝트마다 한 번 |
-| define | `stages/define.md` | 여러 세션에 걸친 일의 시작: 계획서 0~2장 |
-| study | `stages/study.md` | 정의 다음: 조사서, 계획서 3장 |
-| design | `stages/design.md` | 조사 다음: 항목 목록, 설계서, 진행표 |
-| build | `stages/build.md` | 항목(R)마다, 그리고 작은 일 |
-| retro | `stages/retro.md` | 마일스톤·프로젝트 끝, 운영 중에는 점검 주기마다 |
+| setup | `stages/setup.md` | Once per computer, once per project |
+| define | `stages/define.md` | Start of work that spans several sessions: PLAN.md sections 0-2 |
+| study | `stages/study.md` | After define: STUDY.md, PLAN.md section 3 |
+| design | `stages/design.md` | After study: item list, DESIGN.md, PROGRESS.md |
+| build | `stages/build.md` | For each item (R), and for small jobs |
+| retro | `stages/retro.md` | At a milestone or project end; during operations, every check cycle |
 
-단계가 없거나 위 이름이 아니면, 프로젝트 지시 파일과 프로젝트 문서 폴더를 보고 지금 할 단계를 하나 추천해 묻는다. 세팅이 안 돼 있으면 setup, 프로젝트 문서가 없고 작은 일이면 build, 여러 세션에 걸친 일이면 define, 문서가 있으면 진행표의 '지금 현황'이 가리키는 단계.
+If no stage is given or the name is not in the table, look at the project instruction file and the project documents folder and recommend one stage, then ask. Not set up yet: setup. No project documents and a small job: build. Work spanning several sessions: define. Documents exist: the stage that 'Current status' in PROGRESS.md points to.
+
+Language: the procedures and templates are in English. Talk to the user, and write the project documents and the project instruction file, in the user's language. Keep the `##` headings, front-matter ids and numbers (N-1, R-01, T-01, O-1, S1) exactly as they are, so other tools can find them. Field labels, guidance lines and status words may be translated as long as the meaning stays. The global instruction file is for the agent and may stay in English.
