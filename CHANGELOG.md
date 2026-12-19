@@ -4,6 +4,12 @@ Four lines per version. **To do** is split by how you use it (plugin / copied fi
 
 Major = the external contract (README '바깥 약속' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
 
+## 7.1.1 (2026-12-19)
+- Changed: README starts with a short English summary (what it is, how to install, what makes it different); the Korean explanation below and the page are unchanged. The skill's description line is English only (it was mixed with Korean stage names).
+- To do: plugin → `claude plugin update project-playbook`. Copied files or an uploaded account skill → replace `skills/playbook/SKILL.md` (or upload the new playbook.zip). Project documents in progress → none; the 'Playbook' line may be changed to 7.1.1.
+- Migration: none.
+- Evidence: user decision 2026-12-19 (proposal 8 of the comparison with public playbooks, the in-repository part only; no listing in public directories). The comparison found the Korean-only README and description limit who can find and understand the playbook.
+
 ## 7.1.0 (2026-12-19)
 - Changed: Each item starts in a new session that reads PROGRESS.md 'Current status' and the new '## Lessons' section and runs the full check first; finishing an item rewrites 'Current status' as a handoff and adds a lesson line when there was a pitfall (retro collects them). Every stage file has a short '## Common excuses' block (excuse → answer). PLAN.md section 0 has a 'Glossary' field. Setup has a path for an existing codebase and commits setup on its own; its check list says what does not apply to a non-code deliverable. The reviewer works without DESIGN.md (small jobs, non-code), and non-code references to DESIGN.md section 4 point to the O-number table in PROGRESS.md. New `eval/TASKS.md`: two fixed trial tasks, measures and a results log; README gained "다른 플레이북과 무엇이 다른가".
 - To do: plugin → `claude plugin update project-playbook`. Copied files → replace the `playbook` skill folder and `.claude/agents/reviewer.md`. Project documents in progress → add `## Lessons` (after 'Next / blocked') to PROGRESS.md and a 'Glossary' line to PLAN.md section 0 when convenient; both are optional for existing documents. Change `- Playbook: 7.0.0` to `- Playbook: 7.1.0`.
