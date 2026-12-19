@@ -26,21 +26,16 @@ header p{color:var(--lime);max-width:68ch;margin:10px 0 0}
 .seg{display:inline-flex;border:1px solid #ffffff55;border-radius:10px;overflow:hidden}
 .seg button{background:none;border:0;color:#fff;font:600 15px Inter,"Noto Sans KR",sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
-label.proj{display:flex;gap:8px;align-items:center;color:var(--lime);font-size:15px}
-input#proj{font:16px Inter,"Noto Sans KR",sans-serif;padding:0 12px;min-height:44px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;width:13em}
-.total{margin-left:auto;font:700 15px "Inter Tight","Noto Sans KR",sans-serif;color:var(--lime)}
 .map{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;position:relative}
-.stp{flex:1 1 150px;background:#ffffff10;border:1px solid #ffffff30;border-radius:12px;color:#fff;text-align:left;padding:12px 10px 10px;cursor:pointer;font:inherit;min-height:104px;display:flex;flex-direction:column;gap:4px}
+.stp{flex:1 1 150px;background:#ffffff10;border:1px solid #ffffff30;border-radius:12px;color:#fff;text-align:left;padding:12px 10px 10px;cursor:pointer;font:inherit;min-height:84px;display:flex;flex-direction:column;gap:4px}
 .stp b{font:700 26px "Inter Tight",sans-serif;line-height:1}
 .stp span{font-size:14px;font-weight:600;line-height:1.25}
 .stp small{font-size:13px;color:#cfe3d9;line-height:1.3}
-.stp i{display:block;height:4px;border-radius:2px;background:#ffffff30;margin-top:auto}
-.stp i u{display:block;height:100%;border-radius:2px;background:var(--lime)}
 .stp.key{border-color:var(--lime)}
-.chk li.sub{font-weight:700;margin-top:18px;list-style:none}
+.chk li.sub{font-weight:700;margin-top:18px;list-style:none;padding-left:4px}
 .stp.loop{background:#ffffff1c}
 .stp[aria-current=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
-.stp[aria-current=true] small{color:#2c5a4e}.stp[aria-current=true] i{background:#00463c30}.stp[aria-current=true] i u{background:var(--deep)}
+.stp[aria-current=true] small{color:#2c5a4e}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:13px;color:#cfe3d9}
 .stp:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(max-width:560px){.stp{flex-basis:130px}}
@@ -50,10 +45,7 @@ input#proj{font:16px Inter,"Noto Sans KR",sans-serif;padding:0 12px;min-height:4
 .when{color:var(--mute);font-size:15px;margin:6px 0 0}
 .goal{font-size:18px;margin:16px 0 20px;max-width:70ch}
 ul.chk{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
-ul.chk li{border-bottom:1px solid var(--line)}
-ul.chk label{display:flex;gap:12px;padding:12px 4px;cursor:pointer;align-items:flex-start}
-ul.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--acc)}
-ul.chk li.done span{color:var(--mute);text-decoration:line-through}
+ul.chk li{border-bottom:1px solid var(--line);padding:10px 4px 10px 22px;position:relative}ul.chk li:not(.sub)::before{content:"";position:absolute;left:4px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.chk-h{font-size:17px;margin:0 0 4px}.chk-note{color:var(--mute);font-size:14px;margin:0 0 10px}
 .tag{display:inline-block;font-size:13px;font-weight:600;background:var(--coral);color:#fff;border-radius:6px;padding:0 7px;margin-right:6px}
 aside .box{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:14px}
 aside h3{font-size:15px;margin-bottom:6px;color:var(--acc)}
@@ -69,7 +61,7 @@ section.alt{background:var(--card)}
 .pr div{border-top:1px solid var(--line);padding:14px 0}
 .pr h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
 .pr p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.g{flex:none;font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px;color:#fff;background:var(--deep)}
+.g{flex:none;white-space:nowrap;font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px;color:#fff;background:var(--deep)}
 .g.B{background:#3d7a68}.g.C{background:#8a9a93}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -106,7 +98,6 @@ aside ul{margin:0;padding-left:18px}aside li{margin:4px 0}
 .mode li b{display:block;margin:2px 0 6px}.mode li p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .mode .who{font-size:13px;font-weight:600;color:var(--acc);margin:8px 0 4px}
 .mode .code pre{padding-right:84px}
-.dark .proj{color:var(--lime)}.dark .bar{margin:0 0 18px}
 .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 ol.src{padding-left:20px;margin:0}ol.src li{margin:6px 0}
@@ -114,7 +105,6 @@ footer{color:var(--mute);font-size:14px}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
 @media(max-width:600px){.code{display:flex;flex-direction:column}.code .btn.copy{position:static;align-self:flex-end;margin-bottom:6px;min-height:36px}.code pre,.mode .code pre,.inst .code pre{padding-right:16px;padding-left:16px}}
-@media(prefers-reduced-motion:no-preference){.stp i u{transition:width .25s}}
 
 .js .pane:not(.on),.js .stage-art:not(.on){display:none}
 [hidden]{display:none!important}html:not(.js) .copy{display:none!important}.js .pane>h3{display:none}.pane>h3{font-size:18px;margin:24px 0 8px}
@@ -157,7 +147,6 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 
 <section class="band dark" id="stages"><div class="wrap">
  <h2>단계</h2>
- <div class="bar"><label class="proj" for="proj">프로젝트 <input id="proj" placeholder="이름을 적으면 따로 저장" autocomplete="off"></label><span class="total" id="total"></span></div>
  <nav class="map" id="map" aria-label="단계 지도"><!--@map--></nav>
  <div class="legend"><!--@legend--></div>
 </div></section>
@@ -168,8 +157,8 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 
 <section class="band alt" id="principles"><div class="wrap">
  <h2>모든 단계를 받치는 원칙</h2>
+ <p class="where grades"><!--@grades--></p>
  <div class="pr"><!--@principles--></div>
- <p class="where"><!--@grades--></p>
 </div></section>
 
 <section class="band" id="records"><div class="wrap">
@@ -203,31 +192,19 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 
 <script>
 {
-// 내용은 build.js가 HTML로 미리 써 둔다(스크립트 없이 읽는 에이전트도 같은 내용을 본다). 여기서는 체크 저장, 단계 고르기, 탭, 복사만 한다.
+// 내용은 build.js가 HTML로 미리 써 둔다(스크립트 없이 읽는 에이전트도 같은 내용을 본다). 여기서는 단계 고르기, 탭, 복사만 한다. 아무것도 저장하지 않는다.
 const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const arts=$$('.stage-art'),ids=arts.map(a=>a.id);
-let proj=store.get('devpb:proj')||'',cur=0;
-const key=()=>'devpb:v3:'+(proj.trim()||'기본');
-let done=store.get(key())||{};
-function paint(){
- let D=0,N=0;
- for(const a of arts){const bs=$$('input[data-id]',a);let d=0;for(const b of bs){b.checked=!!done[b.dataset.id];b.closest('li').classList.toggle('done',b.checked);if(b.checked)d++}D+=d;N+=bs.length;document.querySelector(`.stp[href="#${a.id}"] u`).style.width=(bs.length?d/bs.length*100:0)+'%'}
- $('total').textContent=`전체 ${D}/${N} 체크 · ${N?Math.round(D/N*100):0}%`;
-}
+let cur=0;
 function show(i){cur=Math.max(0,Math.min(arts.length-1,i));arts.forEach((a,j)=>a.classList.toggle('on',j===cur));$$('.stp').forEach((b,j)=>b.setAttribute('aria-current',j===cur))}
 const fromHash=()=>ids.indexOf(location.hash.slice(1));
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)show(i)});
-$('stage-sec').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];store.set(key(),done);paint()});
-$('stage-sec').addEventListener('click',e=>{const b=e.target.closest('button.reset');if(!b)return;$$('input[data-id]',b.closest('.stage-art')).forEach(x=>delete done[x.dataset.id]);store.set(key(),done);paint()});
-$$('button.reset').forEach(b=>b.hidden=false);
-$('proj').value=proj;$('proj').addEventListener('input',e=>{proj=e.target.value;store.set('devpb:proj',proj);done=store.get(key())||{};paint()});
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;const i=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:-1;if(i>=0&&i<arts.length){history.replaceState(null,'','#'+ids[i]);show(i)}});
 const panes=$$('.pane'),tabs=$$('#tabs button');
 const tab=i=>{panes.forEach((p,j)=>p.classList.toggle('on',j===i));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(tabs.indexOf(b))});
 document.addEventListener('click',async e=>{const b=e.target.closest('button.copy');if(!b)return;try{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').textContent);b.textContent='복사됨'}catch(_){b.textContent='직접 선택해 복사'}setTimeout(()=>b.textContent='복사',1500)});
-tab(0);show(Math.max(0,fromHash()));paint();
+tab(0);show(Math.max(0,fromHash()));
 }
 </script>
 </body>
