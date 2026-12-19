@@ -1,6 +1,6 @@
 # Study (PLAN.md section 3, STUDY.md)
 
-1. Read the root needs (N-numbers) in PLAN.md section 2. Agree on the time for study with the user first (small job 30 minutes, large job about a day).
+1. Read the root needs (N-numbers) in PLAN.md section 2. Agree on the time for study with the user first.
 2. If the project documents folder has no STUDY.md, copy `assets/STUDY.md` from this skill folder and give it a new front-matter id.
 3. For each need, look for methods: papers (quantitative results and conditions), similar services (operating cases), open source (recent releases, license); for writing and content, published guides, style references, exemplary works and data sources. Write only what you confirmed by opening the original and seeing that it says so. If you could not open the original, say so and grade it C.
    If PLAN.md section 0 lists laws or terms, open the current official text (effective date, latest amendment, upcoming amendments) and write the obligations that affect the design (retention period, consent, notice, labeling) in the 'Laws' table of STUDY.md with the date you checked. If you could not open the original, say so and leave it for a human check.
@@ -17,7 +17,7 @@
 
 ## Before you finish
 
-- For each N-number, the questions to answer were listed and the study time was set first (30 minutes for a small job, about a day for a large one).
+- For each N-number, the questions to answer were listed and the study time was agreed with the user first.
 - Each method has a source link and an evidence grade (A verified / B precedent exists / C weak evidence). Sources found by AI were opened to confirm they actually say it.
 - The conclusion, reason and counter-evidence each have one line. For 'build new', also why existing methods do not work. The conclusions are the starting point of the item list.
 - 'Build new' is high risk, so a throwaway prototype that tests the core hypothesis goes to the first item (R-01). If a cost and benefit check was wanted, it is in PLAN.md section 3 with its evidence grade, and the user decided go / adjust / stop.

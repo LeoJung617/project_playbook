@@ -55,7 +55,7 @@ if (skillDirs.join() !== 'playbook') errs.push('skills/에는 playbook 하나만
   }
   // 큰 일을 시작할 때 에이전트가 스스로 부른다(description이 언제 쓰는지 말한다). 직접 부르기만 허용하는 줄은 두지 않는다.
   if (/\ndisable-model-invocation:/.test(s)) errs.push(`skills/${d}: 자동 호출을 막지 않는다(disable-model-invocation 빼기)`);
-  if (!/Not for questions or one-line fixes/.test(s)) errs.push(`skills/${d}: description에 작은 일에는 끼어들지 않는다는 말이 없음`);
+  if (!/Not for questions or one-line fixes/.test(s)) errs.push(`skills/${d}: description에 질문·한 줄 수정에는 끼어들지 않는다는 말이 없음`);
   for (const st of stageFiles) {
     if (!usedStages.has(st)) errs.push(`stages/${st}: 어느 단계에도 연결되지 않음`);
     if (!s.includes('`stages/' + st + '.md`')) errs.push(`SKILL.md: 단계 표에 stages/${st}.md 없음`);
@@ -154,7 +154,7 @@ const title = st => (r(`skills/playbook/stages/${st}.md`).match(/^# (.+)$/m) || 
 const llms = [`# project_playbook`, '', `> ${plugin.description}. v${D.version}.`, '',
   `A playbook for running a project with an AI agent stage by stage (${P.map(p => p.stage).join(' → ')}), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing page (index.html) is in Korean.`, '',
   `If you were asked to apply this playbook to a project, read and follow this document without installing anything (pinned to a version tag):`, `${RAW}AGENT_SETUP.md`, '',
-  `## Install`, `- Claude Code: \`claude plugin install project-playbook --marketplace LeoJung617/project_playbook\``, `- Other agents (Codex, Cursor, Gemini CLI, ...): \`npx skills add LeoJung617/project_playbook -g\``, `- After installing, the skill starts by itself when you begin a new project, feature or deliverable (not for questions or one-line fixes). To call a stage directly: \`/playbook setup\` once per project; a small job: \`/playbook build\`; work spanning several sessions: start with \`/playbook define\`. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".`, '',
+  `## Install`, `- Claude Code: \`claude plugin install project-playbook --marketplace LeoJung617/project_playbook\``, `- Other agents (Codex, Cursor, Gemini CLI, ...): \`npx skills add LeoJung617/project_playbook -g\``, `- After installing, the skill starts by itself when you begin a new project, feature or deliverable (not for questions or one-line fixes). It first asks whether to apply it in full, customized or not at all. To call a stage directly: \`/playbook setup\` once per project, \`/playbook define\` to start the whole flow, \`/playbook build\` alone for build only. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".`, '',
   `## Stages (in order)`, ...P.map((p, i) => `${i + 1}. ${p.stage} — ${title(p.stage)}: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
   `## Templates`, ...['PLAN.md', 'STUDY.md', 'DESIGN.md', 'PROGRESS.md', 'project-instructions.md'].map(f => `- ${RAW}skills/playbook/assets/${f}`), `- Claude Code reviewer: ${RAW}agents/reviewer.md`, '',
   `## More`, `- [CHANGELOG](${BLOB}CHANGELOG.md): per version, what changed, what to do, how to migrate`, `- [README (Korean)](${BLOB}README.md)`, ''].join('\n');

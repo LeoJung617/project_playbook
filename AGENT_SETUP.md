@@ -29,8 +29,8 @@ If the agent does not support skills, add one line to the project instruction fi
 
 ## 4. Report
 Show a table of the files you created and changed, and tell the user how it runs next: the skill starts by itself when they begin a new project, feature or deliverable, and they can also call a stage directly: in Claude Code with a slash (`/playbook build`); in agents that cannot call skills with a slash, by naming the stage as below.
-- Small job: `/playbook build` or "follow the build stage of playbook"
-- Work spanning several sessions: `/playbook define` → `/playbook study` → `/playbook design` → `/playbook build` for each item (R) → `/playbook retro` at the end. There are four project documents: PLAN, STUDY, DESIGN, PROGRESS.
+- Build only, without project documents: `/playbook build` or "follow the build stage of playbook"
+- The whole flow: `/playbook define` → `/playbook study` → `/playbook design` → `/playbook build` for each item (R) → `/playbook retro` at the end. There are four project documents: PLAN, STUDY, DESIGN, PROGRESS.
 
 ## Update
 When the user gives you this document and asks to update project_playbook:

@@ -2,7 +2,7 @@
 
 > **In English.** A project playbook for AI agents: one `playbook` skill that takes a project through setup → define → study → design → build and verify → retro, with four project documents (PLAN, STUDY, DESIGN, PROGRESS). It works the same for code, games and non-code deliverables (writing, content, research), with any language, engine, OS or agent. It is a project layer on top of skill libraries: it asks why the work is needed (root needs), checks methods against their original sources with an evidence grade, sets security and legal checks, and plans what goes stale after delivery; test-first, debugging and code review are left to other skills if you have them. Agent-facing procedures and templates are in English, and agents write the documents in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
-> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for work that spans several sessions (`/playbook build` for a small job). Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
+> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for work that spans several sessions (`/playbook build` alone for build only, without documents). When it starts by itself, it asks whether to apply it in full, customized or not at all. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
 > 버전마다 바뀐 것과 쓰던 프로젝트에서 할 일은 [CHANGELOG.md](CHANGELOG.md)에 있습니다(아래 '업데이트'). 옛 이름 project_settings로 설치한 플러그인은 `claude plugin uninstall project-settings` 뒤 다시 설치합니다.
 
@@ -21,7 +21,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP.md
 ```
 
-에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후에는 프로젝트·기능·결과물을 시작하거나, 진행 중인 일에 적용하거나, 끝난 일을 정리할 때 에이전트가 알아채고 먼저 묻습니다: **전체 적용**(단계와 프로젝트 문서대로), **커스텀**(이 프로젝트의 규모·목적에 맞게 단계·문서·검사 중 필요한 것만 골라 쓰기. 가장 작게는 문서 없이 계획·조사·설계 메모 몇 줄), **안 씀**. 코드인지가 아니라 일의 크기로 권합니다. 질문이나 한 줄 수정에는 끼어들지 않습니다. 세팅할 때 에이전트가 환경을 먼저 말합니다: 프로젝트 폴더에 파일을 쓸 수 있는 곳(CLI·IDE, 폴더로 일하는 데스크톱 앱)은 모두 세팅하고 거기서 못 돌리는 명령만 사람에게 한 번 돌려 달라고 하며, 파일을 못 쓰는 대화 앱이면 붙여 넣기 안내를 합니다. 직접 부를 수도 있습니다: Claude Code에서는 `/playbook build`처럼 슬래시로, 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 공통 지침을 사람이 따로 붙여 넣을 일은 없습니다. 모든 프로젝트에 같은 일하는 규칙은 세팅 때 에이전트가 프로젝트 지시 파일(CLAUDE.md 또는 AGENTS.md)에 넣습니다. 파일을 쓸 수 없는 대화 앱(claude.ai·데스크톱 앱의 대화)에서만 에이전트가 채운 내용을 보여 주고, 사람이 그 앱의 지침 칸(프로젝트 지침, 또는 설정 → 지침)에 붙여 넣습니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
+에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후에는 프로젝트·기능·결과물을 시작하거나, 진행 중인 일에 적용하거나, 끝난 일을 정리할 때 에이전트가 알아채고 먼저 묻습니다: **전체 적용**(단계와 프로젝트 문서대로), **커스텀**(단계·문서·검사 중 필요한 것을 사용자가 골라 쓰기. 가장 좁게는 문서 없이 만들기만), **안 씀**. 질문이나 한 줄 수정에는 끼어들지 않습니다. 세팅할 때 에이전트가 환경을 먼저 말합니다: 프로젝트 폴더에 파일을 쓸 수 있는 곳(CLI·IDE, 폴더로 일하는 데스크톱 앱)은 모두 세팅하고 거기서 못 돌리는 명령만 사람에게 한 번 돌려 달라고 하며, 파일을 못 쓰는 대화 앱이면 붙여 넣기 안내를 합니다. 직접 부를 수도 있습니다: Claude Code에서는 `/playbook build`처럼 슬래시로, 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 공통 지침을 사람이 따로 붙여 넣을 일은 없습니다. 모든 프로젝트에 같은 일하는 규칙은 세팅 때 에이전트가 프로젝트 지시 파일(CLAUDE.md 또는 AGENTS.md)에 넣습니다. 파일을 쓸 수 없는 대화 앱(claude.ai·데스크톱 앱의 대화)에서만 에이전트가 채운 내용을 보여 주고, 사람이 그 앱의 지침 칸(프로젝트 지침, 또는 설정 → 지침)에 붙여 넣습니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
 
 **B. 내가 직접 설치해서 스킬로 쓰기**
 
@@ -32,7 +32,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP
 | Cowork (데스크톱 앱) | 설정 없이 화면에서: Customize → Plugins → Add marketplace에 `LeoJung617/project_playbook` → project-playbook 설치. 새 판은 그 마켓플레이스의 Update로 받습니다 | playbook 스킬(`/playbook <단계>`), 리뷰어, 훅 |
 | claude.ai (웹·데스크톱·모바일 앱의 대화) | 명령으로 설치할 수 없습니다. [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 설정 → Capabilities → Skills에서 올립니다(늘 최신 판을 가리키는 주소). 대화에서는 "playbook의 define 단계 하자"처럼 말로 부릅니다 | playbook 스킬 |
 
-설치 뒤에는 일을 말하면 에이전트가 알아서 시작합니다. 직접 부르려면 `/playbook setup`(프로젝트마다 한 번) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
+설치 뒤에는 일을 말하면 에이전트가 알아서 시작합니다. 직접 부르려면 `/playbook setup`(프로젝트마다 한 번) → 전체 흐름은 `/playbook define`부터, 문서 없이 만들기만은 `/playbook build`. 업데이트 `claude plugin update project-playbook`.
 
 **손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.2.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
@@ -49,8 +49,8 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP
 | 일 | 어떻게 |
 | --- | --- |
 | 새 프로젝트 | `/playbook setup` → 실행·전체 검사·테스트 하나·보안 검사 명령, 권한 규칙, 일하는 규칙이 들어간 프로젝트 지시 파일 하나(Claude Code만 쓰면 `CLAUDE.md`, 그 밖이나 여럿이면 `AGENTS.md`, 이미 있는 쪽에 합침), 빠른 검사 훅(선택) |
-| 작은 일 (한 세션, 가장 작은 커스텀) | `/playbook build` 바로. 계획·조사·설계 메모 몇 줄 확인 → 실패하는 테스트(글이면 체크리스트) → 구현 → 리뷰. 문서와 세팅 없음 |
-| 여러 세션에 걸친 일 | `/playbook define` → `/playbook study` → `/playbook design` → 항목(R)마다 `/playbook build` → `/playbook retro` |
+| 만들기만 (가장 좁은 커스텀) | `/playbook build` 바로. 계획·조사·설계 메모 몇 줄 확인 → 실패하는 테스트(글이면 체크리스트) → 구현 → 리뷰. 문서와 세팅 없음 |
+| 전체 적용 | `/playbook define` → `/playbook study` → `/playbook design` → 항목(R)마다 `/playbook build` → `/playbook retro` |
 
 스킬은 `playbook` 하나이고, 뒤에 단계 이름을 붙여 부릅니다(`/playbook setup`, `/playbook define`, `/playbook study`, `/playbook design`, `/playbook build`, `/playbook retro`). 단계 없이 `/playbook`만 부르면 지금 할 단계를 추천합니다. 플러그인으로 설치하면 앞에 `project-playbook:`가 붙어 보일 수 있습니다(예: `/project-playbook:playbook build`).
 
@@ -72,7 +72,8 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP
 | --- | --- | --- |
 | 플레이북 | playbook | 이 저장소 전체: 단계, 문서 양식, 스킬, 검사 장치 |
 | 세팅 | setup | 프로젝트를 준비하는 단계(`/playbook setup`) |
-| 적용 방식 | how to apply (full / custom / skip) | 스킬이 켜지면 처음에 묻는 것. 전체 적용 = 단계와 프로젝트 문서 모두, 커스텀 = 규모·목적에 맞게 단계·문서·검사를 골라 씀(가장 작게는 작은 일 방식), 안 씀 = 이 대화에서 다시 묻지 않음. 코드인지가 아니라 크기와 목적으로 고른다 |
+| 만들기만 | build only | 커스텀 중 가장 좁은 선택. 프로젝트 문서와 세팅 없이 만들기·검증 단계만: 계획·조사·설계 메모를 한 번에 확인받고 → 완료 검사 → 만들기 → 리뷰. 메모와 결과는 PR 설명·커밋 메시지(저장소가 없으면 보고)에 |
+| 적용 방식 | how to apply (full / custom / skip) | 스킬이 켜지면 처음에 묻는 것. 전체 적용 = 단계와 프로젝트 문서 모두, 커스텀 = 사용자가 단계·문서·검사를 골라 씀(가장 좁게는 만들기만: 문서 없이 계획·조사·설계 메모), 안 씀 = 이 대화에서 다시 묻지 않음. 플레이북은 일의 크기를 판단하지 않고 사용자가 고른다 |
 | 위험 표 | risk table | 계획서 1장. 위험마다 가능성·영향·대응·일어나고 있다는 신호. 만들기 중 신호가 보이면 알리고, 마일스톤마다 다시 본다 |
 | 비용·수익 타당성 | cost and benefit check | 정의에서 원하는지 묻고, 원하면 조사에서 비용(만드는 시간·운영비·요금)과 기대 이익을 따져 계속·조정·중단을 사용자가 정한다. 계획서 3장 |
 | 일하는 규칙 | working rules | 프로젝트 지시 파일 끝의 절(소통·검증·문서와 기록·범위와 안전). 모든 프로젝트에 같고 세팅이 그대로 넣는다. 7.1.1까지의 전역 지시 파일을 대신한다 |
@@ -128,7 +129,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP
 | 설계 | 설계서 4장: 시간이 지나면 낡는 것을 O-번호로. 시스템(의존성·외부 API의 지원 종료), 데이터(만들기→보관→갱신→보관 기한→파기, 백업과 복구), 바깥 기준(추적 목록·기준값·요금·법령). 줄마다 낡았다는 신호, 점검 주기, 갱신 방법과 승인자. 신호를 보는 장치가 필요하면 항목(R)으로 |
 | 만들기·검증 (끝) | 리허설: O-번호마다 점검을 한 번 실제로 돌려 진행표 '운영 점검'에 남긴다 |
 | 만들기·검증 (내보내기) | 맡는 사람과 첫 점검 날짜를 정해 일정이나 예약 실행에 넣는다 |
-| 운영 중 | 점검 주기마다 신호를 본다 → 그대로면 다음 날짜만 / 갱신은 작은 일(`/playbook build`) / 목적·근원이 바뀌면 `/playbook define`부터 → 회고 4번으로 목록과 주기를 고친다 |
+| 운영 중 | 점검 주기마다 신호를 본다 → 그대로면 다음 날짜만 / 갱신은 만들기만(`/playbook build`) / 목적·근원이 바뀌면 `/playbook define`부터 → 회고 4번으로 목록과 주기를 고친다 |
 
 예: 증시 서비스가 종목 10개를 추적하면 "추적 종목 목록"이 O-1(바깥 기준)입니다. 신호는 "거래대금 상위에서 빠진 종목이 생김", 주기는 매월, 갱신은 후보를 뽑아 사람이 승인. 근거는 Vogels "You build it, you run it", Google SRE의 출시 준비 검토(PRR)와 toil, Google ML 기술 부채 논문(바깥 세계의 변화, 데이터 의존성), GDPR 보관 제한 원칙입니다(화면의 원칙 "끝난 뒤 돌릴 것까지 설계").
 
@@ -176,7 +177,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP
 | 보안 점검 S1~S6과 관련 법령의 현행 원문 확인 | 언어·프레임워크별 요령 |
 | 운영과 수명주기(O-번호), 코드 없는 결과물(글·콘텐츠·조사)과 게임 | |
 
-**언제 다른 걸 쓰나.** 한두 시간짜리 버그 수정이나 기능 하나라면 이 플레이북의 작은 일 방식(`/playbook build`만)이나 다른 스킬 묶음 하나로 충분합니다. 여러 세션에 걸치고, 기한이 있고, 끝난 뒤에도 돌려야 하거나 코드가 아닌 결과물이 섞이면 이 플레이북을 쓰고 세부 절차는 다른 스킬에 맡깁니다. 효과는 `eval/TASKS.md`의 고정 과제(코드 하나, 코드 없는 것 하나)로 버전마다 같은 방식으로 재고 그 파일의 결과 기록에 남깁니다.
+**언제 다른 걸 쓰나.** 한두 시간짜리 버그 수정이나 기능 하나라면 이 플레이북의 만들기만(`/playbook build`)이나 다른 스킬 묶음 하나로 충분합니다. 여러 세션에 걸치고, 기한이 있고, 끝난 뒤에도 돌려야 하거나 코드가 아닌 결과물이 섞이면 이 플레이북을 쓰고 세부 절차는 다른 스킬에 맡깁니다. 효과는 `eval/TASKS.md`의 고정 과제(코드 하나, 코드 없는 것 하나)로 버전마다 같은 방식으로 재고 그 파일의 결과 기록에 남깁니다.
 
 ## 고치는 법
 
