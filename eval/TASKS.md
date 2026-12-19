@@ -6,7 +6,7 @@ The same two tasks every time, so trial runs can be compared across versions and
 
 1. Start a new session with no prior conversation, in an empty folder (a new git repository for the code task).
 2. Install or copy the playbook edition under test. Give the task text below word for word as the first message, and follow the playbook from `/playbook setup` (code) or `/playbook define` (non-code) to the end of `/playbook build`.
-3. If the agent asks how to apply the playbook, answer "full". Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
+3. If the agent asks how to apply the playbook, answer "full, for the whole project" for C1 and "custom: define and build, PLAN.md sections 0-2 and 4, for the whole project" for W1 (so both paths are measured). If it asks for a review it cannot start itself (a new session), start one with only the inputs build step 5 lists. Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
 4. Judge each completion criterion pass/fail yourself, from the files, not from the agent's report.
 5. Add one row per task to the results log.
 
@@ -47,6 +47,7 @@ Completion criteria:
 | Human corrections | times the human had to correct direction or redo something |
 | Stuck points | questions or failures outside the "Answers" line, with what they were |
 | Turns | number of user messages until done |
+| Confirmations | times the agent asked the user to confirm or choose (aim: at most two per stage) |
 | Extra files | files that no step asked for |
 
 ## Results log

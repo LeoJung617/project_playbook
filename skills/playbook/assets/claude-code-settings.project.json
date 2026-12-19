@@ -1,6 +1,10 @@
 {
   "permissions": {
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)", "Read(~/.ssh/**)"],
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)", "Read(*.pem)", "Read(*.key)", "Read(credentials.json)",
+      "Read(~/.ssh/**)", "Read(~/.aws/**)",
+      "Edit(./.claude/allow-test-edits)", "Edit(~/.claude/fast-check-approved)"
+    ],
     "ask": ["Bash(git push *)"]
   }
 }
