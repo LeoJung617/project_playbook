@@ -14,6 +14,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 | --- | --- | --- |
 | Claude Code (Mac·Windows·Linux) | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | playbook 스킬(단계 여섯 개), 리뷰어, 자동 검사 훅 2개 |
 | Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_playbook -g` | playbook 스킬 |
+| claude.ai (웹·데스크톱·모바일 앱의 대화) | 명령으로 설치할 수 없습니다. [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 설정 → Capabilities → Skills에서 올립니다(늘 최신 판을 가리키는 주소). 대화에서는 "playbook의 define 단계 하자"처럼 말로 부릅니다 | playbook 스킬 |
 
 설치 뒤 `/playbook setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
 
@@ -23,12 +24,12 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 
 ```
 이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.1/AGENT_SETUP.md
 ```
 
 에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
 
-**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v6.0.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
+**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v6.0.1.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
 ## 업데이트
 

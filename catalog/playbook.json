@@ -1,5 +1,5 @@
 {
-  "version": "6.0.0",
+  "version": "6.0.1",
   "checked": "2026-12-19",
   "grades": {
     "A": "검증됨: 통제 실험·정량 연구",
@@ -595,6 +595,10 @@
             [
               "Codex · Cursor · Gemini CLI 등",
               "npx skills add LeoJung617/project_playbook -g"
+            ],
+            [
+              "claude.ai 대화 (명령 없음: 이 zip을 받아 설정 → Capabilities → Skills에 올린다)",
+              "https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip"
             ]
           ],
           "d": "Claude Code는 playbook 스킬 하나(단계 여섯 개)에 리뷰어와 자동 검사 훅까지 깔린다. 다른 에이전트는 스킬만. 에이전트 없이 손으로 하려면 저장소 압축 파일을 받아 아래 '템플릿과 절차'의 놓는 곳대로 둔다(AGENT_SETUP.md 1~3과 같은 순서)."
@@ -624,7 +628,7 @@
           "cmds": [
             [
               "",
-              "이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP.md"
+              "이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.1/AGENT_SETUP.md"
             ]
           ],
           "d": "웹 문서를 읽을 수 있는 에이전트면 어느 것이든 된다. 주소는 버전 태그로 고정돼 있다. 업데이트도 같은 문서로: \"project_playbook을 업데이트해 줘\" + 새 버전 주소."

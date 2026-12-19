@@ -56,6 +56,20 @@ if (skillDirs.join() !== 'playbook') errs.push('skills/에는 playbook 하나만
   for (const f of ['SKILL.md', ...stageFiles.map(x => `stages/${x}.md`)])
     for (const m of r(`skills/${d}/${f}`).matchAll(/`assets\/([^`]+)`/g)) if (!fs.existsSync(path.join(root, 'skills', d, 'assets', m[1]))) errs.push(`skills/${d}/${f}: 없는 파일 assets/${m[1]}`);
 }
+// claude.ai 계정에 올리는 사본(dist/playbook): 공개 스킬 규격(agentskills.io/specification)에 없는 머리말 줄(argument-hint, disable-model-invocation)과
+// 슬래시 전용 $ARGUMENTS를 뺀다. 계정 업로드는 규격에 없는 줄이나 description의 <...>(태그로 읽힘)가 있으면 거부한다.
+const ACCOUNT_KEYS = ['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'];
+const accountSkill = r('skills/playbook/SKILL.md')
+  .replace(/^(argument-hint|disable-model-invocation): .*\n/gm, '')
+  .replace('단계: $ARGUMENTS', '단계: 사용자가 말한 단계');
+{
+  const fm = (accountSkill.match(/^---\n([\s\S]*?)\n---/) || [, ''])[1];
+  for (const l of fm.split('\n')) { const k = l.split(':')[0]; if (!ACCOUNT_KEYS.includes(k)) errs.push('계정 사본: 규격에 없는 머리말 ' + k) }
+  const desc = (fm.match(/^description: (.*)$/m) || [, ''])[1];
+  if (/[<>]/.test(desc)) errs.push('계정 사본: description에 < > 금지(태그로 읽힘)');
+  if (JSON.parse(desc).length > 1024) errs.push('계정 사본: description 1024자 넘음');
+  if (accountSkill.includes('$ARGUMENTS')) errs.push('계정 사본: $ARGUMENTS가 남음');
+}
 const plugin = JSON.parse(r('.claude-plugin/plugin.json'));
 JSON.parse(r('.claude-plugin/marketplace.json'));
 JSON.parse(r('hooks/hooks.json'));
@@ -81,4 +95,11 @@ if (errs.length) { console.error(errs.join('\n')); process.exit(1) }
 const safe = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const out = r('site/template.html').replace('/*DATA*/null', () => safe(D)).replace('/*TEMPLATES*/null', () => safe(T));
 fs.writeFileSync(path.join(root, 'site/index.html'), out);
+if (process.argv.includes('--account')) {
+  const dist = path.join(root, 'dist');
+  fs.rmSync(dist, { recursive: true, force: true });
+  fs.cpSync(path.join(root, 'skills/playbook'), path.join(dist, 'playbook'), { recursive: true });
+  fs.writeFileSync(path.join(dist, 'playbook/SKILL.md'), accountSkill);
+  console.log('dist/playbook 생성(claude.ai 계정용)');
+}
 console.log(`site/index.html 생성: 단계 ${D.phases.length}, 원칙 ${D.principles.length}, 단계 절차 ${stageFiles.length}, 템플릿 ${T.length}, v${D.version}`);
