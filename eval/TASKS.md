@@ -53,3 +53,5 @@ Completion criteria:
 
 | Date | Edition | Task | Criteria passed | Corrections | Stuck points | Turns | Extra files | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | 7.1.0 (before trial fixes) | C1 | 6/6 | 0 (agent played the user) | 8: confirmations and fast-check question outside Answers, small job had no place for PROGRESS.md notes, unclear "existing test", full check wording for untyped stacks | n/a | 4 (.gitkeep, skeleton test, README, secret-scan script) | ran as a small job, so build step 1, handoff and Lessons were not exercised; no independent reviewer could be started |
+| 2026-12-19 | 7.1.0 (before trial fixes) | W1 | 4/5 | 0 (agent played the user) | 8: define and study questions outside Answers, setup commit without a repository, step 1 full check and the no-reviewer fallback unclear for non-code, code-only lines at milestone end | n/a | 1 (.claude/settings.json) | W1-4 failed: no independent reviewer could be started, recorded as not reviewed |
