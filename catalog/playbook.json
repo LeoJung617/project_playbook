@@ -597,7 +597,11 @@
               "npx skills add LeoJung617/project_playbook -g"
             ],
             [
-              "claude.ai 대화 (명령 없음: 이 zip을 받아 설정 → Capabilities → Skills에 올린다)",
+              "Cowork 데스크톱 앱 (명령 없음: Customize → Plugins → Add marketplace에 이 이름을 넣고 project-playbook 설치)",
+              "LeoJung617/project_playbook"
+            ],
+            [
+              "claude.ai 대화 (명령 없음: 이 zip을 받아 설정 → Capabilities → Skills에 올린다. 대화에서는 \"playbook의 define 단계 하자\"처럼 말로 부른다)",
               "https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip"
             ]
           ],
