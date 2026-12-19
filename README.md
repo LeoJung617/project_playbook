@@ -1,6 +1,6 @@
 # project_playbook
 
-> 6.0.0(2026-12-19): 단계가 여섯 개로 바뀌었습니다(세팅 → 정의 → 조사 → 설계 → 만들기·검증 → 회고). 스킬 이름과 문서 양식은 그대로입니다. 쓰던 프로젝트는 아래 '업데이트'대로 옮깁니다. 옛 이름 project_settings로 설치한 플러그인은 `claude plugin uninstall project-settings` 뒤 다시 설치합니다.
+> 버전마다 바뀐 것과 쓰던 프로젝트에서 할 일은 [CHANGELOG.md](CHANGELOG.md)에 있습니다(아래 '업데이트'). 옛 이름 project_settings로 설치한 플러그인은 `claude plugin uninstall project-settings` 뒤 다시 설치합니다.
 
 AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(일하는 순서, 프로젝트 문서 양식, 검사 장치)입니다. 시스템·게임 개발도, 글·콘텐츠처럼 코드 없는 결과물도 같은 흐름이고, 언어·엔진·OS·쓰는 에이전트와 상관없습니다. 특정 에이전트에만 있는 기능은 "Claude Code에서는"처럼 따로 표시합니다.
 
@@ -45,7 +45,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP
 | 일 | 어떻게 |
 | --- | --- |
 | 처음 한 번 (이 컴퓨터) | `/playbook setup` → 전역 지시 파일과 권한 규칙 |
-| 새 프로젝트 | `/playbook setup` → 실행·전체 검사·테스트 하나 명령, 프로젝트 지시 파일, 빠른 검사 훅(선택) |
+| 새 프로젝트 | `/playbook setup` → 실행·전체 검사·테스트 하나·보안 검사 명령, 프로젝트 지시 파일 하나(Claude Code만 쓰면 `CLAUDE.md`, 그 밖이나 여럿이면 `AGENTS.md`, 이미 있는 쪽에 합침), 빠른 검사 훅(선택) |
 | 작은 일 (한 세션) | `/playbook build` 바로. 완료 검사 한 줄 → 실패하는 테스트 → 구현 → 리뷰 |
 | 여러 세션에 걸친 일 | `/playbook define` → `/playbook study` → `/playbook design` → 항목(R)마다 `/playbook build` → `/playbook retro` |
 
@@ -158,7 +158,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.3/AGENT_SETUP
 
 ## 고치는 법
 
-원본은 `catalog/playbook.json`(화면 설명·원칙·출처), `skills/`(단계 규칙과 화면 체크 항목은 절차 파일 끝의 '끝내기 전 확인'), `agents/`, `hooks/`입니다. 고친 뒤:
+원본은 `catalog/playbook.json`(화면 설명·원칙·출처), `skills/`(단계 규칙. 화면의 '이 단계가 끝나면 확인할 것'은 절차 파일 끝의 '끝내기 전 확인'을 그대로 읽는다), `agents/`, `hooks/`입니다. 고친 뒤:
 
 ```
 node build.js                # 검사 후 site/index.html·site/llms.txt 생성
