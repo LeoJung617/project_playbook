@@ -8,10 +8,8 @@ const TPL = [
   ['STUDY.md', 'skills/playbook/assets/STUDY.md', '프로젝트 문서 폴더의 STUDY.md: N-번호별 조사'],
   ['DESIGN.md', 'skills/playbook/assets/DESIGN.md', '프로젝트 문서 폴더의 DESIGN.md: 전체 아키텍처, R-번호별 기능 설계, 바뀐 곳'],
   ['PROGRESS.md', 'skills/playbook/assets/PROGRESS.md', '프로젝트 문서 폴더의 PROGRESS.md: R별 진도, 작업 T 체크 목록, 검증, 완성한 것'],
-  ['전역 지시 파일', 'skills/playbook/assets/global-instructions.md', '에이전트의 전역 지시 파일 (Claude Code ~/.claude/CLAUDE.md, Codex ~/.codex/AGENTS.md)'],
-  ['프로젝트 지시 파일', 'skills/playbook/assets/project-instructions.md', '프로젝트 루트에 하나만: Claude Code만 쓰면 CLAUDE.md, 그 밖이나 여럿이면 AGENTS.md (이미 있는 쪽에 합친다)'],
-  ['권한 설정 (Claude Code 전역)', 'skills/playbook/assets/claude-code-settings.user.json', '~/.claude/settings.json에 합친다. 다른 에이전트는 같은 뜻의 권한 설정을 둔다'],
-  ['권한 설정 (Claude Code 프로젝트)', 'skills/playbook/assets/claude-code-settings.project.json', '프로젝트 .claude/settings.json에 합친다'],
+  ['프로젝트 지시 파일', 'skills/playbook/assets/project-instructions.md', '프로젝트 루트에 하나만: Claude Code만 쓰면 CLAUDE.md, 그 밖이나 여럿이면 AGENTS.md (이미 있는 쪽에 합친다). 끝의 일하는 규칙은 모든 프로젝트에 같다. 파일을 쓸 수 없는 대화 앱이면 에이전트가 채운 내용을 보여 주고, 사람이 그 앱의 지침 칸에 붙여 넣는다'],
+  ['권한 설정 (Claude Code 프로젝트)', 'skills/playbook/assets/claude-code-settings.project.json', '프로젝트 .claude/settings.json에 합친다. 다른 에이전트는 같은 뜻의 권한 설정을 둔다'],
   ['리뷰어 (Claude Code)', 'agents/reviewer.md', '플러그인에 포함. 수동이면 .claude/agents/reviewer.md'],
   ['빠른 검사 훅 (Claude Code)', 'hooks/fast-check.sh', '플러그인에 포함. 켜려면 프로젝트 .claude/fast-check에 명령 한 줄'],
   ['테스트 보호 훅 (Claude Code)', 'hooks/protect-tests.sh', '플러그인에 포함. 끄려면 프로젝트에 .claude/allow-test-edits 파일']
@@ -55,7 +53,9 @@ if (skillDirs.join() !== 'playbook') errs.push('skills/에는 playbook 하나만
     if (/^["']/.test(v)) { if (v[0] === '"') try { JSON.parse(v) } catch { errs.push(`skills/${d}: 머리말 따옴표 값이 깨짐`) } continue }
     if (/: | #|^[&*!|>%@`{\[\]]/.test(v)) errs.push(`skills/${d}: 머리말 값은 따옴표로 감싼다(엄격한 YAML) ${l.slice(0, 40)}`);
   }
-  if (!/\ndisable-model-invocation: true\n/.test(s)) errs.push(`skills/${d}: 직접 부를 때만 동작해야 함(disable-model-invocation)`);
+  // 큰 일을 시작할 때 에이전트가 스스로 부른다(description이 언제 쓰는지 말한다). 직접 부르기만 허용하는 줄은 두지 않는다.
+  if (/\ndisable-model-invocation:/.test(s)) errs.push(`skills/${d}: 자동 호출을 막지 않는다(disable-model-invocation 빼기)`);
+  if (!/Not for questions or one-line fixes/.test(s)) errs.push(`skills/${d}: description에 질문·한 줄 수정에는 끼어들지 않는다는 말이 없음`);
   for (const st of stageFiles) {
     if (!usedStages.has(st)) errs.push(`stages/${st}: 어느 단계에도 연결되지 않음`);
     if (!s.includes('`stages/' + st + '.md`')) errs.push(`SKILL.md: 단계 표에 stages/${st}.md 없음`);
@@ -117,6 +117,7 @@ S.flow = `<p class="flow-line" aria-label="단계 순서">${P.map((p, i) => `${i
 S['repo-link'] = `<a href="${REPO}">GitHub 저장소</a>`;
 S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 템플릿은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
 S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol></div>`).join('');
+S['apply-flow'] = D.flow.map(x => { const [t, ...r] = x.split(': '); return `<li><b>${esc(t)}</b><span>${esc(r.join(': '))}</span></li>` }).join('');
 S.kinds = D.kinds.map(k => `<div class="path"><h3>${esc(k.title)}</h3><ol>${ul(k.steps)}</ol><p class="where">${esc(k.note)}</p></div>`).join('');
 S.legend = D.legend.map(x => `<span>${esc(x)}</span>`).join('');
 S['flow-text'] = esc(P.map(p => p.name).join(' → '));
@@ -154,9 +155,9 @@ const title = st => (r(`skills/playbook/stages/${st}.md`).match(/^# (.+)$/m) || 
 const llms = [`# project_playbook`, '', `> ${plugin.description}. v${D.version}.`, '',
   `A playbook for running a project with an AI agent stage by stage (${P.map(p => p.stage).join(' → ')}), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing page (index.html) is in Korean.`, '',
   `If you were asked to apply this playbook to a project, read and follow this document without installing anything (pinned to a version tag):`, `${RAW}AGENT_SETUP.md`, '',
-  `## Install`, `- Claude Code: \`claude plugin install project-playbook --marketplace LeoJung617/project_playbook\``, `- Other agents (Codex, Cursor, Gemini CLI, ...): \`npx skills add LeoJung617/project_playbook -g\``, `- After installing: \`/playbook setup\`; a small job: \`/playbook build\`; work spanning several sessions: start with \`/playbook define\`. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".`, '',
+  `## Install`, `- Claude Code: \`claude plugin install project-playbook --marketplace LeoJung617/project_playbook\``, `- Other agents (Codex, Cursor, Gemini CLI, ...): \`npx skills add LeoJung617/project_playbook -g\``, `- After installing, the skill starts by itself when you begin a new project, feature or deliverable (not for questions or one-line fixes). It first asks whether to apply it in full, customized or not at all. To call a stage directly: \`/playbook setup\` once per project, \`/playbook define\` to start the whole flow, \`/playbook build\` alone for build only. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".`, '',
   `## Stages (in order)`, ...P.map((p, i) => `${i + 1}. ${p.stage} — ${title(p.stage)}: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
-  `## Templates`, ...['PLAN.md', 'STUDY.md', 'DESIGN.md', 'PROGRESS.md', 'global-instructions.md', 'project-instructions.md'].map(f => `- ${RAW}skills/playbook/assets/${f}`), `- Claude Code reviewer: ${RAW}agents/reviewer.md`, '',
+  `## Templates`, ...['PLAN.md', 'STUDY.md', 'DESIGN.md', 'PROGRESS.md', 'project-instructions.md'].map(f => `- ${RAW}skills/playbook/assets/${f}`), `- Claude Code reviewer: ${RAW}agents/reviewer.md`, '',
   `## More`, `- [CHANGELOG](${BLOB}CHANGELOG.md): per version, what changed, what to do, how to migrate`, `- [README (Korean)](${BLOB}README.md)`, ''].join('\n');
 fs.writeFileSync(path.join(root, 'site/llms.txt'), llms);
 if (process.argv.includes('--account')) {

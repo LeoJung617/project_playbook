@@ -1,7 +1,7 @@
 {
   "name": "project-playbook",
   "displayName": "project_playbook",
-  "version": "7.1.1",
+  "version": "7.2.0",
   "description": "Project playbook: one playbook skill with stages (setup, define, study, design, build, retro), four project document templates, a path for non-code deliverables, a design-based reviewer, and hooks that protect existing tests and run a fast check",
   "author": {
     "name": "LeoJung617"

@@ -7,7 +7,7 @@ title: <project name> PROGRESS
 > Split the item list (R) decided in PLAN, STUDY and DESIGN into tasks (T) with dates, and tick them as you work. Do not rewrite completion criteria; refer to the R-number. Write the content in the user's language.
 
 ## Current status
-(handoff for the next session, three lines: what is done, what is next, what to watch out for; date last edited)
+(handoff for the next session, four lines: what is done, what is next, what to watch out for; schedule: on track, or behind by how much and what changes; date last edited)
 
 ## Item progress
 | R-number | Target date | Status | Progress | Delay | PR |
@@ -40,7 +40,7 @@ Judge at a milestone or project end (before delivery), based on 'Must protect' a
 | S2 | New dependencies, tools and connections actually exist, are maintained and have no known vulnerabilities | | | |
 | S3 | External input (user input, files, web, other agents' output) is validated, and authorization is checked server-side | | | |
 | S4 | The agent was not given private data access, external content reading and external sending all at once, and permissions are only what the job needs | | | |
-| S5 | There is a way back: backup or rollback procedure and an approver before deploys, migrations or sends | | | |
+| S5 | There is a way back: the 'Release' line in PLAN.md section 4 (backup or rollback procedure, approver) exists before deploys, migrations or sends, and the undo was tried once where it is safe | | | |
 | S6 | The laws and terms in PLAN.md section 0 were rechecked against the current official text: effective date, latest amendment, upcoming amendments. A human check if legal judgment is needed. Rechecks during operations go to DESIGN.md section 4 as O-numbers (for a non-code deliverable, the O-number table above 'Operations check') | | | |
 
 - For a non-code deliverable, S1 is checked by reading the deliverable and its sources instead of a command; instead of S3: visibility (link sharing, publishing) was checked, and no one else's text, photos or real names are included without permission.

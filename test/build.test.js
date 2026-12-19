@@ -16,9 +16,9 @@ test('skill front matter is strict YAML (other agents\' installers parse it)', (
     assert.doesNotThrow(() => JSON.parse(desc), `${d}: description 따옴표가 깨짐`);
   }
 });
-test('global instruction file stays short', () => {
-  const n = fs.readFileSync(path.join(root, 'skills/playbook/assets/global-instructions.md'), 'utf8').trim().split('\n').length;
-  assert.ok(n <= 20, `전역 지시 파일 ${n}줄`);
+test('project instruction template stays short', () => {
+  const n = fs.readFileSync(path.join(root, 'skills/playbook/assets/project-instructions.md'), 'utf8').trim().split('\n').length;
+  assert.ok(n <= 45, `프로젝트 지시 파일 템플릿 ${n}줄`);
 });
 test('site/index.html is up to date with catalog', () => {
   const p = JSON.parse(fs.readFileSync(path.join(root, 'catalog/playbook.json'), 'utf8'));
