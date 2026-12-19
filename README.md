@@ -12,10 +12,10 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 
 | 환경 | 명령 | 깔리는 것 |
 | --- | --- | --- |
-| Claude Code (Mac·Windows·Linux) | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | 스킬 6개, 리뷰어, 자동 검사 훅 2개 |
-| Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_playbook -g` | 스킬 6개 |
+| Claude Code (Mac·Windows·Linux) | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | playbook 스킬(단계 여섯 개), 리뷰어, 자동 검사 훅 2개 |
+| Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_playbook -g` | playbook 스킬 |
 
-설치 뒤 `/playbook-setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/playbook-build`, 여러 세션에 걸친 일은 `/playbook-define`부터. 업데이트 `claude plugin update project-playbook`.
+설치 뒤 `/playbook setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
 
 **B. 에이전트에게 맡기기 (설치 없이)**
 
@@ -26,7 +26,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP.md
 ```
 
-에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 절차 6개를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook-build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook-build 절차대로 진행해 줘"처럼 절차 이름을 말합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
+에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
 
 **손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v6.0.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
@@ -42,12 +42,12 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP
 
 | 일 | 어떻게 |
 | --- | --- |
-| 처음 한 번 (이 컴퓨터) | `/playbook-setup` → 전역 지시 파일과 권한 규칙 |
-| 새 프로젝트 | `/playbook-setup` → 실행·전체 검사·테스트 하나 명령, 프로젝트 지시 파일, 빠른 검사 훅(선택) |
-| 작은 일 (한 세션) | `/playbook-build` 바로. 완료 검사 한 줄 → 실패하는 테스트 → 구현 → 리뷰 |
-| 여러 세션에 걸친 일 | `/playbook-define` → `/playbook-study` → `/playbook-design` → 항목(R)마다 `/playbook-build` → `/playbook-retro` |
+| 처음 한 번 (이 컴퓨터) | `/playbook setup` → 전역 지시 파일과 권한 규칙 |
+| 새 프로젝트 | `/playbook setup` → 실행·전체 검사·테스트 하나 명령, 프로젝트 지시 파일, 빠른 검사 훅(선택) |
+| 작은 일 (한 세션) | `/playbook build` 바로. 완료 검사 한 줄 → 실패하는 테스트 → 구현 → 리뷰 |
+| 여러 세션에 걸친 일 | `/playbook define` → `/playbook study` → `/playbook design` → 항목(R)마다 `/playbook build` → `/playbook retro` |
 
-플러그인으로 설치하면 스킬 이름 앞에 `project-playbook:`가 붙어 보일 수 있습니다(예: `/project-playbook:playbook-build`).
+스킬은 `playbook` 하나이고, 뒤에 단계 이름을 붙여 부릅니다(`/playbook setup`, `/playbook define`, `/playbook study`, `/playbook design`, `/playbook build`, `/playbook retro`). 단계 없이 `/playbook`만 부르면 지금 할 단계를 추천합니다. 플러그인으로 설치하면 앞에 `project-playbook:`가 붙어 보일 수 있습니다(예: `/project-playbook:playbook build`).
 
 ## 시스템, 게임, 코드 없는 결과물
 
@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP
 | 말 | 뜻 |
 | --- | --- |
 | 플레이북 | 이 저장소 전체: 단계, 문서 양식, 스킬, 검사 장치 |
-| 세팅 | 이 컴퓨터와 프로젝트를 준비하는 단계(스킬 playbook-setup) |
+| 세팅 | 이 컴퓨터와 프로젝트를 준비하는 단계(`/playbook setup`) |
 | 프로젝트 문서 | 아래 네 문서를 함께 부르는 말. 프로젝트 지시 파일의 '프로젝트 문서' 줄이 가리키는 폴더(기본 `docs/project/`)에 둔다 |
 | 계획서 | PLAN.md. 무엇을 왜 언제까지 |
 | 조사서 | STUDY.md. 근원 니즈마다 검증된 방법 |
@@ -81,16 +81,16 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP
 | 운영 점검 | O-번호마다 신호를 보고 그대로·갱신·문제를 남기는 일. 진행표 '운영 점검' 표 |
 | 마일스톤 | 여러 항목을 묶은 중간 목표. 계획서 0장 큰 일정에 목표일과 끝나면 볼 수 있는 것을 적는다. 플레이북의 '단계'와 다른 말 |
 
-스킬 하나가 단계 하나를 맡고, 이름은 그 단계를 영어로 옮긴 것입니다(setup 세팅, define 정의, study 조사, design 설계, build 만들기·검증, retro 회고). 단계와 스킬에 번호를 붙이지 않는 것은 계획서 장 번호(0~5)와 섞이지 않게 하려는 것입니다.
+스킬은 `playbook` 하나이고, 단계마다 절차 파일이 하나씩 있습니다(`skills/playbook/stages/`). 단계 이름은 영어로 부릅니다(setup 세팅, define 정의, study 조사, design 설계, build 만들기·검증, retro 회고). 하나로 묶은 것은 설치·업로드·업데이트를 한 번에 하려는 것이고, 단계마다 파일을 나눈 것은 부른 단계의 절차만 읽게 하려는 것입니다. 단계와 스킬에 번호를 붙이지 않는 것은 계획서 장 번호(0~5)와 섞이지 않게 하려는 것입니다.
 
-| 단계 | 스킬 | 끝나면 남는 것 |
+| 단계 | 부르는 법 | 끝나면 남는 것 |
 | --- | --- | --- |
-| 세팅 | playbook-setup | 전역 지시 파일, 권한 규칙, 프로젝트 지시 파일(명령 네 개·플레이북 버전), 돌아가는 뼈대 |
-| 정의 | playbook-define | 계획서 0~2장: 목적·결과물·기한, 지킬 것·관련 법령·운영, 기대와 어려움, 근원 니즈, 하지 않을 것 |
-| 조사 | playbook-study | 조사서, 계획서 3장 조사 결론 |
-| 설계 | playbook-design | 계획서 4장 항목 목록(R-번호, 완료 기준, 우선순위, 목표일), 설계서(계속 운영이면 4장 운영과 수명주기), 진행표의 작업과 기간 |
-| 만들기·검증 | playbook-build | 항목마다: 결과물(코드·테스트 또는 글)과 리뷰, 진행표 작업 체크·검증 표. 마일스톤·프로젝트 끝에: 보안 점검 표(S1~S6), 운영 점검 리허설, 승인된 결과물과 '완성한 것', 운영 점검 첫 날짜 |
-| 회고 | playbook-retro | 지시 파일·권한·절차 변경, 계속 운영이면 설계서 4장 고침 |
+| 세팅 | `/playbook setup` | 전역 지시 파일, 권한 규칙, 프로젝트 지시 파일(명령 네 개·플레이북 버전), 돌아가는 뼈대 |
+| 정의 | `/playbook define` | 계획서 0~2장: 목적·결과물·기한, 지킬 것·관련 법령·운영, 기대와 어려움, 근원 니즈, 하지 않을 것 |
+| 조사 | `/playbook study` | 조사서, 계획서 3장 조사 결론 |
+| 설계 | `/playbook design` | 계획서 4장 항목 목록(R-번호, 완료 기준, 우선순위, 목표일), 설계서(계속 운영이면 4장 운영과 수명주기), 진행표의 작업과 기간 |
+| 만들기·검증 | `/playbook build` | 항목마다: 결과물(코드·테스트 또는 글)과 리뷰, 진행표 작업 체크·검증 표. 마일스톤·프로젝트 끝에: 보안 점검 표(S1~S6), 운영 점검 리허설, 승인된 결과물과 '완성한 것', 운영 점검 첫 날짜 |
+| 회고 | `/playbook retro` | 지시 파일·권한·절차 변경, 계속 운영이면 설계서 4장 고침 |
 
 | 문서 | 담는 것 |
 | --- | --- |
@@ -117,7 +117,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP
 | 설계 | 설계서 4장: 시간이 지나면 낡는 것을 O-번호로. 시스템(의존성·외부 API의 지원 종료), 데이터(만들기→보관→갱신→보관 기한→파기, 백업과 복구), 바깥 기준(추적 목록·기준값·요금·법령). 줄마다 낡았다는 신호, 점검 주기, 갱신 방법과 승인자. 신호를 보는 장치가 필요하면 항목(R)으로 |
 | 만들기·검증 (끝) | 리허설: O-번호마다 점검을 한 번 실제로 돌려 진행표 '운영 점검'에 남긴다 |
 | 만들기·검증 (내보내기) | 맡는 사람과 첫 점검 날짜를 정해 일정이나 예약 실행에 넣는다 |
-| 운영 중 | 점검 주기마다 신호를 본다 → 그대로면 다음 날짜만 / 갱신은 작은 일(`/playbook-build`) / 목적·근원이 바뀌면 `/playbook-define`부터 → 회고 4번으로 목록과 주기를 고친다 |
+| 운영 중 | 점검 주기마다 신호를 본다 → 그대로면 다음 날짜만 / 갱신은 작은 일(`/playbook build`) / 목적·근원이 바뀌면 `/playbook define`부터 → 회고 4번으로 목록과 주기를 고친다 |
 
 예: 증시 서비스가 종목 10개를 추적하면 "추적 종목 목록"이 O-1(바깥 기준)입니다. 신호는 "거래대금 상위에서 빠진 종목이 생김", 주기는 매월, 갱신은 후보를 뽑아 사람이 승인. 근거는 Vogels "You build it, you run it", Google SRE의 출시 준비 검토(PRR)와 toil, Google ML 기술 부채 논문(바깥 세계의 변화, 데이터 의존성), GDPR 보관 제한 원칙입니다(화면의 원칙 "끝난 뒤 돌릴 것까지 설계").
 
@@ -127,12 +127,12 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP
 
 | 무엇 | 파일 | 고정된 것 |
 | --- | --- | --- |
-| 계획서 템플릿 | `skills/playbook-define/assets/PLAN.md` | `id:` `## 0. 개요` `## 1. 기대와 어려움` `## 2. 근원 니즈` `## 3. 조사 결론` `## 4. 항목 목록과 일정` `## 5. 링크` |
-| 조사서 템플릿 | `skills/playbook-study/assets/STUDY.md` | `id:` |
-| 설계서 템플릿 | `skills/playbook-design/assets/DESIGN.md` | `id:` `## 1. 전체 아키텍처` `## 2. 기능 설계` `## 3. 바뀐 곳` `## 4. 운영과 수명주기` |
-| 진행표 템플릿 | `skills/playbook-design/assets/PROGRESS.md` | `id:` `## 지금 현황` `## 항목 진도` `## 작업` `## 검증` `## 보안 점검` `## 완성한 것` `## 운영 점검` |
-| 설치 없이 세팅 | `AGENT_SETUP.md` | `skills/playbook-setup/SKILL.md` |
-| 번호 | `skills/playbook-define/assets/PLAN.md` | `N-1` `R-01` `T-01` |
+| 계획서 템플릿 | `skills/playbook/assets/PLAN.md` | `id:` `## 0. 개요` `## 1. 기대와 어려움` `## 2. 근원 니즈` `## 3. 조사 결론` `## 4. 항목 목록과 일정` `## 5. 링크` |
+| 조사서 템플릿 | `skills/playbook/assets/STUDY.md` | `id:` |
+| 설계서 템플릿 | `skills/playbook/assets/DESIGN.md` | `id:` `## 1. 전체 아키텍처` `## 2. 기능 설계` `## 3. 바뀐 곳` `## 4. 운영과 수명주기` |
+| 진행표 템플릿 | `skills/playbook/assets/PROGRESS.md` | `id:` `## 지금 현황` `## 항목 진도` `## 작업` `## 검증` `## 보안 점검` `## 완성한 것` `## 운영 점검` |
+| 설치 없이 세팅 | `AGENT_SETUP.md` | `skills/playbook/stages/setup.md` |
+| 번호 | `skills/playbook/assets/PLAN.md` | `N-1` `R-01` `T-01` |
 
 ## 훅 (Claude Code 플러그인)
 
@@ -148,11 +148,11 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/AGENT_SETUP
 ## 다른 스킬과 함께 쓸 때
 
 - 이 플레이북의 스킬은 모두 직접 부를 때만 동작합니다. 자동으로 끼어들지 않으므로 다른 플러그인의 자동 스킬과 충돌하지 않습니다.
-- 테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 있으면 `/playbook-build`는 그 절차를 따르고, 프로젝트 문서와 연결하는 일만 맡습니다.
+- 테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 있으면 `/playbook build`는 그 절차를 따르고, 프로젝트 문서와 연결하는 일만 맡습니다.
 - 세부 구현 방법(파일·함수 단위)은 항목을 구현할 때 그 항목만 만듭니다. DESIGN.md에는 동작 수준까지만 씁니다.
 - 설계나 할 일 목록을 따로 만드는 스킬(브레인스토밍·작업 순서 작성 스킬 등)이 있어도 설계와 할 일 나누기는 프로젝트 문서 네 개에만 씁니다. 프로젝트 지시 파일 템플릿에 이 줄이 들어 있습니다.
 - 기억·기록 도구는 필수가 아닙니다. 연결돼 있으면 그 도구의 지침대로 일의 시작·결정·끝을 남기고(전역 지시 파일 한 줄), PR 설명에는 그 기록의 링크나 id를 답니다. 이 플레이북은 특정 도구에 기대지 않습니다.
-- 다른 체계가 전역 지시 파일에 넣으라는 줄은 `/playbook-setup`이 `# 연동` 제목 아래에 모읍니다.
+- 다른 체계가 전역 지시 파일에 넣으라는 줄은 `/playbook setup`이 `# 연동` 제목 아래에 모읍니다.
 
 ## 고치는 법
 

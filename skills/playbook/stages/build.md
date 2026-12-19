@@ -1,8 +1,3 @@
----
-name: playbook-build
-description: "Playbook stage 만들기·검증 (build): build one item R - completion check first (failing test, or a checklist when the result is not code), make it, run checks with evidence, independent review, update PROGRESS.md (진행표) at the same time; at a milestone end judge security and operations and ship with human approval. Also the small-task path without project documents. Use only when the user runs /playbook-build or names this procedure."
-disable-model-invocation: true
----
 # 만들기·검증 (항목마다, 끝에 검증과 내보내기)
 
 프로젝트 문서가 없거나 사용자가 작은 일이라고 하면 작은 일 방식으로 한다: 요청을 완료 검사 한 줄로 바꿔 확인받고, 3~5만 한다. 비밀값이나 의존성을 건드리면 두 가지만 본다: S1 저장소·결과물·로그에 비밀값과 개인정보가 없다, S2 새 의존성·도구·연결은 실제로 있고 유지되며 알려진 취약점이 없다. 끝나면 커밋하고, 진행표가 없으므로 완료 검사와 결과(실행한 명령과 출력)를 PR 설명이나 커밋 메시지에 남긴다.
@@ -17,8 +12,8 @@ disable-model-invocation: true
 6. 코드와 같은 커밋으로 PROGRESS.md를 고친다: 끝낸 작업 체크, 상태·진도·PR, '지금 현황'. 목록이나 목표일이 늘거나 바뀌면 PLAN.md 4장에 고치고 '추가·변경 날짜'를 적는다.
 7. 검증: 항목의 작업이 다 끝나면 PROGRESS.md '검증' 표에 R-번호, 결과(맞음·다름), 근거(테스트·PR 링크), 날짜를 쓰고 상태를 '완료'로. '사람 확인' 항목은 완료 처리하지 않고 확인할 것을 한 줄로 요청한다. 마일스톤·프로젝트 끝에는 PLAN.md 1장의 기대 문장을 실제 결과물로 하나씩 확인하고 PROGRESS.md '보안 점검' 표를 판정한다. 계획서 0장 운영이 '계속 운영'이면 내보내기 전에 O-번호마다 점검을 한 번 실제로 돌려 보고 '운영 점검'에 남긴다(리허설): 신호를 실제로 본다(장치가 아직 없으면 손으로 보고 그렇게 적는다), 갱신 절차는 사본에서 한 번 해 본다(운영 자료를 바꾸려면 사람 승인), 백업이 있으면 복구 한 번. 리허설에서 결과물을 고쳤으면 그 항목의 완료 기준을 다시 판정한다.
 8. 내보내기(마일스톤·프로젝트 끝): 사람 승인 뒤 머지·게시한다. 승인을 받을 수 없으면 '사람 승인 대기'로 남기고 멈춘다. PROGRESS.md '완성한 것'에 결과물 링크와 날짜를 쓰고, PLAN.md 0장 종료 기한과 실제 완료일을 나란히 적는다. 계속 운영이면 맡는 사람과 첫 점검 날짜를 '운영 점검'의 '다음 점검'에 쓰고 일정이나 예약 실행에 넣는다(넣을 수 없으면 날짜와 할 일을 사람에게 한 줄로 요청한다).
-9. 운영 중 점검에서 갱신이 필요하면 작은 일로 한다. 갱신이 목적·근원 니즈를 건드리면 `/playbook-define`부터 새 마일스톤으로 연다.
+9. 운영 중 점검에서 갱신이 필요하면 작은 일로 한다. 갱신이 목적·근원 니즈를 건드리면 `/playbook define`부터 새 마일스톤으로 연다.
 
-테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 설치돼 있으면 3~5는 그 스킬의 절차를 따른다. 이 스킬은 1, 6~9(프로젝트 문서와의 연결)만 책임진다.
+테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 설치돼 있으면 3~5는 그 스킬의 절차를 따른다. 이 단계는 1, 6~9(프로젝트 문서와의 연결)만 책임진다.
 
 변경이 목적·근원 니즈·하지 않을 것·종료 기한을 건드리면 진행하지 말고 묻는다.

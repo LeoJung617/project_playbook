@@ -1,8 +1,3 @@
----
-name: playbook-design
-description: "Playbook stage 설계 (design): turn PLAN.md into the item list R-01.. (PLAN.md chapter 4), behavior-level DESIGN.md (설계서), and tasks T-01.. with dates in PROGRESS.md (진행표). Use only when the user runs /playbook-design or names this procedure."
-disable-model-invocation: true
----
 # 설계 (항목 나누기, 기능 설계, 작업)
 
 1. PLAN.md 0~3장과 STUDY.md를 읽는다.
@@ -11,4 +6,4 @@ disable-model-invocation: true
 4. '꼭' 항목만으로 종료 기한 안에 끝나는지 계산해 보여 준다. 사용자 확인 뒤 PLAN.md 4장에 쓴다.
 5. 설계서: 결과물이 코드가 아니면 DESIGN.md를 만들지 않는다(구성·양식은 PLAN.md 4장 항목의 '무엇'·완료 기준에). 이 단락 끝의 O-번호 표만 보고 6으로 간다. 프로젝트 문서 폴더에 DESIGN.md가 없으면 이 스킬 폴더의 `assets/DESIGN.md`를 복사하고 머리말 id를 새로 만든다. 1장 전체 아키텍처, 2장 R-번호마다 기능 설계를 쓴다. 동작 수준까지만 쓰고 코드 수준(파일·함수 단위)은 쓰지 않는다. 검사로 판정할 수 없으면 '사람 확인: 예'. 계획서 0장 보안 수준이 '높음'이면 1장에 신뢰 경계를 쓴다. 0장 운영이 '계속 운영'이면 4장에 시간이 지나면 낡는 것(시스템·데이터·바깥 기준)을 O-번호로 쓴다: 낡았다는 신호, 점검 주기, 갱신 방법과 승인자. 신호를 보는 장치(검사·알림)와 갱신 절차가 새로 필요하면 PLAN.md 4장에 R 항목으로 더한다(첫 점검 날짜 전에 필요하면 '꼭', 손 점검으로 버틸 수 있으면 '있으면 좋음'). 결과물이 코드가 아니어도 계속 운영하는 것이면 낡는 것(수치·링크·법령)을 진행표 '운영 점검' 위에 같은 O-번호 표로 적는다.
 6. PROGRESS.md가 없으면 `assets/PROGRESS.md`를 복사하고 머리말 id를 새로 만든다. R마다 '항목 진도' 한 줄과, 작업 T-01…을 기간과 함께 체크 목록으로 쓴다. 완료 기준은 옮겨 쓰지 않고 R-번호로 가리킨다.
-7. 실행·검사 명령과 뼈대가 아직 없으면 만들기 전에 `/playbook-setup`의 '이 프로젝트'를 먼저 한다. 첫 항목이 끝나면 결과를 보고 목록을 다시 본다.
+7. 실행·검사 명령과 뼈대가 아직 없으면 만들기 전에 `/playbook setup`의 '이 프로젝트'를 먼저 한다. 첫 항목이 끝나면 결과를 보고 목록을 다시 본다.

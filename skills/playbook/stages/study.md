@@ -1,8 +1,3 @@
----
-name: playbook-study
-description: "Playbook stage 조사 (study): time-boxed research of verified methods (papers, similar services, open source) for each root need, judged use as is / adapt / build new, written to STUDY.md (조사서) with a one-line verdict in PLAN.md chapter 3. Use only when the user runs /playbook-study or names this procedure."
-disable-model-invocation: true
----
 # 조사 (계획서 3장, 조사서)
 
 1. PLAN.md 2장의 근원 니즈(N-번호)를 읽는다. 조사에 쓸 시간을 사용자와 먼저 정한다(작은 일 30분, 큰 일 하루 안팎).
@@ -12,4 +7,4 @@ disable-model-invocation: true
 4. 검증 정도를 붙인다: A 검증됨 / B 유사 사례 있음 / C 근거 약함.
 5. "그대로 쓴다 / 고쳐 쓴다 / 새로 만든다"로 정하고 이유와 반대 근거를 한 줄씩 쓴다. 새로 만들면 기존 방법으로 안 되는 이유를 남긴다.
 6. STUDY.md에 니즈별로 쓰고, PLAN.md 3장 표에 한 줄씩 옮긴다.
-7. '새로 만든다'는 사용자 승인을 받는다. 다음은 `/playbook-design`.
+7. '새로 만든다'는 사용자 승인을 받는다. 다음은 `/playbook design`.

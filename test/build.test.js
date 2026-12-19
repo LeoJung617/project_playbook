@@ -18,7 +18,7 @@ test('skill front matter is strict YAML (other agents\' installers parse it)', (
   }
 });
 test('global instruction file stays short', () => {
-  const n = fs.readFileSync(path.join(root, 'skills/playbook-setup/assets/global-instructions.md'), 'utf8').trim().split('\n').length;
+  const n = fs.readFileSync(path.join(root, 'skills/playbook/assets/global-instructions.md'), 'utf8').trim().split('\n').length;
   assert.ok(n <= 20, `전역 지시 파일 ${n}줄`);
 });
 test('site/index.html is up to date with catalog', () => {
