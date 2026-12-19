@@ -36,10 +36,32 @@ test('site is readable without scripts (agents) and links the setup document', (
   for (const m of p.start) for (const s of m.steps) for (const [, c] of s.cmds || []) assert.ok(text.includes(c), '설치 명령 없음 ' + c.slice(0, 30));
   for (const ph of p.phases) {
     assert.ok(html.includes(`id="${ph.id}"`), '단계 없음 ' + ph.id);
-    for (const t of [...ph.checks, ...(ph.finish || [])]) assert.ok(text.includes(t), `${ph.id}: 체크 항목 없음 ${t.slice(0, 30)}`);
+    const md = fs.readFileSync(path.join(root, 'skills/playbook/stages', ph.stage + '.md'), 'utf8');
+    const items = (md.split(/^## 끝내기 전 확인\n/m)[1] || '').split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2).trim());
+    assert.ok(items.length, `${ph.stage}.md: '끝내기 전 확인' 목록 없음`);
+    for (const t of items) assert.ok(text.includes(t), `${ph.id}: 체크 항목 없음 ${t.slice(0, 30)}`);
   }
   const llms = fs.readFileSync(path.join(root, 'site/llms.txt'), 'utf8');
   assert.ok(llms.startsWith('# project_playbook') && llms.includes(setup), 'llms.txt에 적용 문서 주소 없음');
+});
+
+// 단계를 더하거나 빼도 구조가 버텨야 한다: 절차 파일 하나 + 단계 칸 + SKILL.md 표 한 줄이면 build가 통과하고 화면에 그대로 나온다.
+test('adding a stage needs only its procedure file, catalog entry and SKILL.md row', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pb-'));
+  fs.cpSync(root, d, { recursive: true, filter: s => !s.includes(`${path.sep}.git`) && !s.includes(`${path.sep}node_modules`) });
+  const st = path.join(d, 'skills/playbook/stages');
+  fs.writeFileSync(path.join(st, 'extra.md'), '# 시험 단계\n\n1. 한다.\n\n## 끝내기 전 확인\n\n- 시험 단계의 확인 줄\n');
+  const sk = path.join(d, 'skills/playbook/SKILL.md');
+  fs.writeFileSync(sk, fs.readFileSync(sk, 'utf8').replace('| retro |', '| extra | `stages/extra.md` | 시험 |\n| retro |'));
+  const cf = path.join(d, 'catalog/playbook.json'), c = JSON.parse(fs.readFileSync(cf, 'utf8'));
+  c.phases.push({ ...c.phases.at(-1), id: 'extra', n: '시험', name: '시험', stage: 'extra', setting: '/playbook extra', key: false, loop: false });
+  fs.writeFileSync(cf, JSON.stringify(c));
+  execFileSync('node', [path.join(d, 'build.js')], { stdio: 'pipe' });
+  const html = fs.readFileSync(path.join(d, 'site/index.html'), 'utf8');
+  assert.strictEqual((html.match(/class="stp/g) || []).length, c.phases.length, '단계 지도 칸 수');
+  assert.ok(html.includes('시험 단계의 확인 줄'), '절차 파일의 확인 목록이 화면에');
+  assert.ok(!/repeat\(\d+,/.test(html.match(/\.map\{[^}]*\}/)[0]), '단계 지도가 칸 수를 고정하지 않는다');
+  assert.ok(fs.readFileSync(path.join(d, 'site/llms.txt'), 'utf8').includes('시험'), 'llms.txt 단계 목록');
 });
 
 function repo() {
