@@ -14,6 +14,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 | --- | --- | --- |
 | Claude Code (Mac·Windows·Linux) | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | playbook 스킬(단계 여섯 개), 리뷰어, 자동 검사 훅 2개 |
 | Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_playbook -g` | playbook 스킬 |
+| Cowork (데스크톱 앱) | 설정 없이 화면에서: Customize → Plugins → Add marketplace에 `LeoJung617/project_playbook` → project-playbook 설치. 새 판은 그 마켓플레이스의 Update로 받습니다 | playbook 스킬(`/playbook <단계>`), 리뷰어, 훅 |
 | claude.ai (웹·데스크톱·모바일 앱의 대화) | 명령으로 설치할 수 없습니다. [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 설정 → Capabilities → Skills에서 올립니다(늘 최신 판을 가리키는 주소). 대화에서는 "playbook의 define 단계 하자"처럼 말로 부릅니다 | playbook 스킬 |
 
 설치 뒤 `/playbook setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
