@@ -1,5 +1,5 @@
 {
-  "version": "7.1.0",
+  "version": "7.1.1",
   "checked": "2026-12-19",
   "grades": {
     "A": {
@@ -647,7 +647,7 @@
           "cmds": [
             [
               "",
-              "이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.0/AGENT_SETUP.md"
+              "이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP.md"
             ]
           ],
           "d": "웹 문서를 읽을 수 있는 에이전트면 어느 것이든 된다. 주소는 버전 태그로 고정돼 있다. 업데이트도 같은 문서로: \"project_playbook을 업데이트해 줘\" + 새 버전 주소."

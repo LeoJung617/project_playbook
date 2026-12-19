@@ -1,6 +1,6 @@
 ---
 name: playbook
-description: "Project playbook (프로젝트 플레이북): run one stage - setup 세팅, define 정의, study 조사, design 설계, build 만들기·검증, retro 회고 - with the project documents PLAN.md, STUDY.md, DESIGN.md, PROGRESS.md. Use only when the user runs /playbook with a stage name or names this procedure and a stage."
+description: "Project playbook: run one stage (setup, define, study, design, build, retro) of a project, code or non-code, with the project documents PLAN.md, STUDY.md, DESIGN.md, PROGRESS.md. Use only when the user runs /playbook with a stage name or names this procedure and a stage."
 argument-hint: "[setup|define|study|design|build|retro]"
 disable-model-invocation: true
 ---
