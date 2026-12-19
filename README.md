@@ -2,7 +2,7 @@
 
 > **In English.** A project playbook for AI agents: one `playbook` skill that takes a project through setup → define → study → design → build and verify → retro, with four project documents (PLAN, STUDY, DESIGN, PROGRESS). It works the same for code, games and non-code deliverables (writing, content, research), with any language, engine, OS or agent. It is a project layer on top of skill libraries: it asks why the work is needed (root needs), checks methods against their original sources with an evidence grade, sets security and legal checks, and plans what goes stale after delivery; test-first, debugging and code review are left to other skills if you have them. Agent-facing procedures and templates are in English, and agents write the documents in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
-> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for work that spans several sessions (`/playbook build` for a small job). Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
+> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for work that spans several sessions (`/playbook build` for a small job). Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
 > 버전마다 바뀐 것과 쓰던 프로젝트에서 할 일은 [CHANGELOG.md](CHANGELOG.md)에 있습니다(아래 '업데이트'). 옛 이름 project_settings로 설치한 플러그인은 `claude plugin uninstall project-settings` 뒤 다시 설치합니다.
 
@@ -18,10 +18,10 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 
 ```
 이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.2.0/AGENT_SETUP.md
 ```
 
-에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후 Claude Code에서는 `/playbook build`처럼 슬래시로 부르고(스킬은 슬래시로만 켜집니다), 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
+에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 지시 파일·권한·검사 명령을 두고 playbook 스킬 폴더를 프로젝트에 복사합니다. 이후에는 새 프로젝트·기능·결과물을 시작할 때 에이전트가 알아서 플레이북을 씁니다(질문이나 한 줄 수정에는 끼어들지 않습니다). 직접 부를 수도 있습니다: Claude Code에서는 `/playbook build`처럼 슬래시로, 슬래시로 스킬을 부를 수 없는 에이전트에서는 "playbook의 build 단계대로 진행해 줘"처럼 단계 이름을 말합니다. 공통 지침을 사람이 따로 붙여 넣을 일은 없습니다. 모든 프로젝트에 같은 일하는 규칙은 세팅 때 에이전트가 프로젝트 지시 파일(CLAUDE.md 또는 AGENTS.md)에 넣습니다. 파일을 쓸 수 없는 대화 앱(claude.ai·데스크톱 앱의 대화)에서만 에이전트가 채운 내용을 보여 주고, 사람이 그 앱의 지침 칸(프로젝트 지침, 또는 설정 → 지침)에 붙여 넣습니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
 
 **B. 내가 직접 설치해서 스킬로 쓰기**
 
@@ -32,9 +32,9 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP
 | Cowork (데스크톱 앱) | 설정 없이 화면에서: Customize → Plugins → Add marketplace에 `LeoJung617/project_playbook` → project-playbook 설치. 새 판은 그 마켓플레이스의 Update로 받습니다 | playbook 스킬(`/playbook <단계>`), 리뷰어, 훅 |
 | claude.ai (웹·데스크톱·모바일 앱의 대화) | 명령으로 설치할 수 없습니다. [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 설정 → Capabilities → Skills에서 올립니다(늘 최신 판을 가리키는 주소). 대화에서는 "playbook의 define 단계 하자"처럼 말로 부릅니다 | playbook 스킬 |
 
-설치 뒤 `/playbook setup`(처음엔 이 컴퓨터, 그다음 프로젝트마다) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
+설치 뒤에는 일을 말하면 에이전트가 알아서 시작합니다. 직접 부르려면 `/playbook setup`(프로젝트마다 한 번) → 작은 일은 `/playbook build`, 여러 세션에 걸친 일은 `/playbook define`부터. 업데이트 `claude plugin update project-playbook`.
 
-**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.1.1.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
+**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.2.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
 ## 업데이트
 
@@ -48,8 +48,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP
 
 | 일 | 어떻게 |
 | --- | --- |
-| 처음 한 번 (이 컴퓨터) | `/playbook setup` → 전역 지시 파일과 권한 규칙 |
-| 새 프로젝트 | `/playbook setup` → 실행·전체 검사·테스트 하나·보안 검사 명령, 프로젝트 지시 파일 하나(Claude Code만 쓰면 `CLAUDE.md`, 그 밖이나 여럿이면 `AGENTS.md`, 이미 있는 쪽에 합침), 빠른 검사 훅(선택) |
+| 새 프로젝트 | `/playbook setup` → 실행·전체 검사·테스트 하나·보안 검사 명령, 권한 규칙, 일하는 규칙이 들어간 프로젝트 지시 파일 하나(Claude Code만 쓰면 `CLAUDE.md`, 그 밖이나 여럿이면 `AGENTS.md`, 이미 있는 쪽에 합침), 빠른 검사 훅(선택) |
 | 작은 일 (한 세션) | `/playbook build` 바로. 완료 검사 한 줄 → 실패하는 테스트 → 구현 → 리뷰 |
 | 여러 세션에 걸친 일 | `/playbook define` → `/playbook study` → `/playbook design` → 항목(R)마다 `/playbook build` → `/playbook retro` |
 
@@ -72,7 +71,8 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP
 | 말 | 영어 | 뜻 |
 | --- | --- | --- |
 | 플레이북 | playbook | 이 저장소 전체: 단계, 문서 양식, 스킬, 검사 장치 |
-| 세팅 | setup | 이 컴퓨터와 프로젝트를 준비하는 단계(`/playbook setup`) |
+| 세팅 | setup | 프로젝트를 준비하는 단계(`/playbook setup`) |
+| 일하는 규칙 | working rules | 프로젝트 지시 파일 끝의 절(소통·검증·문서와 기록·범위와 안전). 모든 프로젝트에 같고 세팅이 그대로 넣는다. 7.1.1까지의 전역 지시 파일을 대신한다 |
 | 프로젝트 문서 | project documents | 아래 네 문서를 함께 부르는 말. 프로젝트 지시 파일의 '프로젝트 문서' 줄이 가리키는 폴더(기본 `docs/project/`)에 둔다 |
 | 계획서 | PLAN (PLAN.md) | PLAN.md. 무엇을 왜 언제까지 |
 | 조사서 | STUDY (STUDY.md) | STUDY.md. 근원 니즈마다 검증된 방법 |
@@ -93,7 +93,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP
 
 | 단계 | 부르는 법 | 끝나면 남는 것 |
 | --- | --- | --- |
-| 세팅 | `/playbook setup` | 전역 지시 파일, 권한 규칙, 프로젝트 지시 파일(명령 네 개·플레이북 버전), 돌아가는 뼈대 |
+| 세팅 | `/playbook setup` | 프로젝트 지시 파일(일하는 규칙·명령 네 개·플레이북 버전), 권한 규칙, 돌아가는 뼈대 |
 | 정의 | `/playbook define` | 계획서 0~2장: 목적·결과물·기한, 지킬 것·관련 법령·운영, 기대와 어려움, 근원 니즈, 하지 않을 것 |
 | 조사 | `/playbook study` | 조사서, 계획서 3장 조사 결론 |
 | 설계 | `/playbook design` | 계획서 4장 항목 목록(R-번호, 완료 기준, 우선순위, 목표일), 설계서(계속 운영이면 4장 운영과 수명주기), 진행표의 작업과 기간 |
@@ -155,12 +155,12 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.1.1/AGENT_SETUP
 
 ## 다른 스킬과 함께 쓸 때
 
-- 이 플레이북의 스킬은 모두 직접 부를 때만 동작합니다. 자동으로 끼어들지 않으므로 다른 플러그인의 자동 스킬과 충돌하지 않습니다.
+- 이 플레이북의 스킬은 새 프로젝트·기능·결과물을 시작할 때 에이전트가 스스로 부릅니다(질문·한 줄 수정에는 끼어들지 않습니다). 자동 호출은 에이전트의 판단이라 가끔 놓칠 수 있으니, 그럴 때는 `/playbook <단계>`로 직접 부릅니다. 같은 때에 켜지는 다른 자동 스킬이 있으면 아래처럼 플레이북은 프로젝트 층만 맡습니다.
 - 테스트 먼저·완료 전 검증·코드 리뷰를 다루는 다른 스킬이 있으면 `/playbook build`는 그 절차를 따르고, 프로젝트 문서와 연결하는 일만 맡습니다.
 - 세부 구현 방법(파일·함수 단위)은 항목을 구현할 때 그 항목만 만듭니다. DESIGN.md에는 동작 수준까지만 씁니다.
 - 설계나 할 일 목록을 따로 만드는 스킬(브레인스토밍·작업 순서 작성 스킬 등)이 있어도 설계와 할 일 나누기는 프로젝트 문서 네 개에만 씁니다. 프로젝트 지시 파일 템플릿에 이 줄이 들어 있습니다.
-- 기억·기록 도구는 필수가 아닙니다. 연결돼 있으면 그 도구의 지침대로 일의 시작·결정·끝을 남기고(전역 지시 파일 한 줄), PR 설명에는 그 기록의 링크나 id를 답니다. 이 플레이북은 특정 도구에 기대지 않습니다.
-- 다른 체계가 전역 지시 파일에 넣으라는 줄은 `/playbook setup`이 `# 연동` 제목 아래에 모읍니다.
+- 기억·기록 도구는 필수가 아닙니다. 연결돼 있으면 그 도구의 지침대로 일의 시작·결정·끝을 남기고(프로젝트 지시 파일의 일하는 규칙 한 줄), PR 설명에는 그 기록의 링크나 id를 답니다. 이 플레이북은 특정 도구에 기대지 않습니다.
+- 다른 체계가 지시 파일에 넣으라는 줄은 `/playbook setup`이 `# 연동` 제목 아래에 모읍니다.
 
 ## 다른 플레이북과 무엇이 다른가
 

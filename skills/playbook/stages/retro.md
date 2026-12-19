@@ -2,7 +2,7 @@
 
 1. Collect: the added/changed dates in PLAN.md section 4 and actual completion dates against target dates, DESIGN.md '3. Changes', delays, 'differs' results and 'Lessons' in PROGRESS.md, updates and problems in PROGRESS.md 'Operations check', reasons left in PR descriptions (if a record-keeping tool is connected, its decision and result records), and the places a human corrected. For a non-code deliverable, collect from the review records in the verification table and the places a human corrected instead of PRs and the design doc.
 2. Put each into one class.
-   - A mistake fixed twice or more → one line in the project instruction file (if it repeats in three projects, a candidate for the global file)
+   - A mistake fixed twice or more → one line in the project instruction file (if it repeats in three projects, a candidate for the playbook's working rules)
    - Something that must hold without exception → a permission rule or an automatic check (hook, CI)
    - A repeated procedure → a skill
    - An instruction or hook no longer needed → delete
