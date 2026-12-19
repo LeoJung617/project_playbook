@@ -105,7 +105,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const REPO = plugin.repository.replace(/\/$/, '');
 const RAW = REPO.replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/v' + D.version + '/';
 const BLOB = REPO + '/blob/v' + D.version + '/';
-const h = t => { let x = 5381; for (const c of t) x = (x * 33 ^ c.codePointAt(0)) >>> 0; return x.toString(36) }; // 체크 id: 옛 화면과 같아 저장된 체크가 이어진다
 const link = k => { const s = D.sources[k]; return s ? `<a href="${esc(s[1])}">${esc(s[0])}</a>` : '' };
 const code = (c, lab = '') => `<div class="code"><button class="btn copy" type="button"${lab ? ` aria-label="${esc(lab)} 복사"` : ''}>복사</button><pre>${/^https:\/\/\S+$/.test(c) ? `<a href="${esc(c)}">${esc(c)}</a>` : esc(c)}</pre></div>`;
 const ul = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
@@ -119,21 +118,21 @@ S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m
 S.kinds = D.kinds.map(k => `<div class="path"><h3>${esc(k.title)}</h3><ol>${ul(k.steps)}</ol><p class="where">${esc(k.note)}</p></div>`).join('');
 S.legend = D.legend.map(x => `<span>${esc(x)}</span>`).join('');
 S['flow-text'] = esc(P.map(p => p.name).join(' → '));
-S.map = P.map(p => `<a class="stp${p.key ? ' key' : ''}${p.loop ? ' loop' : ''}" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small><i><u></u></i></a>`).join('');
+S.map = P.map(p => `<a class="stp${p.key ? ' key' : ''}${p.loop ? ' loop' : ''}" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small></a>`).join('');
 S.stages = P.map((p, i) => {
   const items = [...p.checks, ...p.finish];
-  const checks = items.map((t, j) => (j === p.checks.length ? `<li class="sub">마일스톤·프로젝트 끝에</li>` : '') + `<li><label><input type="checkbox" data-id="${p.id}-${h(t)}"><span>${esc(t)}</span></label></li>`).join('');
+  const checks = items.map((t, j) => (j === p.checks.length ? `<li class="sub">마일스톤·프로젝트 끝에</li>` : '') + `<li>${esc(t)}</li>`).join('');
   const prev = P[i - 1], next = P[i + 1];
-  const nav = `<div class="nav">${prev ? `<a class="btn" href="#${prev.id}">이전: ${esc(prev.name)}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">다음: ${esc(next.name)}</a>` : ''}<button class="btn reset" type="button" hidden>이 단계 체크 지우기</button></div>`;
+  const nav = `<div class="nav">${prev ? `<a class="btn" href="#${prev.id}">이전: ${esc(prev.name)}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">다음: ${esc(next.name)}</a>` : ''}</div>`;
   const src = p.src.map(link).join('<br>') + (p.note ? `${p.src.length ? '<br>' : ''}<span style="color:var(--mute)">${esc(p.note)}</span>` : '');
-  return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p><ul class="chk">${checks}</ul>${nav}</div><aside>`
+  return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p><h3 class="chk-h">이 단계가 끝나면 확인할 것</h3><p class="chk-note">에이전트가 단계를 끝내기 전에 스스로 확인하는 목록입니다. 사람이 체크할 것은 없고, 진도는 프로젝트의 PROGRESS.md에 남습니다.</p><ul class="chk">${checks}</ul>${nav}</div><aside>`
     + box('내가 할 일', `<p>${esc(p.action)}</p>`, 'box me') + box('나오는 것', `<p>${esc(p.out)}</p>`)
     + box('부를 절차', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원본</a></p>`)
     + (p.game?.length ? box('게임이면 더하기', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('코드 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
     + (p.cc?.length ? box('Claude Code에서는', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + box('근거', `<p>${src}</p>`) + `</aside></article>`;
 }).join('\n');
-S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}">${x.grade}</span>${esc(x.title)}</h3><p>${esc(x.why)} ${x.src.map(link).join(' · ')}</p></div>`).join('');
-S.grades = '근거 강도: ' + esc(Object.entries(D.grades).map(([k, v]) => k + ' ' + v).join(' · '));
+S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)} ${x.src.map(link).join(' · ')}</p></div>`).join('');
+S.grades = `<b>근거 표시</b>: 원칙마다 출처 원문을 열어 그 출처의 종류로 매겼습니다. ` + Object.entries(D.grades).map(([k, v]) => `<span class="g ${k}">${k} ${esc(v.name)}</span> ${esc(v.basis)}`).join(' · ');
 S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을">${esc(x[1])}</td><td data-l="규칙">${esc(x[2])}</td></tr>`).join('');
 const tabBtn = (t, i) => `<button type="button" aria-pressed="false" aria-controls="tpl-${i}">${esc(t.name)}</button>`;
 S.templates = `<div class="tabs" id="tabs" role="group" aria-label="템플릿 고르기"><div class="tgroup">파일</div>${T.map((t, i) => t.proc ? '' : tabBtn(t, i)).join('')}<div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣는다)</div>${T.map((t, i) => t.proc ? tabBtn(t, i) : '').join('')}</div>`
@@ -141,7 +140,7 @@ S.templates = `<div class="tabs" id="tabs" role="group" aria-label="템플릿 �
 S.dont = D.dont.map(x => `<tr><td><b>${esc(x[0])}</b><br><span style="color:var(--mute)">${esc(x[1])}</span></td></tr>`).join('');
 S.upkeep = D.upkeep.map(x => `<tr><td data-l="시점"><b>${esc(x[0])}</b></td><td data-l="할 일">${esc(x[1])}</td></tr>`).join('');
 S.sources = Object.values(D.sources).map(s => `<li><a href="${esc(s[1])}">${esc(s[0])}</a> <span style="color:var(--mute)">${esc(s[2])}</span></li>`).join('');
-S.foot = `<nav aria-label="저장소 문서"><a href="${REPO}">GitHub</a><a href="${BLOB}README.md">README</a><a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a><a href="${BLOB}CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="${BLOB}LICENSE">MIT</a></nav><p>project_playbook v${esc(D.version)} · 근거 확인 ${esc(D.checked)} · 체크 상태는 이 브라우저에만 저장됩니다.</p>`;
+S.foot = `<nav aria-label="저장소 문서"><a href="${REPO}">GitHub</a><a href="${BLOB}README.md">README</a><a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a><a href="${BLOB}CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="${BLOB}LICENSE">MIT</a></nav><p>project_playbook v${esc(D.version)} · 근거 확인 ${esc(D.checked)}</p>`;
 let out = r('site/template.html');
 for (const [k, v] of Object.entries(S)) { if (!out.includes(`<!--@${k}-->`)) errs.push('template.html: 자리 없음 ' + k); out = out.replace(`<!--@${k}-->`, () => v) }
 if (/<!--@[\w-]+-->/.test(out)) errs.push('template.html: 채우지 않은 자리 ' + out.match(/<!--@[\w-]+-->/)[0]);
