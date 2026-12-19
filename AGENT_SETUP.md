@@ -2,7 +2,7 @@
 
 사용자가 이 문서를 주며 세팅이나 업데이트를 맡겼다. 세팅이면 1~4, 업데이트면 '업데이트'를 순서대로 진행한다. 파일은 `BASE` 뒤에 경로를 붙여 읽는다.
 
-BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.0/
+BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.1/
 
 BASE는 버전 태그로 고정돼 있어, 읽는 도중에 원본이 바뀌어도 같은 판을 따른다. 이 문서를 로컬 사본이나 포크, 압축 파일에서 읽었다면 BASE는 이 문서가 있는 폴더(또는 그 저장소 주소)다. 네트워크가 막혀도 그 폴더만으로 세팅할 수 있다.
 
