@@ -4,9 +4,8 @@ The templates are in this skill folder's `assets/`. Do not overwrite existing fi
 
 ## Which environment
 First tell which of these you are in, and say it to the user, because what setup can do differs:
-- Files and commands (a terminal, an IDE, a desktop app working on a project folder with commands): all steps below.
-- Files but no commands: the instruction file and the project documents only. Commands you cannot run are written as 'not run here' and checked by the user; skip the hooks and the fast check.
-- No files (a chat app): 'No file access' below.
+- You can write files in the project folder (a terminal or IDE agent, or a desktop app working on a folder): all steps below. If some commands cannot run where you are, write them as 'not run here' and ask the user to run them once; hooks and the fast check need an agent that supports them.
+- You cannot write files (a chat app): 'No file access' below.
 
 ## No file access
 If you cannot write files (for example, a chat app with no project folder), you cannot make the instruction file. Tell the user so before any other stage. Do steps 1 and 2 below with them, but instead of writing the file, show the filled `assets/project-instructions.md` in one block (the table and confirmation above still apply) and ask them to paste it where their app keeps standing instructions for this work (that project's instructions, or the account-wide instructions in its settings). Until they have, follow it in this conversation, and keep the project documents in a form they can save (documents or files they keep); the 'Project documents' line says where they keep them. Skip steps 3-5, and mark permission rules 'not applicable (no file access)' in the setup check.
