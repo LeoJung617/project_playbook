@@ -3,9 +3,10 @@
 The templates are in this skill folder's `assets/`. Do not overwrite existing files; merge into them. Before changing anything, show a table of what goes where and get confirmation. The playbook's instructions go into the project instruction file: there is no separate instruction file for this computer and nothing for the user to paste, except where you cannot write files (below).
 
 ## Which environment
-First tell which of these you are in, and say it to the user, because what setup can do differs:
-- You can write files in the project folder (a terminal or IDE agent, or a desktop app working on a folder): all steps below. If some commands cannot run where you are, write them as 'not run here' and ask the user to run them once; hooks and the fast check need an agent that supports them.
-- You cannot write files (a chat app): 'No file access' below.
+First ask the user which environment this is, with your guess, because what setup does and what they must do themselves differ. Then tell them, before any change, what you will set up and what is left for them:
+- A terminal or IDE agent working on the project folder: you do all steps below. Left for them: confirm the setup table, approve the fast check command once (if they want it), and run any command that cannot run where you are.
+- A desktop app working on a project folder: the same steps, but only what that app supports (commands it cannot run are written as 'not run here' for them to run once; hooks and the fast check need an agent that supports them).
+- A chat with no project folder: 'No file access' below. Left for them: paste the instruction file into the app's instructions, and keep the project documents.
 
 ## No file access
 If you cannot write files (for example, a chat app with no project folder), you cannot make the instruction file. Tell the user so before any other stage. Do steps 1 and 2 below with them, but instead of writing the file, show the filled `assets/project-instructions.md` in one block (the table and confirmation above still apply) and ask them to paste it where their app keeps standing instructions for this work (that project's instructions, or the account-wide instructions in its settings). Until they have, follow it in this conversation, and keep the project documents in a form they can save (documents or files they keep); the 'Project documents' line says where they keep them. Skip steps 3-5, and mark permission rules 'not applicable (no file access)' in the setup check.

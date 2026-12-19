@@ -22,12 +22,21 @@ Read the procedure file for that stage from this skill folder and follow it. Tem
 
 If the user named a stage, run it. If the request is a question or a one-line fix, do not run a stage; just do it. If the project already has a 'Playbook' line (in the project instruction file or in the instructions you were given), it was already applied: follow what that line says (full, or the custom selection written there) and go on.
 
-Otherwise ask once, before any work. The user chooses; do not judge for them how big or small the work is. Say what you saw: the work is starting, is under way (files or code exist but no project documents), or is finished and the user wants it tidied up.
+Otherwise ask once, before any work. The user chooses; do not judge for them how big or small the work is. In the question, say what you saw (the work is starting, is under way with files or code but no project documents, or is finished and the user wants it tidied up), then describe the full flow briefly so they can decide, one short line per stage from the table above:
+- setup: the project instruction file with working rules, permission rules, run and check commands
+- define: purpose, deliverable, deadline, what to protect, risks, root needs (PLAN.md)
+- study: methods checked against original sources, with evidence grades (STUDY.md)
+- design: items with completion criteria and dates, design, release and undo plan (PLAN.md, DESIGN.md, PROGRESS.md)
+- build: per item a completion check first, build, run the checks, independent review; at the end security check and release
+- retro: feed what was learned back into instructions and procedures
+Then offer the three options:
 - **Full:** follow the stages with the project documents. Starting: setup, then define. Under way: setup, then define and design describe what already exists (marked `(inferred)` until the user confirms) and the rest continues as items. Finished: setup, then write PLAN.md and PROGRESS.md 'Done' from what exists (marked `(inferred)`), then retro.
-- **Custom:** the user picks which stages, documents and checks to use for this project. Show in one line each what every stage gives (and what leaving it out costs) so they can pick; propose a selection only if they ask. Whatever is left out, keep the core: a completion check written first, the check actually run, and a review that has not seen the work. The narrowest selection is build only: `stages/build.md` without project documents or setup. If the project has an instruction file, write the selection in its 'Playbook' line (for example `- Playbook: 7.2.0, custom: define, build; PLAN 0 and 4`); otherwise state it in your report.
+- **Custom:** fit the playbook to this project. Propose which stages, documents and checks to use and which to leave out, with a one-line reason each from the project's purpose and what the user told you, and let the user change it before you start. Whatever is left out, keep the core: a completion check written first, the check actually run, and a review that has not seen the work. The narrowest selection is build only: `stages/build.md` without project documents or setup. If the project has an instruction file, write the selection in its 'Playbook' line (for example `- Playbook: 7.2.0, custom: define, build; PLAN 0 and 4`); otherwise state it in your report.
 - **Skip:** do the job your own way without this playbook, and do not ask again in this conversation.
 
 If a left-out stage turns out to be needed, say so and ask whether to add it or switch to full.
+
+If the user chose full or custom and setup is part of it, the first thing setup does is ask about the environment (see `stages/setup.md`).
 
 Stage for full: not set up yet: setup. Starting: define. Documents exist: the stage that 'Current status' in PROGRESS.md points to.
 
