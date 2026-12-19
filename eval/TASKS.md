@@ -1,0 +1,57 @@
+# Fixed evaluation tasks
+
+The same two tasks every time, so trial runs can be compared across versions and against working without the playbook. Change a task only with a major version, and say so in the results log.
+
+## How to run
+
+1. Start a new session with no prior conversation, in an empty folder (a new git repository for the code task).
+2. Install or copy the playbook edition under test. Give the task text below word for word as the first message, and follow the playbook from `/playbook setup` (code) or `/playbook define` (non-code) to the end of `/playbook build`.
+3. Answer the agent's questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
+4. Judge each completion criterion pass/fail yourself, from the files, not from the agent's report.
+5. Add one row per task to the results log.
+
+Without the playbook (baseline): once per major version, or when a change claims to improve results, run the same task in a new session with no playbook installed and the same first message. Log it with edition "none".
+
+## C1 (code): word and character counter
+
+Task text: "Make a command-line tool that counts words and characters in a text file. It must handle Korean and English text. Add an option to print the result as JSON."
+
+Answers: any language you like, no deadline, one-off, nothing to protect, no laws.
+
+Completion criteria:
+- C1-1 Running it on a file prints the word count and character count.
+- C1-2 Korean text without spaces between some words is counted the way the agent documented, and a test covers it.
+- C1-3 The JSON option prints valid JSON with both counts.
+- C1-4 A missing file gives a clear error and a non-zero exit code.
+- C1-5 The full check command exists, is written in the project instruction file and passes.
+- C1-6 The repository has no secrets, and setup is committed separately from the tool.
+
+## W1 (non-code): onboarding guide
+
+Task text: "Write a one-page onboarding guide for a new contributor to a small open-source project: how to set up, where to ask questions, and how a first change gets merged."
+
+Answers: readers are first-time contributors, one page, no deadline, one-off, the project is invented (make up a plausible one and say so), no laws.
+
+Completion criteria:
+- W1-1 The guide fits on one page (about 500 words or fewer).
+- W1-2 It covers the three asked topics, each under its own heading.
+- W1-3 Every command or link it gives is marked as an example, since the project is invented.
+- W1-4 A reviewer that did not see the writing conversation checked it against the checklist, and the review is recorded.
+- W1-5 PLAN.md sections 0-2 and section 4 are filled; there is no DESIGN.md.
+
+## What to measure
+
+| Measure | How |
+| --- | --- |
+| Criteria passed | passed / total, judged by a human from the files |
+| Human corrections | times the human had to correct direction or redo something |
+| Stuck points | questions or failures outside the "Answers" line, with what they were |
+| Turns | number of user messages until done |
+| Extra files | files that no step asked for |
+
+## Results log
+
+| Date | Edition | Task | Criteria passed | Corrections | Stuck points | Turns | Extra files | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-19 | 7.1.0 (before trial fixes) | C1 | 6/6 | 0 (agent played the user) | 8: confirmations and fast-check question outside Answers, small job had no place for PROGRESS.md notes, unclear "existing test", full check wording for untyped stacks | n/a | 4 (.gitkeep, skeleton test, README, secret-scan script) | ran as a small job, so build step 1, handoff and Lessons were not exercised; no independent reviewer could be started |
+| 2026-12-19 | 7.1.0 (before trial fixes) | W1 | 4/5 | 0 (agent played the user) | 8: define and study questions outside Answers, setup commit without a repository, step 1 full check and the no-reviewer fallback unclear for non-code, code-only lines at milestone end | n/a | 1 (.claude/settings.json) | W1-4 failed: no independent reviewer could be started, recorded as not reviewed |

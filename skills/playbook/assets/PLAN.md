@@ -17,6 +17,7 @@ title: <project name> PLAN
 - Security level: standard / high
 - Laws and terms (personal data, copyright, sector rules, AI, etc. that apply, and the target region; "none" if nothing):
 - Operations: one-off / ongoing (for writing and content: kept public and corrected. Who runs it, until when)
+- Glossary (words with a specific meaning in this project, one meaning each; "none" if nothing):
 
 | Milestone | Target date | What can be seen when done |
 | --- | --- | --- |

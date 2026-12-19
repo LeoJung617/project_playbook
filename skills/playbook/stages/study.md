@@ -2,12 +2,18 @@
 
 1. Read the root needs (N-numbers) in PLAN.md section 2. Agree on the time for study with the user first (small job 30 minutes, large job about a day).
 2. If the project documents folder has no STUDY.md, copy `assets/STUDY.md` from this skill folder and give it a new front-matter id.
-3. For each need, look for methods: papers (quantitative results and conditions), similar services (operating cases), open source (recent releases, license). Write only what you confirmed by opening the original and seeing that it says so. If you could not open the original, say so and grade it C.
+3. For each need, look for methods: papers (quantitative results and conditions), similar services (operating cases), open source (recent releases, license); for writing and content, published guides, style references, exemplary works and data sources. Write only what you confirmed by opening the original and seeing that it says so. If you could not open the original, say so and grade it C.
    If PLAN.md section 0 lists laws or terms, open the current official text (effective date, latest amendment, upcoming amendments) and write the obligations that affect the design (retention period, consent, notice, labeling) in the 'Laws' table of STUDY.md with the date you checked. If you could not open the original, say so and leave it for a human check.
 4. Grade the evidence: A verified / B precedent exists / C weak evidence.
 5. Decide "adopt / adapt / build new" and write one line each for the reason and the counter-evidence. If building new, record why existing methods do not work.
 6. Write STUDY.md per need, and copy one line per need into the table in PLAN.md section 3.
 7. 'Build new' needs the user's approval. Next: `/playbook design`.
+
+## Common excuses
+
+- "I already know the best method." → Then finding the source takes minutes. Write it down with its grade.
+- "The summary says the paper shows it." → Open the original. If you could not, say so and grade it C.
+- "Nothing existing fits, so build new." → Write why each existing method does not work. Building new needs the user's approval.
 
 ## Before you finish
 
