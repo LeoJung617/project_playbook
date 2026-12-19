@@ -2,7 +2,7 @@
 
 사용자가 이 문서를 주며 세팅이나 업데이트를 맡겼다. 세팅이면 1~4, 업데이트면 '업데이트'를 순서대로 진행한다. 파일은 `BASE` 뒤에 경로를 붙여 읽는다.
 
-BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.1/
+BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v6.0.2/
 
 BASE는 버전 태그로 고정돼 있어, 읽는 도중에 원본이 바뀌어도 같은 판을 따른다. 이 문서를 로컬 사본이나 포크, 압축 파일에서 읽었다면 BASE는 이 문서가 있는 폴더(또는 그 저장소 주소)다. 네트워크가 막혀도 그 폴더만으로 세팅할 수 있다.
 
@@ -16,7 +16,7 @@ BASE는 버전 태그로 고정돼 있어, 읽는 도중에 원본이 바뀌어�
 ## 2. 절차를 프로젝트에 두기
 나중에 사용자가 `/playbook 단계`로 부를 수 있게 `skills/playbook/` 폴더 하나를 통째로 프로젝트의 스킬 폴더에 같은 이름으로 복사한다. Claude Code는 `.claude/skills/playbook/`, 그 밖의 에이전트는 `.agents/skills/playbook/`. 들어 있는 것:
 - `skills/playbook/SKILL.md` (단계 이름을 받아 절차 파일로 보내는 안내)
-- `skills/playbook/stages/` 아래 setup·define·study·design·build·retro 여섯 개
+- `skills/playbook/stages/` 아래 단계마다 절차 파일 하나(setup·define·study·design·build·retro)
 - `skills/playbook/assets/` 아래 템플릿 여덟 개
 
 스킬을 지원하지 않는 에이전트면 프로젝트 지시 파일에 한 줄을 더한다: "단계 절차는 .agents/skills/playbook/stages/<단계>.md에 있다. 사용자가 'playbook의 <단계>'를 말하면 읽고 따른다."
