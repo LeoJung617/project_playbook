@@ -1,4 +1,4 @@
-// 플레이북이 바깥 서비스에 기대지 않는지, 바깥이 기대는 약속(README '바깥 약속' 표)이 지켜지는지 검사한다.
+// 플레이북이 바깥 서비스에 기대지 않는지, 다른 곳이 기대는 부분(README '함부로 바꾸면 안 되는 부분' 표)이 지켜지는지 검사한다.
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), path = require('node:path');
@@ -25,10 +25,10 @@ test('플레이북 본문에 특정 서비스 이름이 없다', () => {
   assert.deepStrictEqual(hits, []);
 });
 
-test("README '바깥 약속' 표대로 파일과 고정된 것이 있다", () => {
-  const sec = r('README.md').split('## 바깥 약속')[1].split('\n## ')[0];
+test("README '함부로 바꾸면 안 되는 부분' 표대로 파일과 고정된 것이 있다", () => {
+  const sec = r('README.md').split('## 함부로 바꾸면 안 되는 부분')[1].split('\n## ')[0];
   const rows = sec.split('\n').filter(l => /^\| [^-]/.test(l)).slice(1);
-  assert.ok(rows.length >= 5, '바깥 약속 표가 비었다');
+  assert.ok(rows.length >= 5, '함부로 바꾸면 안 되는 부분 표가 비었다');
   for (const row of rows) {
     const [, , file, fixed] = row.split('|').map(c => c.trim());
     const f = file.replace(/`/g, '');
