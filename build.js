@@ -127,15 +127,19 @@ S.stages = P.map((p, i) => {
   const prev = P[i - 1], next = P[i + 1];
   const nav = `<div class="nav">${prev ? `<a class="btn" href="#${prev.id}">이전: ${esc(prev.name)}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">다음: ${esc(next.name)}</a>` : ''}</div>`;
   const src = p.src.map(link).join('<br>') + (p.note ? `${p.src.length ? '<br>' : ''}<span style="color:var(--mute)">${esc(p.note)}</span>` : '');
-  return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p><h3 class="chk-h">이 단계가 끝나면 확인할 것</h3><p class="chk-note">에이전트가 단계를 끝내기 전에 스스로 확인하는 목록입니다. 사람이 체크할 것은 없고, 진도는 프로젝트의 PROGRESS.md에 남습니다.</p><ul class="chk">${checks}</ul>${nav}</div><aside>`
-    + box('내가 할 일', `<p>${esc(p.action)}</p>`, 'box me') + box('나오는 것', `<p>${esc(p.out)}</p>`)
+  const me = [].concat(p.action);
+  // 사람이 할 일(답할 질문·승인)을 앞에, 에이전트가 스스로 확인하는 목록은 접어 둔다(내용은 HTML에 그대로 있어 스크립트 없이도 읽힌다).
+  return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p>`
+    + `<div class="me"><h3>내가 할 일</h3><ul>${ul(me)}</ul></div>`
+    + `<details class="agent-chk"><summary>에이전트가 스스로 확인하는 것 (${items.length}개)</summary><p class="chk-note">에이전트가 이 단계를 끝내기 전에 스스로 확인하고, 결과를 PROGRESS.md에 남깁니다. 사람이 하나씩 볼 필요는 없습니다.</p><ul class="chk">${checks}</ul></details>${nav}</div><aside>`
+    + box('나오는 것', `<p>${esc(p.out)}</p>`)
     + box('부를 절차', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원본</a></p>`)
     + (p.game?.length ? box('게임이면 더하기', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('코드 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
     + (p.cc?.length ? box('Claude Code에서는', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + box('근거', `<p>${src}</p>`) + `</aside></article>`;
 }).join('\n');
 S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)} ${x.src.map(link).join(' · ')}</p></div>`).join('');
 S.grades = `<b>근거 표시</b>: 원칙마다 출처 원문을 열어 그 출처의 종류로 매겼습니다. ` + Object.entries(D.grades).map(([k, v]) => `<span class="g ${k}">${k} ${esc(v.name)}</span> ${esc(v.basis)}`).join(' · ');
-S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을">${esc(x[1])}</td><td data-l="규칙">${esc(x[2])}</td></tr>`).join('');
+S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을"><ul class="lines">${ul([].concat(x[1]))}</ul></td><td data-l="규칙">${esc(x[2])}</td></tr>`).join('');
 const tabBtn = (t, i) => `<button type="button" aria-pressed="false" aria-controls="tpl-${i}">${esc(t.name)}</button>`;
 S.templates = `<div class="tabs" id="tabs" role="group" aria-label="템플릿 고르기"><div class="tgroup">파일</div>${T.map((t, i) => t.proc ? '' : tabBtn(t, i)).join('')}<div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣는다)</div>${T.map((t, i) => t.proc ? tabBtn(t, i) : '').join('')}</div>`
   + T.map((t, i) => `<div class="pane" id="tpl-${i}"><h3>${esc(t.name)}</h3>${code(t.text, t.name)}<p class="where">놓는 곳: ${esc(t.where)} · <a href="${RAW}${t.file}">원본 파일</a></p></div>`).join('');
