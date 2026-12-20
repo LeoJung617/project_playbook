@@ -1,6 +1,6 @@
 # Playbook upkeep (UPKEEP)
 
-This playbook is itself an 'ongoing' deliverable, so it is checked the same way it asks other projects to be: what goes stale has O-numbers, the signal is checked every cycle, and only updates a human approved are made. Each check asks three questions: does it still work, did what it relies on change, is there a better way. The result is a GitHub issue that says what was looked at, what was found, why something should change and what is proposed. A scheduled run (weekly, Sunday early morning; a second run two hours later reads the issue and reports it in chat) only needs to know "read UPKEEP.md and follow 'Check procedure'". The procedure lives only in this file.
+This playbook is itself an 'ongoing' deliverable, so it is checked the same way it asks other projects to be: what goes stale has O-numbers, the signal is checked every cycle, and only updates a human approved are made. Each check asks three questions: does it still work, did what it relies on change, is there a better way. The result is a GitHub issue that says what was looked at, what was found, why something should change and what is proposed. Two scheduled runs (see 'Scheduled runs': the check on Sunday early morning, and a report two hours later that reads the issue and tells the owner in chat) only need to be pointed at this file. The schedule, the prompts and the procedure live only here.
 
 ## Three parts of each check
 
@@ -31,6 +31,21 @@ Not a fixed list of people. Two kinds of sources:
 - Simon Willison's blog (agent security, tool use)
 - The generative AI coding series on martinfowler.com (spec-driven development, harnesses)
 - Instruction file conventions of other agents (AGENTS.md, etc.)
+
+## Scheduled runs
+
+The schedule and what each run does live here, so the runs can be set up again in any environment that can run an agent on a schedule with access to this repository (read, open issues). The scheduler's own prompt only points to this section.
+
+| Run | When (Asia/Seoul) | Prompt to give the scheduler |
+| --- | --- | --- |
+| Check | Every Sunday 05:30 | "In the repository LeoJung617/project_playbook, read UPKEEP.md on main and do the run 'Check' in 'Scheduled runs'." |
+| Report | Every Sunday 07:30 | "In the repository LeoJung617/project_playbook, read UPKEEP.md on main and do the run 'Report' in 'Scheduled runs'." |
+
+**Check:** follow 'Check procedure' below from start to end. The only output is the issue from step 5. Change nothing in the repository and open no PR. If UPKEEP.md is missing on main, change nothing and say so.
+
+**Report:** find today's issue `정기 점검 YYYY-MM-DD` (label `upkeep`). Change nothing. Tell the owner in chat, briefly and in their language: the issue link, the three summary lines, each proposal in one line (what and why), and what they need to decide. If there is no issue, say the check did not run or failed, and what you looked at (recent issues, the scheduler's run history if you can see it).
+
+To move to another environment: create the two runs above with those prompts and times, give them access to this repository, then delete the old ones.
 
 ## Check procedure
 
