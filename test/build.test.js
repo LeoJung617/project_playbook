@@ -25,7 +25,7 @@ test('project instruction template stays short', () => {
 test('site/index.html is up to date with catalog', () => {
   const p = JSON.parse(fs.readFileSync(path.join(root, 'catalog/playbook.json'), 'utf8'));
   const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
-  assert.ok(html.includes(`project_playbook v${p.version}`));
+  assert.ok(html.includes(`Project Playbook v${p.version}`));
 });
 // 웹 문서를 가져오는 에이전트는 대개 스크립트를 돌리지 않는다. 스크립트를 빼고 읽어도 설치 길·단계·체크 항목·적용 문서 주소가 다 있어야 한다.
 test('site is readable without scripts (agents) and links the setup document', () => {
@@ -72,7 +72,7 @@ test('adding a stage needs only its procedure file, catalog entry and SKILL.md r
   const sk = path.join(d, 'skills/playbook/SKILL.md');
   fs.writeFileSync(sk, fs.readFileSync(sk, 'utf8').replace('| retro |', '| extra | `stages/extra.md` | 시험 |\n| retro |'));
   const cf = path.join(d, 'catalog/playbook.json'), c = JSON.parse(fs.readFileSync(cf, 'utf8'));
-  c.phases.push({ ...c.phases.at(-1), id: 'extra', n: '시험', name: '시험', stage: 'extra', setting: '/playbook extra', key: false, loop: false, checks: ['시험 단계의 확인 줄'], finish: [] });
+  c.phases.push({ ...c.phases.at(-1), id: 'extra', n: '시험', name: '시험', stage: 'extra', setting: '/playbook extra', checks: ['시험 단계의 확인 줄'], finish: [] });
   fs.writeFileSync(cf, JSON.stringify(c));
   execFileSync('node', [path.join(d, 'build.js')], { stdio: 'pipe' });
   const html = fs.readFileSync(path.join(d, 'site/stages.html'), 'utf8');

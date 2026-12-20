@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>project_playbook: AI 에이전트 프로젝트 플레이북</title>
+<title>Project Playbook: AI 에이전트와 프로젝트를 단계별로 끝까지</title>
 <meta name="description" content="AI 에이전트와 프로젝트를 단계별(세팅 → 정의 → 조사 → 설계 → 만들기·검증 → 회고)로 진행하는 플레이북. 단계별 체크리스트와 절차, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS) 양식. 에이전트에게 맡기려면 AGENT_SETUP.md를 읽게 한다.">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="에이전트용 요약(llms.txt)">
 <style>
@@ -28,12 +28,9 @@ header p{color:var(--lime);max-width:68ch;margin:10px 0 0}
 .stp b{font:700 26px "Inter Tight",sans-serif;line-height:1}
 .stp span{font-size:14px;font-weight:600;line-height:1.25}
 .stp small{font-size:13px;color:#cfe3d9;line-height:1.3}
-.stp.key{border-color:var(--lime)}
 .chk li.sub{font-weight:700;margin-top:18px;list-style:none;padding-left:4px}
-.stp.loop{background:#ffffff1c}
 .stp[aria-current=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
 .stp[aria-current=true] small{color:#2c5a4e}
-.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:13px;color:#cfe3d9}
 .stp:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(max-width:560px){.stp{flex-basis:130px}}
 .shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
@@ -141,12 +138,12 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 </head>
 <body data-page="index" data-moved="{&quot;kind&quot;:&quot;how.html&quot;,&quot;records&quot;:&quot;how.html#records&quot;,&quot;stages&quot;:&quot;stages.html&quot;,&quot;stage-sec&quot;:&quot;stages.html&quot;,&quot;principles&quot;:&quot;principles.html&quot;,&quot;upkeep&quot;:&quot;principles.html#upkeep&quot;,&quot;templates&quot;:&quot;templates.html&quot;,&quot;prep&quot;:&quot;stages.html#prep&quot;,&quot;define&quot;:&quot;stages.html#define&quot;,&quot;study&quot;:&quot;stages.html#study&quot;,&quot;design&quot;:&quot;stages.html#design&quot;,&quot;build&quot;:&quot;stages.html#build&quot;,&quot;retro&quot;:&quot;stages.html#retro&quot;}">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">project_playbook</a><div class="links"><a href="index.html" aria-current="page">처음</a><a href="how.html">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">원칙·근거</a><a href="templates.html">템플릿·절차</a></div></div></nav>
+<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html" aria-current="page">처음</a><a href="how.html">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">원칙·근거</a><a href="templates.html">템플릿·절차</a></div></div></nav>
 
 <header class="band hero">
  <div class="wrap">
-  <h1>project_playbook</h1>
-  <p class="lede">AI 에이전트와 프로젝트를 단계별로 진행하는 플레이북입니다. 단계마다 체크리스트와 에이전트가 따르는 절차가 있고, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS)의 양식을 줍니다. 코드 개발도, 글·콘텐츠처럼 코드 없는 결과물도, 어떤 언어·엔진·OS·에이전트에서도 같은 흐름입니다.</p>
+  <h1>AI 에이전트와 프로젝트를 단계별로 끝까지</h1>
+  <p class="lede">일하는 순서를 단계로 정해 주는 플레이북입니다. 단계마다 체크리스트와 에이전트가 따르는 절차가 있고, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS)의 양식을 줍니다. 코드 개발도, 글·콘텐츠처럼 코드 없는 결과물도, 어떤 언어·엔진·OS·에이전트에서도 같은 흐름입니다.</p>
   <p class="flow-line" aria-label="단계 순서"><a href="stages.html#prep">세팅</a><span aria-hidden="true">→</span><a href="stages.html#define">정의</a><span aria-hidden="true">→</span><a href="stages.html#study">조사</a><span aria-hidden="true">→</span><a href="stages.html#design">설계</a><span aria-hidden="true">→</span><a href="stages.html#build">만들기·검증</a><span aria-hidden="true">→</span><a href="stages.html#retro">회고</a></p>
   <div class="cta"><a class="pri" href="#start">시작하기</a><a href="how.html">어떻게 적용되나</a><a href="stages.html">단계 보기</a><a href="https://github.com/LeoJung617/project_playbook">GitHub 저장소</a></div>
   <p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="https://github.com/LeoJung617/project_playbook/tree/v7.3.1/skills/playbook/stages">skills/playbook/stages/</a>, 템플릿은 <a href="https://github.com/LeoJung617/project_playbook/tree/v7.3.1/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>
@@ -167,7 +164,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP
 </main>
 
 <nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="next" href="how.html"><small>다음 →</small><b>적용 방식</b></a></div></nav>
-<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/LICENSE">MIT</a></nav><p>project_playbook v7.3.1 · 근거 확인 2026-12-20</p></div></footer>
+<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/LICENSE">MIT</a></nav><p>Project Playbook v7.3.1 · 근거 확인 2026-12-20</p></div></footer>
 
 <script>
 {
