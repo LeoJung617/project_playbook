@@ -15,3 +15,16 @@ This repository (project_playbook, formerly project_settings) is a project playb
 - Before raising a minor or major version, do a trial run: in a new session with no prior conversation, take the two fixed tasks in `eval/TASKS.md` (one code, one non-code) through the playbook to the end, add their rows to its results log, and write where it got stuck and what you fixed in the PR description.
 - The playbook's own periodic upkeep (O-numbers, the procedure a scheduled run follows) lives only in UPKEEP.md.
 - Never write the same instruction in two places. The project instruction file template (`skills/playbook/assets/project-instructions.md`) stays within 45 lines.
+
+## 1-3-9 Principle (v1, 2026-12-20) (초안)
+Why: AI 에이전트와 하는 어떤 프로젝트든, 진짜 필요를 푸는 결과물에 끝까지 닿게 한다.
+W1 근원에서 검증까지 빠짐없이 꿰는 흐름
+- W1.1 요구를 그대로 받기보다 근원부터 찾는다 · W1.2 새로 만들기보다 검증된 방법을 먼저, 근거 등급과 함께 · W1.3 단계를 늘리기보다 보안·법령·운영을 있는 단계에 녹인다
+W2 누구나 어디서나 바로 쓰는 도구
+- W2.1 특정 서비스·저장소·기억 도구에 묶이지 않는다 · W2.2 사람이 따라 하든 에이전트에 맡기든 똑같이 된다 · W2.3 쉬운 말과 눈으로 보는 화면
+W3 끝난 뒤에도 낡지 않는 체계
+- W3.1 만든 뒤 낡을 것을 처음부터 설계에 넣는다 · W3.2 스스로 주기적으로 점검하되, 바꾸는 건 사람 승인 뒤에 · W3.3 한 내용은 한 곳에만, 버전 기록은 바뀐 것과 옮길 것만
+
+Rule: Silently check plans, decisions, scope changes and deliverables against this 1-3-9. Say nothing when they fit.
+If work goes against a How, trades away a What, serves no What at real cost, or would need a 4th What or 10th How: stop, quote the lines involved, state the conflict in one sentence, and offer: keep the principle (a concrete way to adjust the work) / change the principle (swap one element) / one-time exception.
+The shape stays 1-3-9: swap or merge, never add. Change this block only with the user's yes, using the 139-principle skill. History: PRINCIPLE-LOG.md, kept with the project documents outside this repository.
