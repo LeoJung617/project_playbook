@@ -131,7 +131,7 @@ S.stages = P.map((p, i) => {
   // 사람이 할 일(답할 질문·승인)을 앞에, 에이전트가 스스로 확인하는 목록은 접어 둔다(내용은 HTML에 그대로 있어 스크립트 없이도 읽힌다).
   return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p>`
     + `<div class="me"><h3>내가 할 일</h3><ul>${ul(me)}</ul></div>`
-    + `<details class="agent-chk"><summary>에이전트가 스스로 확인하는 것 (${items.length}개)</summary><p class="chk-note">에이전트가 이 단계를 끝내기 전에 스스로 확인하고, 결과를 PROGRESS.md에 남깁니다. 사람이 하나씩 볼 필요는 없습니다.</p><ul class="chk">${checks}</ul></details>${nav}</div><aside>`
+    + `<details class="agent-chk"><summary>에이전트가 확인하고 넘어가는 것 (${items.length}개)</summary><p class="chk-note">이 단계를 끝내기 전에 에이전트가 스스로 확인하고 결과를 PROGRESS.md에 남깁니다. 사람이 하나씩 확인할 필요는 없습니다. 사람이 정할 것은 위의 내가 할 일처럼 에이전트가 질문으로 묻습니다.</p><ul class="chk">${checks}</ul></details>${nav}</div><aside>`
     + box('나오는 것', `<p>${esc(p.out)}</p>`)
     + box('부를 절차', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원본</a></p>`)
     + (p.game?.length ? box('게임이면 더하기', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('코드 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')

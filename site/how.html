@@ -137,6 +137,7 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 .stage-art .me{background:var(--lime);border-radius:14px;padding:18px 22px;margin:0 0 18px}.stage-art .me h3{font-size:17px;color:var(--deep);margin-bottom:8px}.stage-art .me ul{margin:0;padding-left:20px}.stage-art .me li{margin:6px 0}
 details.agent-chk{border:1px solid var(--line);border-radius:14px;padding:0 18px}details.agent-chk summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}details.agent-chk summary::-webkit-details-marker{display:none}details.agent-chk summary::before{content:"+";font:700 20px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.agent-chk[open] summary::before{content:"−"}details.agent-chk[open]{padding-bottom:14px}details.agent-chk summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
+.where.intro{margin:-6px 0 14px}
 </style><script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="how">
@@ -146,7 +147,7 @@ ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
 <main id="main">
 <section class="band" id="kind"><div class="wrap">
  <h2>에이전트가 하는 순서</h2>
- <ol class="flow" style="margin-bottom:24px"><li><b>켜짐</b><span>새 프로젝트·기능·결과물을 시작하면 에이전트가 플레이북을 꺼낸다. 질문이나 한 줄 수정에는 끼어들지 않는다.</span></li><li><b>상황 묻기</b><span>새로 시작하는지, 진행 중인 일인지, 끝난 일을 정리하는지 묻는다.</span></li><li><b>범위 고르기</b><span>단계마다 하는 일을 한 줄씩 보여 주고, 전체 적용 / 커스텀 / 안 씀 중에 고르게 한다. 고르는 건 사람이다.</span></li><li><b>빈 곳 확인</b><span>진행 중이거나 끝난 일이면 있는 자료로 문서를 채우고, 빠진 부분과 메울 작업을 먼저 보여 준다.</span></li><li><b>세팅</b><span>어디서 쓰는지 묻고 세팅한다. 폴더 없는 대화면 붙여 넣을 내용을 알려 준다.</span></li><li><b>단계 진행</b><span>고른 범위대로 진행한다. 프로젝트 전체로 고른 것은 지시 파일에 남아 다음에 다시 묻지 않는다.</span></li></ol>
+ <ol class="flow" style="margin-bottom:24px"><li><b>시작</b><span>새 프로젝트·기능·결과물을 시작하면 에이전트가 플레이북을 꺼낸다. 질문이나 한 줄 수정에는 끼어들지 않는다.</span></li><li><b>상황 묻기</b><span>새로 시작하는지, 진행 중인 일인지, 끝난 일을 정리하는지 묻는다.</span></li><li><b>범위 고르기</b><span>단계마다 하는 일을 한 줄씩 보여 주고, 전체 적용 / 커스텀 / 안 씀 중에 고르게 한다. 고르는 건 사람이다.</span></li><li><b>빈 곳 확인</b><span>진행 중이거나 끝난 일이면 있는 자료로 문서를 채우고, 빠진 부분과 메울 작업을 먼저 보여 준다.</span></li><li><b>세팅</b><span>어디서 쓰는지 묻고 세팅한다. 폴더 없는 대화면 붙여 넣을 내용을 알려 준다.</span></li><li><b>단계 진행</b><span>고른 범위대로 진행한다. 프로젝트 전체로 고른 것은 지시 파일에 남아 다음에 다시 묻지 않는다.</span></li></ol>
  <div class="kinds">
   <div class="path"><h3>전체 적용 (모든 단계와 프로젝트 문서)</h3><ol><li>정의·조사: 무엇을 왜 만드는지, 어떤 방법으로 할지 정한다.</li><li>설계: 할 항목과 완료 기준·목표일, 전체 구조, 작업 일정을 잡는다.</li><li>만들기·검증: 항목마다 테스트 → 구현 → 리뷰. 끝에 보안 점검을 하고 사람이 승인하면 내보낸다.</li><li>회고: 배운 것을 지시 파일·절차·플레이북에 되돌린다.</li><li>계속 운영하면: 시간이 지나면 낡는 것을 주기마다 점검하고 고친다.</li></ol><p class="where">프로젝트 문서 네 개는 지시 파일이 가리키는 폴더(기본 docs/project/)에. 직접 부르기: /playbook define</p></div><div class="path"><h3>커스텀 적용 (이 프로젝트에 맞게 단계·문서·검사를 골라 쓴다)</h3><ol><li>에이전트가 이 프로젝트에 맞춰 쓸 단계·문서·검사와 뺄 것을 이유와 함께 제안하고, 사람이 고친 뒤 시작한다.</li><li>가장 좁게 고르면 &#39;만들기만&#39;: 문서 없이 짧은 메모 하나로 무엇을·왜·어떻게 확인할지 확인받는다.</li><li>무엇을 빼더라도 남는 것: 완료 검사를 먼저 만들기, 실제로 돌려 확인하기, 리뷰.</li></ol><p class="where">뺀 단계가 필요해지면 에이전트가 알리고 더할지 묻는다. 직접 부르기: /playbook build</p></div>
  </div>
