@@ -137,6 +137,7 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 .stage-art .me{background:var(--lime);border-radius:14px;padding:18px 22px;margin:0 0 18px}.stage-art .me h3{font-size:17px;color:var(--deep);margin-bottom:8px}.stage-art .me ul{margin:0;padding-left:20px}.stage-art .me li{margin:6px 0}
 details.agent-chk{border:1px solid var(--line);border-radius:14px;padding:0 18px}details.agent-chk summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}details.agent-chk summary::-webkit-details-marker{display:none}details.agent-chk summary::before{content:"+";font:700 20px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.agent-chk[open] summary::before{content:"−"}details.agent-chk[open]{padding-bottom:14px}details.agent-chk summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
+.where.intro{margin:-6px 0 14px}
 </style><script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="templates">
@@ -147,6 +148,7 @@ ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
 <section class="band" id="templates"><div class="wrap two">
  <div>
   <h2>양식과 절차 원문</h2>
+  <p class="where intro">보통은 에이전트가 알아서 씁니다. 직접 열어 보거나, 설치 없이 쓸 때 여기서 복사합니다.</p>
   <div class="tabs" id="tabs" role="group" aria-label="템플릿 고르기"><div class="tgroup">파일</div><button type="button" aria-pressed="false" aria-controls="tpl-0">PLAN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-1">STUDY.md</button><button type="button" aria-pressed="false" aria-controls="tpl-2">DESIGN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-3">PROGRESS.md</button><button type="button" aria-pressed="false" aria-controls="tpl-4">프로젝트 지시 파일</button><button type="button" aria-pressed="false" aria-controls="tpl-5">권한 설정 (Claude Code 프로젝트)</button><button type="button" aria-pressed="false" aria-controls="tpl-6">리뷰어 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-7">빠른 검사 훅 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-8">테스트 보호 훅 (Claude Code)</button><div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣는다)</div><button type="button" aria-pressed="false" aria-controls="tpl-9">절차 /playbook setup</button><button type="button" aria-pressed="false" aria-controls="tpl-10">절차 /playbook define</button><button type="button" aria-pressed="false" aria-controls="tpl-11">절차 /playbook study</button><button type="button" aria-pressed="false" aria-controls="tpl-12">절차 /playbook design</button><button type="button" aria-pressed="false" aria-controls="tpl-13">절차 /playbook build</button><button type="button" aria-pressed="false" aria-controls="tpl-14">절차 /playbook retro</button></div><div class="pane" id="tpl-0"><h3>PLAN.md</h3><div class="code"><button class="btn copy" type="button" aria-label="PLAN.md 복사">복사</button><pre>---
 id: &lt;ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying&gt;
 title: &lt;project name&gt; PLAN
@@ -675,6 +677,7 @@ If a change touches the purpose, root needs, what will not be done, or the deadl
  </div>
  <div>
   <h2>지시 파일에 넣지 말 것</h2>
+  <p class="where intro">프로젝트 지시 파일(AGENTS.md·CLAUDE.md)에 써 봐야 효과가 없거나 오히려 해가 되는 것들입니다.</p>
   <table><tbody><tr><td><b>아키텍처·폴더 구조 설명</b><br><span style="color:var(--mute)">에이전트가 직접 읽는다. 연구에서도 개요는 탐색을 줄이지 못했다.</span></td></tr><tr><td><b>자동 생성한 지시 파일을 그대로</b><br><span style="color:var(--mute)">LLM이 만든 파일은 성공률을 오히려 조금 낮췄다. 만들고 나서 지우는 것이 주작업.</span></td></tr><tr><td><b>IMPORTANT, 대문자 강조</b><br><span style="color:var(--mute)">현재 모델은 평범한 문장을 따른다. 강조는 규칙을 과하게 적용하게 만든다.</span></td></tr><tr><td><b>think hard, 끝까지 해, 게으르지 마</b><br><span style="color:var(--mute)">생각의 깊이는 모델의 추론 강도 설정이 정한다. &quot;계속해&quot;류는 과작업을 부른다.</span></td></tr><tr><td><b>&quot;깨끗한 코드를 쓴다&quot; 같은 일반론</b><br><span style="color:var(--mute)">모델이 이미 아는 것이라 주의력만 쓴다.</span></td></tr><tr><td><b>절대 어겨서는 안 되는 규칙</b><br><span style="color:var(--mute)">지시는 &quot;거의 항상&quot;만 지켜진다. 권한 규칙·자동 검사로 옮긴다.</span></td></tr></tbody></table>
  </div>
 </div></section>
