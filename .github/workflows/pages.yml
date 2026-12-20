@@ -1,4 +1,4 @@
-# main에 머지되면 화면(site/index.html, 에이전트용 요약 site/llms.txt)을 GitHub Pages로 올린다. 화면은 언제나 main과 같다.
+# main에 머지되면 화면(site/의 페이지 *.html, 에이전트용 요약 site/llms.txt)을 GitHub Pages로 올린다. 화면은 언제나 main과 같다.
 name: pages
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node build.js && mkdir -p _site && cp site/index.html site/llms.txt _site/
+      - run: node build.js && mkdir -p _site && cp site/llms.txt _site/ && find site -maxdepth 1 -name "*.html" ! -name template.html -exec cp {} _site/ \;
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
