@@ -134,12 +134,12 @@ S.stages = P.map((p, i) => {
     + `<details class="agent-chk"><summary>에이전트가 확인하고 넘어가는 것 (${items.length}개)</summary><p class="chk-note">이 단계를 끝내기 전에 에이전트가 스스로 확인하고 결과를 PROGRESS.md에 남깁니다. 사람이 하나씩 확인할 필요는 없습니다. 사람이 정할 것은 위의 내가 할 일처럼 에이전트가 질문으로 묻습니다.</p><ul class="chk">${checks}</ul></details>${nav}</div><aside>`
     + box('나오는 것', `<p>${esc(p.out)}</p>`)
     + box('부를 절차', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원본</a></p>`)
-    + (p.game?.length ? box('게임이면 더하기', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('코드 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
-    + (p.cc?.length ? box('Claude Code에서는', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + box('근거', `<p>${src}</p>`) + `</aside></article>`;
+    + (p.game?.length ? box('게임이면 에이전트가 더 하는 것', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('코드 없는 결과물이면 달라지는 것', `<ul>${ul(p.doc)}</ul>`) : '')
+    + (p.cc?.length ? box('Claude Code를 쓴다면', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + box('근거', `<p>${src}</p>`) + `</aside></article>`;
 }).join('\n');
 S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)} ${x.src.map(link).join(' · ')}</p></div>`).join('');
 S.grades = `<b>근거 표시</b>: 원칙마다 출처 원문을 열어 그 출처의 종류로 매겼습니다. ` + Object.entries(D.grades).map(([k, v]) => `<span class="g ${k}">${k} ${esc(v.name)}</span> ${esc(v.basis)}`).join(' · ');
-S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을"><ul class="lines">${ul([].concat(x[1]))}</ul></td><td data-l="규칙">${esc(x[2])}</td></tr>`).join('');
+S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을"><ul class="lines">${ul([].concat(x[1]))}</ul></td><td data-l="에이전트 규칙">${esc(x[2])}</td></tr>`).join('');
 const tabBtn = (t, i) => `<button type="button" aria-pressed="false" aria-controls="tpl-${i}">${esc(t.name)}</button>`;
 S.templates = `<div class="tabs" id="tabs" role="group" aria-label="템플릿 고르기"><div class="tgroup">파일</div>${T.map((t, i) => t.proc ? '' : tabBtn(t, i)).join('')}<div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣는다)</div>${T.map((t, i) => t.proc ? tabBtn(t, i) : '').join('')}</div>`
   + T.map((t, i) => `<div class="pane" id="tpl-${i}"><h3>${esc(t.name)}</h3>${code(t.text, t.name)}<p class="where">놓는 곳: ${esc(t.where)} · <a href="${RAW}${t.file}">원본 파일</a></p></div>`).join('');
