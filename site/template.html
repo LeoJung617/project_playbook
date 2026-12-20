@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>project_playbook: AI 에이전트 프로젝트 플레이북</title>
-<meta name="description" content="AI 에이전트와 프로젝트를 단계별(<!--@flow-text-->)로 진행하는 플레이북. 단계별 체크리스트와 절차, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS) 양식. 에이전트에게 맡기려면 AGENT_SETUP.md를 읽게 한다.">
+<title><!--@title--></title>
+<meta name="description" content="<!--@desc-->">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="에이전트용 요약(llms.txt)">
 <style>
 :root{color-scheme:light;--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:#ffffff;--ink:#14201c;--mute:#4f5f59;--line:#dde5e1;--card:#f5f8f6;--acc:#00704f}
@@ -115,94 +115,57 @@ a.stp{text-decoration:none}
 .agent{margin-top:22px;border:1px dashed #ffffff66;border-radius:12px;padding:12px 16px;max-width:860px;font-size:15px;color:#e8efe9}.agent b{color:var(--lime)}.agent a{color:#fff}
 .btn{text-decoration:none;display:inline-flex;align-items:center}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;padding:8px 12px;border-radius:8px}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 20px;padding-inline:max(5vw,16px);max-width:none}
+.top .brand{font:700 17px "Inter Tight",sans-serif;color:var(--deep);text-decoration:none;white-space:nowrap;min-height:56px;display:inline-flex;align-items:center}
+.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.top .links::-webkit-scrollbar{display:none}
+.top .links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px}
+.top .links a:hover{background:var(--card)}
+.top .links a[aria-current=page]{background:var(--deep);color:#fff}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0}.top .brand{min-height:44px}.top .links{margin:0 -6px 8px;flex-basis:calc(100% + 12px)}html{scroll-padding-top:110px}}
+.pagehead{background:var(--deep);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
+.crumb{font-size:14px;color:#cfe3d9;margin:0 0 8px}.crumb a{color:#fff}
+.pagehead h1{font-size:clamp(30px,4.5vw,46px)}
+.pagehead p.sub{color:var(--lime);max-width:68ch;margin:10px 0 0}
+.pagehead+main>.dark:first-child{padding-top:0}.pagehead+main>.dark:first-child>.wrap>.map:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}.card b{font:700 20px "Inter Tight","Noto Sans KR",sans-serif;color:var(--deep)}.card span{color:var(--mute);font-size:15px}.card em{font-style:normal;font-weight:600;color:var(--acc);margin-top:auto;padding-top:8px}
+.pager{border-top:1px solid var(--line)}.pager .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pager a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);min-height:44px}
+.pager a:hover{border-color:var(--acc)}.pager small{color:var(--mute);font-size:14px}.pager b{font-size:18px;color:var(--deep)}.pager .next{text-align:right;grid-column:2}
+@media(max-width:560px){.pager .wrap{grid-template-columns:minmax(0,1fr)}.pager .next{grid-column:1}}
+.top a:focus-visible,.card:focus-visible,.pager a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 </style><script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<header class="band">
- <div class="wrap">
-  <h1>project_playbook</h1>
-  <p class="lede">AI 에이전트와 프로젝트를 단계별로 진행하는 플레이북입니다. 단계마다 체크리스트와 에이전트가 따르는 절차가 있고, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS)의 양식을 줍니다. 코드 개발도, 글·콘텐츠처럼 코드 없는 결과물도, 어떤 언어·엔진·OS·에이전트에서도 같은 흐름입니다.</p>
-  <!--@flow-->
-  <div class="cta"><a class="pri" href="#start">시작하기</a><a href="#kind">어떻게 쓰나</a><a href="#stages">단계 보기</a><!--@repo-link--></div>
-  <!--@agent-->
-  <nav class="jump" aria-label="바로 가기"><a href="#start">시작하기</a><a href="#kind">어떻게 적용되나요</a><a href="#stages">단계</a><a href="#principles">원칙</a><a href="#records">기록</a><a href="#templates">템플릿·절차</a></nav>
- </div>
-</header>
-
-<main>
-<section class="band" id="start"><div class="wrap">
- <h2>시작하기: 두 길 중 하나</h2>
- <div class="modes"><!--@modes--></div>
-</div></section>
-
-<section class="band alt" id="kind"><div class="wrap">
- <h2>어떻게 적용되나요</h2>
- <ol class="flow" style="margin-bottom:24px"><!--@apply-flow--></ol>
- <div class="kinds">
-  <!--@kinds-->
- </div>
-</div></section>
-
-<section class="band dark" id="stages"><div class="wrap">
- <h2>단계</h2>
- <nav class="map" id="map" aria-label="단계 지도"><!--@map--></nav>
- <div class="legend"><!--@legend--></div>
-</div></section>
-
-<section class="band" id="stage-sec"><div class="wrap">
-<!--@stages-->
-</div></section>
-
-<section class="band alt" id="principles"><div class="wrap">
- <h2>모든 단계를 받치는 원칙</h2>
- <p class="where grades"><!--@grades--></p>
- <div class="pr"><!--@principles--></div>
-</div></section>
-
-<section class="band" id="records"><div class="wrap">
- <h2>어디에 무엇을 기록하나</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>어디</th><th>무엇을</th><th>규칙</th></tr></thead><tbody><!--@records--></tbody></table></div>
-</div></section>
-
-<section class="band alt" id="templates"><div class="wrap two">
- <div>
-  <h2>템플릿과 절차</h2>
-  <!--@templates-->
- </div>
- <div>
-  <h2>지시 파일에 넣지 말 것</h2>
-  <table><tbody><!--@dont--></tbody></table>
- </div>
-</div></section>
-
-<section class="band" id="upkeep"><div class="wrap two">
- <div>
-  <h2>정기 점검과 개선</h2>
-  <table class="stack"><thead><tr><th>시점</th><th>할 일</th></tr></thead><tbody><!--@upkeep--></tbody></table>
- </div>
- <div>
-  <h2>출처</h2>
-  <ol class="src"><!--@sources--></ol>
- </div>
-</div></section>
-</main>
+<body data-page="<!--@page-->"<!--@moved-->>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<!--@topnav-->
+<!--@pagehead-->
+<!--@main-->
+<!--@pager-->
 <footer class="band"><div class="wrap"><!--@foot--></div></footer>
 
 <script>
 {
-// 내용은 build.js가 HTML로 미리 써 둔다(스크립트 없이 읽는 에이전트도 같은 내용을 본다). 여기서는 단계 고르기, 탭, 복사만 한다. 아무것도 저장하지 않는다.
+// 내용은 build.js가 HTML로 미리 써 둔다(스크립트 없이 읽는 에이전트도 같은 내용을 본다). 여기서는 단계 고르기, 탭, 복사, 옛 주소 옮기기만 한다. 아무것도 저장하지 않는다.
 const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const moved=JSON.parse(document.body.dataset.moved||'{}'),go=()=>{const m=moved[location.hash.slice(1)];if(m)location.replace(m)};
+go();addEventListener('hashchange',go);
 const arts=$$('.stage-art'),ids=arts.map(a=>a.id);
 let cur=0;
 function show(i){cur=Math.max(0,Math.min(arts.length-1,i));arts.forEach((a,j)=>a.classList.toggle('on',j===cur));$$('.stp').forEach((b,j)=>b.setAttribute('aria-current',j===cur))}
 const fromHash=()=>ids.indexOf(location.hash.slice(1));
+if(arts.length){
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)show(i)});
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;const i=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:-1;if(i>=0&&i<arts.length){history.replaceState(null,'','#'+ids[i]);show(i)}});
+show(Math.max(0,fromHash()));
+}
 const panes=$$('.pane'),tabs=$$('#tabs button');
 const tab=i=>{panes.forEach((p,j)=>p.classList.toggle('on',j===i));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(tabs.indexOf(b))});
+if(tabs.length){$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(tabs.indexOf(b))});tab(0)}
 document.addEventListener('click',async e=>{const b=e.target.closest('button.copy');if(!b)return;try{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').textContent);b.textContent='복사됨'}catch(_){b.textContent='직접 선택해 복사'}setTimeout(()=>b.textContent='복사',1500)});
-tab(0);show(Math.max(0,fromHash()));
 }
 </script>
 </body>

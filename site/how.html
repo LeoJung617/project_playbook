@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어떻게 적용되나요 · project_playbook</title>
+<meta name="description" content="에이전트가 플레이북을 꺼내 묻고 세팅하는 순서, 전체 적용과 커스텀 적용, 어디에 무엇을 기록하나">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="에이전트용 요약(llms.txt)">
+<style>
+:root{color-scheme:light;--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:#ffffff;--ink:#14201c;--mute:#4f5f59;--line:#dde5e1;--card:#f5f8f6;--acc:#00704f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans KR",system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{color:var(--lime);max-width:68ch;margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.seg{display:inline-flex;border:1px solid #ffffff55;border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;color:#fff;font:600 15px Inter,"Noto Sans KR",sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+.map{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;position:relative}
+.stp{flex:1 1 150px;background:#ffffff10;border:1px solid #ffffff30;border-radius:12px;color:#fff;text-align:left;padding:12px 10px 10px;cursor:pointer;font:inherit;min-height:84px;display:flex;flex-direction:column;gap:4px}
+.stp b{font:700 26px "Inter Tight",sans-serif;line-height:1}
+.stp span{font-size:14px;font-weight:600;line-height:1.25}
+.stp small{font-size:13px;color:#cfe3d9;line-height:1.3}
+.stp.key{border-color:var(--lime)}
+.chk li.sub{font-weight:700;margin-top:18px;list-style:none;padding-left:4px}
+.stp.loop{background:#ffffff1c}
+.stp[aria-current=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.stp[aria-current=true] small{color:#2c5a4e}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:13px;color:#cfe3d9}
+.stp:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:560px){.stp{flex-basis:130px}}
+.shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.shead .n{font:700 clamp(40px,6vw,64px)/1.05 "Inter Tight","Noto Sans KR",sans-serif;color:var(--acc)}
+.shead h2{margin:0}
+.when{color:var(--mute);font-size:15px;margin:6px 0 0}
+.goal{font-size:18px;margin:16px 0 20px;max-width:70ch}
+ul.chk{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ul.chk li{border-bottom:1px solid var(--line);padding:10px 4px 10px 22px;position:relative}ul.chk li:not(.sub)::before{content:"";position:absolute;left:4px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.chk-h{font-size:17px;margin:0 0 4px}.chk-note{color:var(--mute);font-size:14px;margin:0 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--coral);color:#fff;border-radius:6px;padding:0 7px;margin-right:6px}
+aside .box{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+aside h3{font-size:15px;margin-bottom:6px;color:var(--acc)}
+aside .me{background:var(--lime);color:#14201c}
+aside .me h3{color:var(--deep)}
+aside p{margin:0}
+.nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{font:600 15px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+section.alt{background:var(--card)}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
+.pr div{border-top:1px solid var(--line);padding:14px 0}
+.pr h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
+.pr p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.g{flex:none;white-space:nowrap;font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px;color:#fff;background:var(--deep)}
+.g.B{background:#3d7a68}.g.C{background:#8a9a93}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{font:600 14px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.code{position:relative}
+.code pre{background:#0f1a17;color:#e6f5c8;border-radius:14px;padding:18px 20px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.code pre a{color:inherit}
+.code .btn{position:absolute;top:10px;right:10px;background:var(--lime);color:var(--deep);border:0}
+.where{color:var(--mute);font-size:15px;margin:10px 0 0}
+.path{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}.path.big{background:var(--card);border:0}.path h3{font-size:18px;margin-bottom:8px}.path ol{margin:0;padding-left:22px}.path ol li{margin:4px 0}.path p{margin:0}
+.inst{margin-bottom:16px}.inst h3{font-size:15px;color:var(--acc);margin-bottom:6px}.inst .code pre{padding-right:84px}.inst p{margin:6px 0 0;color:var(--mute);font-size:14px}
+ul.after{margin:8px 0 0;padding-left:20px}ul.after li{margin:6px 0}
+.dark{background:var(--deep);color:#fff}.dark h2{color:#fff}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){ol.flow{grid-template-columns:minmax(0,1fr)}}
+ol.flow li{counter-increment:f;background:var(--card);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;left:18px;top:14px;font:700 28px/1 "Inter Tight",sans-serif;color:var(--acc)}
+ol.flow b{display:block;margin-bottom:4px}ol.flow span{color:var(--mute);font-size:15px}
+aside ul{margin:0;padding-left:18px}aside li{margin:4px 0}
+.cc{border:1px dashed var(--line);background:none!important}
+.tgroup{flex-basis:100%;font-size:13px;color:var(--mute);margin:10px 0 6px;font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}.jump a{color:#fff;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kinds .path{background:var(--bg);border:0;margin:0}
+@media(max-width:860px){.modes,.kinds{grid-template-columns:minmax(0,1fr)}}
+.mode{border:2px solid var(--line);border-radius:18px;padding:22px 24px}.mode:first-child{border-color:var(--acc)}
+.mode h3{font-size:22px;margin-bottom:4px}.mode>p{color:var(--mute);margin:0 0 16px}
+.mode ol{list-style:none;counter-reset:m;padding:0;margin:0}
+.mode li{counter-increment:m;position:relative;padding:0 0 18px 44px}
+.mode li::before{content:counter(m);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font:700 15px/30px "Inter Tight",sans-serif;text-align:center}
+.mode li b{display:block;margin:2px 0 6px}.mode li p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.mode .who{font-size:13px;font-weight:600;color:var(--acc);margin:8px 0 4px}
+.mode .code pre{padding-right:84px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.src{padding-left:20px;margin:0}ol.src li{margin:6px 0}
+footer{color:var(--mute);font-size:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+@media(max-width:600px){.code{display:flex;flex-direction:column}.code .btn.copy{position:static;align-self:flex-end;margin-bottom:6px;min-height:36px}.code pre,.mode .code pre,.inst .code pre{padding-right:16px;padding-left:16px}}
+
+.js .pane:not(.on),.js .stage-art:not(.on){display:none}
+[hidden]{display:none!important}html:not(.js) .copy{display:none!important}.js .pane>h3{display:none}.pane>h3{font-size:18px;margin:24px 0 8px}
+.tabs{display:none}.js .tabs{display:flex}
+.stage-art{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;padding-bottom:40px}.stage-art+.stage-art{border-top:1px solid var(--line);padding-top:40px}.js .stage-art{border:0;padding:0}
+@media(max-width:860px){.stage-art{grid-template-columns:minmax(0,1fr)}}
+a.stp{text-decoration:none}
+.lede{font-size:clamp(17px,2vw,20px)}
+.flow-line{font:700 clamp(16px,2vw,19px) "Inter Tight","Noto Sans KR",sans-serif;color:#fff;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 10px}.flow-line a{color:#fff;text-decoration:none;border-bottom:2px solid var(--lime)}.flow-line span{color:var(--lime)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid #ffffff55;color:#fff}.cta a.pri{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.agent{margin-top:22px;border:1px dashed #ffffff66;border-radius:12px;padding:12px 16px;max-width:860px;font-size:15px;color:#e8efe9}.agent b{color:var(--lime)}.agent a{color:#fff}
+.btn{text-decoration:none;display:inline-flex;align-items:center}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;padding:8px 12px;border-radius:8px}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 20px;padding-inline:max(5vw,16px);max-width:none}
+.top .brand{font:700 17px "Inter Tight",sans-serif;color:var(--deep);text-decoration:none;white-space:nowrap;min-height:56px;display:inline-flex;align-items:center}
+.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.top .links::-webkit-scrollbar{display:none}
+.top .links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px}
+.top .links a:hover{background:var(--card)}
+.top .links a[aria-current=page]{background:var(--deep);color:#fff}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0}.top .brand{min-height:44px}.top .links{margin:0 -6px 8px;flex-basis:calc(100% + 12px)}html{scroll-padding-top:110px}}
+.pagehead{background:var(--deep);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
+.crumb{font-size:14px;color:#cfe3d9;margin:0 0 8px}.crumb a{color:#fff}
+.pagehead h1{font-size:clamp(30px,4.5vw,46px)}
+.pagehead p.sub{color:var(--lime);max-width:68ch;margin:10px 0 0}
+.pagehead+main>.dark:first-child{padding-top:0}.pagehead+main>.dark:first-child>.wrap>.map:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}.card b{font:700 20px "Inter Tight","Noto Sans KR",sans-serif;color:var(--deep)}.card span{color:var(--mute);font-size:15px}.card em{font-style:normal;font-weight:600;color:var(--acc);margin-top:auto;padding-top:8px}
+.pager{border-top:1px solid var(--line)}.pager .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pager a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);min-height:44px}
+.pager a:hover{border-color:var(--acc)}.pager small{color:var(--mute);font-size:14px}.pager b{font-size:18px;color:var(--deep)}.pager .next{text-align:right;grid-column:2}
+@media(max-width:560px){.pager .wrap{grid-template-columns:minmax(0,1fr)}.pager .next{grid-column:1}}
+.top a:focus-visible,.card:focus-visible,.pager a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+</style><script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="how">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">project_playbook</a><div class="links"><a href="index.html">처음</a><a href="how.html" aria-current="page">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">원칙·근거</a><a href="templates.html">템플릿·절차</a></div></div></nav>
+<header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › 적용 방식</p><h1>어떻게 적용되나요</h1><p class="sub">에이전트가 플레이북을 꺼내 묻고 세팅하는 순서, 전체 적용과 커스텀 적용, 어디에 무엇을 기록하나</p></div></header>
+<main id="main">
+<section class="band" id="kind"><div class="wrap">
+ <h2>에이전트가 하는 순서</h2>
+ <ol class="flow" style="margin-bottom:24px"><li><b>켜짐</b><span>프로젝트·기능·결과물을 시작하거나, 진행 중인 일에 적용하거나, 끝난 일을 정리하려 할 때 에이전트가 플레이북을 꺼낸다. 질문이나 한 줄 수정에는 끼어들지 않는다. /playbook 단계 이름으로 직접 불러도 된다.</span></li><li><b>상황 묻기</b><span>새로 시작인지, 진행 중인지, 끝난 일을 정리하는지 묻는다. 파일만 보고 짐작하지 않는다.</span></li><li><b>흐름 설명과 선택</b><span>단계마다 하는 일을 한 줄씩 보여 주고 묻는다. 전체 적용(모든 단계와 프로젝트 문서) / 커스텀(에이전트가 이 프로젝트에 맞는 단계·문서·검사 조합을 이유와 함께 제안하고 사용자가 고친다) / 안 씀. 이번 일에만인지 프로젝트 전체인지도 묻는다. 고르는 건 사람이고, 플레이북은 일의 크기를 판단하지 않는다.</span></li><li><b>진행 중이거나 끝난 일이면</b><span>참고할 자료, 그 자료로 채울 문서(추정 표시), 빠진 부분(완료 기준·테스트·보안 점검·위험 표·되돌리기 계획 등)과 그것을 메울 작업을 먼저 보여 주고 확인받는다.</span></li><li><b>환경 묻기와 세팅 안내</b><span>CLI·IDE / 폴더로 일하는 데스크톱 앱 / 폴더 없는 대화 중 어디인지 묻고, 에이전트가 세팅할 것과 사람이 할 일을 알려 준다. 폴더 없는 대화면 프로젝트 지시 파일 내용을 보여 주고 앱의 지침 칸에 붙여 넣게 한다.</span></li><li><b>단계 진행</b><span>고른 범위대로 정의 → 조사 → 설계 → 만들기·검증 → 회고. 프로젝트 전체로 고른 것은 프로젝트 지시 파일의 Apply 줄에 남아 다음 세션도 다시 묻지 않는다. 이번 일에만 고른 것은 보고에만 적고 일이 끝나면 사라진다.</span></li></ol>
+ <div class="kinds">
+  <div class="path"><h3>전체 적용 (모든 단계와 프로젝트 문서)</h3><ol><li>정의 → 조사: 무엇을 왜, 어떤 방법으로. PLAN.md 0~3장·STUDY.md.</li><li>설계: 항목(R)과 완료 기준·목표일, 아키텍처와 기능 설계, 작업(T)과 기간. PLAN.md 4장·DESIGN.md·PROGRESS.md. 실행·검사 명령과 뼈대가 없으면 세팅의 &#39;이 프로젝트&#39;를 먼저.</li><li>만들기·검증: 항목마다 테스트 → 구현 → 리뷰, 작업 체크와 검증 표를 PROGRESS.md에. 마일스톤·프로젝트 끝에 보안 점검과 운영 리허설, 승인해 내보내기.</li><li>회고: 배운 것을 지시 파일·절차·플레이북에 되돌리기.</li><li>계속 운영이면: 설계서 4장의 낡는 것(O)을 점검 주기마다 보고, 바뀐 것은 만들기만으로 고치고, 회고로 목록과 주기를 고친다.</li></ol><p class="where">&#39;단계&#39; 페이지의 지도에서 세팅부터 차례로. 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS)는 지시 파일이 가리키는 폴더(기본 docs/project/)에. 직접 부르기: /playbook define부터.</p></div><div class="path"><h3>커스텀 적용 (이 프로젝트에 맞게 단계·문서·검사를 골라 쓴다)</h3><ol><li>사용자가 커스텀을 고르면 에이전트가 이 프로젝트의 목적과 들은 내용에 맞춰 쓸 단계·문서·검사와 뺄 것을 이유와 함께 제안하고, 사용자가 고친 뒤 시작한다(예: 정의와 만들기만, 계획서 0장·4장만, 조사서 없음). 빼더라도 완료 검사 먼저, 실제로 돌려 확인, 리뷰(띄울 수 있으면 독립 리뷰)는 남긴다.</li><li>가장 좁은 선택인 만들기만은 문서 없이, 짧은 메모 하나로 계획·조사·설계를 한 번에 확인받는다: 무엇을·왜·끝나면 어떻게 확인하나, 무엇을 읽었나(관련 코드·자료, 확실하지 않은 사실은 원문), 어디를 어떻게 바꾸나 1~3줄(글이면 목차).</li><li>완료 검사를 실패하는 테스트(또는 확인 명령 한 줄)로 먼저 만든다.</li><li>구현하고 검사를 실제로 돌려 결과를 본다.</li><li>리뷰를 거쳐 커밋한다: 띄울 수 있으면 구현한 대화를 모르는 리뷰(새 세션이나 리뷰 도구), 못 띄우면 &#39;자기 검토(독립 아님)&#39;로 표시하고 사람 확인.</li></ol><p class="where">프로젝트 전체로 고르면 프로젝트 지시 파일의 Apply 줄에 적는다(이번 일에만이면 보고에). 뺀 단계가 필요해지면 알리고 더할지 묻는다. 만들기만 직접 부르기: /playbook build</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="records"><div class="wrap">
+ <h2>어디에 무엇을 기록하나</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>어디</th><th>무엇을</th><th>규칙</th></tr></thead><tbody><tr><td data-l="어디"><b>PLAN.md</b></td><td data-l="무엇을">0 개요(목적·결과물·누구·기한·지킬 것·관련 법령·운영·큰 일정), 1 기대와 어려움, 2 근원 니즈 N, 3 조사 결론, 4 항목 목록 R(완료 기준·우선순위·목표일), 5 링크</td><td data-l="규칙">무엇을 왜 언제까지. 확정된 것만. 목록·목표일이 바뀌면 그 자리에 날짜와 함께</td></tr><tr><td data-l="어디"><b>STUDY.md</b></td><td data-l="무엇을">N-번호별 검증된 방법, 우리 상황에 맞나, 결론(그대로·고쳐서·새로), 출처</td><td data-l="규칙">결론 한 줄은 PLAN.md 3장으로</td></tr><tr><td data-l="어디"><b>DESIGN.md</b></td><td data-l="무엇을">전체 아키텍처, R-번호별 기능 설계(동작 수준), 바뀐 곳, 계속 운영이면 운영과 수명주기(O-번호)</td><td data-l="규칙">코드 수준 설계는 쓰지 않는다</td></tr><tr><td data-l="어디"><b>PROGRESS.md</b></td><td data-l="무엇을">지금 현황, R별 진도, 작업 T 체크 목록과 기간, 다음 할 일·막힌 점, 결정, 배운 것, 검증 표(리뷰 종류 포함), 보안 점검 표, 완성한 것, 운영 점검 표</td><td data-l="규칙">일할 때마다 코드와 같은 커밋으로. 완료 기준은 R-번호로 가리킨다</td></tr><tr><td data-l="어디"><b>git (PR 설명)</b></td><td data-l="무엇을">코드, 테스트, 커밋·PR 이력, 바꾼 이유 한 줄</td><td data-l="규칙">프로젝트 문서에는 이유·시도·실패를 쓰지 않는다. 기록 도구가 연결돼 있으면 결정은 거기에 두고 PR에는 그 링크·id</td></tr><tr><td data-l="어디"><b>지시 파일 (AGENTS.md, CLAUDE.md 등)</b></td><td data-l="무엇을">실행·검사 명령, 프로젝트 문서 폴더, 코드에서 안 보이는 규칙, 함정</td><td data-l="규칙">프로젝트 문서 내용(목표·진도)은 넣지 않는다</td></tr><tr><td data-l="어디"><b>기록 도구 (연결돼 있을 때만)</b></td><td data-l="무엇을">결정과 이유, 시도와 실패, 배운 것</td><td data-l="규칙">그 도구의 지침대로 일의 시작·결정·끝에 남긴다. 프로젝트 문서 사본을 넣지 않는다</td></tr><tr><td data-l="어디"><b>사본 (다른 저장소·클라우드 폴더)</b></td><td data-l="무엇을">프로젝트 문서의 읽기용 사본</td><td data-l="규칙">원본은 한 곳: 코드가 있으면 저장소, 없으면 프로젝트 폴더. 사본 맨 위에 원본 위치를 적고 사본에서 고치지 않는다. 머리말 id는 원본과 같다</td></tr></tbody></table></div>
+</div></section>
+</main>
+
+<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="prev" href="index.html"><small>← 이전</small><b>처음</b></a><a class="next" href="stages.html"><small>다음 →</small><b>단계</b></a></div></nav>
+<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/LICENSE">MIT</a></nav><p>project_playbook v7.3.1 · 근거 확인 2026-12-20</p></div></footer>
+
+<script>
+{
+// 내용은 build.js가 HTML로 미리 써 둔다(스크립트 없이 읽는 에이전트도 같은 내용을 본다). 여기서는 단계 고르기, 탭, 복사, 옛 주소 옮기기만 한다. 아무것도 저장하지 않는다.
+const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const moved=JSON.parse(document.body.dataset.moved||'{}'),go=()=>{const m=moved[location.hash.slice(1)];if(m)location.replace(m)};
+go();addEventListener('hashchange',go);
+const arts=$$('.stage-art'),ids=arts.map(a=>a.id);
+let cur=0;
+function show(i){cur=Math.max(0,Math.min(arts.length-1,i));arts.forEach((a,j)=>a.classList.toggle('on',j===cur));$$('.stp').forEach((b,j)=>b.setAttribute('aria-current',j===cur))}
+const fromHash=()=>ids.indexOf(location.hash.slice(1));
+if(arts.length){
+addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)show(i)});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;const i=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:-1;if(i>=0&&i<arts.length){history.replaceState(null,'','#'+ids[i]);show(i)}});
+show(Math.max(0,fromHash()));
+}
+const panes=$$('.pane'),tabs=$$('#tabs button');
+const tab=i=>{panes.forEach((p,j)=>p.classList.toggle('on',j===i));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+if(tabs.length){$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(tabs.indexOf(b))});tab(0)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button.copy');if(!b)return;try{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').textContent);b.textContent='복사됨'}catch(_){b.textContent='직접 선택해 복사'}setTimeout(()=>b.textContent='복사',1500)});
+}
+</script>
+</body>
+</html>

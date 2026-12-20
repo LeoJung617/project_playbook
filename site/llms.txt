@@ -2,7 +2,7 @@
 
 > Project playbook: one playbook skill with stages (setup, define, study, design, build, retro), four project document templates, a path for non-code deliverables, a design-based reviewer, and hooks that protect existing tests and run a fast check. v7.3.1.
 
-A playbook for running a project with an AI agent stage by stage (setup → define → study → design → build → retro), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing page (index.html) is in Korean.
+A playbook for running a project with an AI agent stage by stage (setup → define → study → design → build → retro), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing pages (index.html and the pages it links to) are in Korean.
 
 If you were asked to apply this playbook to a project, read and follow this document without installing anything (pinned to a version tag):
 https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md

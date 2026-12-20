@@ -8,7 +8,7 @@
 
 AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(일하는 순서, 프로젝트 문서 양식, 검사 장치)입니다. 시스템·게임 개발도, 글·콘텐츠처럼 코드 없는 결과물도 같은 흐름이고, 언어·엔진·OS·쓰는 에이전트와 상관없습니다. 특정 에이전트에만 있는 기능은 "Claude Code에서는"처럼 따로 표시합니다. 에이전트가 따르는 절차·템플릿·세팅 문서는 영어이고(문서 내용은 쓰는 사람의 언어로 씁니다), 사람용 설명은 한국어 화면과 이 README입니다.
 
-화면으로 보기: **https://leojung617.github.io/project_playbook/** (main과 자동으로 맞춰집니다. 저장소를 받았다면 `site/index.html`을 브라우저로 열어도 같습니다). 위에서 아래로 시작하기(두 길) → 어떻게 적용되나요 → 단계 → 원칙·템플릿 순서입니다. 내용은 스크립트 없이도 읽히게 미리 써 두어, 에이전트에게 화면 주소를 줘도 됩니다(에이전트용 요약은 같은 곳의 `llms.txt`).
+화면으로 보기: **https://leojung617.github.io/project_playbook/** (main과 자동으로 맞춰집니다. 저장소를 받았다면 `site/index.html`을 브라우저로 열어도 같습니다). 첫 페이지에는 소개와 시작하기(두 길)만 있고, 적용 방식 · 단계 · 원칙·근거 · 템플릿·절차는 각자 페이지입니다. 모든 페이지 위의 같은 메뉴와 아래의 이전/다음으로 오갑니다. 내용은 스크립트 없이도 읽히게 미리 써 두어, 에이전트에게 화면 주소를 줘도 됩니다(에이전트용 요약은 같은 곳의 `llms.txt`).
 
 ## 시작하기: 두 길 중 하나
 
@@ -208,7 +208,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP
 원본은 `catalog/playbook.json`(화면 설명·원칙·출처), `skills/`(단계 규칙, 영어. 화면의 '이 단계가 끝나면 확인할 것'은 절차 파일 끝의 'Before you finish' 목록을 한국어로 옮긴 것으로 catalog의 `checks`·`finish`에 있다. 한쪽을 고치면 다른 쪽도 고치고, 항목 수가 다르면 build가 막는다), `agents/`, `hooks/`입니다. 고친 뒤:
 
 ```
-node build.js                # 검사 후 site/index.html·site/llms.txt 생성
+node build.js                # 검사 후 site/의 페이지(*.html)·site/llms.txt 생성
 node --test test/*.test.js   # 검사 (훅 동작 포함)
 claude plugin validate .     # 플러그인 형식 검사 (Claude Code가 있으면)
 ```

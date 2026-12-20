@@ -3,9 +3,11 @@ const assert = require('node:assert');
 const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const root = path.join(__dirname, '..');
+// 화면은 여러 페이지(catalog pages)다. 내용 검사는 모든 페이지를 합쳐서 본다.
+const allPages = dir => JSON.parse(fs.readFileSync(path.join(dir, 'catalog/playbook.json'), 'utf8')).pages.map(g => fs.readFileSync(path.join(dir, 'site', g.file), 'utf8')).join('\n');
 test('build passes validation and embeds data', () => {
   execFileSync('node', [path.join(root, 'build.js')]);
-  const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
+  const html = allPages(root);
   assert.ok(!/<!--@[\w-]+-->/.test(html), '채우지 않은 자리가 남음');
 });
 test('skill front matter is strict YAML (other agents\' installers parse it)', () => {
@@ -29,7 +31,7 @@ test('site/index.html is up to date with catalog', () => {
 test('site is readable without scripts (agents) and links the setup document', () => {
   const p = JSON.parse(fs.readFileSync(path.join(root, 'catalog/playbook.json'), 'utf8'));
   const un = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-  const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
+  const html = allPages(root).replace(/<script[\s\S]*?<\/script>/g, '');
   const text = un(html.replace(/<[^>]+>/g, ' '));
   const setup = `https://raw.githubusercontent.com/LeoJung617/project_playbook/v${p.version}/AGENT_SETUP.md`;
   assert.ok(html.includes(`href="${setup}"`), '적용 문서 링크 없음');
@@ -41,6 +43,24 @@ test('site is readable without scripts (agents) and links the setup document', (
   }
   const llms = fs.readFileSync(path.join(root, 'site/llms.txt'), 'utf8');
   assert.ok(llms.startsWith('# project_playbook') && llms.includes(setup), 'llms.txt에 적용 문서 주소 없음');
+});
+
+// 페이지를 오갈 수 있어야 한다: 모든 페이지에 같은 위 메뉴(지금 페이지 표시)와 이전/다음, 페이지 사이 링크가 실제 페이지를 가리킨다.
+test('every page shares the same menu and links only to pages that exist', () => {
+  const p = JSON.parse(fs.readFileSync(path.join(root, 'catalog/playbook.json'), 'utf8'));
+  const files = p.pages.map(g => g.file);
+  for (const g of p.pages) {
+    const html = fs.readFileSync(path.join(root, 'site', g.file), 'utf8');
+    const menu = html.match(/<nav class="top"[\s\S]*?<\/nav>/)[0];
+    for (const f of files) assert.ok(menu.includes(`href="${f}"`), `${g.file}: 메뉴에 ${f} 없음`);
+    assert.strictEqual((menu.match(/aria-current="page"/g) || []).length, 1, `${g.file}: 지금 페이지 표시`);
+    assert.ok(menu.includes(`href="${g.file}" aria-current="page"`), `${g.file}: 지금 페이지가 아닌 곳을 표시`);
+    assert.ok(/class="band pager"/.test(html), `${g.file}: 이전/다음 없음`);
+    for (const [, f, h] of html.matchAll(/href="([\w-]+\.html)(?:#([\w-]+))?"/g)) {
+      assert.ok(files.includes(f), `${g.file}: 없는 페이지 ${f}`);
+      if (h) assert.ok(fs.readFileSync(path.join(root, 'site', f), 'utf8').includes(`id="${h}"`), `${g.file}: ${f}에 #${h} 없음`);
+    }
+  }
 });
 
 // 단계를 더하거나 빼도 구조가 버텨야 한다: 절차 파일 하나 + 단계 칸 + SKILL.md 표 한 줄이면 build가 통과하고 화면에 그대로 나온다.
@@ -55,7 +75,7 @@ test('adding a stage needs only its procedure file, catalog entry and SKILL.md r
   c.phases.push({ ...c.phases.at(-1), id: 'extra', n: '시험', name: '시험', stage: 'extra', setting: '/playbook extra', key: false, loop: false, checks: ['시험 단계의 확인 줄'], finish: [] });
   fs.writeFileSync(cf, JSON.stringify(c));
   execFileSync('node', [path.join(d, 'build.js')], { stdio: 'pipe' });
-  const html = fs.readFileSync(path.join(d, 'site/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(d, 'site/stages.html'), 'utf8');
   assert.strictEqual((html.match(/class="stp/g) || []).length, c.phases.length, '단계 지도 칸 수');
   assert.ok(html.includes('시험 단계의 확인 줄'), '확인 목록이 화면에');
   c.phases.at(-1).checks = []; fs.writeFileSync(cf, JSON.stringify(c));

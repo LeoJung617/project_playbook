@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// catalog/playbook.json + skills/ + agents/ → site/index.html, site/llms.txt (검사 후 생성). 외부 패키지 없음.
+// catalog/playbook.json + skills/ + agents/ → site/*.html(페이지마다 하나), site/llms.txt (검사 후 생성). 외부 패키지 없음.
+// 페이지 목록·제목은 catalog의 pages, 공통 틀(메뉴·스타일·스크립트)은 site/template.html, 페이지 본문은 site/pages/<파일>.
 const fs = require('fs'), path = require('path');
 const root = __dirname, r = p => fs.readFileSync(path.join(root, p), 'utf8');
 const D = JSON.parse(r('catalog/playbook.json'));
@@ -91,7 +92,7 @@ if (!r('skills/playbook/assets/project-instructions.md').includes('- Playbook: '
 if (!new RegExp('^## ' + D.version.replace(/\./g, '\\.') + ' ', 'm').test(r('CHANGELOG.md'))) errs.push('CHANGELOG.md: ## ' + D.version + ' 절 없음');
 for (const k of ['Changed', 'To do', 'Migration', 'Evidence']) if (!r('CHANGELOG.md').split(/^## /m)[1].includes(`- ${k}:`)) errs.push(`CHANGELOG.md: 최신 절에 '${k}' 없음`);
 // 단계 수를 문장에 박지 않는다: 단계를 더하거나 빼도 화면·안내가 어긋나지 않게(README의 지난 버전 안내는 예외).
-for (const f of ['site/template.html', 'catalog/playbook.json', 'AGENT_SETUP.md', 'AGENTS.md', 'skills/playbook/SKILL.md']) { const m = r(f).match(/(다섯|여섯|일곱|여덟)\s?단계|단계\s?(다섯|여섯|일곱|여덟)|\b(five|six|seven|eight) stages\b/i); if (m) errs.push(`${f}: 단계 수를 문장에 박지 않는다 '${m[0]}'`) }
+for (const f of ['site/template.html', ...fs.readdirSync(path.join(root, 'site/pages')).map(x => 'site/pages/' + x), 'catalog/playbook.json', 'AGENT_SETUP.md', 'AGENTS.md', 'skills/playbook/SKILL.md']) { const m = r(f).match(/(다섯|여섯|일곱|여덟)\s?단계|단계\s?(다섯|여섯|일곱|여덟)|\b(five|six|seven|eight) stages\b/i); if (m) errs.push(`${f}: 단계 수를 문장에 박지 않는다 '${m[0]}'`) }
 const T = TPL.map(([name, file, where]) => {
   let text = '';
   try { text = r(file) } catch { errs.push('템플릿 없음 ' + file) }
@@ -113,14 +114,13 @@ const ul = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
 const box = (t, inner, cls = 'box') => `<div class="${cls}"><h3>${t}</h3>${inner}</div>`;
 const P = D.phases;
 const S = {};
-S.flow = `<p class="flow-line" aria-label="단계 순서">${P.map((p, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<a href="#${p.id}">${esc(p.name)}</a>`).join('')}</p>`;
+S.flow = `<p class="flow-line" aria-label="단계 순서">${P.map((p, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<a href="stages.html#${p.id}">${esc(p.name)}</a>`).join('')}</p>`;
 S['repo-link'] = `<a href="${REPO}">GitHub 저장소</a>`;
 S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 템플릿은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
 S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol></div>`).join('');
 S['apply-flow'] = D.flow.map(x => { const [t, ...r] = x.split(': '); return `<li><b>${esc(t)}</b><span>${esc(r.join(': '))}</span></li>` }).join('');
 S.kinds = D.kinds.map(k => `<div class="path"><h3>${esc(k.title)}</h3><ol>${ul(k.steps)}</ol><p class="where">${esc(k.note)}</p></div>`).join('');
 S.legend = D.legend.map(x => `<span>${esc(x)}</span>`).join('');
-S['flow-text'] = esc(P.map(p => p.name).join(' → '));
 S.map = P.map(p => `<a class="stp${p.key ? ' key' : ''}${p.loop ? ' loop' : ''}" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small></a>`).join('');
 S.stages = P.map((p, i) => {
   const items = [...p.checks, ...p.finish];
@@ -144,16 +144,46 @@ S.dont = D.dont.map(x => `<tr><td><b>${esc(x[0])}</b><br><span style="color:var(
 S.upkeep = D.upkeep.map(x => `<tr><td data-l="시점"><b>${esc(x[0])}</b></td><td data-l="할 일">${esc(x[1])}</td></tr>`).join('');
 S.sources = Object.values(D.sources).map(s => `<li><a href="${esc(s[1])}">${esc(s[0])}</a> <span style="color:var(--mute)">${esc(s[2])}</span></li>`).join('');
 S.foot = `<nav aria-label="저장소 문서"><a href="${REPO}">GitHub</a><a href="${BLOB}README.md">README</a><a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a><a href="${BLOB}CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="${BLOB}LICENSE">MIT</a></nav><p>project_playbook v${esc(D.version)} · 근거 확인 ${esc(D.checked)}</p>`;
-let out = r('site/template.html');
-for (const [k, v] of Object.entries(S)) { if (!out.includes(`<!--@${k}-->`)) errs.push('template.html: 자리 없음 ' + k); out = out.replace(`<!--@${k}-->`, () => v) }
-if (/<!--@[\w-]+-->/.test(out)) errs.push('template.html: 채우지 않은 자리 ' + out.match(/<!--@[\w-]+-->/)[0]);
+// 페이지마다 같은 틀: 위 메뉴(지금 페이지 표시), 페이지 머리, 본문, 아래 이전/다음.
+const PG = D.pages || [];
+if (!PG.length || PG[0].file !== 'index.html') errs.push('catalog pages: 첫 페이지는 index.html');
+for (const g of PG) for (const k of ['file', 'nav', 'title', 'desc']) if (!g[k]) errs.push(`catalog pages ${g.file}: ${k} 없음`);
+S.cards = PG.slice(1).map(g => `<a class="card" href="${g.file}"><b>${esc(g.nav)}</b><span>${esc(g.desc)}</span><em>보기 →</em></a>`).join('');
+// 한 장짜리 화면 시절의 주소(index.html#단계 등)로 들어오면 새 페이지로 옮긴다.
+const MOVED = { kind: 'how.html', records: 'how.html#records', stages: 'stages.html', 'stage-sec': 'stages.html', principles: 'principles.html', upkeep: 'principles.html#upkeep', templates: 'templates.html' };
+for (const p of P) MOVED[p.id] = 'stages.html#' + p.id;
+const frame = r('site/template.html'), used = new Set(), pages = [];
+PG.forEach((g, i) => {
+  let body = '';
+  try { body = r('site/pages/' + g.file) } catch { errs.push('페이지 본문 없음 site/pages/' + g.file) }
+  const prev = PG[i - 1], next = PG[i + 1];
+  const F = {
+    title: esc(i ? `${g.title} · project_playbook` : g.title),
+    desc: esc(i ? g.desc : `AI 에이전트와 프로젝트를 단계별(${P.map(p => p.name).join(' → ')})로 진행하는 플레이북. 단계별 체크리스트와 절차, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS) 양식. 에이전트에게 맡기려면 AGENT_SETUP.md를 읽게 한다.`),
+    page: g.file.replace(/\.html$/, ''),
+    moved: i ? '' : ` data-moved="${esc(JSON.stringify(MOVED))}"`,
+    topnav: `<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">project_playbook</a><div class="links">${PG.map(x => `<a href="${x.file}"${x === g ? ' aria-current="page"' : ''}>${esc(x.nav)}</a>`).join('')}</div></div></nav>`,
+    pagehead: i ? `<header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › ${esc(g.nav)}</p><h1>${esc(g.title)}</h1><p class="sub">${esc(g.desc)}</p></div></header>` : '',
+    main: body,
+    pager: `<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap">${prev ? `<a class="prev" href="${prev.file}"><small>← 이전</small><b>${esc(prev.nav)}</b></a>` : ''}${next ? `<a class="next" href="${next.file}"><small>다음 →</small><b>${esc(next.nav)}</b></a>` : ''}</div></nav>`,
+    foot: S.foot
+  };
+  let out = frame;
+  for (const [k, v] of Object.entries(F)) { if (!out.includes(`<!--@${k}-->`)) errs.push('template.html: 자리 없음 ' + k); out = out.replace(`<!--@${k}-->`, () => v) }
+  for (const [k, v] of Object.entries(S)) if (out.includes(`<!--@${k}-->`)) { used.add(k); out = out.split(`<!--@${k}-->`).join(v) }
+  if (/<!--@[\w-]+-->/.test(out)) errs.push(`${g.file}: 채우지 않은 자리 ` + out.match(/<!--@[\w-]+-->/)[0]);
+  pages.push([g.file, out]);
+});
+for (const k of Object.keys(S)) if (k !== 'foot' && !used.has(k)) errs.push('어느 페이지에도 자리 없음 ' + k);
+for (const f of fs.readdirSync(path.join(root, 'site/pages'))) if (!PG.some(g => g.file === f)) errs.push('catalog pages에 없는 본문 site/pages/' + f);
 if (errs.length) { console.error(errs.join('\n')); process.exit(1) }
-fs.writeFileSync(path.join(root, 'site/index.html'), out);
+for (const f of fs.readdirSync(path.join(root, 'site'))) if (f.endsWith('.html') && f !== 'template.html' && !PG.some(g => g.file === f)) fs.rmSync(path.join(root, 'site', f));
+for (const [f, out] of pages) fs.writeFileSync(path.join(root, 'site', f), out);
 // 에이전트용 짧은 요약(llms.txt 관례, 영어). 같은 원본(plugin·절차 파일 제목)에서 만들어 따로 고칠 곳이 없다.
 const md = s => String(s).replace(/\n/g, ' ');
 const title = st => (r(`skills/playbook/stages/${st}.md`).match(/^# (.+)$/m) || [, st])[1];
 const llms = [`# project_playbook`, '', `> ${plugin.description}. v${D.version}.`, '',
-  `A playbook for running a project with an AI agent stage by stage (${P.map(p => p.stage).join(' → ')}), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing page (index.html) is in Korean.`, '',
+  `A playbook for running a project with an AI agent stage by stage (${P.map(p => p.stage).join(' → ')}), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing pages (index.html and the pages it links to) are in Korean.`, '',
   `If you were asked to apply this playbook to a project, read and follow this document without installing anything (pinned to a version tag):`, `${RAW}AGENT_SETUP.md`, '',
   `## Install`, `- Claude Code: \`claude plugin install project-playbook --marketplace LeoJung617/project_playbook\``, `- Other agents (Codex, Cursor, Gemini CLI, ...): \`npx skills add LeoJung617/project_playbook -g\``, `- After installing, the skill starts by itself when you begin a new project, feature or deliverable (not for questions or one-line fixes). It first asks whether to apply it in full, customized or not at all. To call a stage directly: \`/playbook setup\` once per project, \`/playbook define\` to start the whole flow, \`/playbook build\` alone for build only. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".`, '',
   `## Stages (in order)`, ...P.map((p, i) => `${i + 1}. ${p.stage} — ${title(p.stage)}: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
@@ -167,4 +197,4 @@ if (process.argv.includes('--account')) {
   fs.writeFileSync(path.join(dist, 'playbook/SKILL.md'), accountSkill);
   console.log('dist/playbook 생성(claude.ai 계정용)');
 }
-console.log(`site/index.html 생성: 단계 ${D.phases.length}, 원칙 ${D.principles.length}, 단계 절차 ${stageFiles.length}, 템플릿 ${T.length}, v${D.version}`);
+console.log(`site/ 페이지 ${PG.length}개 생성: 단계 ${D.phases.length}, 원칙 ${D.principles.length}, 단계 절차 ${stageFiles.length}, 템플릿 ${T.length}, v${D.version}`);
