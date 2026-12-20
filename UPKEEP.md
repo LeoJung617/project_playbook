@@ -31,6 +31,7 @@ Not a fixed list of people. Two kinds of sources:
 - Simon Willison's blog (agent security, tool use)
 - The generative AI coding series on martinfowler.com (spec-driven development, harnesses)
 - Instruction file conventions of other agents (AGENTS.md, etc.)
+- Addy Osmani's blog (AI coding workflow: specs first, small steps, review by another model or a fresh session; added 2026-12-20, issue 24)
 
 ## Scheduled runs
 

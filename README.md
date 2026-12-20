@@ -2,7 +2,7 @@
 
 > **In English.** A project playbook for AI agents: one `playbook` skill that takes a project through setup → define → study → design → build and verify → retro, with four project documents (PLAN, STUDY, DESIGN, PROGRESS). It works the same for code, games and non-code deliverables (writing, content, research), with any language, engine, OS or agent. It is a project layer on top of skill libraries: it asks why the work is needed (root needs), checks methods against their original sources with an evidence grade, sets security and legal checks, and plans what goes stale after delivery; test-first, debugging and code review are left to other skills if you have them. Agent-facing procedures and templates are in English, and agents write the documents in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
-> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.0/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for the whole flow (`/playbook build` alone for build only, without documents). When it starts by itself, it asks whether to apply it in full, customized or not at all. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
+> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for the whole flow (`/playbook build` alone for build only, without documents). When it starts by itself, it asks whether to apply it in full, customized or not at all. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
 > 버전마다 바뀐 것과 쓰던 프로젝트에서 할 일은 [CHANGELOG.md](CHANGELOG.md)에 있습니다(아래 '업데이트'). 옛 이름 project_settings로 설치한 플러그인은 `claude plugin uninstall project-settings` 뒤 다시 설치합니다.
 
@@ -18,7 +18,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 
 ```
 이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.0/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md
 ```
 
 에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 아래 '어떻게 적용되나요'의 2~5를 진행합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.0/AGENT_SETUP
 
 설치 뒤에는 일을 말하면 아래 '어떻게 적용되나요'대로 시작합니다. 직접 부르려면 `/playbook setup`(프로젝트마다 한 번) → 전체 흐름은 `/playbook define`부터, 문서 없이 만들기만은 `/playbook build`. 업데이트 `claude plugin update project-playbook`.
 
-**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.3.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
+**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.3.1.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
 ## 어떻게 적용되나요
 
