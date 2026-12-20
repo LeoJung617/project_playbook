@@ -1,14 +1,14 @@
 # Playbook upkeep (UPKEEP)
 
-This playbook is itself an 'ongoing' deliverable, so it is checked the same way it asks other projects to be: what goes stale has O-numbers, the signal is checked every cycle, and only updates a human approved are made. Each check has three parts: health (does what exists still work), outside changes (did what it relies on change), improvements (is there a better way). A scheduled run (weekly, Sunday early morning; a second run two hours later checks the result and reports it) only needs to know "read UPKEEP.md and follow 'Check procedure'". The procedure lives only in this file.
+This playbook is itself an 'ongoing' deliverable, so it is checked the same way it asks other projects to be: what goes stale has O-numbers, the signal is checked every cycle, and only updates a human approved are made. Each check asks three questions: does it still work, did what it relies on change, is there a better way. The result is a GitHub issue that says what was looked at, what was found, why something should change and what is proposed. A scheduled run (weekly, Sunday early morning; a second run two hours later reads the issue and reports it in chat) only needs to know "read UPKEEP.md and follow 'Check procedure'". The procedure lives only in this file.
 
 ## Three parts of each check
 
 | Part | What it asks | O-numbers |
 | --- | --- | --- |
-| 1. Health | Does what exists still work as written? | O-1, O-5 |
-| 2. Outside changes | Did something this playbook relies on change? | O-2, O-3 |
-| 3. Improvements | Is there a better way, from official documentation and current practitioners? | O-4 |
+| 1. Still working | Does what exists still work as written? | O-1, O-5 |
+| 2. What it relies on | Did a source, a tool or an agent feature this playbook relies on change? | O-2, O-3 |
+| 3. A better way | Is there a better way, from official documentation and current practitioners? | O-4 |
 
 ## What goes stale
 
@@ -24,7 +24,7 @@ This playbook is itself an 'ongoing' deliverable, so it is checked the same way 
 
 Not a fixed list of people. Two kinds of sources:
 - Fixed: the official documentation of the agents in use (best practices, changelogs, engineering posts), and standards bodies (OWASP, NIST) for security.
-- Current practitioners: found again at every check. Search for recent (last 6 months) writing on AI agent workflows, agent security and project practice that other practitioners or official sources cite, and add a person or site to 'Current practitioners' below when at least one of their pieces was opened and confirmed useful. Remove an entry that had nothing new or useful in the last three months, or that is no longer active. Say in the check log what was added and removed, with the reason.
+- Current practitioners: found again at every check. Search for recent (last 6 months) writing on AI agent workflows, agent security and project practice that other practitioners or official sources cite, and add a person or site to 'Current practitioners' below when at least one of their pieces was opened and confirmed useful. Remove an entry that had nothing new or useful in the last three months, or that is no longer active. Say in the check's issue what was added and removed, with the reason.
 
 ### Current practitioners
 (updated by each check; starting entries, to be replaced as better ones appear)
@@ -34,16 +34,23 @@ Not a fixed list of people. Two kinds of sources:
 
 ## Check procedure
 
-1. Health (O-1, O-5): in two temporary folders, run the README install commands as written, and set up an empty project with the hand-to-an-agent sentence. Run `node build.js` and `node --test test/*.test.js` on main. Record failures and warnings as they are.
-2. Outside changes (O-2): open every link in `sources`. Record those that do not open or have a new edition. At the first check of a quarter, also reread the content and check the playbook's quotes still hold.
-3. Outside changes (O-3): read the official changelogs of the agents in use since the last check date and see whether the O-3 features changed.
-4. Improvements (O-4): refresh 'Current practitioners' as described above, then skim the fixed sources and the current practitioners since the last check date. Write as candidates only what you confirmed by opening the original. If you could not open it, say so.
-5. One line per candidate: what, evidence link, files to change, version impact (patch / minor / major), and, for a removal, why it is no longer needed.
-6. Add one row to 'Check log' below (and the changes to 'Current practitioners'), and open a draft PR that changes only these. Put the candidates as a table in the PR description. If there are none, write "unchanged since the last check". Do not change rules, skills or the page, and do not merge.
-7. Only candidates the repository owner picks in the PR are fixed in later work, following the rules in AGENTS.md (evidence, CHANGELOG, trial run).
+1. Still working (O-1, O-5): in two temporary folders, run the README install commands as written, and set up an empty project with the hand-to-an-agent sentence. Download the release zip. Run `node build.js` and `node --test test/*.test.js` on main. Record failures and warnings as they are.
+2. What it relies on (O-2): open every link in `sources`. Record those that do not open or have a new edition. At the first check of a quarter, also reread the content and check the playbook's quotes still hold.
+3. What it relies on (O-3): read the official changelogs of the agents in use since the last check date and see whether the O-3 features changed.
+4. A better way (O-4): refresh 'Current practitioners' as described above, then skim the fixed sources and the current practitioners since the last check date. Propose only what you confirmed by opening the original. If you could not open it, say so and do not propose it.
+5. Open one GitHub issue titled `정기 점검 YYYY-MM-DD` (the date where the owner lives) with the label `upkeep`, written in the owner's language and in plain words, in this order:
+   - Summary: three lines, one per question above, each with the answer (fine / what changed / how many proposals).
+   - What was looked at and what was found: one row per thing checked (what, how, result). Say plainly what could not be checked and why.
+   - Proposals: one block each, with **what was looked at**, **what was found** (with the link), **why it should change** (what goes wrong or stays out of date if it is left: the reader or agent gets a wrong number, a dead link, a step that no longer works), **what to change** (files and the change in one or two lines), and **version impact** (patch / minor / major). For a removal, say why it is no longer needed. Something that was found but needs no change goes under 'found', not under proposals.
+   - What the owner decides: one line per proposal (pick / skip).
+   If nothing changed, the issue says so in the summary and has no proposals. Do not change rules, skills or the page, and do not open a PR.
+6. Only proposals the repository owner picks in the issue are fixed in later work, following the rules in AGENTS.md (evidence, CHANGELOG, trial run). The issue is closed when every proposal is picked or skipped.
 
 ## Check log
 
-| Date | Health (O-1, O-5) | Outside changes (O-2, O-3) | Improvements (O-4 candidates; practitioners added / removed) | PR |
+From 2026-12-20 each check is an issue with the label `upkeep` (see step 5). Earlier checks:
+
+
+| Date | Still working (O-1, O-5) | What it relies on (O-2, O-3) | A better way (O-4; practitioners added / removed) | PR |
 | --- | --- | --- | --- | --- |
 | 2026-12-18 | `npx skills add` failed (skill front matter) → fixed in 6.0.0 | unchanged | 0 | 6.0.0 PR |
