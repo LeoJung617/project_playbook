@@ -120,8 +120,7 @@ S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 �
 S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol></div>`).join('');
 S['apply-flow'] = D.flow.map(x => { const [t, ...r] = x.split(': '); return `<li><b>${esc(t)}</b><span>${esc(r.join(': '))}</span></li>` }).join('');
 S.kinds = D.kinds.map(k => `<div class="path"><h3>${esc(k.title)}</h3><ol>${ul(k.steps)}</ol><p class="where">${esc(k.note)}</p></div>`).join('');
-S.legend = D.legend.map(x => `<span>${esc(x)}</span>`).join('');
-S.map = P.map(p => `<a class="stp${p.key ? ' key' : ''}${p.loop ? ' loop' : ''}" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small></a>`).join('');
+S.map = P.map(p => `<a class="stp" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small></a>`).join('');
 S.stages = P.map((p, i) => {
   const items = [...p.checks, ...p.finish];
   const checks = items.map((t, j) => (j === p.checks.length ? `<li class="sub">마일스톤·프로젝트 끝에</li>` : '') + `<li>${esc(t)}</li>`).join('');
@@ -143,7 +142,7 @@ S.templates = `<div class="tabs" id="tabs" role="group" aria-label="템플릿 �
 S.dont = D.dont.map(x => `<tr><td><b>${esc(x[0])}</b><br><span style="color:var(--mute)">${esc(x[1])}</span></td></tr>`).join('');
 S.upkeep = D.upkeep.map(x => `<tr><td data-l="시점"><b>${esc(x[0])}</b></td><td data-l="할 일">${esc(x[1])}</td></tr>`).join('');
 S.sources = Object.values(D.sources).map(s => `<li><a href="${esc(s[1])}">${esc(s[0])}</a> <span style="color:var(--mute)">${esc(s[2])}</span></li>`).join('');
-S.foot = `<nav aria-label="저장소 문서"><a href="${REPO}">GitHub</a><a href="${BLOB}README.md">README</a><a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a><a href="${BLOB}CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="${BLOB}LICENSE">MIT</a></nav><p>project_playbook v${esc(D.version)} · 근거 확인 ${esc(D.checked)}</p>`;
+S.foot = `<nav aria-label="저장소 문서"><a href="${REPO}">GitHub</a><a href="${BLOB}README.md">README</a><a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a><a href="${BLOB}CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="${BLOB}LICENSE">MIT</a></nav><p>Project Playbook v${esc(D.version)} · 근거 확인 ${esc(D.checked)}</p>`;
 // 페이지마다 같은 틀: 위 메뉴(지금 페이지 표시), 페이지 머리, 본문, 아래 이전/다음.
 const PG = D.pages || [];
 if (!PG.length || PG[0].file !== 'index.html') errs.push('catalog pages: 첫 페이지는 index.html');
@@ -158,11 +157,11 @@ PG.forEach((g, i) => {
   try { body = r('site/pages/' + g.file) } catch { errs.push('페이지 본문 없음 site/pages/' + g.file) }
   const prev = PG[i - 1], next = PG[i + 1];
   const F = {
-    title: esc(i ? `${g.title} · project_playbook` : g.title),
+    title: esc(i ? `${g.title} · Project Playbook` : g.title),
     desc: esc(i ? g.desc : `AI 에이전트와 프로젝트를 단계별(${P.map(p => p.name).join(' → ')})로 진행하는 플레이북. 단계별 체크리스트와 절차, 프로젝트 문서 네 개(PLAN·STUDY·DESIGN·PROGRESS) 양식. 에이전트에게 맡기려면 AGENT_SETUP.md를 읽게 한다.`),
     page: g.file.replace(/\.html$/, ''),
     moved: i ? '' : ` data-moved="${esc(JSON.stringify(MOVED))}"`,
-    topnav: `<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">project_playbook</a><div class="links">${PG.map(x => `<a href="${x.file}"${x === g ? ' aria-current="page"' : ''}>${esc(x.nav)}</a>`).join('')}</div></div></nav>`,
+    topnav: `<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links">${PG.map(x => `<a href="${x.file}"${x === g ? ' aria-current="page"' : ''}>${esc(x.nav)}</a>`).join('')}</div></div></nav>`,
     pagehead: i ? `<header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › ${esc(g.nav)}</p><h1>${esc(g.title)}</h1><p class="sub">${esc(g.desc)}</p></div></header>` : '',
     main: body,
     pager: `<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap">${prev ? `<a class="prev" href="${prev.file}"><small>← 이전</small><b>${esc(prev.nav)}</b></a>` : ''}${next ? `<a class="next" href="${next.file}"><small>다음 →</small><b>${esc(next.nav)}</b></a>` : ''}</div></nav>`,

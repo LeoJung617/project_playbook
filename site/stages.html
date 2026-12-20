@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>단계 · project_playbook</title>
+<title>단계 · Project Playbook</title>
 <meta name="description" content="단계마다 목표, 끝나면 확인할 것, 내가 할 일, 부를 절차">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="에이전트용 요약(llms.txt)">
 <style>
@@ -28,12 +28,9 @@ header p{color:var(--lime);max-width:68ch;margin:10px 0 0}
 .stp b{font:700 26px "Inter Tight",sans-serif;line-height:1}
 .stp span{font-size:14px;font-weight:600;line-height:1.25}
 .stp small{font-size:13px;color:#cfe3d9;line-height:1.3}
-.stp.key{border-color:var(--lime)}
 .chk li.sub{font-weight:700;margin-top:18px;list-style:none;padding-left:4px}
-.stp.loop{background:#ffffff1c}
 .stp[aria-current=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
 .stp[aria-current=true] small{color:#2c5a4e}
-.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:13px;color:#cfe3d9}
 .stp:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(max-width:560px){.stp{flex-basis:130px}}
 .shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
@@ -141,12 +138,11 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 </head>
 <body data-page="stages">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">project_playbook</a><div class="links"><a href="index.html">처음</a><a href="how.html">적용 방식</a><a href="stages.html" aria-current="page">단계</a><a href="principles.html">원칙·근거</a><a href="templates.html">템플릿·절차</a></div></div></nav>
+<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html">처음</a><a href="how.html">적용 방식</a><a href="stages.html" aria-current="page">단계</a><a href="principles.html">원칙·근거</a><a href="templates.html">템플릿·절차</a></div></div></nav>
 <header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › 단계</p><h1>단계</h1><p class="sub">단계마다 목표, 끝나면 확인할 것, 내가 할 일, 부를 절차</p></div></header>
 <main id="main">
 <section class="band dark" id="stages"><div class="wrap">
- <nav class="map" id="map" aria-label="단계 지도"><a class="stp" href="#prep" aria-current="false"><b>세팅</b><span hidden>세팅</span><small>지시·권한·명령·뼈대</small></a><a class="stp" href="#define" aria-current="false"><b>정의</b><span hidden>정의</span><small>목적·기대·근원</small></a><a class="stp" href="#study" aria-current="false"><b>조사</b><span hidden>조사</span><small>그대로·고쳐서·새로</small></a><a class="stp key" href="#design" aria-current="false"><b>설계</b><span hidden>설계</span><small>항목(R)·기능 설계·작업(T)</small></a><a class="stp loop" href="#build" aria-current="false"><b>만들기·검증</b><span hidden>만들기·검증</span><small>항목마다 테스트→구현→리뷰, 끝에 검증·내보내기</small></a><a class="stp" href="#retro" aria-current="false"><b>회고</b><span hidden>회고</span><small>플레이북으로 되돌리기</small></a></nav>
- <div class="legend"><span>밝은 테두리 = 가장 중요한 단계</span><span>진한 칸 = 항목마다 반복</span></div>
+ <nav class="map" id="map" aria-label="단계 지도"><a class="stp" href="#prep" aria-current="false"><b>세팅</b><span hidden>세팅</span><small>지시·권한·명령·뼈대</small></a><a class="stp" href="#define" aria-current="false"><b>정의</b><span hidden>정의</span><small>목적·기대·근원</small></a><a class="stp" href="#study" aria-current="false"><b>조사</b><span hidden>조사</span><small>그대로·고쳐서·새로</small></a><a class="stp" href="#design" aria-current="false"><b>설계</b><span hidden>설계</span><small>항목(R)·기능 설계·작업(T)</small></a><a class="stp" href="#build" aria-current="false"><b>만들기·검증</b><span hidden>만들기·검증</span><small>항목마다 테스트→구현→리뷰, 끝에 검증·내보내기</small></a><a class="stp" href="#retro" aria-current="false"><b>회고</b><span hidden>회고</span><small>플레이북으로 되돌리기</small></a></nav>
 </div></section>
 
 <section class="band" id="stage-sec"><div class="wrap">
@@ -160,7 +156,7 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 </main>
 
 <nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="prev" href="how.html"><small>← 이전</small><b>적용 방식</b></a><a class="next" href="principles.html"><small>다음 →</small><b>원칙·근거</b></a></div></nav>
-<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/LICENSE">MIT</a></nav><p>project_playbook v7.3.1 · 근거 확인 2026-12-20</p></div></footer>
+<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.3.1/LICENSE">MIT</a></nav><p>Project Playbook v7.3.1 · 근거 확인 2026-12-20</p></div></footer>
 
 <script>
 {
