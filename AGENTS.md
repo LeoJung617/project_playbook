@@ -15,3 +15,23 @@ This repository (project_playbook, formerly project_settings) is a project playb
 - Before raising a minor or major version, do a trial run: in a new session with no prior conversation, take the two fixed tasks in `eval/TASKS.md` (one code, one non-code) through the playbook to the end, add their rows to its results log, and write where it got stuck and what you fixed in the PR description.
 - The playbook's own periodic upkeep (O-numbers, the procedure a scheduled run follows) lives only in UPKEEP.md.
 - Never write the same instruction in two places. The project instruction file template (`skills/playbook/assets/project-instructions.md`) stays within 45 lines.
+
+## 1-3-9 Principle (v1)
+Why: AI와 하는 일이 시작부터 운영까지 진짜 문제를 푸는 데서 벗어나지 않게 한다.
+
+What 1: 진짜 문제에서 시작한다
+- How 1.1: 시킨 말보다 그 뒤의 이유를 먼저 묻는다
+- How 1.2: 추측을 사실처럼 쓰지 않고 표시한다
+- How 1.3: 검증된 방법을 먼저 적용하고, 없을 때만 새로 만든다
+
+What 2: 문제가 풀렸는지 확인하고 끝낸다
+- How 2.1: 완료 기준은 만들기 전에 정한다
+- How 2.2: 만든 쪽이 아닌 독립된 제3자의 눈으로 검증한다
+- How 2.3: 목적을 바꾸는 결정은 사람이 한다
+
+What 3: 운영 중에도 목적에 계속 맞는다
+- How 3.1: 끝내기 전에 나중에 안 맞게 될 부분을 짚어 둔다
+- How 3.2: 문제가 터지길 기다리기보다 때를 정해 다시 확인한다
+- How 3.3: 어긋나면 덧붙이기보다 목적에 맞게 고치거나 없앤다
+
+Rule: Check work against this. On conflict (breaks a How, drops a What, or costly work serving no What): stop, quote the lines, offer keep (adjust work) / change (swap one) / one-time exception, and recommend one by whether the line's reason still holds. Edit only on the user's yes (139-principle skill).
