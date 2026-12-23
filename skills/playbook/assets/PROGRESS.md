@@ -34,7 +34,9 @@ One line per pitfall found while building that the next item could hit too: date
 -
 
 ## Verification
-| R-number | Result (matches / differs) | Evidence link (test, PR) | Review (independent / self-review / human) | Date |
+One row per R when it is done; at a milestone or project end, one row per root need N (is it solved?).
+
+| R- or N-number | Result (matches / differs / pending: human check by date) | Evidence link (test, PR) | Review (independent / self-review / human) | Date |
 | --- | --- | --- | --- | --- |
 
 ## Security check

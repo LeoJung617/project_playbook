@@ -34,9 +34,9 @@ title: <project name> PLAN
 | | | | | |
 
 ## 2. Root needs
-| N-number | The real reason and need behind the request | Human check |
-| --- | --- | --- |
-| N-1 | | |
+| N-number | The real reason and need behind the request | How it will show that it is solved | Human check |
+| --- | --- | --- | --- |
+| N-1 | | | |
 
 - Will not do:
 
