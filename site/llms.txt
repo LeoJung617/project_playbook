@@ -1,11 +1,11 @@
 # project_playbook
 
-> Project playbook: one playbook skill with stages (setup, define, study, design, build, retro), four project document templates, a path for non-code deliverables, a design-based reviewer, and hooks that protect existing tests and run a fast check. v7.3.1.
+> Project playbook: one playbook skill with stages (setup, define, study, design, build, retro), four project document templates, a path for non-code deliverables, a design-based reviewer, and hooks that protect existing tests and run a fast check. v7.4.0.
 
 A playbook for running a project with an AI agent stage by stage (setup → define → study → design → build → retro), for code and for non-code deliverables (writing, content). Procedures and templates are in English; the human-facing pages (index.html and the pages it links to) are in Korean.
 
 If you were asked to apply this playbook to a project, read and follow this document without installing anything (pinned to a version tag):
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/AGENT_SETUP.md
 
 ## Install
 - Claude Code: `claude plugin install project-playbook --marketplace LeoJung617/project_playbook`
@@ -13,21 +13,21 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP
 - After installing, the skill starts by itself when you begin a new project, feature or deliverable (not for questions or one-line fixes). It first asks whether to apply it in full, customized or not at all. To call a stage directly: `/playbook setup` once per project, `/playbook define` to start the whole flow, `/playbook build` alone for build only. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".
 
 ## Stages (in order)
-1. setup — Setup (once per project): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/stages/setup.md
-2. define — Define (PLAN.md sections 0-2): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/stages/define.md
-3. study — Study (PLAN.md section 3, STUDY.md): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/stages/study.md
-4. design — Design (item list, feature design, tasks): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/stages/design.md
-5. build — Build and verify (for each item; verification and delivery at the end): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/stages/build.md
-6. retro — Retro (at a milestone or project end; during operations, every check cycle): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/stages/retro.md
+1. setup — Setup (once per project): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/setup.md
+2. define — Define (PLAN.md sections 0-2): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/define.md
+3. study — Study (PLAN.md section 3, STUDY.md): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/study.md
+4. design — Design (item list, feature design, tasks): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/design.md
+5. build — Build and verify (for each item; verification and delivery at the end): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/build.md
+6. retro — Retro (at a milestone or project end; during operations, every check cycle): https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/retro.md
 
 ## Templates
-- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/assets/PLAN.md
-- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/assets/STUDY.md
-- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/assets/DESIGN.md
-- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/assets/PROGRESS.md
-- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/skills/playbook/assets/project-instructions.md
-- Claude Code reviewer: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/agents/reviewer.md
+- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/PLAN.md
+- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/STUDY.md
+- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/DESIGN.md
+- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/PROGRESS.md
+- https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/project-instructions.md
+- Claude Code reviewer: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/agents/reviewer.md
 
 ## More
-- [CHANGELOG](https://github.com/LeoJung617/project_playbook/blob/v7.3.1/CHANGELOG.md): per version, what changed, what to do, how to migrate
-- [README (Korean)](https://github.com/LeoJung617/project_playbook/blob/v7.3.1/README.md)
+- [CHANGELOG](https://github.com/LeoJung617/project_playbook/blob/v7.4.0/CHANGELOG.md): per version, what changed, what to do, how to migrate
+- [README (Korean)](https://github.com/LeoJung617/project_playbook/blob/v7.4.0/README.md)

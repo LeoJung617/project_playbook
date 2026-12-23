@@ -45,11 +45,11 @@ For a non-code deliverable, the stack, user-like check, fast check and CI items 
 ## Before you finish
 
 - The project instruction file was made from the template, with its working rules (or, without file access, the user was shown it to paste).
-- Reading secret files and editing the safeguard files are blocked by permission rules, and push and the project's hard-to-undo commands (deploy, migrate, delete, publish) require confirmation. "Never" is guaranteed only by permission rules, not by instructions.
-- Turning off unused plugins, extensions and external tool connections was recommended to the user, who decides. Even when idle, a connection costs context every time.
+- Reading secret files and editing the safeguard files are blocked by permission rules, and push and the project's hard-to-undo commands (deploy, migrate, delete, publish) require confirmation.
+- Turning off unused plugins, extensions and external tool connections was recommended to the user, who decides.
 - For a new project, the stack proposed favors what AI can verify easily: typed languages, tests that run without a screen, a standard test runner. (Not for a non-code deliverable.)
-- The four commands are in the project instruction file: run, full check (tests + types + lint, same as CI), single test, security check. Tools (make, npm, gradle, engine CLI) fit the project. For a non-code deliverable, how completion is checked instead.
+- The four commands are in the project instruction file: run, full check (tests + types + lint, same as CI), single test, security check. For a non-code deliverable, how completion is checked instead.
 - One way to check like a user is chosen (browser automation for the web, input replay for games). (Not for a non-code deliverable.)
 - If the user wanted it, a fast check (types, lint, tens of seconds) runs automatically each time the agent ends a turn. No tests in it (they block the test-first step). (Skip if the project has no type check or lint, and for a non-code deliverable.)
-- git and CI (the same full check) are on. Main branch protection was recommended when several people share the repository or others follow it (the user decides; optional when working alone). The security check command (secret scan, dependency vulnerability scan) is in the project instruction file and in the full check and CI.
+- git and CI are on, running the same full check with the security check in it. Main branch protection was recommended when several people share the repository or others follow it (the user decides).
 - Setup changes are committed on their own, before the first job. For an existing codebase, the commands came from what it already uses and nothing was restructured.

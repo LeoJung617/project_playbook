@@ -2,7 +2,7 @@
 
 > **In English.** A project playbook for AI agents: one `playbook` skill that takes a project through setup → define → study → design → build and verify → retro, with four project documents (PLAN, STUDY, DESIGN, PROGRESS). It works the same for code, games and non-code deliverables (writing, content, research), with any language, engine, OS or agent. It is a project layer on top of skill libraries: it asks why the work is needed (root needs), checks methods against their original sources with an evidence grade, sets security and legal checks, and plans what goes stale after delivery; test-first, debugging and code review are left to other skills if you have them. Agent-facing procedures and templates are in English, and agents write the documents in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
-> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for the whole flow (`/playbook build` alone for build only, without documents). When it starts by itself, it asks whether to apply it in full, customized or not at all. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
+> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to set up the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/AGENT_SETUP.md . Then `/playbook setup`, and `/playbook define` for the whole flow (`/playbook build` alone for build only, without documents). When it starts by itself, it asks whether to apply it in full, customized or not at all. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
 > 버전마다 바뀐 것과 쓰던 프로젝트에서 할 일은 [CHANGELOG.md](CHANGELOG.md)에 있습니다(아래 '업데이트'). 옛 이름 project_settings로 설치한 플러그인은 `claude plugin uninstall project-settings` 뒤 다시 설치합니다.
 
@@ -18,7 +18,7 @@ AI 에이전트와 프로젝트를 할 때 쓰는 **프로젝트 플레이북**(
 
 ```
 이 프로젝트에 project_playbook을 세팅해 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/AGENT_SETUP.md
 ```
 
 에이전트가 [AGENT_SETUP.md](AGENT_SETUP.md)를 따라 아래 '어떻게 적용되나요'의 2~5를 진행합니다. 주소는 버전 태그로 고정돼 있어, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP
 
 설치 뒤에는 일을 말하면 아래 '어떻게 적용되나요'대로 시작합니다. 직접 부르려면 `/playbook setup`(프로젝트마다 한 번) → 전체 흐름은 `/playbook define`부터, 문서 없이 만들기만은 `/playbook build`. 업데이트 `claude plugin update project-playbook`.
 
-**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.3.1.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
+**손으로 하나씩** 하려면 [압축 파일](https://github.com/LeoJung617/project_playbook/archive/refs/tags/v7.4.0.zip)을 받아 풀고, 화면의 '템플릿과 절차'에서 파일마다 적힌 놓는 곳에 둡니다. 순서는 AGENT_SETUP.md 1~3과 같습니다.
 
 ## 어떻게 적용되나요
 
@@ -106,12 +106,12 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP
 | 조사서 | STUDY (STUDY.md) | STUDY.md. 근원 니즈마다 검증된 방법 |
 | 설계서 | DESIGN (DESIGN.md) | DESIGN.md. 아키텍처와 항목마다의 기능 설계 |
 | 진행표 | PROGRESS (PROGRESS.md) | PROGRESS.md. 항목 진도, 작업 체크, 검증 표 |
-| 근원 니즈 (N-1) | root need (N-1) | 요구가 생긴 진짜 이유. 계획서 2장 |
+| 근원 니즈 (N-1) | root need (N-1) | 요구가 생긴 진짜 이유. 계획서 2장에 적고, 풀렸는지 무엇으로 확인할지도 함께 적는다. 끝에서 만들지 않은 쪽이 하나씩 판정해 진행표 검증 표에 남긴다 |
 | 항목 (R-01) | item (R-01) | 사용자가 확인할 수 있는 결과물 한 단위(기능 하나, 글 한 편). 모은 것이 항목 목록, 계획서 4장 |
 | 작업 (T-01) | task (T-01) | 항목을 만들기 위한 할 일. 진행표에만 |
 | 완료 기준 | completion criteria | 항목이 끝났는지 통과/실패로 판정하는 문장. 계획서 4장에만 쓰고 다른 문서는 R-번호로 가리킨다 |
 | 운영 | operations (one-off / ongoing) | 결과물을 내보낸 뒤에도 계속 돌리고 고치는 일(글·콘텐츠면 공개해 둔 채 고치는 일). 계획서 0장에서 '한 번 쓰고 끝 / 계속 운영'을 고른다 |
-| 낡는 것 (O-1) | what goes stale (O-1) | 시간이 지나면 맞지 않게 되는 것(시스템·데이터·외부 기준). 설계서 4장에 신호·점검 주기·갱신 방법과 함께 |
+| 낡는 것 (O-1) | what goes stale (O-1) | 시간이 지나면 맞지 않게 되는 것. 맨 앞은 목적 자체(아직 필요한가, 아직 풀고 있나. 새 프로젝트면 O-1), 그다음이 시스템·데이터·외부 기준. 설계서 4장에 신호·점검 주기·갱신 방법과 함께 |
 | 운영 점검 | operations check | O-번호마다 신호를 보고 그대로·갱신·문제를 남기는 일. 진행표 '운영 점검' 표 |
 | 용어집 | glossary | 계획서 0장에 이 프로젝트에서 특별한 뜻으로 쓰는 말을 한 뜻씩 적는 칸. 플레이북 자신의 말은 이 표에 |
 | 배운 것 | lessons | 진행표 '배운 것'. 항목을 만들다 걸린 함정 중 다음 항목도 걸릴 것을 한 줄씩. 항목을 시작할 때 읽고 회고가 모은다 |
@@ -125,7 +125,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP
 | 정의 | `/playbook define` | 계획서 0~2장: 목적·결과물·기한, 지킬 것·관련 법령·운영, 기대와 어려움, 근원 니즈, 하지 않을 것 |
 | 조사 | `/playbook study` | 조사서, 계획서 3장 조사 결론 |
 | 설계 | `/playbook design` | 계획서 4장 항목 목록(R-번호, 완료 기준, 우선순위, 목표일), 설계서(계속 운영이면 4장 운영과 수명주기), 진행표의 작업과 기간 |
-| 만들기·검증 | `/playbook build` | 항목마다: 결과물(코드·테스트 또는 글)과 리뷰, 진행표 작업 체크·검증 표. 마일스톤·프로젝트 끝에: 보안 점검 표(S1~S6), 운영 점검 리허설, 승인된 결과물과 '완성한 것', 운영 점검 첫 날짜 |
+| 만들기·검증 | `/playbook build` | 항목마다: 결과물(코드·테스트 또는 글)과 리뷰, 진행표 작업 체크·검증 표. 마일스톤·프로젝트 끝에: 근원 니즈(N)마다 풀렸는지 판정, 보안 점검 표(S1~S6), 운영 점검 리허설, 승인된 결과물과 '완성한 것', 운영 점검 첫 날짜 |
 | 회고 | `/playbook retro` | 지시 파일·권한·절차 변경, 계속 운영이면 설계서 4장 고침 |
 
 | 문서 | 담는 것 |
@@ -150,12 +150,12 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.3.1/AGENT_SETUP
 | 단계 | 하는 일 |
 | --- | --- |
 | 정의 | 한 번 쓰고 끝인지, 계속 운영하는지(누가, 언제까지) |
-| 설계 | 설계서 4장: 시간이 지나면 낡는 것을 O-번호로. 시스템(의존성·외부 API의 지원 종료), 데이터(만들기→보관→갱신→보관 기한→파기, 백업과 복구), 외부 기준(추적 목록·기준값·요금·법령). 줄마다 낡았다는 신호, 점검 주기, 갱신 방법과 승인자. 신호를 보는 장치가 필요하면 항목(R)으로 |
+| 설계 | 설계서 4장: 시간이 지나면 낡는 것을 O-번호로. 목적 자체(O-1), 시스템(의존성·외부 API의 지원 종료), 데이터(만들기→보관→갱신→보관 기한→파기, 백업과 복구), 외부 기준(추적 목록·기준값·요금·법령). 줄마다 낡았다는 신호, 점검 주기, 갱신 방법과 승인자. 신호를 보는 장치가 필요하면 항목(R)으로 |
 | 만들기·검증 (끝) | 리허설: O-번호마다 점검을 한 번 실제로 돌려 진행표 '운영 점검'에 남긴다 |
 | 만들기·검증 (내보내기) | 맡는 사람과 첫 점검 날짜를 정해 일정이나 예약 실행에 넣는다 |
-| 운영 중 | 점검 주기마다 신호를 본다 → 그대로면 다음 날짜만 / 갱신은 만들기만(`/playbook build`) / 목적·근원이 바뀌면 `/playbook define`부터 → 회고 4번으로 목록과 주기를 고친다 |
+| 운영 중 | 점검 주기마다 목적부터 신호를 본다 → 그대로면 다음 날짜만 / 갱신은 만들기만(`/playbook build`) / 목적·근원이 바뀌었거나 더는 맞지 않으면 `/playbook define`부터, 또는 끝내기 → 회고 4번으로 목록과 주기를 고친다 |
 
-예: 증시 서비스가 종목 10개를 추적하면 "추적 종목 목록"이 O-1(외부 기준)입니다. 신호는 "거래대금 상위에서 빠진 종목이 생김", 주기는 매월, 갱신은 후보를 뽑아 사람이 승인. 근거는 Vogels "You build it, you run it", Google SRE의 출시 준비 검토(PRR)와 toil, Google ML 기술 부채 논문(세상이 바뀌는 것, 데이터 의존성), GDPR 보관 제한 원칙입니다(화면의 원칙 "끝난 뒤 돌릴 것까지 설계").
+예: 증시 서비스가 종목 10개를 추적하면 "추적 종목 목록"이 O-2(외부 기준)입니다(O-1은 목적 자체). 신호는 "거래대금 상위에서 빠진 종목이 생김", 주기는 매월, 갱신은 후보를 뽑아 사람이 승인. 근거는 Vogels "You build it, you run it", Google SRE의 출시 준비 검토(PRR)와 toil, Google ML 기술 부채 논문(세상이 바뀌는 것, 데이터 의존성), GDPR 보관 제한 원칙입니다(화면의 원칙 "끝난 뒤 돌릴 것까지 설계").
 
 ## 함부로 바꾸면 안 되는 부분
 
@@ -221,6 +221,7 @@ claude plugin validate .     # 플러그인 형식 검사 (Claude Code가 있으
 
 | 묻는 것 | 보는 것 |
 | --- | --- |
+| ⓪ 아직 목적에 맞나 | 단계·문서·규칙이 1-3-9 원칙(AGENTS.md)과 어긋나지 않는지, 시운전에서 진짜 필요가 안 풀린 적이 있는지, 뺀 것 없이 분량만 늘지 않았는지 |
 | ① 지금도 잘 돌아가나 | README의 설치 방법과 세팅 문장을 빈 폴더에서 그대로 해 보고, 빌드·검사가 통과하는지, 시운전 기록이 최신 판인지 |
 | ② 기대고 있는 것이 바뀌었나 | 근거로 든 글·문서가 아직 열리는지, 새 판이 나왔는지. 에이전트 기능(스킬 형식·자동 호출·훅·권한·지침 칸)이 공식 변경 기록에서 바뀌었는지 |
 | ③ 더 나은 방법이 나왔나 | 공식 문서와 지금 활발한 전문가 글. 전문가는 정해 두지 않습니다: 매번 최근 글을 찾아 쓸모가 확인된 사람·사이트를 넣고, 석 달 동안 새 내용이 없던 곳은 뺍니다 |

@@ -27,11 +27,11 @@ Otherwise ask once, before any work. The user chooses; do not judge for them how
 - define: purpose, deliverable, deadline, what to protect, risks, root needs (PLAN.md)
 - study: methods checked against original sources, with evidence grades (STUDY.md)
 - design: items with completion criteria and dates, design, release and undo plan (PLAN.md, DESIGN.md, PROGRESS.md)
-- build: per item a completion check first, build, run the checks, independent review; at the end security check and release
+- build: per item a completion check first, build, run the checks, independent review; at the end, whether the root needs are solved, security check and release
 - retro: feed what was learned back into instructions and procedures
 Then offer the three options, and ask whether the choice is for this job only or for the whole project:
 - **Full:** follow the stages with the project documents. Starting new: setup, then define. Under way or finished: see 'Work under way or finished' below, then setup, and continue from the stage the gap list starts with (finished work ends with retro).
-- **Custom:** fit the playbook to this project. Propose which stages, documents and checks to use and which to leave out, with a one-line reason each from the project's purpose and what the user told you, and let the user change it before you start. Whatever is left out, keep the core: a completion check written first, the check actually run, and a review (independent where one can be started; see `stages/build.md` step 5). The narrowest selection is build only: `stages/build.md` without project documents or setup. A selection with project documents needs at least setup steps 1 and 3 (the commands and the instruction file) if the project has no instruction file yet.
+- **Custom:** fit the playbook to this project. Propose which stages, documents and checks to use and which to leave out, with a one-line reason each from the project's purpose and what the user told you, and let the user change it before you start. Whatever is left out, keep the core: the real reason behind the request, a completion check written first, the check actually run, and a review (independent where one can be started; see `stages/build.md` step 5). The narrowest selection is build only: `stages/build.md` without project documents or setup. A selection with project documents needs at least setup steps 1 and 3 (the commands and the instruction file) if the project has no instruction file yet.
 - **Skip:** do the job your own way without this playbook.
 
 Where the choice is recorded:
@@ -47,8 +47,6 @@ Before changing anything (for full or custom), read what exists and show the use
 - Documents: which project documents you will write from those sources and which sections (for example PLAN.md sections 0-2 and 4, PROGRESS.md 'Done' and 'Verification'). Everything taken from sources is marked `(inferred)` until the user confirms it.
 - Gaps: what a stage would have produced that is missing (no completion criteria, no tests or checklist, no security check, no risk table, no release and undo plan, no operations check), each with the work that fills it (a new item, a check to run, a field to fill) and whether it is needed now or can wait.
 Start only after the user confirms or edits this list.
-
-If the user chose full or custom and setup is part of it, the first thing setup does is ask about the environment (see `stages/setup.md`).
 
 Stage for full: not set up yet: setup. Starting: define. Documents exist: the stage that 'Current status' in PROGRESS.md points to.
 

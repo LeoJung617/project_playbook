@@ -9,7 +9,7 @@
 
 # Project documents
 - Project documents: docs/project/ (PLAN.md: purpose, root needs, item list R / STUDY.md / DESIGN.md / PROGRESS.md: tasks T, progress, verification). This folder is the original.
-- Playbook: 7.3.1 (the version set up; update it when updating)
+- Playbook: 7.4.0 (the version set up; update it when updating)
 - Apply: full (or custom: <stages, documents, checks kept>; or skip), for the whole project
 - Copies: <if copies live elsewhere, their location and refresh timing (e.g. on PR merge); delete if none>
 - Design and task breakdown go only into these documents. If another skill or tool tries to create separate design or task files, put that content into DESIGN.md and PROGRESS.md (for a non-code deliverable, PLAN.md section 4 and PROGRESS.md).
@@ -31,7 +31,7 @@
 
 ## Verification
 - Before saying something is done, actually run the checks and report the commands run with their results. Say so when a check could not be run.
-- Never edit, delete or special-case tests to make them pass. If a test looks wrong, stop and ask.
+- Never edit, delete or special-case tests to make them pass. If a test that was there before looks wrong, stop and ask.
 
 ## Documents and records
 - Read the project documents before working, and update progress and documents in the same commit as the code (without a repository, when the task ends). Give the reason for changes in one line in the PR description.

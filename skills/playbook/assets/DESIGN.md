@@ -32,9 +32,10 @@ title: <project name> DESIGN
 
 | O-number | What | Kind | Stale signal (how we notice) | Check cycle | How to update and who approves |
 | --- | --- | --- | --- | --- | --- |
-| O-1 | <e.g. the 10 tracked stocks> | external standard | <e.g. a stock drops out of the top 30 by trading value> | <monthly> | <draft a candidate list; a human approves> |
+| O-1 | The purpose: the root needs (N) still exist and this still solves them | purpose | <e.g. nobody used it this month; the user solves it another way> | <monthly> | <new milestone from define, or end it; the user decides> |
+| O-2 | <e.g. the 10 tracked stocks> | external standard | <e.g. a stock drops out of the top 30 by trading value> | <monthly> | <draft a candidate list; a human approves> |
 
-Kind: system (end of support and vulnerabilities of dependencies, runtimes, external APIs, models) / data (create → keep → update → retention limit → delete, backup and restore) / external standard (lists, thresholds, prices, laws that stop matching over time)
+Kind: purpose / system (end of support and vulnerabilities of dependencies, runtimes, external APIs, models) / data (create → keep → update → retention limit → delete, backup and restore) / external standard (lists, thresholds, prices, laws that stop matching over time)
 
 - Signals that it is running and where alerts go (health check, errors, when the data was last updated):
 - Keep external standard values (lists, thresholds, prices) out of code and tests, as settings or data, so an update is not a code change and tests do not depend on live data.
