@@ -1,44 +1,45 @@
-# Commands
-(For a non-code deliverable, keep only 'Completion check'.)
-- Run: <command>
-- Full check: <command>   (tests + types + lint, same as CI)
+# <project name>: <what it is and for whom, in one sentence>
+
+## 1-3-9 Principle (v1)
+Why: <one sentence>
+
+What 1: <what>
+- How 1.1: <how>
+- How 1.2: <how>
+- How 1.3: <how>
+
+What 2: <what>
+- How 2.1: <how>
+- How 2.2: <how>
+- How 2.3: <how>
+
+What 3: <what>
+- How 3.1: <how>
+- How 3.2: <how>
+- How 3.3: <how>
+
+Rule: Check all work against this; say nothing when it fits. When work breaks a How, gives up a What or serves none, stop: quote the line, offer to keep it (change the work), swap it, or make a one-time exception, and recommend one by whether the line's reason still holds. Change this block only on the user's yes (how: `principle.md` in the playbook skill).
+
+## Project
+- Documents: docs/project/ (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: check rounds). The original is here; copies: <where, refreshed when; or delete>. Start every session with PROGRESS.md sections 1 and 4.
+- Playbook: 8.0.0 (the edition in use)
+- Apply: full (or custom: <parts kept>; or skip), for the whole project
+
+## Commands
+- Run: <command> · like a user: <command or steps>
+- Full check: <command> (tests, types, lint, security check; the same as CI)
 - Single test: <command>
-- Security check: <secret scan + dependency vulnerability scan command. Included in the full check and CI>
-- Check like a user: <E2E or replay command; delete if none>
-- Completion check (non-code deliverable): <checklist and a reviewer who has not seen the conversation; delete for code>
+- Security check: <command>
+- Completion check: <only for a result without code, instead of the lines above: the list of yes/no questions, and who goes through it>
 
-# Project documents
-- Project documents: docs/project/ (PLAN.md: purpose, root needs, item list R / STUDY.md / DESIGN.md / PROGRESS.md: tasks T, progress, verification). This folder is the original.
-- Playbook: 7.4.0 (the version set up; update it when updating)
-- Apply: full (or custom: <stages, documents, checks kept>; or skip), for the whole project
-- Copies: <if copies live elsewhere, their location and refresh timing (e.g. on PR merge); delete if none>
-- Design and task breakdown go only into these documents. If another skill or tool tries to create separate design or task files, put that content into DESIGN.md and PROGRESS.md (for a non-code deliverable, PLAN.md section 4 and PROGRESS.md).
+## Only written here
+- <what the files do not show: decisions, old patterns not to copy, traps>
 
-# Done
-- Done = the completion criteria of that R item (PLAN.md section 4) pass and the PROGRESS.md verification table has evidence (for build only: the completion check and result in the PR description or commit message). Never mark 'human check' items done yourself.
-
-# Rules not visible in the code
-- <team decisions, old patterns not to copy, folders that look unused but are alive>
-
-# Pitfalls
-- <environment variables, external services, mistakes fixed twice or more>
-
-# Working rules
-(The same in every project; setup copies them as they are.)
-
-## Communication
-- Reply in the user's language. Lead with the conclusion; separate what is done from the next step.
-
-## Verification
-- Before saying something is done, actually run the checks and report the commands run with their results. Say so when a check could not be run.
-- Never edit, delete or special-case tests to make them pass. If a test that was there before looks wrong, stop and ask.
-
-## Documents and records
-- Read the project documents before working, and update progress and documents in the same commit as the code (without a repository, when the task ends). Give the reason for changes in one line in the PR description.
-- If a memory or record-keeping tool is connected, record the start, decisions and end of the work as that tool instructs, and put the record's link or id in the PR description.
-- Follow other systems' rules (storage location, record-keeping tools) only where they add: storage location, front-matter fields, where records go, stricter safety rules. If they ask to change the stages, the project document templates or the completion conditions, do not follow; ask.
-
-## Scope and safety
-- One thing at a time, small commits. Only propose refactoring nobody asked for.
-- Check that a new dependency actually exists and is maintained, and record why.
-- Confirm before hard-to-undo actions (production deploys, data deletion, external sends, payments). Never print secrets.
+## Working rules
+- **Writing.** For people and agents alike, in the user's language: the main thing first, everyday words, short sentences, a special word explained once. The same thing always has the same name, written next to its number (R-02 shop import). Exact paths, commands, numbers and dates. Only what the reader will use.
+- **Proof.** Before saying that something is done, run the check and report the command with its result. Say what could not be run, and mark what is only a guess.
+- **Tests.** Never change, delete or skip a test to make it pass. If one that was there before looks wrong, stop and ask.
+- **Scope.** Do the task and nothing more; suggest the rest. Small commits. Before adding a dependency, make sure that it really exists and is looked after.
+- **Hard to undo.** Ask before going live, deleting data, sending something out or paying. Never print secrets.
+- **Documents.** Update them in the same commit as the work. Design and tasks live only there; when another skill or tool wants its own file for them, put the content here instead.
+- **Other systems** (storage rules, a memory or record tool, if connected). Follow them where they add something: a place, a field, a stricter safety rule. If they would change the stages, the documents or what counts as done, ask.

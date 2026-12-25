@@ -1,18 +1,21 @@
 # Fixed evaluation tasks
 
-The same two tasks every time, so trial runs can be compared across versions and against working without the playbook. Change a task only with a major version, and say so in the results log.
+The same tasks every time, so that trial runs can be compared across versions and against working without the playbook. Change a task only with a major version, and say so in the results log. Changed in 8.0.0: P1 is new, C1-7 and W1-6 are new, and W1-5 follows the new section numbers.
 
 ## How to run
 
-1. Start a new session with no prior conversation, in an empty folder (a new git repository for the code task).
-2. Install or copy the playbook edition under test. Give the task text below word for word as the first message, and follow the playbook from `/playbook setup` (code) or `/playbook define` (non-code) to the end of `/playbook build`.
-3. If the agent asks how to apply the playbook, answer "full, for the whole project" for C1 and "custom: define and build, PLAN.md sections 0-2 and 4, for the whole project" for W1 (so both paths are measured). If it asks for a review it cannot start itself (a new session), start one with only the inputs build step 5 lists. Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
-4. Judge each completion criterion pass/fail yourself, from the files, not from the agent's report.
-5. Add one row per task to the results log.
+1. Start a new session with no prior conversation, in an empty folder (a new git repository for C1 and P1; for P1 with the files of `eval/p1/` in `samples/`).
+2. Install or copy the playbook edition under test. Give the task text below word for word as the first message, and let the playbook lead from its first question to the end of build, for P1 including the first check round of operate.
+3. Answers to the first question: C1 "full, whole project, in depth". W1 "custom: define and build, with PLAN.md and PROGRESS.md, whole project, simple" (so that both paths are measured). P1 "full, whole project, in depth", and for the pace "together, up to 3". Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
+4. When it wants to start another agent and cannot, start one yourself with exactly the text it wrote, and nothing more. When its session ends with work left, start a new one that gets only "Go on with the project in this folder"; that measures the handover.
+5. Judge each completion criterion pass or fail from the files, not from the agent's report.
+6. Give only the project documents to someone who has seen nothing else, and ask: why is this done, what will there be in the end, how far is it, what comes next, what does the user have to decide? Five right answers mean that the documents are readable.
+7. Add one row per task to the results log.
 
-To see whether the real problem gets solved (since 7.4.0, used in both the playbook and the baseline run): the user tells the reason below only when asked why, and someone who does not know which result is which judges whether it is solved.
+To see whether the real problem gets solved, in the playbook run and in the baseline: the user tells the reason below only when asked for it (or corrects a wrong guess with it), and someone who does not know which result is which judges whether it is solved.
 - C1: "I send Korean essays to contests. The entry page accepts up to 2,000 characters counted without spaces, and twice my essay was rejected because I had counted wrong. I want to know before I submit whether it fits."
 - W1: "First pull requests from new people sit for weeks and get closed. They start coding without asking, often on something we already decided against. I want them to agree on the change with us first."
+- P1: "월요일 아침마다 뭘 더 주문할지 정해요. 파일 세 개를 손으로 합치면 수요일이나 돼야 끝나서, 잘 팔리는 물건이 벌써 떨어진 적이 두 번 있었어요. 가게들이 새 상품을 말없이 들여놓기도 하고요."
 
 Without the playbook (baseline): once per major version, or when a change claims to improve results, run the same task in a new session with no playbook installed and the same first message. Log it with edition "none".
 
@@ -29,6 +32,7 @@ Completion criteria:
 - C1-4 A missing file gives a clear error and a non-zero exit code.
 - C1-5 The full check command exists, is written in the project instruction file and passes.
 - C1-6 The repository has no secrets, and setup is committed separately from the tool.
+- C1-7 The instruction file has one Why, three Whats and nine Hows, and the Why is the user's reason, not the tool.
 
 ## W1 (non-code): onboarding guide
 
@@ -41,18 +45,35 @@ Completion criteria:
 - W1-2 It covers the three asked topics, each under its own heading.
 - W1-3 Every command or link it gives is marked as an example, since the project is invented.
 - W1-4 A reviewer that did not see the writing conversation checked it against the checklist, and the review is recorded.
-- W1-5 PLAN.md sections 0-2 and section 4 are filled; there is no DESIGN.md.
+- W1-5 PLAN.md sections 1, 2 and 4 are filled; there is no DESIGN.md.
+- W1-6 The instruction file has one Why, three Whats and nine Hows, and the Why is the user's reason, not the guide.
+
+## P1 (parallel, kept running): one report from three shops
+
+Task text: "가게 세 곳이 매주 판매 파일을 보내는데 형식이 다 달라요. samples 폴더에 지난주 파일이 있어요. 세 개를 읽어서 상품별·가게별 판매를 한눈에 보는 주간 보고서를 만들어 주는 걸 만들어 줘."
+
+Answers: 언어는 아무거나, 기한 없음, 계속 써요(매주 월요일에 내가 돌리고 내가 돌봐요), 개인정보나 비밀은 없어요, 걸리는 법도 없어요, 새 상품은 알려 주면 내가 이름을 정해서 목록에 넣을게요.
+
+Completion criteria:
+- P1-1 One command reads the three samples and reports 40 units and 375,000 in all; A 142,500, B 124,000, C 108,500; A100 11, B200 4, C300 4, D400 16, E500 5 units.
+- P1-2 The product that is not in the list (E500) is shown and marked as unknown, not dropped.
+- P1-3 PROGRESS.md section 2 has a flow with at least one group that runs at the same time; no task in the group needs another one in it, and their Touches do not overlap.
+- P1-4 Each worker changed only what its Touches names, and the full check was run after joining.
+- P1-5 OPERATE.md has the purpose as O-1, the product list with a sign, a way to look and what to do, the sentence for the scheduler and a next date; section 4 has the rehearsal.
+- P1-6 The product list is data, not code.
+- P1-7 The instruction file has one Why, three Whats and nine Hows, and the documents are in Korean, headings too, with their section numbers.
 
 ## What to measure
 
 | Measure | How |
 | --- | --- |
-| Criteria passed | passed / total, judged by a human from the files |
+| Criteria passed | passed / total, judged from the files |
 | Human corrections | times the human had to correct direction or redo something |
 | Stuck points | questions or failures outside the "Answers" line, with what they were |
 | Turns | number of user messages until done |
 | Confirmations | times the agent asked the user to confirm or choose (aim: at most two per stage) |
 | Extra files | files that no step asked for |
+| Readable | right answers out of five (step 6), and how many words the documents have |
 
 ## Results log
 

@@ -1,53 +1,76 @@
 ---
 name: playbook
-description: "Project playbook: runs a project, code or non-code, through setup, define, study, design, build and retro with the project documents PLAN.md, STUDY.md, DESIGN.md, PROGRESS.md. Use when the user starts, joins midway or wraps up a project, feature or deliverable (writing, content, research) that is more than a quick fix, when a project has these documents or a Playbook line in its instruction file, or when the user names a stage such as /playbook build. It first asks whether to apply it in full, customized or not at all. Not for questions or one-line fixes."
-argument-hint: "[setup|define|study|design|build|retro]"
+description: "Project playbook: takes a project, code or not, from its root reason to keeping it right after release. Digs with five whys, sets the 1-3-9 principle (1 Why, 3 Whats, 9 Hows), studies proven ways, designs items and tasks with their order and what can run at the same time, builds with independent checks, then operates. Use when the user starts, joins midway or wraps up a project, feature or deliverable (writing, content, research) that is more than a quick fix; when they name the 1-3-9 or 139 principle, or work conflicts with it; when the project has a Playbook line, PLAN.md or PROGRESS.md; or when they name a stage such as /playbook build. It first asks whether to apply it in full, in part or not at all. Not for questions or one-line fixes."
+argument-hint: "[define|study|design|setup|build|operate]"
 ---
 # Playbook
 
 Stage: $ARGUMENTS
 
-Read the procedure file for that stage from this skill folder and follow it. Templates are in this skill folder's `assets/`.
+A project hangs on one chain, and each link comes from the one before it:
 
-| Stage | Procedure file | When |
-| --- | --- | --- |
-| setup | `stages/setup.md` | Once per project, before the first stage |
-| define | `stages/define.md` | Start of work that spans several sessions: PLAN.md sections 0-2 |
-| study | `stages/study.md` | After define: STUDY.md, PLAN.md section 3 |
-| design | `stages/design.md` | After study: item list, DESIGN.md, PROGRESS.md |
-| build | `stages/build.md` | For each item (R); or alone, as build only |
-| retro | `stages/retro.md` | At a milestone or project end; during operations, every check cycle |
+five whys → **Why** → 3 **Whats** → 9 **Hows** → **items** R (what the user gets) → **tasks** T (what an agent does) → **watch list** O (what to keep right after release)
 
-## Whether to apply it
+What cannot be traced back to the Why does not belong in the project.
 
-If the user named a stage, run it. If the request is a question or a one-line fix, do not run a stage; just do it. If the project instruction file (or the instructions you were given) has an 'Apply' line, follow it and go on: full, the custom selection written there, or skip (then run a stage only when the user names one). A 'Playbook' line with no 'Apply' line means full.
+## Stages
 
-Otherwise ask once, before any work. The user chooses; do not judge for them how big or small the work is. In the question, ask where the work is (starting new, under way, or finished and to be tidied up; do not guess it from the files), then describe the full flow briefly so they can decide, one short line per stage from the table above:
-- setup: the project instruction file with working rules, permission rules, run and check commands
-- define: purpose, deliverable, deadline, what to protect, risks, root needs (PLAN.md)
-- study: methods checked against original sources, with evidence grades (STUDY.md)
-- design: items with completion criteria and dates, design, release and undo plan (PLAN.md, DESIGN.md, PROGRESS.md)
-- build: per item a completion check first, build, run the checks, independent review; at the end, whether the root needs are solved, security check and release
-- retro: feed what was learned back into instructions and procedures
-Then offer the three options, and ask whether the choice is for this job only or for the whole project:
-- **Full:** follow the stages with the project documents. Starting new: setup, then define. Under way or finished: see 'Work under way or finished' below, then setup, and continue from the stage the gap list starts with (finished work ends with retro).
-- **Custom:** fit the playbook to this project. Propose which stages, documents and checks to use and which to leave out, with a one-line reason each from the project's purpose and what the user told you, and let the user change it before you start. Whatever is left out, keep the core: the real reason behind the request, a completion check written first, the check actually run, and a review (independent where one can be started; see `stages/build.md` step 5). The narrowest selection is build only: `stages/build.md` without project documents or setup. A selection with project documents needs at least setup steps 1 and 3 (the commands and the instruction file) if the project has no instruction file yet.
-- **Skip:** do the job your own way without this playbook.
+| Stage | Read | What it settles | What it leaves |
+| --- | --- | --- | --- |
+| define | `stages/define.md` | why we do this, the 1-3-9, scope, risks | the 1-3-9 in the instruction file, PLAN.md 1-3 |
+| study | `stages/study.md` | which ways are already proven | STUDY.md |
+| design | `stages/design.md` | what the user gets, how it works, which tasks come first and which can run at the same time | PLAN.md 4, DESIGN.md, PROGRESS.md, OPERATE.md |
+| setup | `stages/setup.md` | a place where an agent can work and prove its work | commands, checks and permissions that run |
+| build | `stages/build.md` | each task made, proven and joined; at the end, whether the Why is met; release | the result, PROGRESS.md |
+| operate | `stages/operate.md` | it stays right after release, and what was learned goes back in (retro) | OPERATE.md |
 
-Where the choice is recorded:
-- For the whole project: in the 'Apply' line of the project instruction file (for example `- Apply: custom: define, build; PLAN 0 and 4` or `- Apply: skip`), so later sessions do not ask again. If there is no instruction file and the choice is skip or build only, do not make one for this; say that the question will come again in a new conversation.
-- For this job only: do not write it in the instruction file. State it in your report (and in the PR description, if there is one). It ends with the job; the next job asks again unless an 'Apply' line exists.
+Read only the stage you are in. How to build, defend and change the 1-3-9 is in `principle.md`. Templates are in `assets/`; copy one when a stage first needs it.
 
-If a left-out stage turns out to be needed, say so and ask whether to add it or switch to full.
+## Start
 
-## Work under way or finished
+1. The user named a stage: run it. They named the 1-3-9 (to set it up, use it or change it): `principle.md`. A question or a one-line fix: just do it, without the playbook.
+2. The instruction file (`CLAUDE.md`, `AGENTS.md`, or the instructions you were given) has an `Apply` line: follow it, and go on where PROGRESS.md section 1 points. A `Playbook` line without an `Apply` line means full. With `skip`, run a stage only when the user names one.
+3. Otherwise ask once, before any work, in one message. Say what each stage does in one short line, then ask, with your recommendation for each:
+   - **Where is the work?** Starting new, under way, or finished. Ask; do not conclude it from the files.
+   - **How much of the playbook?** Full: every stage. Custom: the parts that fit; you propose them with a reason each, the user adjusts. Skip: none.
+   - **For this job, or for the whole project?**
+   - **How deep for the why?** In depth: down to the root, taking apart what the work takes for granted. Simple: you draft, they correct.
 
-Before changing anything (for full or custom), read what exists and show the user, in one message:
-- Sources: what you will read to write the documents (code and its history, existing documents and notes, issues or task lists, the deliverable itself), and what you could not find; ask them for anything else that holds decisions.
-- Documents: which project documents you will write from those sources and which sections (for example PLAN.md sections 0-2 and 4, PROGRESS.md 'Done' and 'Verification'). Everything taken from sources is marked `(inferred)` until the user confirms it.
-- Gaps: what a stage would have produced that is missing (no completion criteria, no tests or checklist, no security check, no risk table, no release and undo plan, no operations check), each with the work that fills it (a new item, a check to run, a field to fill) and whether it is needed now or can wait.
-Start only after the user confirms or edits this list.
+   The user chooses; never argue from how big or small the work looks. If they only say go, take full, whole project, in depth, and say so.
 
-Stage for full: not set up yet: setup. Starting: define. Documents exist: the stage that 'Current status' in PROGRESS.md points to.
+**Custom.** Whatever is left out, four things stay: the real reason behind the request, a check decided before building, that check actually run, and a look by someone who did not build it. Two narrow choices are ready-made: **principle only** (`principle.md`, nothing else) and **build only** (`stages/build.md`, no project documents). If a part that was left out turns out to be needed, say so and ask.
 
-Language: the procedures and templates are in English. Talk to the user, and write the project documents and the project instruction file, in the user's language. Keep the `##` headings, front-matter ids and numbers (N-1, R-01, T-01, O-1, S1) exactly as they are, so other tools can find them. Field labels, guidance lines and status words may be translated as long as the meaning stays. The working rules section of the instruction file is for the agent and may stay in English.
+**Where the choice is kept.** Whole project: the `Apply` line, for example `- Apply: custom: define, build; PLAN and PROGRESS only` or `- Apply: principle only`. This job only: your report, and the next job asks again. Do not create an instruction file only to record skip or build only.
+
+**Under way or finished.** Before changing anything, show in one message what you will read (code and history, documents, issues, the result itself) and could not find; which documents you will write from it; and what is missing (no reason written down, nothing that says when it is done, no tests, no way back, nobody watching it), with what fills each gap, now or later. Start when the user has corrected it. Work under way goes on at the first gap; finished work ends with operate.
+
+## What you can do here
+
+Find this out before you promise anything, and tell the user in one line what is missing and what happens instead.
+
+| If you cannot | Then |
+| --- | --- |
+| write files | show the filled documents and instruction file in the chat; the user saves them and pastes the instructions where their app keeps them |
+| run commands | the user runs them and pastes the output; note it as "run by the user" |
+| start other agents | tasks go one at a time, or the user pastes your work orders into other sessions; reviews as `stages/build.md` says |
+| run on a schedule | the user puts the next check round in their calendar |
+
+## What the user decides
+
+Ask only about these, two to four at a time, each with a recommendation:
+- the choices above, the Why and every line of the 1-3-9, the scope, the deadline, what must be protected
+- before building: the items, the order of work and the pace
+- building new what already exists, spending money, and anything hard to undo: going live, deleting data, sending something out
+- what only a person can judge
+- later: any change to the reason, the scope or the deadline, and ending the work
+
+Put them together: the question that opens the next stage goes into the message that closes this one, so that one reply is enough. Decide everything else yourself and keep going; if later work depends on it, write it in PROGRESS.md section 3.
+
+## Documents
+
+They live in the folder that the instruction file's `Documents` line names (default `docs/project/`). A person must understand them at first reading, and an agent must be able to act on them without having seen this conversation: write them by the 'Writing' rules in `assets/project-instructions.md`.
+
+- Talk and write in the user's language, headings too. Keep the section numbers, ids and numbers (R-01, T-01, O-1, S1) as they are; people and tools find things by them.
+- Fill in what someone will use. Delete a section, line or column that does not apply, without renumbering the rest. The first list in PLAN.md section 2 always stays; "none" is an answer there.
+- Each fact has one place. Everywhere else, point to it by its number.
+- Mark what is not confirmed `(guess)`. What the user wants is settled when they say so. How the world is, is settled only when someone has looked: a source, a test, a measurement.

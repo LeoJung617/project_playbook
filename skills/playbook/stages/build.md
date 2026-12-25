@@ -1,61 +1,79 @@
-# Build and verify (for each item; verification and delivery at the end)
+# Build: make each task, prove it, join it
 
-Find your case first. 'The record' in the steps below means the place in the last column.
+Follows the flow in PROGRESS.md section 2 at the pace the user chose. At the end it checks the purpose, not only the items, and releases.
 
-| Case | Before starting | Steps | The record |
-| --- | --- | --- | --- |
-| An item (full, or custom with project documents) | If design was left out (custom), write this item's completion criteria and the 'Release' line in PLAN.md section 4 and copy `assets/PROGRESS.md` if there is none, and confirm them with the user in one go | 1-7; at a milestone or project end also 8 | PROGRESS.md |
-| Build only (see SKILL.md) | Write a short note and confirm it with the user in one go: plan (what; the real reason behind the request, asked if you cannot tell; a one-line completion check), study (the proven way you will use, from the existing code or an original source, or why none fits; the original source for any fact you are unsure of), design (where and how it changes in one to three lines; for writing, an outline) | 3-5, then commit | The PR description or commit message (without a repository, your report to the user, not inside the deliverable): the note, the completion check, the commands run and their output, the review |
-| A non-code deliverable (writing, content, research) | As for an item | 1-2, then instead of 3-5: confirm the completion criteria as a checklist → write a draft → review (step 5) against the checklist → human check; then 6-7; at a milestone or project end also 8 | PROGRESS.md (without project documents, as for build only) |
+**Build only** (no project documents). Write a short note and get it confirmed in one go: what, and the real reason behind it (ask if you cannot tell); how it will show that it is done; the proven way you will use, or why none fits; where and how it changes in one to three lines (for writing, an outline). Then do 'One task' from step 2, 'Review', and commit. The note, the proof and the review go into the pull request or commit message; without a repository, into your report. If secrets or dependencies are touched, also check S1 and S2 of `assets/PROGRESS.md`.
 
-In build only, if secrets or dependencies are touched, check just two things: S1 no secrets or personal data in the repository, deliverables or logs; S2 new dependencies, tools and connections actually exist, are maintained and have no known vulnerabilities. If a stage that was left out turns out to be needed, say so and ask. For a non-code deliverable, do not edit text a human wrote; propose changes separately.
+**A stage was left out** (custom). Do the part of it that building needs, in one go with the user: no items yet, write PLAN.md section 4 and their tasks in PROGRESS.md section 2; no commands yet, `stages/setup.md` step 1; no instruction file, `stages/define.md`, 'The instruction file'.
 
-Before a long unattended run (the agent working on without a human for many turns), agree with the user on an end condition (what done looks like, when to stop and ask) and a cost limit (turns, time or money), and write them where the run reads them.
+**A long stretch without the user.** Agree beforehand what counts as finished, when to stop and ask, and a limit (turns, time or cost).
 
-1. Start each item in a new session (or hand it to a subagent) that has none of the previous item's conversation; if neither is possible, say that it continues in this conversation and still do the reading below. First read 'Current status' and 'Lessons' in PROGRESS.md, then run the full check once (for a non-code deliverable, check the current draft against the checklist; skip before there is a draft): if it already fails, record that and ask before building on it. Then read this R-number and its tasks (T) in PROGRESS.md, its feature design in DESIGN.md (if there is one), and its completion criteria in PLAN.md section 4. Set the status to 'in progress'. A placeholder test that setup marked as disposable may be deleted without asking.
-2. If several files are touched, first show a short code-level approach. If you must depart from the feature design, update DESIGN.md first and record the date, what and R-number in '3. Changes'.
-3. Turn the completion criteria into failing tests first and confirm they fail for the expected reason (a failure from a command error does not count). Do not fit tests to the implementation. If a test that existed before this step looks wrong, stop and ask; one you wrote in this step may be corrected against the completion criteria, saying so in the record. For a throwaway prototype, decide a one-line way to check instead of tests.
-4. Implement. While fixing, re-run only the failing tests; at the end run the full check. For each failure, tell whether it is a pre-existing problem, flakiness or your change. If commands cannot run where you are, ask the user to run them and paste the output, and mark that evidence 'run by the user'.
-5. Review, using the first of these that you can, and write which one it was in the record (for an item, the 'Review' column of the verification table):
-   - **Independent:** a reviewer that has not seen the implementation conversation: a subagent or a new session. Give it only: the changed files (or the deliverable), the R-number, the completion criteria (PLAN.md section 4, or the reason and completion check of build only), the feature design (DESIGN.md, if any) and the commands run with their output. In Claude Code use the `reviewer` agent for gaps against the design or the completion criteria; for bugs, a review tool or a new session.
-   - **Self-review (not independent):** if neither can be started, do a separate pass yourself: read only the completion criteria and the changed files (or the draft), as if for the first time, and list gaps. Mark it 'self-review (not independent)'.
-   - **Human check:** after a self-review, ask the user in one line to look at the result, saying what to look at.
-   Fix only correctness and security findings.
-6. In the same commit as the code (for a non-code deliverable, when that task is finished), update PROGRESS.md: tick finished tasks, status, progress, PR. Rewrite 'Current status' as a handoff for the next session: what is done, what is next, what to watch out for, and the schedule against the target dates in PLAN.md section 4. If an item will miss its target date or the buffer is used up, tell the user and propose dropping 'later' items or moving dates. If a risk's signal in PLAN.md section 1 shows up, say so and act on its response. If you hit a pitfall the next item could hit too, add one line to 'Lessons'. If you and the user made a decision later work depends on (an option chosen over others, a change of plan), add a row to 'Decisions'. If the list or target dates grow or change, update PLAN.md section 4 and write the 'added/changed' date.
-7. Verify: when all tasks of the item are done, write the R-number, result (matches / differs), evidence (test or PR link; for a non-code deliverable, a summary of the review findings), review (independent / self-review / human) and date in the 'Verification' table of PROGRESS.md and set the status to 'done' (after a self-review, 'verifying' until the human check answers). Do not mark 'human check' items done; ask in one line for what needs checking. At a milestone or project end, have a reviewer chosen as in step 5, given PLAN.md sections 0-2, the real deliverable and the output or screenshots of running it, judge each expectation sentence (section 1) and whether each root need (section 2) is solved; passing every R does not prove it. Add one 'Verification' row per N-number (if section 2 was left out, one row for the purpose). What only real use can show is a 'human check': ask the user, who has the problem, what to look at and by when, and write 'pending' with that date; delivery may go ahead with it open. If a need is not solved, do not call the work done: tell the user and propose a new item or going back to define. Then review the risk table (still likely? new ones?), and judge the 'Security check' table in PROGRESS.md (for S5, try the undo in the 'Release' line once where it is safe: a copy, a draft, a staging place). If PLAN.md section 0 operations is 'ongoing', before delivery run each O-number check once for real (DESIGN.md section 4; for a non-code deliverable, the O-number table in PROGRESS.md) and record it in 'Operations check' (rehearsal): actually look at the signal (if the mechanism does not exist yet, look by hand and say so), try the update procedure once on a copy (changing live data needs human approval), and if there are backups, restore once. If the rehearsal changed the deliverable, judge that item's completion criteria again.
-8. Delivery (milestone or project end): merge or publish after human approval, as the 'Release' line in PLAN.md section 4 says, then run its 'checked right after' step and record the result in 'Done'. If approval cannot be obtained, leave it as 'waiting for human approval' and stop. Write the deliverable link and date in 'Done' in PROGRESS.md, and put the PLAN.md section 0 deadline and the actual completion date side by side. If ongoing, write the owner and the first check date in 'Next check' of 'Operations check' and put it in a calendar or scheduled run (if you cannot, ask the human in one line with the date and what to do).
-9. If an operations check finds an update is needed, do it as build only. If the purpose row shows that the purpose or root needs changed or are no longer met, open a new milestone from `/playbook define`, or propose ending it.
+**Other skills.** If one for test-first work, verification or code review is installed, it says how to do steps 2-4 and the review. The documents stay as this playbook has them.
 
-If other skills for test-first, verification before completion or code review are installed, steps 3-5 follow those skills. This stage is responsible only for 1 and 6-9 (the link to the project documents).
+## One task
 
-If a change touches the purpose, root needs, what will not be done, or the deadline, do not proceed; ask.
+A fresh start is best: an agent that gets only its work order, or a new session. A chain of small tasks can stay in one conversation; hand over before it gets long.
 
-## Common excuses
+1. **Look around.** Read PROGRESS.md sections 1 and 4, the task's row, and its item in PLAN.md section 4 and DESIGN.md. Run the full check. If it already fails, write that down and settle it before you build on top.
+2. **Check first.** Turn *Done when* into a check and see it fail for the right reason; a test written afterwards fits the code, not the goal. For writing, the check is a list of yes/no questions. For a throwaway try, one line on how you will tell is enough. If a test that was there before looks wrong, stop and ask; one you wrote in this task you may correct against *Done when*.
+3. **Make it.** Change only what *Touches* names. What else needs changing becomes a note or a task of its own. If the behavior in DESIGN.md turns out wrong, correct it there first and note it in PROGRESS.md section 3.
+4. **Prove it.** Run the task's check, then the full check, and keep the command with what it printed. While fixing, run only what failed. When the same fix has failed twice, stop, write down what you tried and look for the cause.
+5. **Write it down**, in the same commit as the work: the task's state; section 1, rewritten for someone who starts here tomorrow; a lesson, if the next task could fall into the same hole.
 
-- "I'll add the tests once the code works." → Tests written afterwards fit the code, not the completion criteria. Write the failing test first.
-- "It's a small change, and the draft reads fine to me; no review needed." → Small changes and text its author finds fine are where unseen gaps hide, and a review costs minutes.
-- "The checks passed; no need to keep the output." → Without the command and its output no one can confirm it. Keep them as evidence.
+Tell the user at once when the sign of a risk (PLAN.md section 3) shows, or when a date will not hold, and propose what to do.
+
+## A group at the same time
+
+When the pace is together and the flow has a bracket. One agent leads: it gives out the work, joins it, and is the only one who edits the project documents.
+
+1. Commit everything, so that all copies start from the same point.
+2. Write a work order for each task. The worker sees nothing else, so it must stand alone.
+
+   ```
+   Task T-03: <result> (item R-02 <name>, for What 1)
+   Work in: your own copy, branch <name> from commit <id>
+   Read first: <instruction file>; DESIGN.md section 2 and R-02; <files>
+   Change only: <Touches>. If something else needs a change, leave it and report it.
+   Done when: <command, or what can be seen>. Run it and paste what it printed.
+   Stop and report if: the check cannot run, you need something outside your area, or the same fix failed twice.
+   Send back in about 15 lines: the result, the files changed, what the check printed, what surprised you.
+   Commit your work. Do not edit the project documents.
+   ```
+
+3. Start them together, each in its own copy, no more than the agreed number at once. If you cannot start agents, give the user the work orders to paste into other sessions.
+4. Read each report: does it prove *Done when*, and did the work stay inside its area? If not, send it back once with a better order. After a second failure, do it yourself or ask.
+5. Do the joining task: bring in one copy at a time, run the full check after each, and settle clashes by DESIGN.md.
+6. Update PROGRESS.md and go on with the flow.
+
+## Review: every item, by someone who did not build it
+
+When all tasks of an item are done. Take the first of these that you can, and write down which it was.
+
+1. **Independent**: an agent or a new session that has not seen the work. Give it only the item's row in PLAN.md section 4, its part of DESIGN.md, the changed files or the text, and the commands to run. In Claude Code, the `reviewer` agent.
+2. **Own second look**, noted as "not independent": read only *Done when* and the changes, as if for the first time, and list what is missing. Then ask the user to look, and say at what.
+
+Fix what is wrong or unsafe; leave matters of taste. Then add the item's row to PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked; ask for it in one line.
+
+## The end of a milestone or the project
+
+1. **The purpose.** That every item is done does not prove that the Why is met. Someone who did not build it takes PLAN.md sections 1 and 2 and the real result, in use, and judges each What and then the Why: met, not met, or only real use can show. One row each in PROGRESS.md section 5. Not met: the work is not done; tell the user and propose a new item, or going back to define. Only real use can show: agree with the user what to look at and by when; release does not wait for it.
+2. **Safety.** Answer S1-S6 in PROGRESS.md section 6, each with proof. For S5, take the result back once, where that is safe: a copy, a draft, a test place.
+3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, with a trial change on a copy and, if there are backups, one restore. What has never been tried does not count as existing. Log it.
+4. **Release.** After the user's yes, as the release lines in PLAN.md section 4 say; then look at what they name. Without a yes, write "waiting for the user" and stop there.
+5. Go on with `stages/operate.md`.
 
 ## Before you finish
 
-- (Not for build only.) Started in a new session: the documents in step 1 were read and the full check was run first. When several files are touched, the code-level approach was shown first.
-- The completion criteria became failing tests first. Tests were not fitted to the implementation. Existing tests were not changed without a human check.
-- Checks were actually run, and the commands run and their output are kept as evidence. While fixing, only the failing tests were re-run.
-- It ended with a review as in step 5: independent where one could be started, otherwise a marked self-review followed by a human check. Which one is in the record. Style findings were not fixed.
-- In the same commit as the code: PROGRESS.md (task ticks, status, progress, PR), DESIGN.md '3. Changes' if the design changed, PLAN.md section 4 if the list or target dates changed. 'Current status' is a handoff (done, next, watch out for), and a pitfall the next item could hit is one line in 'Lessons'. The next item starts in a new session.
-- For long unattended runs, an end condition and a cost limit were agreed with the user first.
-- 'Current status' shows the schedule against the target dates; a missed date or used-up buffer was told to the user with a proposal.
-- When the item is done, the PROGRESS.md verification table has the R-number, result (matches / differs), evidence (test or PR link), review and date.
+- The check was written first and seen to fail; no older test was changed without asking.
+- The task's check and the full check were run, and the commands with what they printed are kept.
+- Only what *Touches* names was changed.
+- Every item was reviewed by someone who did not build it, or is marked "not independent" and waits for the user.
+- PROGRESS.md is current in the same commit, and section 1 is enough for someone who starts there.
+- After a group: every copy was joined, and the full check passed on the whole.
 
 ## At a milestone or project end
 
-- With the real app started (E2E or by hand; for a non-code deliverable, the deliverable read), a reviewer who did not build it (or a marked self-review, then the user) judged each expectation sentence and whether each root need (N) in PLAN.md is solved, one row per N in 'Verification'. The risk table was reviewed.
-- Security check: S1-S6 in the PROGRESS.md "Security check" table were judged with evidence, and the "If high, add" items below it when the security level is "high".
-- Operations rehearsal: if ongoing, each O-number check was run once for real as in step 7 and recorded. A check never run counts as not existing.
-- 'Human check' items and remaining 'must' items were reviewed. What could not be met is recorded with the reason.
-- If it ran unattended, five questions were checked: definition of done, self-check means, scope it may touch, stop mechanisms (turn and cost limits), where results go and who approves.
-- CI passed, merged after human approval (for a non-code deliverable: published or sent after human approval), following the 'Release' line in PLAN.md section 4, and its check right after release was run. Production deploys and migrations are decided by a human.
-- 'Done' in PROGRESS.md has the deliverable link and date, and 'Current status' is updated.
-- The PLAN.md section 0 deadline and the actual completion date are side by side for the retro.
-- If ongoing, the operations cycle is on: the owner and first check date are in 'Next check' of 'Operations check' and in a calendar or scheduled run. Checks a human would repeat by hand were turned into automatic checks where possible.
-- Operations cycle: every check cycle, look at each O-number's signal, the purpose row first → unchanged: just the next check date / update needed: build only (also through the security check) / purpose changed or no longer met: a new milestone from define, or end it → adjust the list and cycles with retro step 4.
+- Each What and the Why were judged on the real result by someone who did not build it, one row each.
+- S1-S6 are answered with proof, and taking the result back was tried once where it is safe.
+- If it is kept running, one check round was rehearsed as OPERATE.md says and logged.
+- The user said yes to the release, and what the release lines name was looked at right after.

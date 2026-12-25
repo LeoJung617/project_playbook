@@ -1,0 +1,10 @@
+{
+  "shop": "B",
+  "week": "2026-W51",
+  "sales": [
+    { "day": "Mon", "sku": "A100", "count": 4, "unit_price": 9000 },
+    { "day": "Wed", "sku": "D400", "count": 10, "unit_price": 3500 },
+    { "day": "Thu", "sku": "E500", "count": 2, "unit_price": 22000 },
+    { "day": "Sat", "sku": "A100", "count": 1, "unit_price": 9000 }
+  ]
+}

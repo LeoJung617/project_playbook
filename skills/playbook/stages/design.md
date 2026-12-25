@@ -1,27 +1,72 @@
-# Design (item list, feature design, tasks)
+# Design: what the user gets, how it works, in what order
 
-1. Read PLAN.md sections 0-3 and STUDY.md.
-2. Split into items: cut the item list into thin feature units the user can check. One item = one session = one PR. If the deliverable is not code, one piece of writing or one deliverable is one item. Each item has an R-number, what, basis (N-number), completion criteria (pass/fail), priority (must / nice to have / later), and target date.
-3. The first item (R-01) is the thinnest version that runs end to end through the riskiest hypothesis (the 'build new' conclusion from study, if any).
-4. Calculate and show whether the 'must' items alone fit before the deadline, leaving a schedule buffer agreed with the user (skip it when there is no deadline). Put the riskiest items early. Fill the 'Release' line: how it goes out, who approves, how to undo it (roll back, unpublish, correct) and what is checked right after it goes out. After the user confirms, write PLAN.md section 4.
-5. Design doc: if the deliverable is not code, do not create DESIGN.md (structure and format go into 'what' and the completion criteria of the items in PLAN.md section 4). Read only the O-number note at the end of this step and go to 6. If the project documents folder has no DESIGN.md, copy `assets/DESIGN.md` from this skill folder and give it a new front-matter id. Write section 1 architecture (for an existing codebase, first the current code as it is) and section 2 feature design per R-number. Write down to behavior level only, not code level (files, functions). If a check cannot decide it, 'Human check: yes'. If the PLAN.md section 0 security level is 'high', write trust boundaries in section 1. If PLAN.md section 0 operations is 'ongoing', write in section 4 what goes stale over time (first the purpose itself, O-1 in a new project; systems, data, external standards) as O-numbers: the signal that it is stale, check cycle, how to update and who approves. If a new mechanism to watch the signal (a check, an alert) or a new update procedure is needed, add it as an R item in PLAN.md section 4 ('must' if needed before the first check date, 'nice to have' if a manual check can cover it). For an ongoing non-code deliverable, write what goes stale (the purpose first; figures, links, laws) in the same O-number table above 'Operations check' in PROGRESS.md.
-6. If there is no PROGRESS.md, copy `assets/PROGRESS.md` and give it a new front-matter id. For each R write one 'Item progress' row and tasks T-01... as a checklist with dates. Do not copy completion criteria; refer to the R-number.
-7. If the run and check commands and the skeleton do not exist yet, do 'This project' of `/playbook setup` before building. After the first item, look at the result and review the list again.
+Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md section 2) and, for a result that is kept running, OPERATE.md. The user approves before building starts.
 
-## Common excuses
+## 1. Items: what the user gets
 
-- "Split it by layer first: data, server, screen." → The user cannot check a layer. Cut thin slices that each run end to end.
-- "Start with the easy items to build momentum." → R-01 goes through the riskiest hypothesis so problems show early.
-- "Decide files and functions now to save time later." → Code-level decisions are made when the item is built; written here they go stale.
+- An item (R) is something the user can see and check by itself: one feature, one article. Cut thin slices that work from end to end, not layers (data, server, screen).
+- R-01 is the thinnest version that works from end to end and goes through the riskiest guess, so that a wrong guess shows early.
+- *Done when* is a sentence that is simply true or false, best one that a command can settle. Where only a person can tell, add `(human check)`.
+- Name the What it serves. An item that serves none is left out; a What without an item will not be reached.
+- Priority: must / nice / later. If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the laters before moving dates.
+- Fill in the release lines: how it goes out, who says yes, how to take it back, what to look at right after.
+
+## 2. How it works: DESIGN.md
+
+From `assets/DESIGN.md`. Behavior only; files and functions are decided when a task is built. For an existing codebase, first describe the code as it is.
+
+*Shared rules* (section 2) is what lets tasks be built apart and still fit together: the data shapes, names, interfaces, messages or tone of voice that more than one task relies on. Write them exactly.
+
+Writing and other results without code need DESIGN.md only when several pieces share a structure or a style.
+
+## 3. Built to be looked after: OPERATE.md
+
+Only when the result is kept running. Draft it now, from `assets/OPERATE.md`, because the thing has to be built so that it can be looked after.
+
+- The watch list (O) is what stops being right as time passes. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
+- Each row needs a sign that can be seen, a way to look (best a command), how often, and what to do then.
+- Build in what the rounds will need: values that change over time as settings or data, never in the code; something that shows it is running and when it last worked; a way back to the previous version; a backup that can be restored; the whole round started by one command or one prompt. What is missing from this list becomes an item or a task.
+
+## 4. Tasks: the same work, cut for agents
+
+Items are cut so that people understand them; tasks (T) are cut so that agents do them well. An agent starts without memory, does what the task says and nothing more, proves things by running them, and can work next to copies of itself.
+
+**Cut**
+- One task is what one agent can finish from a fresh start, with a check of its own. No check of its own: join it to its neighbor. Several areas at once, or the whole project needed in mind: split it.
+- Name the result, not the activity: "orders from shop A arrive in the common table", not "work on the import".
+- Cut by content, not by role. Whoever makes a thing also writes its test or checks its facts; with one agent to write, one to test and one to fit it together, each loses what the others knew.
+- When one task is enough for an item, leave it at one.
+
+**Put in order**
+- *Needs*: only what the task truly cannot start without: a file, a data shape, an answer. "We usually do this first" is not a need.
+- What several tasks rely on is a task of its own, first and alone; its result goes into DESIGN.md section 2.
+- What only the user can do (accounts, keys, payments, photos) comes first, marked `(user)`, so that nothing waits for it later.
+- *Touches*: every file, folder or outside thing the task may change.
+
+**Find what can run at the same time**
+- Two tasks can, when neither needs the other, their *Touches* do not overlap, and they share nothing that keeps state (one database, one account, one device).
+- A chain, where each step builds on the one before, stays with one agent. Passing it around makes the result worse, not faster.
+- After a group that ran at the same time comes a task that joins it: bring the parts together, run the full check, look at the whole.
+- For the riskiest open question, two or three throwaway tries at the same time can settle it faster than one long one. Keep the best, delete the rest.
+
+Write it into PROGRESS.md section 2 (from `assets/PROGRESS.md`): the flow in one line, `T-01 common table → (T-02 shop A · T-03 shop B · T-04 shop C) → T-05 report`, and the table. Tasks have no dates, because agents do not work by the calendar; items can.
+
+**Pace** is the user's choice, and can change at any time:
+- *One at a time*: cheapest, and right when most of the work is a chain. This is the default.
+- *Together, up to N*: faster where the flow has brackets, for roughly 3 to 10 times the tokens. More than three to five at once rarely helps. Tasks with a clear check can go to a cheaper model.
+
+## 5. Show it and get a yes
+
+In one message, in everyday words: the items; the flow ("first the common table, then the three shops at the same time, then the report") and what makes it take as long as it does; what the user has to do, and when; whether the musts fit before the deadline; how it goes out and how it comes back; the pace you recommend, and why. If you can already say what setup will put where, show that too, so that one yes covers both. Write the documents after the yes.
+
+Next: `stages/setup.md`, or straight to `stages/build.md` when the commands already run.
 
 ## Before you finish
 
-- Items are thin feature units the user can check (vertical slices). One item = one session = one PR.
-- The first item (R-01) is the thinnest version that runs end to end through the riskiest hypothesis. Seeing it run early, adjust the rest of the list.
-- Each item's completion criteria can be judged pass/fail. What a check cannot decide is marked 'human check'.
-- Priority (must / nice to have / later) and target dates are attached, with a schedule buffer, and the 'Release' line (how it goes out, approver, how to undo, check right after) is filled. When the deadline slips, drop 'later' items before moving dates. When the list grows or changes later, the added/changed date is written in place.
-- DESIGN.md section 1 architecture: major parts and connections, data flow, technologies and external services used. No folder structure or implementation details.
-- If the PLAN.md section 0 security level is "high", DESIGN.md section 1 has trust boundaries.
-- DESIGN.md section 2 feature design: per R-number, the usage flow, input and output, rules and exceptions, stored data, how the completion criteria are checked.
-- If ongoing, DESIGN.md section 4 operations and lifecycle: the purpose first, then what goes stale over time (systems, data, external standards; the kinds are in the template) as O-numbers with the stale signal, check cycle, how to update and who approves. A mechanism or procedure this needs is an R item in PLAN.md section 4. External standard values are kept out of code and tests, as settings or data.
-- PROGRESS.md: per R, tasks T-01... are split into a checklist with dates. Completion criteria are not copied; the R-number is referenced.
+- Every item can be checked by the user, is done when a sentence is true, and serves a What; every What has an item.
+- R-01 works from end to end and goes through the riskiest guess.
+- DESIGN.md says how each item behaves, and what more than one task relies on is written exactly in its section 2.
+- Every task has a result, its own check, what it needs and what it touches. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
+- What only the user can do is at the front of the flow.
+- If it is kept running: OPERATE.md has the purpose as O-1 and what will go stale, each with a sign, a way to look and what to do, and what the rounds need is an item or a task.
+- The user said yes to the items, the order and the pace.

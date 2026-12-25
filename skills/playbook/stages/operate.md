@@ -1,0 +1,46 @@
+# Operate: keep it right, learn from it, or end it
+
+Starts when something has been released. Kept running: switch the rounds on, then one round each time it is due. Used once: do 'Learn' once and close.
+
+## Switch it on (right after the first release)
+
+OPERATE.md section 1 has the owner, the first date, and how a round starts by itself. A scheduled run is best: give the scheduler the sentence written there. Where that is not possible, ask the user to put the date in their calendar. A round that nobody starts does not exist.
+
+## One check round
+
+OPERATE.md must be enough for this, for a person as well as for an agent that has never seen the project. If it was not, correct it in this round.
+
+1. **The purpose first (O-1).** Is it still needed, and does it still do its job? Look at how it is really used, not at what someone would like. If the answer is no, stop the round and tell the user: a new milestone from `stages/define.md`, or ending it (below).
+2. **Look at every row that is due.** Rows do not depend on each other, so they can be looked at at the same time.
+3. **Act on what you find.**
+   - *Fine*: nothing to do but the next date.
+   - *Stale*: do what the row says. What section 1 allows, do; for the rest, propose and wait. A change to the result is built like any other: `stages/build.md`, build only, or a new item in PLAN.md when it is more than a correction.
+   - *Broken*: first the way back (section 3, how-to), then the cause.
+4. **Learn**, briefly (below).
+5. **Log and report.** One row in section 4 with the next date. Tell the owner in a few lines: all fine, or what was found, what was done, and what they need to decide. Report also when nothing changed, and when the round could not be done.
+
+## Learn (retro)
+
+At the end of a milestone or the project, and briefly in every round. Collect: what the user had to correct, lessons and decisions in PROGRESS.md, risks that happened, dates that did not hold, Whats that were not met, what the rounds found. Then change something, or leave it:
+
+| What you see | What to do about it |
+| --- | --- |
+| The same mistake twice | one line in the instruction file |
+| It must never happen | a permission rule or an automatic check |
+| The same steps by hand twice | a how-to in OPERATE.md section 3; when it is frequent, a command or a scheduled run |
+| A row that was fine many rounds in a row | look less often |
+| A rule, row, section, hook or document nobody used | delete it |
+
+A single mishap needs no rule. Look also for lines in the instruction file that are out of date, contradict each other or point to missing files. Show the changes in one table and make the ones the user confirms.
+
+## End it
+
+When the purpose is gone or something better does the job, propose it: who is told, what happens to the data, what is switched off (scheduled runs, keys, services), what cannot be undone. OPERATE.md section 5 has the details. The user decides. Afterwards PROGRESS.md section 1 says that it has ended, and why.
+
+## Before you finish
+
+- The purpose was looked at before anything else.
+- Every row that was due has a result in the log and a next date.
+- Nothing was changed beyond what OPERATE.md section 1 allows without a yes.
+- What was learned changed a line, a check, a how-to or a row, or was left on purpose; what is no longer used was deleted.
+- The next round starts by itself or is in someone's calendar; for work that is used once, the documents say that it is closed.
