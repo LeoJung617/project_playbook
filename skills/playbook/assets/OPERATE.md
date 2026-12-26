@@ -16,7 +16,7 @@ title: <project name> OPERATE
 - **Limit for one round:** <time, turns or cost>
 
 ## 2. What to watch
-| No. | What | Sign that it is no longer right | Guard: what refuses it, corrects it, or tells whom by itself | If no guard can: how to look, how often, next on | What to do then |
+| No. | What | Sign that it is no longer right | Guard: what refuses it, corrects it, tells whom, or stops it unless renewed | What no guard catches: how to look, how often, next on | What to do then |
 | --- | --- | --- | --- | --- | --- |
 | O-1 | The purpose: <the Why>. Is it still needed, and does this still do it? | <e.g. nobody opened it for a month> | <e.g. it writes to the owner after a month without use> | <every three months, next on: date> | start again from the why, or end it (section 5); the owner decides |
 | O-2 | <e.g. the product list> | <e.g. a sale with an unknown product> | <e.g. shows it at the top of the page and asks for the name> | - | <what to change and where; who says yes> |

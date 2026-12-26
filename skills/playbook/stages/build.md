@@ -1,10 +1,10 @@
 # Build: make each task, prove it, join it
 
-Follows the flow in PROGRESS.md section 2 to its last task, at the pace the user chose. On the way it checks after every item whether the work still goes where it should, at the end whether the purpose is met, and then it releases.
+Follows the flow in PROGRESS.md section 2 to its last task, at the pace the user chose.
 
-**Build only** (no project documents). Write a short note and get it confirmed in one go: what, and the real reason behind it (ask if you cannot tell); how it will show that it is done; how others solve it, how you would make it new, and which you take; where and how it changes in one to three lines (for writing, an outline). Run the full check once, to know what already fails. Then do 'One task' from step 2, where the confirmed note stands for PLAN.md, DESIGN.md and *Touches*, then 'Review', and commit. The note, the proof and the review go into the pull request or commit message; without a repository, into your report. If secrets or dependencies are touched, also check S1 and S2 of `assets/PROGRESS.md`.
+**Build only** (no project documents). Write a short note and get it confirmed in one go: what, and the real reason behind it (ask if you cannot tell); how it will show that it is done; how you would make it new (think this through before you look), how others solve it, and which you take; where and how it changes in one to three lines (for writing, an outline). Run the full check once, to know what already fails. Then do 'One task' from step 2, where the confirmed note stands for PLAN.md, DESIGN.md and *Touches*, then 'Review', and commit. The note, the proof and the review go into the pull request or commit message; without a repository, into your report. If secrets or dependencies are touched, also check S1 and S2 of `assets/PROGRESS.md`.
 
-**A stage was left out** (custom). Do the part of it that building needs, and show it in the message that ends the stage before. No study: for the choice that matters most, look at what already works and at how you would make it new, and put a source that a decision rests on next to the decision (PROGRESS.md section 3). No design: the items (PLAN.md section 4) and their tasks (PROGRESS.md section 2), by `stages/design.md`, parts 1, 4 and 5. No setup: `stages/setup.md` step 1. No instruction file: `stages/define.md`, 'The instruction file'.
+**A stage was left out** (custom). Do the part of it that building needs, and show it in the message that ends the stage before. No study: for the choice that matters most, first write how you would make it new, then look at what already works, and put both, with the source, next to the decision (PROGRESS.md section 3). No design: the items (PLAN.md section 4) and their tasks (PROGRESS.md section 2), by `stages/design.md`, parts 1, 4 and 5. No setup: `stages/setup.md` step 1. No instruction file: `stages/define.md`, 'The instruction file'.
 
 **Other skills.** If one for test-first work, verification or code review is installed, it says how to do steps 2-4 and the review. The documents stay as this playbook has them.
 
@@ -50,17 +50,17 @@ When all tasks of an item are done; if each review costs a new session, several 
 1. **Independent**: an agent or a new session that has not seen the work. Give it `assets/reviewer.md` and only these: the items' rows in PLAN.md section 4, their part of DESIGN.md, S1-S6 (PROGRESS.md section 6), OPERATE.md section 2 if there is one, the changed files or the text, and the commands to run; a copy of its own, when something else runs at the same time. In Claude Code with this plugin, that is the `reviewer` agent. If you cannot start one, put all of this into one message and ask the user to paste it into a new chat.
 2. **Own second look**, noted as "not independent": read only *Done when* and the changes, as if for the first time, and list what is missing. Then ask the user to look, and say at what.
 
-Fix what is wrong or unsafe, starting with a check that shows it where a command can. What works as designed but could still do harm goes to the user; matters of taste are left alone. A fix that a check proves is done. When the fixes changed more than a check can prove, have what changed looked at once more (of a text that fits on a few pages, the whole), and only once. Fix what that look still finds, and say in the release message what nobody has looked at since. Then add the item's row to PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked and answered exactly that; ask in one line.
+Fix what is wrong or unsafe, starting with a check that shows it where a command can. What works as designed but could still do harm goes to the user; matters of taste are left alone. A fix that a check proves is done. When the fixes changed more than a check can prove, have what changed looked at once more (of a text that fits on a few pages, the whole), and only once. Fix what that look still finds, and say in the release message what nobody has looked at since. Then complete the item's row in PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked and answered exactly that; ask in one line.
 
 ## On course: after every item
 
-Do not wait for the end to find out that the work has drifted. When an item is checked, and after a group has been joined, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
+When all tasks of an item are done and their checks pass, without waiting for its review, and after a group has been joined, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
 
 - Does it still lead to the Why, by the way each What was to be seen? Use what exists so far as the person it is for would.
 - Did we learn something that knocks out a guess the work stands on, or that makes a later item unnecessary?
 - Is effort going into something that serves no What?
 
-On course: note it in the item's row (PROGRESS.md section 5) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself; the reason, a What, a How, the scope or the deadline, only the user.
+On course: note it in the item's row in PROGRESS.md section 5 (add the row now; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself; the reason, a What, a How, the scope or the deadline, only the user.
 
 ## The end of a milestone or the project
 

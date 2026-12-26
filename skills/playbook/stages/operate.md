@@ -1,10 +1,10 @@
 # Operate: keep it right, learn from it, or end it
 
-Starts when something has been released. What keeps it right are the guards that were built into it (OPERATE.md section 2), not someone who keeps watching. Check rounds are only for what no guard can catch. Kept running: switch both on, then one round each time it is due. Used once: do 'Learn' once and close.
+Starts when something has been released. What keeps it right are the guards that were built into it (OPERATE.md section 2), not someone who keeps watching. Check rounds are for the rest. Kept running: switch both on, then one round each time it is due. Used once: do 'Learn' once and close.
 
 ## Switch it on (right after the first release)
 
-See every guard work once where the result now really runs: does the message arrive, at the right person? Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
+The guards were tripped on a copy in the rehearsal. Where the result now really runs, only check that their messages reach the right person, without feeding it wrong data or stopping anything people use. Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
 
 ## One check round
 

@@ -22,7 +22,7 @@ Writing and other results without code need DESIGN.md only when several pieces s
 
 ## 3. Built to stay right: OPERATE.md
 
-Only when the result is kept running. Draft it now, from `assets/OPERATE.md`, because the thing has to be built so that it keeps to its purpose without anyone standing next to it. Nobody can keep watching everything they once made.
+Only when the result is kept running. Draft it now, from `assets/OPERATE.md`, because the thing has to be built so that it keeps to its purpose without anyone standing next to it.
 
 - The watch list (O) is what can stop being right as time passes. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
 - Give every row a **guard**, the first of these that is possible: (1) it cannot go wrong, because the wrong thing is refused or corrects itself; (2) it says so itself, to the person who has to act, at the moment it happens, with what to do; (3) it stops or runs out by itself unless someone says it is still needed. Only what no guard can catch is looked at on a set day, and as rarely as the harm allows.

@@ -12,7 +12,7 @@ title: <project name> STUDY
 | Does something already do this, or is something simpler enough? | <one line>, [<name>](<link>), A / B / C | - | <the answer; what speaks against it> |
 | <how to reach What 1> | <one line>, [<name>](<link>), A / B / C | <one line; what would have to be true> | <as it is, adapted, new, or parts of both; why; what speaks against it; the small try, if new> |
 
-Only a question of fact or law leaves the third column empty. A tested (experiments, measurements) · B in real use (official documentation or several cases) · C weak (one report, or the original could not be opened)
+A question of fact, of law or of what exists has "-" in the third column. A tested (experiments, measurements) · B in real use (official documentation or several cases) · C weak (one report, or the original could not be opened)
 
 **Still open:** <what looking it up cannot answer, and when it will show; or "nothing">
 

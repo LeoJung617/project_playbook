@@ -20,7 +20,8 @@ title: <project name> PLAN
 | What 1 <two or three words> | <what anyone can see then> | |
 | What 2 <...> | | |
 | What 3 <...> | | |
-| Hows that are only a guess | | <number, and what would have to be true; delete the row if there are none> |
+
+**Hows that are only a guess:** <number, and what would have to be true; delete the line if there are none>
 
 **What we are least sure of:** <the guess that the most depends on>. **The easiest way to find out:** <how, and when>
 
