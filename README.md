@@ -55,7 +55,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | 정의 | `/playbook define` | 왜 하는지, 1-3-9 원칙, 범위, 위험 | 지시 파일의 1-3-9 원칙, PLAN.md 1~3 |
 | 조사 | `/playbook study` | 효과가 확인된 방법과 새로 만든다면의 방법을 견줘, 무엇으로 할지 | STUDY.md |
 | 설계 | `/playbook design` | 받을 것, 움직이는 방식, 작업의 순서와 동시에 할 수 있는 것 | PLAN.md 4, DESIGN.md, PROGRESS.md 2, OPERATE.md |
-| 세팅 | `/playbook setup` | 에이전트가 일하고 증명할 수 있는 자리 | 돌아가는 명령, 검사, 권한 규칙 |
+| 세팅 | `/playbook setup` | 에이전트가 일하고 증명할 수 있는 자리 | 돌아가는 명령, 필요한 도구와 연결(커넥터, MCP, 스킬), 검사, 권한 규칙 |
 | 만들기·검증 | `/playbook build` | 작업마다 만들고 증명하고 합치기. 항목마다 방향대로 가고 있는지, 끝에서 처음의 문제가 풀렸는지 | 결과물, 판정, 내보내기 |
 | 운영 | `/playbook operate` | 끝난 뒤에도 안전장치로 목적을 지키기, 배운 것을 규칙과 문서에 적기 | 돌아가는 안전장치, 드문 점검 |
 

@@ -18,7 +18,7 @@ A fresh start is best: an agent that gets only its work order, or a new session.
 4. **Prove it.** Run the task's check, then the full check. While fixing, run only what failed. When the same fix has failed twice, stop, write down what you tried and look for the cause.
 5. **Save it.** One commit: the work and the task's state (PROGRESS.md section 2), with the commands you ran and what they printed in the message. Add a lesson if the next task could fall into the same hole. Stopping, waiting or handing over: rewrite section 1 too.
 
-Tell the user at once when the sign of a risk (PLAN.md section 3) shows and the task cannot remove it, or when a date will not hold, and propose what to do.
+New work that turns up on the way gets a row and a place in the flow (PROGRESS.md section 2) before anyone starts it; if it changes what the user gets, it is an item, and theirs to decide. Tell the user at once when the sign of a risk (PLAN.md section 3) shows and the task cannot remove it, or when a date will not hold, and propose what to do.
 
 ## A group at the same time
 
@@ -54,11 +54,12 @@ Fix what is wrong or unsafe, starting with a check that shows it where a command
 
 ## On course: after every item
 
-When all tasks of an item are done and their checks pass, without waiting for its review, after a group has been joined, and halfway through an item with more than about five tasks, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
+When all tasks of an item are done and their checks pass, without waiting for its review, after a group has been joined, and halfway through an item with more than about five tasks, the one who leads puts what exists now next to PLAN.md section 1 and answers four questions:
 
 - Does it still lead to the Why, by the way each What was to be seen? Use what exists so far as the person it is for would.
 - Did we learn something that knocks out a guess the work stands on, or that makes a later item unnecessary?
 - Is effort going into something that serves no What?
+- Does the sign of a risk show (PLAN.md section 3), or is there a new one?
 
 On course: note it in the item's row in PROGRESS.md section 5 (add the row now, and the column if an older table has none; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself, and a missing guard you add as a task; the reason, a What, a How, the scope or the deadline, only the user.
 

@@ -218,7 +218,7 @@ Only if it matters here, otherwise delete:
 - **Words used here:** &lt;a word that means something else here than in everyday life: its one meaning&gt;
 
 ## 3. Risks
-| What could go wrong | How likely, how bad | What we do about it | Sign that it is happening |
+| What could go wrong | How likely, how bad | What we do about it, and where (R, T or O; from design on) | Sign that it is happening |
 | --- | --- | --- | --- |
 | | | | |
 
@@ -299,6 +299,7 @@ title: &lt;project name&gt; PROGRESS
 &gt; Where the work stands. Every session starts here.
 
 ## 1. Now (&lt;date&gt;)
+- **How far:** &lt;2 of 5 items checked; 7 of 12 tasks done; now in work: T-08 &lt;name&gt;&gt;
 - **What works now:** &lt;in words, for someone who only wants to know how far it is and whether it still goes where it should&gt;
 - **What comes next:**
 - **For the user to do or decide:** &lt;now, or later with the date; or &quot;nothing&quot;&gt;
@@ -422,7 +423,7 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 - Completion check: &lt;for what no command can settle, above all in a text: *Done when* in PLAN.md section 4 as yes/no questions, gone through by someone who has not seen the conversation&gt;
 
 ## Only written here
-- &lt;what the files do not show: decisions, old patterns not to copy, traps&gt;
+- &lt;what the files do not show: decisions, old patterns not to copy, traps, which connection or skill to use for what&gt;
 
 ## Working rules
 - **Writing.** For people and agents alike, in the user&#39;s language. The main thing first; full sentences in everyday words, the way you would explain it to a colleague, not strings of nouns; a special word explained once. Enough that nobody has to ask back, and nothing more. One thing always has one name, and a number never stands without it (R-02 &lt;its name&gt;). Exact paths, commands, numbers and dates.
@@ -683,6 +684,7 @@ Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md s
 - Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
 - Priority: must / nice / later. *Later* means not in this milestone: it stays in the list and gets no tasks. A milestone is one flow up to its finish and release; a project can have several.
 - If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the nice ones before moving dates.
+- Go through the risks again (PLAN.md section 3) and add what study brought up. What we do about each becomes something real: an item, a task, a guard, or &quot;we accept it&quot;, said openly to the user. Write its number in the row.
 - Fill in the lines on the release: how it reaches the people who use it, who says yes, how it is taken back, what to look at first.
 
 ## 2. How it works: DESIGN.md
@@ -697,7 +699,7 @@ Writing and other results without code need DESIGN.md only when several pieces s
 
 Only when the result is kept running. Draft it now, from `assets/OPERATE.md`, because the thing has to be built so that it keeps to its purpose without anyone standing next to it.
 
-- The watch list (O) is what can stop being right as time passes. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
+- The watch list (O) is what can stop being right as time passes. A risk that is still there after release moves into it. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
 - Give every row a **guard**, the first of these that is possible: (1) it cannot go wrong, because the wrong thing is refused or corrects itself; (2) it says so itself, to the person who has to act, at the moment it happens, with what to do; (3) it stops or runs out by itself unless someone says it is still needed. Something that only runs when a person opens it cannot report that nobody uses it: that needs (2) at the next opening, or a set day. Only what no guard can catch is looked at on a set day, and as rarely as the harm allows; where the harm is small and shows by itself in use, the row says &quot;no set day&quot;. A frequency the user chose changes only with their yes. If the result would stay right only as long as someone keeps watching it, change the design or tell the user before anything is built.
 - A guard is part of the result: it belongs to an item or is a task of its own, with a check that trips it on purpose.
 - Build in what guards and check rounds need: values that change over time as settings or data, never in the code; something that shows it is running and when it last worked; a way back to the previous version; a backup, that can be restored, of whatever would be lost with one machine or account, the result itself included; the whole round started by one command or one prompt. What is missing becomes an item or a task.
@@ -751,7 +753,7 @@ Next: `stages/setup.md`; straight to `stages/build.md` only if setup was already
 ## Before you finish
 
 - Every item can be checked by the user, is done when a sentence is true, and serves a What; every What has an item.
-- R-01 works from end to end and goes through the riskiest guess.
+- R-01 works from end to end and goes through the riskiest guess, and every risk points to an item, a task or a guard, or is openly accepted.
 - DESIGN.md says how each item behaves, and what more than one task relies on is written exactly in its section 2.
 - Every task has a result, its own check, what it needs and what it touches. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
 - What only the user can do is in the flow as early as it can be done; the finish is its last task.
@@ -768,11 +770,12 @@ Once per project, after design, when it is known what the work needs. Called ear
    - A text has mostly the *Completion check* (see the template). What a command can settle there too, such as its length, its links or the commands it quotes, stays a command.
 2. **A skeleton that runs.** New project: the smallest one on which these commands really run. If the tools are not chosen yet, choose those that show mistakes without a person looking (a typed language, tests that need no screen, the usual test runner; in a game, rules kept apart from drawing), and name them in the design message. Mark a placeholder test as disposable. Existing codebase: use the commands it has and do not restructure it.
 3. **Instruction file.** Complete it (none yet: make it as `stages/define.md` says, &#39;The instruction file&#39;). &#39;Only written here&#39; takes what the files do not show: decisions, old patterns not to copy, traps. If another system that the user relies on wants lines in it, gather them under `## Integrations`. Leave out what is already said; a line that would change the stages, the documents or what counts as done is for the user to decide.
-4. **Permissions.** An instruction asks; a permission rule enforces. In the agent&#39;s settings for this project: no reading of secret files; no editing of the files that switch safeguards off; ask before push, before changing the permissions themselves, and before every command of this project that is hard to undo (deploy, migrate, delete, publish, send). Claude Code: merge `assets/claude-code-settings.project.json` into `.claude/settings.json` and add those commands to `ask`, for example `Bash(npm run deploy *)`; without this playbook&#39;s hooks, leave out its lines on `allow-test-edits` and `fast-check`.
-5. **Checks that run by themselves.** CI with the same full check, where the repository&#39;s host has CI. For Claude Code with this playbook&#39;s hooks, offer the fast check if a type check or lint takes seconds: its one-line command goes into `.claude/fast-check` (no tests in it, or writing the failing test first gets blocked). The hook then prints an approval line, which the user adds to `~/.claude/fast-check-approved` themselves.
-6. **Room to work side by side** (pace: together). Every agent needs its own copy of the project, made from the latest commit (a git worktree or a branch). Make one and run the full check in it: what git ignores (local settings, installed packages) is missing there, so write down how to get it. Copies must not share a port, a database or an outside account. In Claude Code the settings file above makes copies start from the current commit instead of the default branch.
-7. **Recommend, do not change**: switch off plugins and connections this project does not use, since each one takes up the agent&#39;s attention; protect the main branch when others work on it or rely on it.
-8. **Commit** setup by itself, before the first task, so that it can be looked at and undone apart from the work.
+4. **Tools and connections.** Go through the tasks and list what each needs that is not here yet: a connector or MCP server, a skill, a command line tool, an account. Use what is already there first; add only what a task needs, with the least access that does the job (reading only, one project). For each that is missing, tell the user in a line what it is for, what it could reach and how to connect it: signing in and paying are theirs, `(user)` tasks. Then try each one once with something harmless. Write into the instruction file which one to use for what, and what to do without it. Check S2 and S4 of PROGRESS.md section 6 now, not only before release.
+5. **Permissions.** An instruction asks; a permission rule enforces. In the agent&#39;s settings for this project: no reading of secret files; no editing of the files that switch safeguards off; ask before push, before changing the permissions themselves, and before every command of this project that is hard to undo (deploy, migrate, delete, publish, send). Claude Code: merge `assets/claude-code-settings.project.json` into `.claude/settings.json` and add those commands to `ask`, for example `Bash(npm run deploy *)`; without this playbook&#39;s hooks, leave out its lines on `allow-test-edits` and `fast-check`.
+6. **Checks that run by themselves.** CI with the same full check, where the repository&#39;s host has CI. For Claude Code with this playbook&#39;s hooks, offer the fast check if a type check or lint takes seconds: its one-line command goes into `.claude/fast-check` (no tests in it, or writing the failing test first gets blocked). The hook then prints an approval line, which the user adds to `~/.claude/fast-check-approved` themselves.
+7. **Room to work side by side** (pace: together). Every agent needs its own copy of the project, made from the latest commit (a git worktree or a branch). Make one and run the full check in it: what git ignores (local settings, installed packages) is missing there, so write down how to get it. Copies must not share a port, a database or an outside account. In Claude Code the settings file above makes copies start from the current commit instead of the default branch.
+8. **Recommend, do not change**: switch off plugins and connections this project does not use, since each one takes up the agent&#39;s attention; protect the main branch when others work on it or rely on it.
+9. **Commit** setup by itself, before the first task, so that it can be looked at and undone apart from the work.
 
 At the end, PROGRESS.md section 1 says what now runs and what is missing. Write to the user only if something is left for them to do.
 
@@ -780,7 +783,7 @@ Next: `stages/build.md`.
 
 ## Before you finish
 
-- Every command in the instruction file was run once here and works; what is missing has a reason.
+- Every command in the instruction file was run once here and works, and so was every tool and connection that the tasks need; what is missing has a reason.
 - Reading secrets and switching off safeguards are blocked by permission rules; push and everything hard to undo asks first.
 - The instruction file holds the <span class="nb">1-3-9</span>, the project lines, the commands and the working rules, and says nothing twice.
 - If the pace is together: a second copy was made from the latest commit and the full check passed in it.
@@ -805,7 +808,7 @@ A fresh start is best: an agent that gets only its work order, or a new session.
 4. **Prove it.** Run the task&#39;s check, then the full check. While fixing, run only what failed. When the same fix has failed twice, stop, write down what you tried and look for the cause.
 5. **Save it.** One commit: the work and the task&#39;s state (PROGRESS.md section 2), with the commands you ran and what they printed in the message. Add a lesson if the next task could fall into the same hole. Stopping, waiting or handing over: rewrite section 1 too.
 
-Tell the user at once when the sign of a risk (PLAN.md section 3) shows and the task cannot remove it, or when a date will not hold, and propose what to do.
+New work that turns up on the way gets a row and a place in the flow (PROGRESS.md section 2) before anyone starts it; if it changes what the user gets, it is an item, and theirs to decide. Tell the user at once when the sign of a risk (PLAN.md section 3) shows and the task cannot remove it, or when a date will not hold, and propose what to do.
 
 ## A group at the same time
 
@@ -841,11 +844,12 @@ Fix what is wrong or unsafe, starting with a check that shows it where a command
 
 ## On course: after every item
 
-When all tasks of an item are done and their checks pass, without waiting for its review, after a group has been joined, and halfway through an item with more than about five tasks, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
+When all tasks of an item are done and their checks pass, without waiting for its review, after a group has been joined, and halfway through an item with more than about five tasks, the one who leads puts what exists now next to PLAN.md section 1 and answers four questions:
 
 - Does it still lead to the Why, by the way each What was to be seen? Use what exists so far as the person it is for would.
 - Did we learn something that knocks out a guess the work stands on, or that makes a later item unnecessary?
 - Is effort going into something that serves no What?
+- Does the sign of a risk show (PLAN.md section 3), or is there a new one?
 
 On course: note it in the item&#39;s row in PROGRESS.md section 5 (add the row now, and the column if an older table has none; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself, and a missing guard you add as a task; the reason, a What, a How, the scope or the deadline, only the user.
 

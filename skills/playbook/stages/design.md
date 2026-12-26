@@ -10,6 +10,7 @@ Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md s
 - Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
 - Priority: must / nice / later. *Later* means not in this milestone: it stays in the list and gets no tasks. A milestone is one flow up to its finish and release; a project can have several.
 - If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the nice ones before moving dates.
+- Go through the risks again (PLAN.md section 3) and add what study brought up. What we do about each becomes something real: an item, a task, a guard, or "we accept it", said openly to the user. Write its number in the row.
 - Fill in the lines on the release: how it reaches the people who use it, who says yes, how it is taken back, what to look at first.
 
 ## 2. How it works: DESIGN.md
@@ -24,7 +25,7 @@ Writing and other results without code need DESIGN.md only when several pieces s
 
 Only when the result is kept running. Draft it now, from `assets/OPERATE.md`, because the thing has to be built so that it keeps to its purpose without anyone standing next to it.
 
-- The watch list (O) is what can stop being right as time passes. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
+- The watch list (O) is what can stop being right as time passes. A risk that is still there after release moves into it. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
 - Give every row a **guard**, the first of these that is possible: (1) it cannot go wrong, because the wrong thing is refused or corrects itself; (2) it says so itself, to the person who has to act, at the moment it happens, with what to do; (3) it stops or runs out by itself unless someone says it is still needed. Something that only runs when a person opens it cannot report that nobody uses it: that needs (2) at the next opening, or a set day. Only what no guard can catch is looked at on a set day, and as rarely as the harm allows; where the harm is small and shows by itself in use, the row says "no set day". A frequency the user chose changes only with their yes. If the result would stay right only as long as someone keeps watching it, change the design or tell the user before anything is built.
 - A guard is part of the result: it belongs to an item or is a task of its own, with a check that trips it on purpose.
 - Build in what guards and check rounds need: values that change over time as settings or data, never in the code; something that shows it is running and when it last worked; a way back to the previous version; a backup, that can be restored, of whatever would be lost with one machine or account, the result itself included; the whole round started by one command or one prompt. What is missing becomes an item or a task.
@@ -78,7 +79,7 @@ Next: `stages/setup.md`; straight to `stages/build.md` only if setup was already
 ## Before you finish
 
 - Every item can be checked by the user, is done when a sentence is true, and serves a What; every What has an item.
-- R-01 works from end to end and goes through the riskiest guess.
+- R-01 works from end to end and goes through the riskiest guess, and every risk points to an item, a task or a guard, or is openly accepted.
 - DESIGN.md says how each item behaves, and what more than one task relies on is written exactly in its section 2.
 - Every task has a result, its own check, what it needs and what it touches. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
 - What only the user can do is in the flow as early as it can be done; the finish is its last task.

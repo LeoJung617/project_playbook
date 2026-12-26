@@ -33,7 +33,7 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 - Completion check: <for what no command can settle, above all in a text: *Done when* in PLAN.md section 4 as yes/no questions, gone through by someone who has not seen the conversation>
 
 ## Only written here
-- <what the files do not show: decisions, old patterns not to copy, traps>
+- <what the files do not show: decisions, old patterns not to copy, traps, which connection or skill to use for what>
 
 ## Working rules
 - **Writing.** For people and agents alike, in the user's language. The main thing first; full sentences in everyday words, the way you would explain it to a colleague, not strings of nouns; a special word explained once. Enough that nobody has to ask back, and nothing more. One thing always has one name, and a number never stands without it (R-02 <its name>). Exact paths, commands, numbers and dates.

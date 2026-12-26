@@ -39,7 +39,7 @@ Only if it matters here, otherwise delete:
 - **Words used here:** <a word that means something else here than in everyday life: its one meaning>
 
 ## 3. Risks
-| What could go wrong | How likely, how bad | What we do about it | Sign that it is happening |
+| What could go wrong | How likely, how bad | What we do about it, and where (R, T or O; from design on) | Sign that it is happening |
 | --- | --- | --- | --- |
 | | | | |
 
