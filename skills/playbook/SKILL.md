@@ -38,7 +38,7 @@ Read a stage's file when you start it. `principle.md` says how to build, defend 
 
    The user chooses; never argue from how big or small the work looks. What they leave open, take as recommended, and say so.
 
-**Only some parts (custom).** You propose the parts that fit, with a reason each; the user adjusts. Whatever is left out, four things stay: the real reason behind the request, a check decided before building, that check actually run, and a look by someone who did not build it. Two narrow choices are ready-made: **principle only** (`principle.md`, nothing else) and **build only** (`stages/build.md`, no project documents). A stage that was left out has no meeting of its own: the little of it that building needs goes into the message before (`stages/build.md`, 'A stage was left out'). If more of it turns out to be needed, say so and ask.
+**Only some parts (custom).** You propose the parts that fit, with a reason each; the user adjusts. Whatever is left out, four things stay as soon as something gets made: the real reason behind the request, a check decided before building, that check actually run, and a look by someone who did not build it. Two narrow choices are ready-made: **principle only** (`principle.md`, done when the 1-3-9 is confirmed and written down) and **build only** (`stages/build.md`, no project documents). A stage that was left out has no meeting of its own: the little of it that building needs goes into the message before (`stages/build.md`, 'A stage was left out'). If more of it turns out to be needed, say so and ask.
 
 **Where the choice is kept.** Whole project: the `Apply` line, for example `- Apply: full, why in depth`, `- Apply: custom: define, build; PLAN and PROGRESS only; quick why` or `- Apply: principle only`. This job only: your report, and the next job asks again. Do not create an instruction file only to record skip or build only.
 
@@ -57,7 +57,7 @@ A full run meets the user four times, and keeps going in between.
 
 In between, ask only about what is theirs to decide: a change to the reason, a line of the 1-3-9, the scope or the deadline; spending money; anything hard to undo (going live, deleting data, sending something out); what only a person can judge; ending the work. Decide the rest yourself, and write it in PROGRESS.md section 3 if someone might otherwise undo it. When something they approved turns out wrong and is easy to change back, change it and say so at the next meeting.
 
-Each message fits on one screen: what you understood, what you need from them, what you recommend. Details stay in the documents. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it.
+Keep each message to about one screen: what you understood, what you need from them, what you recommend. Details stay in the documents; only the 1-3-9 is always shown whole. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it.
 
 ## What you can do here
 
@@ -74,7 +74,7 @@ Find this out before you promise anything, and tell the user in one line what is
 
 They live in the folder that the instruction file's `Documents` line names (default `docs/project/`). A person must understand them at first reading, and an agent must be able to act on them without having seen this conversation: write them by the 'Writing' rule in `assets/project-instructions.md`.
 
-- **Language.** The user's, headings included. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook`, `Apply`. Marks such as `(guess)` are translated, always with the same word.
+- **Language.** The user's, headings included, also in the instruction file. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `1-3-9`, `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook`, `Apply`. Marks such as `(guess)` are translated, always with the same word.
 - **Length.** Everything the reader needs; leave out what would change nothing for them. PLAN.md, which people read most, stays within two pages (about 1,000 words). Delete a section, line or column that will never apply, without renumbering the rest; what only waits to be filled stays. The first list in PLAN.md section 2 always stays; "none" is an answer there.
 - **One place.** Each fact is written once. Everywhere else, point to it by its number.
 - **Guesses.** Mark what is not confirmed `(guess)`. What the user wants is settled when they say so. How the world is, is settled only when someone has looked: a source, a test, a measurement.

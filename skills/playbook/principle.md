@@ -8,7 +8,7 @@ The few things that must not get lost while the work changes. Read this to build
 
 It never grows. A line can be swapped, merged or reworded, but there is no second Why, fourth What or tenth How.
 
-It lives in one place, the block in the instruction file (form: `assets/project-instructions.md`), because the agent reads that file every time. What the lines stand on is in PLAN.md section 1; changes and exceptions are in PROGRESS.md section 3. Without project documents, keep both in a short `PRINCIPLE-LOG.md` next to the instruction file.
+It lives in one place, the block in the instruction file (form: `assets/project-instructions.md`), because the agent reads that file every time. Principle only and no instruction file yet: make one with just this block; where no agent will work (a club, a move), any note that the people involved look at will do. What the lines stand on is in PLAN.md section 1; changes and exceptions are in PROGRESS.md section 3. Without project documents, keep both in a short `PRINCIPLE-LOG.md` next to the block.
 
 ## What a line stands on
 
@@ -18,7 +18,7 @@ When it is hard to tell, one or two of these settle it: How do we know? Where di
 
 ## Build it
 
-Draft every step from what the user already said and what you can look up. The user sees it once, as a whole (step 4). Ask before that only when a step is missing that nobody but the user can know, and then only that. Do not think about solutions yet.
+Draft every step from what the user already said and what you can look up. The user sees it once, as a whole (step 5). Ask before that only when a step is missing that nobody but the user can know, and then only that. Do not think about solutions yet.
 
 **In depth** does everything below. **Quick** goes two or three whys deep and leaves out 'Take apart'.
 
@@ -31,7 +31,7 @@ Start from what the user asked for. Ask why it matters, then why that answer mat
 - Two answers to one why: follow both one step further; if you cannot tell which is the root, that is the question to ask.
 - Read the chain backwards with "therefore". Where it does not follow, the request may not serve the reason; say so.
 
-Write the Why as one sentence with one reason. It names a reason, not a solution: "so that small teams stop losing customer requests", not "build a CRM". Test: if the solution did not exist, would the sentence still make sense?
+The Why has one reason. It names a reason, not a solution: "small teams keep losing customer requests, and that has to stop", not "build a CRM". Test: if the solution did not exist, would it still make sense?
 
 ### 2. Take apart and put together, to the 3 Whats
 
@@ -44,17 +44,25 @@ Write the Why as one sentence with one reason. It names a reason, not a solution
 
 A How settles a future disagreement: "favor X over Y" does, "do good work" does not. It serves its own What directly, works against no other What, and names no tool, step or date.
 
-### 4. Confirm in one go
+### 4. Write every line so that it is understood
 
-Show, on one screen:
+People read these lines who were not in the conversation, and an agent reads them at the start of every session. A line that needs an explanation next to it is not finished: put the explanation into the line.
+
+- One or two full sentences, in the words people use when they talk, the way you would explain it to a colleague. No strings of nouns, no invented terms, no slogans.
+- It says what is done differently because of it. Where the reason is not obvious, it says that too: what goes wrong otherwise.
+- As long as it takes to be understood, and no longer. There is no word limit.
+
+Not "Reasons before requests", but "Do not start by making what was asked for. Keep asking why it is needed until the real reason behind the request is found."
+
+### 5. Confirm in one go
+
+Show, in one message:
 - the chain of whys, from the request to the Why, in one line;
-- the whole 1-3-9 in the form of the block. Say once that it is a draft, and mark `(guess)` only the lines you really doubt;
+- the whole 1-3-9 in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt;
 - in depth, one line each: what the digging changed, and the other set of Whats that came close;
 - last, because it needs an answer: the **weakest** thing it stands on, the guess that the most depends on, with the cheapest test that would settle it. What the other lines stand on is written down, not shown.
 
 The user corrects it in one reply; offer at most one more round. Then write it down.
-
-Keep the lines short: the Why about 15 words, a What about 6, a How about 8, fewer where the language packs more into a word. The whole block stays under about 500 tokens.
 
 ## When work conflicts with it
 

@@ -52,7 +52,7 @@ Items are cut so that people understand them; tasks (T) are cut so that agents d
 - After a group that ran at the same time comes a task that joins it: bring the parts together, run the full check, look at the whole.
 - For the riskiest open question, two or three throwaway tries at the same time can settle it faster than one long one. Keep the best, delete the rest.
 
-Write it into PROGRESS.md section 2 (from `assets/PROGRESS.md`): the flow in one line, `T-01 common table → (T-02 shop A · T-03 shop B · T-04 shop C) → T-05 report → T-06 release`, and the table. Tasks have no dates, because agents do not work by the calendar; items can.
+Copy sections 2 and 4-6 of `assets/PROGRESS.md` into PROGRESS.md; build fills 4-6. Write into section 2 the flow in one line, `T-01 common table → (T-02 shop A · T-03 shop B · T-04 shop C) → T-05 report → T-06 release`, and the table. Tasks have no dates, because agents do not work by the calendar; items can.
 
 **Pace** is the user's choice, and can change at any time. Tell them what each would mean here, in time and tokens:
 - *One at a time*: cheapest, and right when most of the work is a chain. This is the default.

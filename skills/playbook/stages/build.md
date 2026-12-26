@@ -52,7 +52,7 @@ When all tasks of an item are done; if each review costs a new session, several 
 1. **Independent**: an agent or a new session that has not seen the work. Give it `assets/reviewer.md` and only these: the items' rows in PLAN.md section 4, their part of DESIGN.md, S1-S6 (PROGRESS.md section 6), OPERATE.md section 2 if there is one, the changed files or the text, and the commands to run; a copy of its own, when something else runs at the same time. In Claude Code with this plugin, that is the `reviewer` agent.
 2. **Own second look**, noted as "not independent": read only *Done when* and the changes, as if for the first time, and list what is missing. Then ask the user to look, and say at what.
 
-Fix what is wrong or unsafe, starting with a check that shows it where a command can; leave matters of taste. A fix that a check proves is done. When the fixes changed more than a check can prove, have what changed looked at once more (of a text that fits on a few pages, the whole), and only once. Fix what that look still finds, and say in the release message what nobody has looked at since. Then add the item's row to PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked; ask for it in one line.
+Fix what is wrong or unsafe, starting with a check that shows it where a command can. What works as designed but could still do harm goes to the user; matters of taste are left alone. A fix that a check proves is done. When the fixes changed more than a check can prove, have what changed looked at once more (of a text that fits on a few pages, the whole), and only once. Fix what that look still finds, and say in the release message what nobody has looked at since. Then add the item's row to PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked; ask for it in one line.
 
 ## The end of a milestone or the project
 
@@ -60,7 +60,7 @@ The last task in the flow.
 
 1. **The purpose.** That every item is done does not prove that the Why is met. Someone who did not build it gets `assets/reviewer.md`, the real result, and the Why and the three Whats with how each was to be seen (PLAN.md section 1), uses the result first, and then judges: met, not met, or only real use can show. This can happen at the same time as the last item review, but not by the same agent: whoever has read the design no longer sees the result as its user does. One row each in PROGRESS.md section 5. Not met because of a fault: fix it. Not met although all works as designed: the work is not done; tell the user and propose a new item, or going back to define. Only real use can show: agree with the user what to look at and by when; release does not wait for it.
 2. **Safety.** When the last fix is in, complete S1-S6 in PROGRESS.md section 6, each with proof. A "no" that can hurt someone stops the release; any other "no" goes into the release message. For S5, take the result back once, where that is safe: a copy, a draft, a test place.
-3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, with a trial change on a copy and, if there are backups, one restore. What has never been tried does not count as existing. Log it.
+3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it, with a trial change on a copy and, if there are backups, one restore. What has never been tried does not count as existing. Log it.
 4. **Release.** Show the user in one message what was made, what the checks found, and how it goes out and comes back. After their yes, do what the release lines in PLAN.md section 4 say; then look at what they name. Without a yes, write "waiting for the user" in PROGRESS.md section 1 and stop there.
 5. Go on with `stages/operate.md`. If that was left out, the project ends here: hand over the result, and say in PROGRESS.md section 1 that it is finished.
 
@@ -78,4 +78,4 @@ The last task in the flow.
 - Each What and the Why were judged on the real result by someone who did not build it, one row each.
 - S1-S6 are answered with proof, and taking the result back was tried once where it is safe.
 - If it is kept running, one check round was rehearsed as OPERATE.md says and logged.
-- The user said yes to the release, and what the release lines name was looked at right after.
+- The user said yes to the release. What the release lines name was looked at right after, or the user knows what to look at and when.

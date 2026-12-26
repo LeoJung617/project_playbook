@@ -11,11 +11,11 @@ Ends with the 1-3-9 in the instruction file, PLAN.md sections 1-3 and a first PR
    - Risks: the three to five that would really hurt, each with the sign that it is happening.
    - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
 5. **Hold the result against the Whats.** Would the thing described in section 2 reach all three? If not, propose what would.
-6. **Show it once, then write.** In one message: what `principle.md` step 4 names, and before its last point, a line each: what we will have in the end, what we will not do, the risk that matters most, and what study will find out, how long it may look and whether several agents may look at once (faster, more tokens). The user corrects it in one reply. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy `assets/PROGRESS.md` whole and fill in what is known by now (where the work stands, the decisions, the pace if they named one).
+6. **Show it once, then write.** In one message: what `principle.md` step 5 names, and before its last point, a line each: what we will have in the end, what we will not do, the risk that matters most, and what study will look into, how far (a few sources for each question, unless they want more) and whether several agents may look at once (faster, more tokens). The user corrects it in one reply. Then write PLAN.md, the instruction file as below, and PROGRESS.md with its sections 1 and 3 from `assets/PROGRESS.md` (the pace, if they named one, is a decision; design adds the other sections).
 
 ## The instruction file
 
-There is one per project, made from `assets/project-instructions.md`: the 1-3-9, the project lines, the working rules. Commands that are not known yet stay as "decided in setup"; those that can never apply are left out (a text has no type check). The working rules stay.
+There is one per project, made from `assets/project-instructions.md`: the 1-3-9, the project lines, the working rules. As long as no command is known, one line says "decided in setup"; those that can never apply are left out (a text has no type check). The working rules stay ('Other systems' only if there are any).
 
 - Only Claude Code works on the project: `CLAUDE.md`. Another AI tool, or several: `AGENTS.md`, which Claude Code also reads when there is no `CLAUDE.md` (a version too old for that needs a `CLAUDE.md` with the single line `@AGENTS.md`).
 - One of them exists already: merge into it. Never keep the same text in both.
@@ -29,7 +29,7 @@ Next: `stages/study.md`, or the next stage of a custom choice.
 
 ## Before you finish
 
-- There is exactly one Why, three Whats and nine Hows, and the user confirmed them. The Why names a reason, not a solution.
+- There is exactly one Why, three Whats and nine Hows, and the user confirmed them. The Why names a reason, not a solution, and every line is understood at first reading by someone who was not there.
 - PLAN.md section 1 shows the chain of whys, what the Why and each What stand on (fact or guess), the weakest of these with a small test, and how each What will be seen.
 - Deadline, what must be protected, laws and terms, and what happens after release each have an answer; "none" counts.
 - The result was held against the three Whats, and what will not be done is written.

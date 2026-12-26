@@ -21,6 +21,7 @@ title: <project name> PROGRESS
 | Task | For | Needs | Touches | Done when | State |
 | --- | --- | --- | --- | --- | --- |
 | T-01 <result> | R-01 | nothing | <files, folders, outside things> | <command, or what can be seen> | ready |
+| T-05 end of the milestone | all | all tasks | the documents, what the reviews find | sections 5 and 6 are complete, the user said yes to the release | waiting |
 
 `→` the left side has to be finished first · `( )` can run at the same time · `(user)` only the user can do it
 State: waiting (for what) / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
