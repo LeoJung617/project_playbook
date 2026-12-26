@@ -22,7 +22,7 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 
 ## Project
 - Documents: docs/project/ (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: what keeps it right after release). The original is here; copies: <where, refreshed when; or delete>. Start every session with PROGRESS.md section 1, and 4 (lessons) once there are any; not with a work order or for a review.
-- Playbook: 8.0.0 (the edition of the project playbook in use)
+- Playbook: 8.0.1 (the edition of the project playbook in use)
 - Apply: full, why in depth (how much of it this project uses; or `custom: <parts kept>`, `principle only`, `ask each time`, `skip`)
 
 ## Commands

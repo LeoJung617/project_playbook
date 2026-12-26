@@ -5,7 +5,7 @@ title: <project name> OPERATE
 # <project name>: operate
 
 > How this stays right after release: what guards itself, and the little that someone has to look at. This page is all that a check round needs, for a person or for an agent on a schedule.
-> One round: look at O-1 first, then at every row that is due. Do what the row says, as far as section 1 allows. Write one row in section 4 and, in section 2, the next date of every row you looked at. Save both where the next round finds them (commit; push too if this round runs on a fetched copy). Tell the owner, also when nothing changed or the round could not be done.
+> One round: look at O-1 first; if it is no longer needed or no longer does its job, stop and tell the owner. Then look at every row that is due. Do what the row says, as far as section 1 allows; propose the rest. Something is broken: first go back to what worked (section 3), then look for the cause. Correct or remove what no longer fits; do not add something around it. The same thing found twice: propose a guard for it. Write one row in section 4 and, in section 2, the next date of every row you looked at. Save both where the next round finds them (commit; push too if this round runs on a fetched copy). Tell the owner, also when nothing changed or the round could not be done.
 
 ## 1. Check rounds
 - **Owner:**

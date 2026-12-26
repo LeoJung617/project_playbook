@@ -7,7 +7,7 @@ Starts when something has been released. What keeps it right are the guards that
 
 ## Switch it on (right after the first release)
 
-The guards were tripped on a copy in the rehearsal. Where the result now really runs, only check that messages they send reach the right person (nothing to do for those shown on the screen), without feeding it wrong data or stopping anything people use. Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
+The guards were tripped on a copy in the rehearsal. Do not trip them again where the result now really runs. Only send one harmless test message for each guard that notifies someone, and check that it reached the right person; a guard that shows on the screen needs nothing. Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
 
 ## One check round
 
@@ -17,7 +17,7 @@ OPERATE.md must be enough for this, for a person as well as for an agent that ha
 2. **Look at every row that is due.** Rows do not depend on each other, so they can be looked at at the same time.
 3. **Act on what you find.**
    - *Fine*: nothing to do but the next date.
-   - *Stale*: do what the row says. Correct or remove what no longer fits the purpose; do not add something around it. What section 1 allows, do; for the rest, propose and wait. A change to the result is built like any other: `stages/build.md`, build only, or a new item in PLAN.md when it is more than a correction.
+   - *Stale*: do what the row says. Correct or remove what no longer fits the purpose; do not add something around it. What section 1 allows, do; for the rest, propose and wait, with the next round as its next date. A change to the result is built like any other: `stages/build.md`, build only, or a new item in PLAN.md when it is more than a correction.
    - *Broken*: first the way back (section 3, how-to), then the cause.
 4. **Learn**, briefly (below).
 5. **Log and report.** One row in section 4, the next dates in section 2, saved where the next round finds them. Tell the owner in a few lines: all fine, or what was found, what was done, and what they need to decide. Report also when nothing changed, and when the round could not be done.

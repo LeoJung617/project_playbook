@@ -53,7 +53,7 @@ Items are cut so that people understand them; tasks (T) are cut so that agents d
 **Put in order**, starting from the picture in DESIGN.md section 1. A line between two parts means: settle first what goes across it; from then on both sides can be made at the same time, each against that agreement. Only where one side needs the other side itself, working, does it have to wait.
 - *Needs*: the task it waits for and what it takes from it ("T-01: the sales table"). Only what it truly cannot start without: a file, a data shape, an answer. "We usually do this first" is not a need.
 - What several tasks rely on is settled before they start, by one agent: in the first task, together with the thinnest version, or in a task of its own. The result goes into DESIGN.md section 2; an interface in code stays in the code, and section 2 points to it.
-- What only the user can do is a task of its own, marked `(user)`. Accounts, keys, payments and photos come first, so that nothing waits for them later. A look that decides whether the rest makes sense (is it fun, is this the right tone) comes right after the thing it looks at, and what builds on that thing *needs* it.
+- What only the user can do is a task of its own, marked `(user)`. Accounts, keys, payments and photos come first, so that nothing waits for them later. A look that decides whether the rest makes sense (is it fun, is this the right tone) comes right after the thing it looks at, and what builds on that thing *needs* it. Work that a bad answer would not undo can go on beside it.
 - *Touches*: every file, folder or outside thing the task may change. Before setup has chosen the tools, name an area for each part of the picture; setup turns it into folders.
 - The last task is always the finish: the open reviews, purpose, safety, rehearsal, release. Without it in the flow, an agent stops when the last item is built.
 
@@ -96,5 +96,5 @@ Next: `stages/setup.md`; straight to `stages/build.md` only if setup was already
 - DESIGN.md shows the whole in one picture: every part has one job and a limit, every line says what goes across, and R-01 can be followed through it without a gap. It says how each item behaves, and what more than one task relies on is written exactly in its section 2.
 - Every task has a result, its own check, what it needs and what it touches, and the flow follows from the needs: every arrow hands something over. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
 - What only the user can do is in the flow as early as it can be done; the finish is its last task.
-- If it is kept running: OPERATE.md has the purpose as O-1 and what will go stale, each with a guard or, where none is possible, a day to look, and with what to do then. Every guard is an item or a task.
+- If it is kept running: OPERATE.md has the purpose as O-1 and what will go stale, each with a guard or, where none is possible, a day to look, and with what to do then. Every guard is part of an item or a task of its own.
 - The user said yes to the items, what is built new, the order and the pace.

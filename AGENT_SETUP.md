@@ -2,7 +2,7 @@
 
 The user gave you this document to start using the playbook here, or to update it. To start, do 1-3 in order; for an update, go to 'Update'. Read files by appending their path to `BASE`.
 
-BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/
+BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.1/
 
 BASE is pinned to a version tag, so you follow the same edition even if the original changes while you read. If you read this document from a local copy, a fork or an archive, BASE is the folder it is in (or that repository's address); that works offline too.
 
