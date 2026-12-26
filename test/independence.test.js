@@ -68,3 +68,10 @@ test('시작과 남기는 것에 적힌 문서의 장이 양식에 있다', () =
     if (m) assert.match(r(`skills/playbook/assets/${m[1]}`), new RegExp(`^## ${m[2]}\\. `, 'm'), `${s}: ${x}`);
   }
 });
+
+// 웹 주소로는 폴더 안의 목록을 볼 수 없으니, 설치 안내가 양식 파일 이름을 빠짐없이 적어야 한다.
+test('AGENT_SETUP.md에 assets/의 파일 이름이 모두 있다', () => {
+  const line = r('AGENT_SETUP.md').split('\n').find(l => l.startsWith('- `skills/playbook/assets/`')) || '';
+  const named = [...line.matchAll(/`([\w.-]+\.\w+)`/g)].map(m => m[1]).sort();
+  assert.deepStrictEqual(named, walk('skills/playbook/assets').map(f => path.basename(f)).sort());
+});

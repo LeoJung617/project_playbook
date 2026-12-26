@@ -4,6 +4,18 @@ Per version: **Changed**, **To do** (split by how you use it: plugin / copied fi
 
 Major = the external contract (README '함부로 바꾸면 안 되는 부분' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
 
+## 8.0.2 (2026-12-27)
+- Changed: Fixes from the weekly check of 2026-12-27. No procedure, heading, path or number changed.
+  - `AGENT_SETUP.md` names the eight template files, because a web address cannot list a folder; a test keeps the list complete.
+  - claude.ai: upload the zip with 'Upload skill', and with 'Upload plugin' only where that is missing.
+  - Sources: the AWS page on runbooks moved; the GDPR link is named as what it is, the UK edition, amended 2026-02-05.
+- To do:
+  - Plugin → `claude plugin update project-playbook`.
+  - Copied files → nothing, unless a template is missing in `assets/`: then copy it.
+  - Uploaded account skill, projects already set up, project documents in progress → nothing.
+- Migration: Update the `Playbook` line when you take over the new files.
+- Evidence: issue 46 (what was opened and tried). An agent that was given only the AGENT_SETUP.md address had to find the file list by a way the document does not name; https://claude.com/docs/skills/how-to.md for the menu; https://docs.aws.amazon.com/wellarchitected/latest/framework/ops_ready_to_support_use_runbooks.html; https://www.legislation.gov.uk/eur/2016/679/article/5
+
 ## 8.0.1 (2026-12-26)
 - Changed: Places where an agent that had only the skill got stuck or could go wrong. No heading, path or number changed.
   - Moving between modes: from `principle only` to making something, a new request in the middle of building (study and design only for what is new in it), a changed Why (which documents and tasks to go through again), and finished work (no new study or design).
