@@ -146,11 +146,9 @@ ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
 .nb{white-space:nowrap}
 .pr details{margin-top:6px;font-size:14px}.pr summary{cursor:pointer;color:var(--acc);font-weight:600;padding:5px 0}.pr details ul{margin:2px 0 0;padding-left:18px}.pr details li{margin:4px 0}.pr summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .rec th:nth-child(1){width:26%}.rec th:nth-child(2){width:34%}
-h3.mid{font-size:19px;margin-bottom:8px}
+h3.mid{font-size:19px;margin:28px 0 8px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
-.three.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:900px){.three.four{grid-template-columns:minmax(0,1fr)}}
 .three>div{background:var(--card);border-radius:16px;padding:20px 22px}.alt .three>div{background:var(--bg)}
 .three h3{font-size:19px;line-height:1.35}.three p{margin:8px 0 0;color:var(--mute);font-size:15px}
 .three ul{list-style:none;margin:12px 0 0;padding:0}.three li{border-top:1px solid var(--line);padding:9px 0;font-size:15px}.three li b{color:var(--acc);font-size:13px;margin-right:4px}
@@ -213,7 +211,7 @@ title: &lt;project name&gt; PLAN
 - **By when:** &lt;date, or &quot;no deadline&quot;&gt;
 - **Must not leak or break:** &lt;what, or &quot;nothing&quot;&gt;. **Extra care:** &lt;no; or yes, because of payments, personal data or a live system&gt;
 - **Laws and terms:** &lt;what applies and where, or &quot;none&quot;&gt;
-- **Once it is out:** &lt;used once; or kept running, looked after by whom, until when&gt;
+- **Once it is out:** &lt;used once; or kept running, until when, and who hears from it when something is no longer right&gt;
 
 Only if it matters here, otherwise delete:
 - **Quality that counts:** &lt;speed, accessibility, languages&gt;
@@ -301,7 +299,7 @@ title: &lt;project name&gt; PROGRESS
 &gt; Where the work stands. Every session starts here.
 
 ## 1. Now (&lt;date&gt;)
-- **What works now:** &lt;in words, for someone who only wants to know how far it is&gt;
+- **What works now:** &lt;in words, for someone who only wants to know how far it is and whether it still goes where it should&gt;
 - **What comes next:**
 - **For the user to do or decide:** &lt;now, or later with the date; or &quot;nothing&quot;&gt;
 - **For the next session:** &lt;what is still out and where its answer will be, what to do first, traps&gt;
@@ -368,7 +366,7 @@ title: &lt;project name&gt; OPERATE
 - **Limit for one round:** &lt;time, turns or cost&gt;
 
 ## 2. What to watch
-| No. | What | Sign that it is no longer right | Guard: what refuses it, corrects it, tells whom, or stops it unless renewed | What no guard catches: how to look, how often, next on | What to do then |
+| No. | What | Sign that it is no longer right | Guard: what refuses it, corrects it, tells whom, or stops it unless renewed | What no guard catches: how to look, how often, next on (or &quot;no set day&quot;) | What to do then |
 | --- | --- | --- | --- | --- | --- |
 | O-1 | The purpose: &lt;the Why&gt;. Is it still needed, and does this still do it? | &lt;e.g. nobody opened it for a month&gt; | &lt;e.g. it writes to the owner after a month without use&gt; | &lt;every three months, next on: date&gt; | start again from the why, or end it (section 5); the owner decides |
 | O-2 | &lt;e.g. the product list&gt; | &lt;e.g. a sale with an unknown product&gt; | &lt;e.g. shows it at the top of the page and asks for the name&gt; | - | &lt;what to change and where; who says yes&gt; |
@@ -465,6 +463,7 @@ Writing and other results without code: first skim it the way the person it is f
 **A milestone or the whole project**
 1. Use the real result first, as the person it is for, with nothing but what that person will get. Write down where you got stuck and what you came away with.
 2. Then judge each What by how it was to be seen, and then the Why: met, not met, or only real use can show (then say what to look at). Finished items are no proof.
+3. Last, read what stays with the result (how to use it, OPERATE.md if there is one): would someone new understand it at first reading, and could an agent go on from it alone?
 
 **Report**, in the language of the project documents: the verdict first; then what is wrong or unsafe, the worst first, each with where it is, how to see it and what would settle it. Leave out matters of taste. If you found nothing, say what you tried.
 </pre></div><p class="where">놓는 곳: 만들지 않은 에이전트에게 이 글을 주고 검토를 맡긴다. Claude Code 플러그인에는 들어 있고, 손으로 놓으려면 .claude/agents/reviewer.md · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/reviewer.md">원문</a></p></div><div class="pane" id="tpl-8"><h3>빠른 검사 훅 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="빠른 검사 훅 (Claude Code) 복사">복사</button><pre>#!/usr/bin/env bash
@@ -625,7 +624,7 @@ Ends with the <span class="nb">1-3-9</span> in the instruction file, PLAN.md sec
    - Risks: the three to five that would really hurt, each with the sign that it is happening.
    - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
 5. **Hold the result against the Whats.** Would the thing described in section 2 reach all three? If not, propose what would.
-6. **Show it once, then write.** In one message: what `principle.md` step 5 names, and before its last point, a line each: what we will have in the end; what we will not do; what you took as given (who uses it, where, for how long, which laws); the risk that matters most; what study will look into and how far (a few sources for each question, unless they want more), and, if you can start other agents, whether several may look at once (faster, more tokens). The user corrects it in one reply. What they say about their own wishes is settled. A guess about the world stays a guess until someone has looked, however sure they are; once that has happened, the next one takes its place in PLAN.md. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy the whole of `assets/PROGRESS.md` and fill in what is known, such as the pace if they named one.
+6. **Show it once, then write.** In one message: what `principle.md` step 5 names, and before its last point, a line each: what we will have in the end, and how we will see that each What is reached; what we will not do; what you took as given (who uses it, where, for how long, which laws); the risk that matters most; what study will look into and how far (a few sources for each question, unless they want more), and, if you can start other agents, whether several may look at once (faster, more tokens). The user corrects it in one reply. What they say about their own wishes is settled. A guess about the world stays a guess until someone has looked, however sure they are; once that has happened, the next one takes its place in PLAN.md. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy the whole of `assets/PROGRESS.md` and fill in what is known, such as the pace if they named one.
 
 ## The instruction file
 
@@ -699,9 +698,9 @@ Writing and other results without code need DESIGN.md only when several pieces s
 Only when the result is kept running. Draft it now, from `assets/OPERATE.md`, because the thing has to be built so that it keeps to its purpose without anyone standing next to it.
 
 - The watch list (O) is what can stop being right as time passes. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
-- Give every row a **guard**, the first of these that is possible: (1) it cannot go wrong, because the wrong thing is refused or corrects itself; (2) it says so itself, to the person who has to act, at the moment it happens, with what to do; (3) it stops or runs out by itself unless someone says it is still needed. Only what no guard can catch is looked at on a set day, and as rarely as the harm allows.
-- A guard is part of the result: it becomes an item or a task, with a check that trips it on purpose.
-- Build in what guards and check rounds need: values that change over time as settings or data, never in the code; something that shows it is running and when it last worked; a way back to the previous version; a backup that can be restored; the whole round started by one command or one prompt. What is missing becomes an item or a task.
+- Give every row a **guard**, the first of these that is possible: (1) it cannot go wrong, because the wrong thing is refused or corrects itself; (2) it says so itself, to the person who has to act, at the moment it happens, with what to do; (3) it stops or runs out by itself unless someone says it is still needed. Something that only runs when a person opens it cannot report that nobody uses it: that needs (2) at the next opening, or a set day. Only what no guard can catch is looked at on a set day, and as rarely as the harm allows; where the harm is small and shows by itself in use, the row says &quot;no set day&quot;. A frequency the user chose changes only with their yes. If the result would stay right only as long as someone keeps watching it, change the design or tell the user before anything is built.
+- A guard is part of the result: it belongs to an item or is a task of its own, with a check that trips it on purpose.
+- Build in what guards and check rounds need: values that change over time as settings or data, never in the code; something that shows it is running and when it last worked; a way back to the previous version; a backup, that can be restored, of whatever would be lost with one machine or account, the result itself included; the whole round started by one command or one prompt. What is missing becomes an item or a task.
 
 ## 4. Tasks: the same work, cut for agents
 
@@ -842,13 +841,13 @@ Fix what is wrong or unsafe, starting with a check that shows it where a command
 
 ## On course: after every item
 
-When all tasks of an item are done and their checks pass, without waiting for its review, and after a group has been joined, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
+When all tasks of an item are done and their checks pass, without waiting for its review, after a group has been joined, and halfway through an item with more than about five tasks, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
 
 - Does it still lead to the Why, by the way each What was to be seen? Use what exists so far as the person it is for would.
 - Did we learn something that knocks out a guess the work stands on, or that makes a later item unnecessary?
 - Is effort going into something that serves no What?
 
-On course: note it in the item&#39;s row in PROGRESS.md section 5 (add the row now; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself; the reason, a What, a How, the scope or the deadline, only the user.
+On course: note it in the item&#39;s row in PROGRESS.md section 5 (add the row now, and the column if an older table has none; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself, and a missing guard you add as a task; the reason, a What, a How, the scope or the deadline, only the user.
 
 ## The end of a milestone or the project
 
@@ -856,7 +855,7 @@ The last task in the flow.
 
 1. **The purpose.** That every item is done does not prove that the Why is met. Someone who did not build it (found as in &#39;Review&#39;) gets `assets/reviewer.md`, the real result, and the Why and the three Whats with how each was to be seen (PLAN.md section 1), uses the result first, and then judges: met, not met, or only real use can show. This can happen at the same time as the last item review and, with extra care, the security review (PROGRESS.md section 6), but not by the same agent: whoever has read the design no longer sees the result as its user does. One row each in PROGRESS.md section 5. Not met because of a fault: fix it. Not met although all works as designed: the work is not done; tell the user and propose a new item, or going back to define. Only real use can show: agree with the user what to look at and by when (if there is an OPERATE.md, as a row in its section 2); release does not wait for it.
 2. **Safety.** When the last fix is in, complete S1-S6 in PROGRESS.md section 6, each with proof. A &quot;no&quot; that can hurt someone stops the release; any other &quot;no&quot; goes into the release message. For S5, take the result back once, where that is safe: a copy, a draft, a test place.
-3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it. On a copy, trip every guard of section 2 on purpose, make one of the changes it asks for (a new product in the list, a new limit) and, if there are backups, restore one. What has never been tried does not count as existing. Log it.
+3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it. On a copy of the current state, changes not yet committed included, trip every guard of section 2 on purpose, make one of the changes it asks for (a new product in the list, a new limit) and, if there are backups, restore one. What has never been tried does not count as existing. Log it, with what could not be tried yet.
 4. **Release.** Show the user in one message how to use what was made, what the checks found that matters to them, how it reaches the people who use it and how it is taken back, and what you would change in how the work is done (`stages/operate.md`, &#39;Learn&#39;), if anything. After their yes, do what PLAN.md section 4 says under the items; then look at what it names. Without a yes, write in PROGRESS.md section 1 that this waits for the user, and stop there.
 5. Go on with `stages/operate.md`. If that was left out, the project ends here: hand over the result, and say in PROGRESS.md section 1 that it is finished.
 
@@ -882,7 +881,7 @@ Starts when something has been released. What keeps it right are the guards that
 
 ## Switch it on (right after the first release)
 
-The guards were tripped on a copy in the rehearsal. Where the result now really runs, only check that their messages reach the right person, without feeding it wrong data or stopping anything people use. Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
+The guards were tripped on a copy in the rehearsal. Where the result now really runs, only check that messages they send reach the right person (nothing to do for those shown on the screen), without feeding it wrong data or stopping anything people use. Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
 
 ## One check round
 
@@ -892,7 +891,7 @@ OPERATE.md must be enough for this, for a person as well as for an agent that ha
 2. **Look at every row that is due.** Rows do not depend on each other, so they can be looked at at the same time.
 3. **Act on what you find.**
    - *Fine*: nothing to do but the next date.
-   - *Stale*: do what the row says. What section 1 allows, do; for the rest, propose and wait. A change to the result is built like any other: `stages/build.md`, build only, or a new item in PLAN.md when it is more than a correction.
+   - *Stale*: do what the row says. Correct or remove what no longer fits the purpose; do not add something around it. What section 1 allows, do; for the rest, propose and wait. A change to the result is built like any other: `stages/build.md`, build only, or a new item in PLAN.md when it is more than a correction.
    - *Broken*: first the way back (section 3, how-to), then the cause.
 4. **Learn**, briefly (below).
 5. **Log and report.** One row in section 4, the next dates in section 2, saved where the next round finds them. Tell the owner in a few lines: all fine, or what was found, what was done, and what they need to decide. Report also when nothing changed, and when the round could not be done.

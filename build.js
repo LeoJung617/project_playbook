@@ -144,7 +144,14 @@ S.stages = P.map((p, i) => {
     + (p.game?.length ? box('게임이면', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('글처럼 코드가 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
     + (p.cc?.length ? box('Claude Code를 쓴다면', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + `<details class="box why"><summary>근거</summary><p>${src}</p></details></aside></article>`;
 }).join('\n');
-S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)}</p><details class="src"><summary>출처 ${x.src.length}개</summary><ul>${x.src.map(k => `<li>${link(k)}</li>`).join('')}</ul></details></div>`).join('');
+const oneP = x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)}</p><details class="src"><summary>출처 ${x.src.length}개</summary><ul>${x.src.map(k => `<li>${link(k)}</li>`).join('')}</ul></details></div>`;
+// 플레이북 자신의 1-3-9는 AGENTS.md 끝의 블록이 원본이다. 화면은 그것을 그대로 읽어 보여 주고, 일하는 방식을 What마다 묶는다.
+const OWN = r('AGENTS.md').split(/^## 1-3-9 Principle/m)[1] || '';
+const own = k => { const m = OWN.match(new RegExp('^(?:- )?' + k.replace('.', '\\.') + ': (.+)$', 'm')); if (!m) errs.push('AGENTS.md: 1-3-9 줄 없음 ' + k); return m ? esc(m[1]) : '' };
+S['own-why'] = own('Why');
+S['own-whats'] = [1, 2, 3].map(n => `<div><b class="lab">What ${n}</b><h3>${own('What ' + n)}</h3><ul>${[1, 2, 3].map(j => `<li><b>How ${n}.${j}</b> ${own(`How ${n}.${j}`)}</li>`).join('')}</ul></div>`).join('');
+D.principles.forEach(x => { if (![1, 2, 3].includes(x.what)) errs.push(`${x.id}: what(1~3) 없음`) });
+S.principles = [[1, '시작할 때'], [2, '만드는 동안'], [3, '끝난 뒤']].map(([n, t]) => `<h3 class="mid">${t}</h3><div class="pr">${D.principles.filter(x => x.what === n).map(oneP).join('')}</div>`).join('');
 S.grades = `<b>근거 표시</b>: 원칙마다 출처 원문을 열어 그 출처의 종류로 매겼습니다. ` + Object.entries(D.grades).map(([k, v]) => `<span class="g ${k}">${k} ${esc(v.name)}</span> ${esc(v.basis)}`).join(' · ');
 const row = (cells, labels) => `<tr>${cells.map((c, i) => `<td data-l="${esc(labels[i])}">${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`;
 S.meetings = D.meetings.map(x => row(x, ['언제', '정하는 것'])).join('');

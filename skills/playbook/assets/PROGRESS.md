@@ -7,7 +7,7 @@ title: <project name> PROGRESS
 > Where the work stands. Every session starts here.
 
 ## 1. Now (<date>)
-- **What works now:** <in words, for someone who only wants to know how far it is>
+- **What works now:** <in words, for someone who only wants to know how far it is and whether it still goes where it should>
 - **What comes next:**
 - **For the user to do or decide:** <now, or later with the date; or "nothing">
 - **For the next session:** <what is still out and where its answer will be, what to do first, traps>

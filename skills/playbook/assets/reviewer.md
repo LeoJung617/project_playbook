@@ -18,5 +18,6 @@ Writing and other results without code: first skim it the way the person it is f
 **A milestone or the whole project**
 1. Use the real result first, as the person it is for, with nothing but what that person will get. Write down where you got stuck and what you came away with.
 2. Then judge each What by how it was to be seen, and then the Why: met, not met, or only real use can show (then say what to look at). Finished items are no proof.
+3. Last, read what stays with the result (how to use it, OPERATE.md if there is one): would someone new understand it at first reading, and could an agent go on from it alone?
 
 **Report**, in the language of the project documents: the verdict first; then what is wrong or unsafe, the worst first, each with where it is, how to see it and what would settle it. Leave out matters of taste. If you found nothing, say what you tried.

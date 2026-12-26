@@ -32,7 +32,7 @@ title: <project name> PLAN
 - **By when:** <date, or "no deadline">
 - **Must not leak or break:** <what, or "nothing">. **Extra care:** <no; or yes, because of payments, personal data or a live system>
 - **Laws and terms:** <what applies and where, or "none">
-- **Once it is out:** <used once; or kept running, looked after by whom, until when>
+- **Once it is out:** <used once; or kept running, until when, and who hears from it when something is no longer right>
 
 Only if it matters here, otherwise delete:
 - **Quality that counts:** <speed, accessibility, languages>

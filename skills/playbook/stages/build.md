@@ -54,13 +54,13 @@ Fix what is wrong or unsafe, starting with a check that shows it where a command
 
 ## On course: after every item
 
-When all tasks of an item are done and their checks pass, without waiting for its review, and after a group has been joined, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
+When all tasks of an item are done and their checks pass, without waiting for its review, after a group has been joined, and halfway through an item with more than about five tasks, the one who leads puts what exists now next to PLAN.md section 1 and answers three questions:
 
 - Does it still lead to the Why, by the way each What was to be seen? Use what exists so far as the person it is for would.
 - Did we learn something that knocks out a guess the work stands on, or that makes a later item unnecessary?
 - Is effort going into something that serves no What?
 
-On course: note it in the item's row in PROGRESS.md section 5 (add the row now; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself; the reason, a What, a How, the scope or the deadline, only the user.
+On course: note it in the item's row in PROGRESS.md section 5 (add the row now, and the column if an older table has none; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself, and a missing guard you add as a task; the reason, a What, a How, the scope or the deadline, only the user.
 
 ## The end of a milestone or the project
 
@@ -68,7 +68,7 @@ The last task in the flow.
 
 1. **The purpose.** That every item is done does not prove that the Why is met. Someone who did not build it (found as in 'Review') gets `assets/reviewer.md`, the real result, and the Why and the three Whats with how each was to be seen (PLAN.md section 1), uses the result first, and then judges: met, not met, or only real use can show. This can happen at the same time as the last item review and, with extra care, the security review (PROGRESS.md section 6), but not by the same agent: whoever has read the design no longer sees the result as its user does. One row each in PROGRESS.md section 5. Not met because of a fault: fix it. Not met although all works as designed: the work is not done; tell the user and propose a new item, or going back to define. Only real use can show: agree with the user what to look at and by when (if there is an OPERATE.md, as a row in its section 2); release does not wait for it.
 2. **Safety.** When the last fix is in, complete S1-S6 in PROGRESS.md section 6, each with proof. A "no" that can hurt someone stops the release; any other "no" goes into the release message. For S5, take the result back once, where that is safe: a copy, a draft, a test place.
-3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it. On a copy, trip every guard of section 2 on purpose, make one of the changes it asks for (a new product in the list, a new limit) and, if there are backups, restore one. What has never been tried does not count as existing. Log it.
+3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it. On a copy of the current state, changes not yet committed included, trip every guard of section 2 on purpose, make one of the changes it asks for (a new product in the list, a new limit) and, if there are backups, restore one. What has never been tried does not count as existing. Log it, with what could not be tried yet.
 4. **Release.** Show the user in one message how to use what was made, what the checks found that matters to them, how it reaches the people who use it and how it is taken back, and what you would change in how the work is done (`stages/operate.md`, 'Learn'), if anything. After their yes, do what PLAN.md section 4 says under the items; then look at what it names. Without a yes, write in PROGRESS.md section 1 that this waits for the user, and stop there.
 5. Go on with `stages/operate.md`. If that was left out, the project ends here: hand over the result, and say in PROGRESS.md section 1 that it is finished.
 
