@@ -1,42 +1,38 @@
-# project_playbook setup instructions (for agents)
+# Use the project playbook in this project (for agents)
 
-The user gave you this document to set up or update the playbook. For setup, do 1-4 in order; for an update, do 'Update'. Read files by appending their path to `BASE`.
+The user gave you this document to start using the playbook here, or to update it. To start, do 1-3 in order; for an update, go to 'Update'. Read files by appending their path to `BASE`.
 
-BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/
+BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/
 
-BASE is pinned to a version tag, so you follow the same edition even if the original changes while you read. If you read this document from a local copy, a fork or an archive, BASE is the folder this document is in (or that repository's address). Setup works from that folder alone, even offline.
+BASE is pinned to a version tag, so you follow the same edition even if the original changes while you read. If you read this document from a local copy, a fork or an archive, BASE is the folder it is in (or that repository's address); that works offline too.
 
-Talk to the user in the user's language. The procedures and templates are in English; the language rule for documents is at the end of `skills/playbook/SKILL.md`.
+Talk to the user in their language. The procedures and templates are in English; what language the documents are written in is said in `skills/playbook/SKILL.md`, 'Documents'.
 
-## 1. Setup
-Read `skills/playbook/stages/setup.md` and follow it. The `assets/` files it mentions are under `skills/playbook/assets/`.
-- `project-instructions.md` (the project instruction file, with the working rules every project shares)
-- `claude-code-settings.project.json` (Claude Code only)
+## 1. Put the playbook where you will find it again
+Copy the whole `skills/playbook/` folder into the project's skills folder, under the same name. Claude Code: `.claude/skills/playbook/`; other agents: `.agents/skills/playbook/`. It holds:
+- `skills/playbook/SKILL.md`: how to start, when to meet the user, how documents are written
+- `skills/playbook/principle.md`: the 1-3-9 principle: building it, defending it, changing it
+- `skills/playbook/stages/`: one procedure per stage (define, study, design, setup, build, operate)
+- `skills/playbook/assets/`: the templates
 
-If you cannot write files in this app, the setup procedure says what to tell the user instead (No file access).
+If the agent does not support skills, add one line to the project's instruction file: "The project playbook is in .agents/skills/playbook/SKILL.md. Read it and follow it when a project, feature or deliverable begins, or when the user names one of its stages."
 
-## 2. Put the procedures in the project
-So the user can later call `/playbook <stage>`, copy the whole `skills/playbook/` folder into the project's skills folder under the same name. Claude Code: `.claude/skills/playbook/`; other agents: `.agents/skills/playbook/`. It contains:
-- `skills/playbook/SKILL.md` (takes a stage name and points to its procedure file)
-- one procedure file per stage under `skills/playbook/stages/` (setup, define, study, design, build, retro)
-- the templates under `skills/playbook/assets/`
+If you cannot write files here, copy nothing: read the files from BASE when you need them, and tell the user that the next conversation needs this address again.
 
-If the agent does not support skills, add one line to the project instruction file: "Stage procedures are in .agents/skills/playbook/stages/<stage>.md. When the user says 'playbook <stage>', read it and follow it."
+## 2. Reviewer and automatic checks (Claude Code only)
+- Reviewer: copy `skills/playbook/assets/reviewer.md` to `.claude/agents/reviewer.md`.
+- Hooks: copy `hooks/protect-tests.sh` (asks before an existing test is edited) and `hooks/fast-check.sh` (runs a fast check at the end of a turn; does nothing until it is switched on) to `.claude/hooks/`, and merge the `hooks` part of `hooks/hooks.json` into `.claude/settings.json`, with `${CLAUDE_PLUGIN_ROOT}/hooks/` replaced by `${CLAUDE_PROJECT_DIR}/.claude/hooks/`.
 
-## 3. Reviewer and automatic checks (Claude Code only)
-- Reviewer: copy `agents/reviewer.md` to `.claude/agents/reviewer.md`.
-- Hooks: copy `hooks/protect-tests.sh` (asks before existing tests are edited) and `hooks/fast-check.sh` (fast check at the end of a turn) to `.claude/hooks/`, and register them under `hooks` in `.claude/settings.json`. Use the format of `hooks/hooks.json`, replacing `${CLAUDE_PLUGIN_ROOT}/hooks/` with `${CLAUDE_PROJECT_DIR}/.claude/hooks/`. Whether to turn on the fast check was already decided in the setup procedure of step 1 (This project, step 5). If it is not turned on, that hook does nothing.
+The permission rules come later, with the setup stage.
 
-## 4. Report
-Show a table of the files you created and changed, and tell the user how it runs next: the skill starts by itself when they begin a new project, feature or deliverable, and they can also call a stage directly: in Claude Code with a slash (`/playbook build`); in agents that cannot call skills with a slash, by naming the stage as below.
-- Build only, without project documents: `/playbook build` or "follow the build stage of playbook"
-- The whole flow: `/playbook define` → `/playbook study` → `/playbook design` → `/playbook build` for each item (R) → `/playbook retro` at the end. There are four project documents: PLAN, STUDY, DESIGN, PROGRESS.
+## 3. Start
+Go on with 'Start' in `skills/playbook/SKILL.md`. Its first message asks for the reason behind the work and how much of the playbook to use. End that message with one or two lines: what you put where, what could not be put, and that from now on it is enough to say what they want, or to name a stage (`/playbook build` in Claude Code, where a restart may be needed first; "follow the build stage of playbook" elsewhere). If there is no work to start yet, send only those lines and stop. If they choose to go without the playbook, offer to take out what you put in.
 
 ## Update
-When the user gives you this document and asks to update project_playbook:
-1. Read the current version from the 'Playbook' line of the project instruction file (older versions wrote it as '플레이북'). If there is no such line, infer it from traces: skill folders named `project-*` → before 5.0.0; several `playbook-*` → before 6.0.0; no '보안 검사' (security check) line in the instruction file → before 5.1.0; no '운영 점검' (operations check) in the progress template or documents → before 5.2.0; all present → 5.2.0. If still unsure, ask the user.
-2. From `CHANGELOG.md` in BASE, collect 'To do' and 'Migration' (in sections before 7.0.0: '해야 할 것' and '옮기는 법') of every newer version, oldest first.
-3. Show the work as a table, get confirmation, then do it. Replace the copied skill folder, reviewer and hooks with the new edition (delete old folders with other names). In the project documents only add fields and tables, or rename headings as a migration says. If human-written content would have to be deleted or moved, ask separately. If something that setup should have decided is missing (whether to turn on the fast check, permission rules), ask now.
-4. Update the 'Playbook' line to the new version and show a table of the changed files.
+When the user asks to update project_playbook:
+1. Read the edition in use from the 'Playbook' line of the instruction file (before 7.0.0: '플레이북'). No such line: ask.
+2. From `CHANGELOG.md` in BASE, collect 'To do' and 'Migration' (before 7.0.0: '해야 할 것' and '옮기는 법') of every newer version, oldest first. Where a later version undoes an earlier step, do only the later one.
+3. Show the work as a table and do it after the user's yes. Replace the copied skill folder, the reviewer and the hooks (delete old folders with other names). In the project documents, move text as the migration says and keep its numbers (R, T, O); do not delete anything a person wrote without asking for exactly that.
+4. Update the 'Playbook' line and show which files changed.
 
-If installed as a plugin, first run `claude plugin update project-playbook` to update the procedures, then do only 2-4.
+Installed as a plugin: do 1 and 2, ask in 3, and after the yes run `claude plugin update project-playbook` and do 3 and 4 without replacing the skill folder, the reviewer and the hooks.

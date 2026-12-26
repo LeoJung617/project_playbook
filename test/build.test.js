@@ -32,7 +32,7 @@ test('site is readable without scripts (agents) and links the setup document', (
   const p = JSON.parse(fs.readFileSync(path.join(root, 'catalog/playbook.json'), 'utf8'));
   const un = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
   const html = allPages(root).replace(/<script[\s\S]*?<\/script>/g, '');
-  const text = un(html.replace(/<[^>]+>/g, ' '));
+  const text = un(html.replace(/<span class="nb">([^<]*)<\/span>/g, '$1').replace(/<[^>]+>/g, ' ')); // nb: 줄 끝에서 갈라지지 않게 묶기만 한 글
   const setup = `https://raw.githubusercontent.com/LeoJung617/project_playbook/v${p.version}/AGENT_SETUP.md`;
   assert.ok(html.includes(`href="${setup}"`), '적용 문서 링크 없음');
   for (const m of p.start) for (const s of m.steps) for (const [, c] of s.cmds || []) assert.ok(text.includes(c), '설치 명령 없음 ' + c.slice(0, 30));
@@ -70,7 +70,7 @@ test('adding a stage needs only its procedure file, catalog entry and SKILL.md r
   const st = path.join(d, 'skills/playbook/stages');
   fs.writeFileSync(path.join(st, 'extra.md'), '# Trial stage\n\n1. Do it.\n\n## Before you finish\n\n- The trial stage check line\n');
   const sk = path.join(d, 'skills/playbook/SKILL.md');
-  fs.writeFileSync(sk, fs.readFileSync(sk, 'utf8').replace('| retro |', '| extra | `stages/extra.md` | 시험 |\n| retro |'));
+  fs.writeFileSync(sk, fs.readFileSync(sk, 'utf8').replace('| operate |', '| extra | `stages/extra.md` | 시험 |\n| operate |'));
   const cf = path.join(d, 'catalog/playbook.json'), c = JSON.parse(fs.readFileSync(cf, 'utf8'));
   c.phases.push({ ...c.phases.at(-1), id: 'extra', n: '시험', name: '시험', stage: 'extra', setting: '/playbook extra', checks: ['시험 단계의 확인 줄'], finish: [] });
   fs.writeFileSync(cf, JSON.stringify(c));
@@ -81,7 +81,7 @@ test('adding a stage needs only its procedure file, catalog entry and SKILL.md r
   c.phases.at(-1).checks = []; fs.writeFileSync(cf, JSON.stringify(c));
   assert.throws(() => execFileSync('node', [path.join(d, 'build.js')], { stdio: 'pipe' }), '화면 목록과 절차 파일 목록 수가 다르면 build가 막는다');
   assert.ok(!/repeat\(\d+,/.test(html.match(/\.map\{[^}]*\}/)[0]), '단계 지도가 칸 수를 고정하지 않는다');
-  assert.ok(fs.readFileSync(path.join(d, 'site/llms.txt'), 'utf8').includes('extra — Trial stage'), 'llms.txt 단계 목록');
+  assert.ok(fs.readFileSync(path.join(d, 'site/llms.txt'), 'utf8').includes('[Trial stage]('), 'llms.txt 단계 목록');
 });
 
 function repo() {

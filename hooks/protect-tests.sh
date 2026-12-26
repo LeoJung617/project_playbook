@@ -10,6 +10,7 @@ case "$file" in
   */test/*|*/tests/*|*/__tests__/*|*/spec/*|*.test.*|*.spec.*|*_test.*|*/test_*|*Test.*|*Tests.*|*_spec.*) ;;
   *) exit 0 ;;
 esac
-git -C "$root" ls-files --error-unmatch -- "$file" >/dev/null 2>&1 || exit 0
+# Ask git in the file's own folder: an agent may work in a second copy (worktree).
+git -C "$(dirname "$file")" ls-files --error-unmatch -- "$file" >/dev/null 2>&1 || exit 0
 printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"This edits an existing test. If the test is wrong, explain why to the user first. If the edit is only to make it pass, refuse."}}'
 exit 0

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예로 보기: 부탁 한마디에서 운영까지 · Project Playbook</title>
+<meta name="description" content="판매 보고서 하나가 이유, 1-3-9 원칙, 항목, 작업 순서, 점검표로 이어지는 모습">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="에이전트용 요약(llms.txt)">
+<style>
+:root{color-scheme:light;--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:#ffffff;--ink:#14201c;--mute:#4f5f59;--line:#dde5e1;--card:#f5f8f6;--acc:#00704f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}p,li,dd,td{text-wrap:pretty}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans KR",system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{color:var(--lime);max-width:86ch;margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.seg{display:inline-flex;border:1px solid #ffffff55;border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;color:#fff;font:600 15px Inter,"Noto Sans KR",sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+.map{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;position:relative}
+.stp{flex:1 1 150px;background:#ffffff10;border:1px solid #ffffff30;border-radius:12px;color:#fff;text-align:left;padding:12px 10px 10px;cursor:pointer;font:inherit;min-height:84px;display:flex;flex-direction:column;gap:4px}
+.stp b{font:700 26px "Inter Tight",sans-serif;line-height:1}
+.stp span{font-size:14px;font-weight:600;line-height:1.25}
+.stp small{font-size:13px;color:#cfe3d9;line-height:1.3}
+.chk li.sub{font-weight:700;margin-top:18px;list-style:none;padding-left:4px}
+.stp[aria-current=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.stp[aria-current=true] small{color:#2c5a4e}
+.stp:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:560px){.stp{flex-basis:130px}}
+.shead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.shead .n{font:700 clamp(40px,6vw,64px)/1.05 "Inter Tight","Noto Sans KR",sans-serif;color:var(--acc)}
+.shead h2{margin:0}
+.when{color:var(--mute);font-size:15px;margin:6px 0 0}
+.goal{font-size:18px;margin:16px 0 20px;max-width:70ch}
+ul.chk{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ul.chk li{border-bottom:1px solid var(--line);padding:10px 4px 10px 22px;position:relative}ul.chk li:not(.sub)::before{content:"";position:absolute;left:4px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.chk-h{font-size:17px;margin:0 0 4px}.chk-note{color:var(--mute);font-size:14px;margin:0 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--coral);color:#fff;border-radius:6px;padding:0 7px;margin-right:6px}
+aside .box{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+aside h3{font-size:15px;margin-bottom:6px;color:var(--acc)}
+aside .me{background:var(--lime);color:#14201c}
+aside .me h3{color:var(--deep)}
+aside p{margin:0}
+.nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{font:600 15px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+section.alt{background:var(--card)}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
+.pr div{border-top:1px solid var(--line);padding:14px 0}
+.pr h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
+.pr p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.g{flex:none;white-space:nowrap;font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px;color:#fff;background:var(--deep)}
+.g.B{background:#3d7a68}.g.C{background:#5f6f68}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{font:600 14px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.code{position:relative}
+.code pre{background:#0f1a17;color:#e6f5c8;border-radius:14px;padding:18px 20px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.code pre a{color:inherit}
+.code .btn{position:absolute;top:10px;right:10px;background:var(--lime);color:var(--deep);border:0}
+.where{color:var(--mute);font-size:15px;margin:10px 0 0}
+.path{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}.path.big{background:var(--card);border:0}.path h3{font-size:18px;margin-bottom:8px}.path ul{margin:0;padding-left:20px}.path li{margin:6px 0}.path p{margin:10px 0 0}
+.inst{margin-bottom:16px}.inst h3{font-size:15px;color:var(--acc);margin-bottom:6px}.inst .code pre{padding-right:84px}.inst p{margin:6px 0 0;color:var(--mute);font-size:14px}
+ul.after{margin:8px 0 0;padding-left:20px}ul.after li{margin:6px 0}
+.dark{background:var(--deep);color:#fff}.dark h2{color:#fff}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){ol.flow{grid-template-columns:minmax(0,1fr)}}
+ol.flow li{counter-increment:f;background:var(--card);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;left:18px;top:14px;font:700 28px/1 "Inter Tight",sans-serif;color:var(--acc)}
+ol.flow b{display:block;margin-bottom:4px}ol.flow span{color:var(--mute);font-size:15px}
+aside ul{margin:0;padding-left:18px}aside li{margin:4px 0}
+.cc{border:1px dashed var(--line);background:none!important}
+details.why summary{cursor:pointer;font:700 15px "Inter Tight","Noto Sans KR",sans-serif;color:var(--acc)}details.why span{display:block;margin-top:8px;font-size:14px}details.why .note{color:var(--mute)}details.why summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.tgroup{flex-basis:100%;font-size:13px;color:var(--mute);margin:10px 0 6px;font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}.jump a{color:#fff;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kinds .path{background:var(--card);border:0;margin:0;padding:20px 24px}.alt .kinds .path{background:var(--bg)}
+@media(max-width:860px){.modes,.kinds{grid-template-columns:minmax(0,1fr)}}
+.mode{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:22px 24px}.mode:first-child{border-color:var(--acc)}
+.mode h3{font-size:22px;margin-bottom:4px}.mode>p{color:var(--mute);margin:0 0 16px}
+.mode ol{list-style:none;counter-reset:m;padding:0;margin:0}
+.mode li{counter-increment:m;position:relative;padding:0 0 18px 44px}
+.mode li::before{content:counter(m);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font:700 15px/30px "Inter Tight",sans-serif;text-align:center}
+.mode li b{display:block;margin:2px 0 6px}.mode li p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.mode .who{font-size:13px;font-weight:600;color:var(--acc);margin:8px 0 4px}
+.mode .code pre{padding-right:84px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.src{padding-left:20px;margin:0}ol.src li{margin:6px 0}
+footer{color:var(--mute);font-size:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+@media(max-width:600px){.code{display:flex;flex-direction:column}.code .btn.copy{position:static;align-self:flex-end;margin-bottom:6px;min-height:36px}.code pre,.mode .code pre,.inst .code pre{padding-right:16px;padding-left:16px}}
+
+.js .pane:not(.on),.js .stage-art:not(.on){display:none}
+[hidden]{display:none!important}html:not(.js) .copy{display:none!important}.js .pane>h3{display:none}.pane>h3{font-size:18px;margin:24px 0 8px}
+.tabs{display:none}.js .tabs{display:flex}
+.stage-art{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;padding-bottom:40px}.stage-art+.stage-art{border-top:1px solid var(--line);padding-top:40px}.js .stage-art{border:0;padding:0}
+@media(max-width:860px){.stage-art{grid-template-columns:minmax(0,1fr)}}
+a.stp{text-decoration:none}
+.lede{font-size:clamp(17px,2vw,20px)}
+.flow-line{font:700 clamp(16px,2vw,19px) "Inter Tight","Noto Sans KR",sans-serif;color:#fff;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 10px}.flow-line a{color:#fff;text-decoration:none;border-bottom:2px solid var(--lime)}.flow-line span{color:var(--lime)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid #ffffff55;color:#fff}.cta a.pri{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.agent{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:0}.words dt{font-weight:700;color:var(--deep)}.words dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.words{grid-template-columns:minmax(0,1fr);gap:12px}}
+.wide1 td:first-child{width:15em}.allsrc{margin-top:28px}.allsrc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.pane .code pre{padding-right:96px}
+.btn{text-decoration:none;display:inline-flex;align-items:center}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;padding:8px 12px;border-radius:8px}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 20px;padding-inline:max(5vw,16px);max-width:none}
+.top .brand{font:700 17px "Inter Tight",sans-serif;color:var(--deep);text-decoration:none;white-space:nowrap;min-height:56px;display:inline-flex;align-items:center}
+.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.top .links::-webkit-scrollbar{display:none}
+.top .links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px}
+.top .links a:hover{background:var(--card)}
+.top .links a[aria-current=page]{background:var(--deep);color:#fff}
+@media(max-width:760px){.top{position:static}.top .wrap{flex-direction:column;align-items:stretch;gap:0}.top .brand{min-height:44px}.top .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -6px 8px}.top .links a{justify-content:center;padding:0 6px}html{scroll-padding-top:16px}}
+.pagehead{background:var(--deep);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
+.crumb{font-size:14px;color:#cfe3d9;margin:0 0 8px}.crumb a{color:#fff}
+.pagehead h1{font-size:clamp(30px,4.5vw,46px)}
+.pagehead p.sub{color:var(--lime);max-width:68ch;margin:10px 0 0}
+.pagehead+main>.dark:first-child{padding-top:0}.pagehead+main>.dark:first-child>.wrap>.map:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}.card b{font:700 20px "Inter Tight","Noto Sans KR",sans-serif;color:var(--deep)}.card span{color:var(--mute);font-size:15px}.card em{font-style:normal;font-weight:600;color:var(--acc);margin-top:auto;padding-top:8px}
+.pager{border-top:1px solid var(--line)}.pager .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pager a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);min-height:44px}
+.pager a:hover{border-color:var(--acc)}.pager small{color:var(--mute);font-size:14px}.pager b{font-size:18px;color:var(--deep)}.pager .next{text-align:right;grid-column:2}
+@media(max-width:560px){.pager .wrap{grid-template-columns:minmax(0,1fr)}.pager .next{grid-column:1}}
+.top a:focus-visible,.card:focus-visible,.pager a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.stage-art .me{background:var(--lime);border-radius:14px;padding:18px 22px;margin:0 0 18px}.stage-art .me h3{font-size:17px;color:var(--deep);margin-bottom:8px}.stage-art .me ul{margin:0;padding-left:20px}.stage-art .me li{margin:6px 0}
+details.agent-chk{border:1px solid var(--line);border-radius:14px;padding:0 18px}details.agent-chk summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}details.agent-chk summary::-webkit-details-marker{display:none}details.agent-chk summary::before{content:"+";font:700 20px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.agent-chk[open] summary::before{content:"−"}details.agent-chk[open]{padding-bottom:14px}details.agent-chk summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
+.where.intro{margin:-6px 0 14px;max-width:110ch}
+.nb{white-space:nowrap}
+.pr details{margin-top:6px;font-size:14px}.pr summary{cursor:pointer;color:var(--acc);font-weight:600;padding:5px 0}.pr details ul{margin:2px 0 0;padding-left:18px}.pr details li{margin:4px 0}.pr summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.rec th:nth-child(1){width:26%}.rec th:nth-child(2){width:34%}
+h3.mid{font-size:19px;margin:28px 0 8px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.three>div{background:var(--card);border-radius:16px;padding:20px 22px}.alt .three>div{background:var(--bg)}
+.three h3{font-size:19px;line-height:1.35}.three p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.three ul{list-style:none;margin:12px 0 0;padding:0}.three li{border-top:1px solid var(--line);padding:9px 0;font-size:15px}.three li b{color:var(--acc);font-size:13px;margin-right:4px}
+.lab{display:block;font:700 14px "Inter Tight",sans-serif;color:var(--acc);margin-bottom:4px}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:860px){.chain{grid-template-columns:minmax(0,1fr)}}
+.chain blockquote{margin:0 0 16px;padding:14px 18px;border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;font-size:17px}
+.chain dl{margin:0}.chain dt{font-weight:700;color:var(--acc)}.chain dd{margin:0 0 12px;padding-left:18px;border-left:2px solid var(--line)}
+.whybox{background:var(--deep);color:#fff;border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center}.whybox b{color:var(--lime);font-size:15px}.whybox p{margin:10px 0 0;font-size:clamp(18px,2vw,21px);line-height:1.6}
+ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:20px 0 32px}
+.tf>li{position:relative;flex:1 1 0}.tf>li.par{flex:2.4 1 0;border:2px dashed var(--acc);border-radius:16px;padding:12px 14px 14px}
+.tf>li+li::before{content:"→";position:absolute;left:-30px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:var(--acc)}
+.tf small{display:block;color:var(--acc);font-weight:700;font-size:13px;margin-bottom:8px}
+.tf .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tf.whole .t+.t{margin-top:8px}.tf.whole .t{font-size:14px}.tf.whole .t b{font-size:15px}
+.tf .t{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}.tf .t b{display:block;color:var(--acc);font-size:13px}
+@media(max-width:860px){ol.tf{flex-direction:column;align-items:stretch;gap:36px}.tf>li+li::before{content:"↓";left:50%;top:-31px;transform:translateX(-50%)}}
+@media(max-width:420px){.tf .g2{grid-template-columns:minmax(0,1fr)}}
+</style><script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="example">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html">처음</a><a href="example.html" aria-current="page">예로 보기</a><a href="how.html">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">근거</a><a href="templates.html">양식·절차</a></div></div></nav>
+<header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › 예로 보기</p><h1>예로 보기: 부탁 한마디에서 운영까지</h1><p class="sub">판매 보고서 하나가 이유, <span class="nb">1-3-9</span> 원칙, 항목, 작업 순서, 점검표로 이어지는 모습</p></div></header>
+<main id="main">
+<section class="band" id="why"><div class="wrap">
+ <h2>부탁에서 이유로</h2>
+ <p class="where intro">이 플레이북을 시험하며 같은 과제를 여러 번 돌려 나온 것을 추려 옮겼습니다. 사장님은 시험용으로 꾸민 사람입니다.</p>
+ <div class="chain"><div><blockquote>가게 세 곳이 매주 판매 파일을 보내는데 형식이 다 달라요. 세 개를 읽어서 한눈에 보는 주간 보고서를 만들어 주는 걸 만들어 줘.</blockquote><dl><dt>왜 보고서가 필요한가요?</dt><dd>월요일 아침마다 무엇을 더 주문할지 정해야 해서요.</dd><dt>지금은 왜 안 되나요?</dt><dd>파일 세 개를 손으로 합치면 수요일에야 끝나요.</dd><dt>늦으면 무슨 일이 생기나요?</dt><dd>잘 팔리는 물건이 주문하기 전에 떨어져요. 벌써 두 번 있었어요.</dd><dt>또 걱정되는 것이 있나요?</dt><dd>가게들이 새 상품을 말없이 들여놓기도 해요.</dd></dl></div><div class="whybox"><b>그래서 진짜 이유는 (Why)</b><p>세 가게의 판매를 손으로 합치느라 주문이 늦어 잘 팔리는 물건이 떨어지니, 월요일 아침에 맞는 숫자를 보고 바로 주문을 정할 수 있어야 한다.</p></div></div>
+</div></section>
+
+<section class="band alt" id="principle"><div class="wrap">
+ <h2>이유에서 원칙으로</h2>
+ <p class="where intro">이유를 다시 읽으면 그 안에 이룰 것 셋이 있습니다. '월요일 아침에'에서 What 1이, '맞는 숫자를 보고'에서 What 2가, '바로 주문을 정할 수'에서 What 3이 나옵니다. What마다 일하는 방향(How)을 셋씩 붙이면 이유 하나, 이룰 것 셋, 방향 아홉이 됩니다. 이것을 <span class="nb">1-3-9</span> 원칙이라고 부릅니다. 에이전트는 일할 때마다 여기에 비춰 보고, 어긋나면 멈추고 묻습니다. 바꿀 수는 있지만 늘리지는 않습니다. 늘어나면 무엇이 정말 중요한지 알 수 없게 되기 때문입니다.</p>
+ <div class="three"><div><b class="lab">What 1</b><h3>월요일 아침 주문을 정하기 전에 세 가게의 판매가 한곳에 모여 있다.</h3><ul><li><b>How 1.1</b> 매주 손으로 하는 일은 받은 파일을 넣는 정도로 줄인다. 손일이 늘면 다시 늦어진다.</li><li><b>How 1.2</b> 가게에 양식을 바꿔 달라고 하지 않고, 지금 보내는 파일 그대로 받는다.</li><li><b>How 1.3</b> 기능이나 꾸밈을 늘리기보다, 월요일에 쓸 수 있는 가장 작은 것부터 내놓는다.</li></ul></div><div><b class="lab">What 2</b><h3>원래 파일을 다시 열어 보지 않아도 보고서의 숫자를 믿을 수 있다.</h3><ul><li><b>How 2.1</b> 모르는 상품이나 읽지 못한 줄은 조용히 빼지 않고 눈에 띄게 보여 준다.</li><li><b>How 2.2</b> 파일이 빠졌거나 다른 주 것이면, 멀쩡해 보이는 보고서를 내지 않고 무엇이 문제인지 먼저 알린다.</li><li><b>How 2.3</b> 반품처럼 세는 방법이 갈리는 것은 한 가지로 정하고, 그 방법을 보고서에 적어 둔다.</li></ul></div><div><b class="lab">What 3</b><h3>보고서만 보고 무엇을 더 주문할지 정할 수 있다.</h3><ul><li><b>How 3.1</b> 많이 팔린 것이 먼저 눈에 들어오게 한다.</li><li><b>How 3.2</b> 주문은 개수로 하니 개수를 앞세우고 금액은 참고로 둔다.</li><li><b>How 3.3</b> 얼마나 주문할지는 보고서가 아니라 사장님이 정한다. 보고서는 판단할 사실만 보여 준다.</li></ul></div></div>
+</div></section>
+
+<section class="band" id="study"><div class="wrap">
+ <h2>방법은 양쪽에서 찾기</h2>
+ <p class="where intro">이룰 것마다 어떻게 할지를 두 번 따로 생각합니다. 이미 효과가 확인된 방법을 찾아보고, 아무것도 없다고 치고 새로 만든다면 어떻게 할지도 적습니다. 그다음 나란히 놓고 고릅니다.</p>
+ <table class="stack"><thead><tr><th>질문</th><th>이미 확인된 방법</th><th>새로 만든다면</th><th>고른 것</th></tr></thead><tbody><tr><td data-l="질문"><b>월요일 아침에 늦지 않게 보려면?</b></td><td data-l="확인된 방법">엑셀 등의 &#39;폴더에서 합치기&#39;(공식 안내). 파일의 모양이 모두 같아야 한다</td><td data-l="새로 만든다면">가게마다 읽는 법을 따로 두고 한 모양으로 바꾼다. 안 온 가게는 &#39;안 옴&#39;이라고 적는다</td><td data-l="고른 것">둘을 합친다: 한 모양으로 바꿔 합치는 것은 가져오고, 가게별로 읽는 것은 새로 만든다</td></tr><tr><td data-l="질문"><b>빠진 것이 없는지 어떻게 아나?</b></td><td data-l="확인된 방법">원래 파일과 줄 수, 합계를 맞춰 본다(데이터 점검 도구의 안내). 어느 줄이 빠졌는지는 모른다</td><td data-l="새로 만든다면">모든 줄을 판매, 반품, 못 읽음, 다른 주 가운데 하나에 넣는다</td><td data-l="고른 것">둘을 합친다: 합계도 맞춰 보고, 줄마다 갈 곳도 정한다</td></tr><tr><td data-l="질문"><b>무엇을 보여 줘야 주문을 정하나?</b></td><td data-l="확인된 방법">남은 재고로 &#39;며칠 치 남았나&#39;를 보거나, 매출이 큰 상품부터 본다(쇼핑몰 서비스의 안내)</td><td data-l="새로 만든다면">금액이 아니라 팔린 개수를 먼저 보여 준다. 주문은 개수로 하기 때문이다</td><td data-l="고른 것">새로 만드는 쪽을 고른다: 재고 숫자가 없어 며칠 치인지 셀 수 없고, 매출 순으로 보면 가장 많이 팔린 공책이 넷째로 밀린다</td></tr></tbody></table>
+</div></section>
+
+<section class="band alt" id="items"><div class="wrap">
+ <h2>원칙에서 항목으로</h2>
+ <p class="where intro">항목은 내가 받아서 직접 확인할 수 있는 것 하나입니다. 저마다 어느 What에 도움이 되는지, 무엇이 사실이 되면 끝인지가 적혀 있습니다.</p>
+ <table class="stack"><thead><tr><th>항목</th><th>무엇을 위해</th><th>이러면 끝</th></tr></thead><tbody><tr><td data-l="항목"><b>R-01 한 장으로 합치기</b></td><td data-l="무엇을 위해">What 1, 2, 3</td><td data-l="이러면 끝">지난주 파일 셋을 넣으면 미리 계산해 둔 답(40개, 375,000원)과 같은 합계가 나온다. 한 가게 파일이 빠지면 무엇이 빠졌는지 적힌다.</td></tr><tr><td data-l="항목"><b>R-02 이상한 것 알려 주기</b></td><td data-l="무엇을 위해">What 2</td><td data-l="이러면 끝">일부러 망가뜨린 파일을 넣으면, 망가뜨린 것이 하나도 빠짐없이 맨 위에 적힌다.</td></tr><tr><td data-l="항목"><b>R-03 숫자 되짚어 보기</b></td><td data-l="무엇을 위해">What 2</td><td data-l="이러면 끝">표의 숫자를 누르면 그 숫자를 이룬 판매 기록이 나오고, 그 기록을 더하면 누른 숫자와 같다.</td></tr><tr><td data-l="항목"><b>R-04 주문할 개수 적기</b></td><td data-l="무엇을 위해">What 3</td><td data-l="이러면 끝">상품마다 주문할 개수를 적는 칸이 있고, 상품이 30개여도 한 장에 다 보인다. 보고서만 보고 주문을 정할 수 있다(사람이 확인).</td></tr></tbody></table>
+</div></section>
+
+<section class="band" id="whole"><div class="wrap">
+ <h2>전체 구조를 한 장으로</h2>
+ <p class="where intro">항목을 만들려면 어떤 부분이 있어야 하고, 부분끼리 무엇을 주고받는지를 먼저 그립니다. 부분마다 맡은 일은 하나이고, 하지 않을 일도 적습니다. 그래야 나중에 여러 에이전트가 나눠 만들어도 서로 섞이거나 어긋나지 않습니다.</p>
+ <ol class="tf whole"><li><div class="t"><b>가게 세 곳</b>넘기는 것: 판매 파일</div></li><li><div class="t"><b>가게별로 읽기</b>넘기는 것: 한 모양의 판매 기록</div></li><li><div class="t"><b>판매 기록 모음</b>넘기는 것: 판매 기록 (보고서에도)</div><div class="t"><b>상품 목록</b>넘기는 것: 상품 이름</div></li><li><div class="t"><b>이상한 것 찾기</b>넘기는 것: 확인할 것</div></li><li><div class="t"><b>보고서</b>넘기는 것: 개수와 확인할 것</div></li><li><div class="t"><b>사장님</b>넘기는 것: 새 상품의 이름 (상품 목록에)</div></li></ol>
+ <table class="stack"><thead><tr><th>부분</th><th>맡은 일</th><th>받는 것</th><th>넘기는 것</th><th>하지 않는 일</th></tr></thead><tbody><tr><td data-l="부분"><b>가게별로 읽기</b></td><td data-l="맡은 일">가게가 보낸 파일을 읽어 모두 같은 모양의 기록으로 바꾼다</td><td data-l="받는 것">가게의 판매 파일</td><td data-l="넘기는 것">판매 기록, 읽지 못한 줄</td><td data-l="하지 않는 일">파일을 고치거나 줄을 조용히 빼지 않는다</td></tr><tr><td data-l="부분"><b>판매 기록 모음</b></td><td data-l="맡은 일">세 가게의 기록을 한곳에 둔다</td><td data-l="받는 것">읽기가 넘긴 기록</td><td data-l="넘기는 것">보고서와 이상한 것 찾기가 쓸 기록</td><td data-l="하지 않는 일">계산하지 않는다. 한 모양만 받는다</td></tr><tr><td data-l="부분"><b>상품 목록</b></td><td data-l="맡은 일">상품 번호와 이름을 둔다</td><td data-l="받는 것">사장님이 적은 이름</td><td data-l="넘기는 것">상품 이름</td><td data-l="하지 않는 일">사장님만 고친다</td></tr><tr><td data-l="부분"><b>이상한 것 찾기</b></td><td data-l="맡은 일">빠진 가게, 지난 파일, 모르는 상품을 찾는다</td><td data-l="받는 것">판매 기록, 상품 목록</td><td data-l="넘기는 것">확인할 것</td><td data-l="하지 않는 일">스스로 고치지 않고 알리기만 한다</td></tr><tr><td data-l="부분"><b>보고서</b></td><td data-l="맡은 일">사장님이 주문을 정할 수 있게 보여 준다</td><td data-l="받는 것">판매 기록, 확인할 것</td><td data-l="넘기는 것">한 장의 화면</td><td data-l="하지 않는 일">가게 파일을 직접 읽지 않고, 주문을 대신 정하지 않는다</td></tr></tbody></table>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>전체 구조에서 작업 순서로</h2>
+ <p class="where intro">작업은 에이전트 하나가 한 대화 안에서 끝낼 수 있는 일입니다. 화살표 앞이 끝나야 뒤를 시작하고, 점선 안의 여섯은 서로 기다리지 않아 동시에 할 수 있습니다. 판매 기록을 어떤 모양으로 주고받을지 T-01에서 먼저 정해 두기 때문에, 파일을 읽는 일이 끝나지 않아도 그 기록을 보여 주는 일을 만들 수 있습니다. R-01은 T-01~T-04, R-02는 T-02~T-05, R-03은 T-06, R-04는 T-07에서 만들어지고, T-08에서 맞춥니다.</p>
+ <ol class="tf"><li><div class="t"><b>T-01</b> 공통 틀 만들기</div></li><li class="par"><small>동시에 할 수 있음</small><div class="g2"><div class="t"><b>T-02</b> A 가게 읽기</div><div class="t"><b>T-03</b> B 가게 읽기</div><div class="t"><b>T-04</b> C 가게 읽기</div><div class="t"><b>T-05</b> 이상한 것 알려 주기</div><div class="t"><b>T-06</b> 숫자 되짚어 보기</div><div class="t"><b>T-07</b> 주문할 개수 적는 칸</div></div></li><li><div class="t"><b>T-08</b> 만든 조각 맞추기</div></li><li><div class="t"><b>T-09</b> 마무리: 검토, 안전 확인, 연습 점검, 내보내기</div></li></ol>
+ <div class="two">
+  <div>
+   <h3 class="mid">순서를 정하는 법</h3>
+   <ul class="after"><li>동시에 할 수 있는 것은 서로의 결과가 필요 없고, 같은 파일을 건드리지 않는 작업입니다. 여럿이 함께 쓰는 틀은 맨 앞에서 한 에이전트가 먼저 정합니다.</li><li>앞의 것 위에 뒤의 것을 쌓는 일은 한 에이전트가 이어서 합니다. 이런 일을 나누면 오히려 결과가 나빠집니다.</li><li>동시에 할 때는 한 에이전트가 이끕니다. 저마다 그것만 읽고도 일할 수 있는 지시서를 나눠 주고, 끝나면 하나씩 합치면서 그때마다 전체 검사를 돌립니다.</li><li>속도는 내가 고릅니다. 하나씩 하면 토큰을 가장 적게 쓰고, 동시에 하면 빨라지는 대신 더 씁니다. 도중에 바꿔도 됩니다.</li></ul>
+  </div>
+  <div>
+   <h3 class="mid">얼마나 달랐나</h3>
+   <table><thead><tr><th>속도</th><th>걸린 시간</th><th>쓴 토큰</th></tr></thead><tbody><tr><td><b>하나씩</b></td><td>29분</td><td>34만</td></tr><tr><td><b>동시에, 한 번에 셋까지</b></td><td>16분</td><td>86만</td></tr></tbody></table>
+   <p class="where">설계가 끝난 뒤부터 합친 것이 검사를 통과할 때까지 잰 것입니다. 처음부터 끝까지 해 본 시험에서는 에이전트가 &#39;조각이 작아 나눌 필요가 없다&#39;고 했고, 하나씩 이어서 만들었습니다. 동시에 만드는 것은 같은 설계로 따로 한 번 더 돌려 본 것입니다. 한 번씩만 쟀고 쓴 AI 모델도 같지 않아 어림값입니다. 이만한 크기의 일이라면 하나씩 하는 편이 맞습니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="review"><div class="wrap two">
+ <div>
+  <h2>다른 에이전트가 검토</h2>
+  <p>만든 에이전트의 검사는 모두 통과했습니다. 그런데 다른 에이전트가 따로 보니 18,000원을 18원으로 읽는 것 같은 잘못이 여섯 개 나왔습니다. 고친 뒤 한 번 더 보게 하니, 고치다 새로 생긴 잘못도 나왔습니다. 그래서 검토는 만든 에이전트가 아니라 다른 에이전트(검토 에이전트)에게 맡깁니다. 에이전트를 하나 더 띄울 수 없는 앱에서는, 에이전트가 써 준 지시서를 내가 새 대화에 붙여 넣어 맡깁니다.</p>
+ </div>
+ <div>
+  <h2>중간과 끝에서 묻는 것</h2>
+  <p>만드는 동안에도 항목 하나가 끝날 때마다 처음의 이유에 맞게 가고 있는지 봅니다. 끝에서는 항목이 다 되었는지만 보지 않고 그 이유로 돌아갑니다. 월요일에 정말 바로 주문을 정할 수 있나? 이것은 써 봐야 알 수 있으니, 첫 월요일에 무엇을 볼지 적어 두고 내보냅니다.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="watch"><div class="wrap">
+ <h2>끝난 뒤에도 목적을 지키는 안전장치</h2>
+ <p class="where intro">시간이 지나면 어긋날 수 있는 것을 골라 둔 표입니다. 맨 앞은 늘 처음의 이유이고, 나머지는 원칙에서 나옵니다. 가게가 보내는 파일을 그대로 받기로 했으니(How 1.2) 가게가 양식을 바꾸지 않았는지 보고, 모르는 상품도 빼지 않고 보여 주기로 했으니(How 2.1) 상품 목록에 빠진 것이 없는지 봅니다. 사람이나 에이전트가 계속 지켜보지 않아도 되게, 어긋나면 보고서가 스스로 알려 주도록 만들 때 넣어 둡니다. 장치로 알 수 없는 것만 가끔 묻습니다.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>볼 것</th><th>안 맞게 됐다는 신호</th><th>안전장치</th><th>그러면 할 일</th></tr></thead><tbody><tr><td data-l="볼 것"><b>O-1 처음의 이유: 주문이 늦어 물건이 떨어지는 일을 막는다</b></td><td data-l="신호">보고서를 쓰는데도 떨어진 물건이 있다</td><td data-l="안전장치">장치로는 알 수 없어, 석 달에 한 번 사장님께 묻는다</td><td data-l="할 일">까닭부터 찾는다. 도구로 될 일이 아니면 처음부터 다시 정하거나 끝낸다</td></tr><tr><td data-l="볼 것"><b>O-2 가게 파일의 모양</b></td><td data-l="신호">못 읽은 줄이나 모르는 칸이 있다</td><td data-l="안전장치">보고서 맨 위에 어느 가게의 몇째 줄인지 저절로 나온다</td><td data-l="할 일">적어 둔 &#39;가게가 양식을 바꿨을 때&#39; 하는 법대로 한다</td></tr><tr><td data-l="볼 것"><b>O-3 상품 목록</b></td><td data-l="신호">목록에 없는 상품이 팔렸다</td><td data-l="안전장치">보고서 맨 위에 저절로 나오고, 이름을 적으라고 한다</td><td data-l="할 일">목록에 한 줄 더한다</td></tr></tbody></table></div>
+</div></section>
+</main>
+
+<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="prev" href="index.html"><small>← 이전 페이지</small><b>처음</b></a><a class="next" href="how.html"><small>다음 페이지 →</small><b>적용 방식</b></a></div></nav>
+<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/LICENSE">MIT</a></nav><p>Project Playbook v8.0.0 · 근거 확인 2026-12-26</p></div></footer>
+
+<script>
+{
+// 내용은 build.js가 HTML로 미리 써 둔다(스크립트 없이 읽는 에이전트도 같은 내용을 본다). 여기서는 단계 고르기, 탭, 복사, 옛 주소 옮기기만 한다. 아무것도 저장하지 않는다.
+const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const moved=JSON.parse(document.body.dataset.moved||'{}'),go=()=>{const m=moved[location.hash.slice(1)];if(m)location.replace(m)};
+go();addEventListener('hashchange',go);
+const arts=$$('.stage-art'),ids=arts.map(a=>a.id);
+let cur=0;
+function show(i){cur=Math.max(0,Math.min(arts.length-1,i));arts.forEach((a,j)=>a.classList.toggle('on',j===cur));$$('.stp').forEach((b,j)=>b.setAttribute('aria-current',j===cur))}
+const fromHash=()=>ids.indexOf(location.hash.slice(1));
+if(arts.length){
+addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)show(i)});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;const i=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:-1;if(i>=0&&i<arts.length){history.replaceState(null,'','#'+ids[i]);show(i)}});
+show(Math.max(0,fromHash()));
+}
+const panes=$$('.pane'),tabs=$$('#tabs button');
+const tab=i=>{panes.forEach((p,j)=>p.classList.toggle('on',j===i));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+if(tabs.length){$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(tabs.indexOf(b))});tab(0)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button.copy');if(!b)return;try{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').textContent);b.textContent='복사됨'}catch(_){b.textContent='직접 선택해 복사'}setTimeout(()=>b.textContent='복사',1500)});
+}
+</script>
+</body>
+</html>

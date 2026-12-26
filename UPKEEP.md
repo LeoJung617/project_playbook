@@ -1,6 +1,6 @@
 # Playbook upkeep (UPKEEP)
 
-This playbook is itself an 'ongoing' deliverable, so it is checked the same way it asks other projects to be: what goes stale has O-numbers, the signal is checked every cycle, and only updates a human approved are made. Each check asks: does it still serve its purpose, does it still work, did what it relies on change, is there a better way. The result is a GitHub issue that says what was looked at, what was found, why something should change and what is proposed. One scheduled run (see 'Scheduled run': every Sunday morning it does the check and then tells the owner the result in chat) only needs to be pointed at this file. The schedule, the prompt and the procedure live only here.
+This playbook is itself kept running, so it is looked after the way it asks other projects to be, and this file is its OPERATE.md. What a guard can refuse, the build, the tests and CI refuse at every change; the checks here are for what they cannot see. What goes stale has an O-number, its sign is looked for in every check, and only changes that a human approved are made. Each check asks: does it still serve its purpose, does it still work, did what it relies on change, is there a better way. The result is a GitHub issue that says what was looked at, what was found, why something should change and what is proposed. One scheduled run (see 'Scheduled run': every Sunday morning it does the check and then tells the owner the result in chat) only needs to be pointed at this file. The schedule, the prompt and the procedure live only here.
 
 ## Parts of each check
 
@@ -15,12 +15,12 @@ This playbook is itself an 'ongoing' deliverable, so it is checked the same way 
 
 | O | What | Stale signal | Cycle | How to update and who approves |
 | --- | --- | --- | --- | --- |
-| O-6 | The purpose: the 1-3-9 Principle in AGENTS.md and its grounds in PRINCIPLE-LOG.md | A stage, template or rule that goes against a line or serves none; a trial, comparison or issue where the root need was not solved; the total size of `skills/playbook/` and `agents/` grew since the last check with nothing removed | weekly (what changed since the last check), quarterly (everything) | Propose to fix or delete, not to add around it. Repository owner approves |
-| O-1 | Install paths: the two install commands in README, the release zip for claude.ai, the sentence that hands setup to an agent | Running them as written in an empty folder fails or warns | weekly | A fixing PR. Repository owner approves |
+| O-6 | The purpose: the 1-3-9 Principle in AGENTS.md and its grounds in PRINCIPLE-LOG.md | A stage, template or rule that goes against a line or serves none; a trial, comparison or issue where the real reason was not met; the total size of `skills/playbook/` grew since the last check with nothing removed | weekly (what changed since the last check), quarterly (everything) | Propose to fix or delete, not to add around it. Repository owner approves |
+| O-1 | Install paths: the two install commands in README, the release zip for claude.ai, the sentence that hands the playbook to an agent | Running them as written in an empty folder fails or warns | weekly | A fixing PR. Repository owner approves |
 | O-5 | The playbook itself: `node build.js`, the tests, and the latest trial rows in `eval/TASKS.md` | The build or a test fails on main, or the last trial is older than the latest minor version | weekly | A fixing PR. Repository owner approves |
 | O-2 | Evidence: `sources` in `catalog/playbook.json` | A new edition, a broken link, changed or retracted content | weekly (links), quarterly (content) | Propose the rows to change and new links. Repository owner approves |
-| O-3 | Agent features: skill front-matter format and automatic invocation, hook input and output, permission settings format, slash invocation, where chat apps keep instructions | The official changelog shows a feature this playbook uses changed or was removed | weekly | A PR to match. Repository owner approves |
-| O-4 | Way of working: stages, checks, principles | A new approach confirmed in the original from the sources below, or something models now do by default so it no longer needs an instruction | skim weekly, apply at retro | Propose as add/remove candidates. Repository owner approves |
+| O-3 | Agent features: skill front-matter format and automatic invocation, hook input and output, permission settings format, starting several agents and giving each its own copy (worktree settings), scheduled runs, slash invocation, where chat apps keep instructions | The official changelog shows a feature this playbook uses changed or was removed | weekly | A PR to match. Repository owner approves |
+| O-4 | Way of working: stages, checks, principles | A new approach confirmed in the original from the sources below, or something models now do by default so it no longer needs an instruction | skim weekly, change with the next version | Propose as add/remove candidates. Repository owner approves |
 
 ## Sources for improvements (O-4)
 
@@ -54,8 +54,8 @@ To move to another environment: create the run above with that prompt and time, 
 
 ## Check procedure
 
-0. Still on purpose (O-6): compare what changed since the last check (at the first check of a quarter, everything) with each line of the 1-3-9, and read new trial rows and issues for needs that were not solved. If the weakest ground in PRINCIPLE-LOG.md has new results, propose the line to update.
-1. Still working (O-1, O-5): in two temporary folders, run the README install commands as written, and set up an empty project with the hand-to-an-agent sentence. Download the release zip. Run `node build.js` and `node --test test/*.test.js` on main. Record failures and warnings as they are.
+0. Still on purpose (O-6): compare what changed since the last check (at the first check of a quarter, everything) with each line of the 1-3-9, and read new trial rows and issues for reasons that were not met. If the weakest ground in PRINCIPLE-LOG.md has new results, propose the line to update.
+1. Still working (O-1, O-5): in two temporary folders, run the README install commands as written, and start an empty project with the sentence that hands the playbook to an agent. Download the release zip. Run `node build.js` and `node --test test/*.test.js` on main. Record failures and warnings as they are.
 2. What it relies on (O-2): open every link in `sources`. Record those that do not open or have a new edition. At the first check of a quarter, also reread the content and check the playbook's quotes still hold.
 3. What it relies on (O-3): read the official changelogs of the agents in use since the last check date and see whether the O-3 features changed.
 4. A better way (O-4): refresh 'Current practitioners' as described above, then skim the fixed sources and the current practitioners since the last check date. Propose only what you confirmed by opening the original. If you could not open it, say so and do not propose it.
@@ -70,7 +70,6 @@ To move to another environment: create the run above with that prompt and time, 
 ## Check log
 
 From 2026-12-20 each check is an issue with the label `upkeep` (see step 5). Earlier checks:
-
 
 | Date | Still working (O-1, O-5) | What it relies on (O-2, O-3) | A better way (O-4; practitioners added / removed) | PR |
 | --- | --- | --- | --- | --- |

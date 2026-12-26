@@ -8,7 +8,7 @@
     {
       "name": "project-playbook",
       "source": "./",
-      "description": "playbook skill (one procedure per stage), project document templates, a design-based reviewer, hooks that protect existing tests and run a fast check"
+      "description": "playbook skill (five whys, the 1-3-9 principle, one procedure per stage from define to operate), project document templates, an independent reviewer, hooks that protect existing tests and run a fast check"
     }
   ]
 }

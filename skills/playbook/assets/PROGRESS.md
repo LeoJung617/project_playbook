@@ -1,64 +1,59 @@
 ---
-id: <ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying>
+id: <26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying>
 title: <project name> PROGRESS
 ---
-# <project name> PROGRESS
+# <project name>: progress
 
-> Split the item list (R) decided in PLAN, STUDY and DESIGN into tasks (T) with dates, and tick them as you work. Do not rewrite completion criteria; refer to the R-number. Write the content in the user's language.
+> Where the work stands. Every session starts here.
 
-## Current status
-(handoff for the next session, four lines: what is done, what is next, what to watch out for; schedule: on track, or behind by how much and what changes; date last edited)
+## 1. Now (<date>)
+- **How far:** <2 of 5 items checked; 7 of 12 tasks done; now in work: T-08 <name>>
+- **What works now:** <in words, for someone who only wants to know how far it is and whether it still goes where it should>
+- **What comes next:**
+- **For the user to do or decide:** <now, or later with the date; or "nothing">
+- **For the next session:** <what is still out and where its answer will be, what to do first, traps>
 
-## Item progress
-| R-number | Target date | Status | Progress | Delay | PR |
+(about ten lines in all, rewritten each time, not added to)
+
+## 2. Tasks
+**Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 join → T-05 finish: reviews, purpose, safety, rehearsal, release
+**Pace:** one at a time / together, up to <N> (the user's choice, can change at any time)
+
+| Task | For | Needs | Touches | Done when | State |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | | waiting | 0/0 | | |
+| T-01 <result> | R-01 | nothing (or: <T-00: what it takes from it>) | <files, folders, outside things> | <command, or what can be seen> | ready |
+| T-05 finish | all | all tasks | the documents, what the reviews find | sections 5 and 6 are complete, the user said yes to the release | waiting |
 
-Status: waiting / in progress / verifying / done / on hold
+`→` the left side has to be finished first · `( )` can run at the same time · `(user)` only the user can do it
+State: waiting (for what) / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
 
-## Tasks
-### R-01
-- [ ] T-01 <task> (<start>~<end>)
+## 3. Decisions
+Only what someone would otherwise undo or ask again, and what no other document says. Every change to the 1-3-9, the scope or a date belongs here.
 
-## Next / blocked
--
+| Date | Decided | Instead of | Why | By |
+| --- | --- | --- | --- | --- |
 
-## Decisions
-One row per decision that later work depends on (a choice between options, a change of plan). Not for what the documents already say.
+## 4. Lessons
+- <date> <what happened> → <what to do next time>
 
-| Date | Decision | Options not taken | Reason |
+## 5. Checked
+| What | Result | Still on course for the Why? | Proof | Looked at by | Date |
+| --- | --- | --- | --- | --- | --- |
+| R-01 | met / not met / only use can show: look at <what> by <date> | yes / <what was off, what was changed> | <command and what it printed, or a link; what was fixed since, and whether anyone looked at that> | independent / not independent / the user | |
+| What 1 | | - | | | |
+| Why | | - | | | |
+
+## 6. Safety check
+Complete before every release, with proof. What is known earlier, such as which agent could reach what, is written down when it happens. "Does not apply" needs a reason.
+
+| No. | Is it true? | Answer | Proof |
 | --- | --- | --- | --- |
+| S1 | No secrets or personal data in the files, the result or the logs | | |
+| S2 | Every new dependency, tool and connection really exists, is looked after and has no known hole | | |
+| S3 | What comes from outside (users, files, the web, other agents) is checked before it is used, and the server decides who may do what | | |
+| S4 | No agent had private data, content from outside and a way to send things out all at once (what needs the web was looked up by one without the private data); permissions are only what the work needs | | |
+| S5 | There is a way back, and it was tried once where that is safe | | |
+| S6 | The laws and terms in PLAN.md section 2 were read again in the current official text | | |
 
-## Lessons
-One line per pitfall found while building that the next item could hit too: date, R-number, what happened → what to do. Read at the start of each item; retro collects them.
--
-
-## Verification
-One row per R when it is done; at a milestone or project end, one row per root need N (is it solved?).
-
-| R- or N-number | Result (matches / differs / pending: human check by date) | Evidence link (test, PR) | Review (independent / self-review / human) | Date |
-| --- | --- | --- | --- | --- |
-
-## Security check
-Judge at a milestone or project end (before delivery), based on 'Must protect' and the security level in PLAN.md section 0. If not applicable, write "not applicable" and why in the result.
-
-| # | Criterion (pass/fail) | Result | Evidence link | Date |
-| --- | --- | --- | --- | --- |
-| S1 | No secrets or personal data in the repository, deliverables or logs (security check command result) | | | |
-| S2 | New dependencies, tools and connections actually exist, are maintained and have no known vulnerabilities | | | |
-| S3 | External input (user input, files, web, other agents' output) is validated, and authorization is checked server-side | | | |
-| S4 | The agent was not given private data access, external content reading and external sending all at once, and permissions are only what the job needs | | | |
-| S5 | There is a way back: the 'Release' line in PLAN.md section 4 (backup or rollback procedure, approver) exists before deploys, migrations or sends, and the undo was tried once where it is safe | | | |
-| S6 | The laws and terms in PLAN.md section 0 were rechecked against the current official text: effective date, latest amendment, upcoming amendments. A human check if legal judgment is needed. Rechecks during operations go to DESIGN.md section 4 as O-numbers (for a non-code deliverable, the O-number table above 'Operations check') | | | |
-
-- For a non-code deliverable, S1 is checked by reading the deliverable and its sources instead of a command; instead of S3: visibility (link sharing, publishing) was checked, and no one else's text, photos or real names are included without permission.
-- If high, add: check each of the ten OWASP Top 10:2025 items once, and get one security review from someone who has not seen the implementation conversation.
-
-## Done
--
-
-## Operations check
-One row per O-number per check day from DESIGN.md section 4. For a non-code deliverable, put the same O-number table as DESIGN.md section 4 above this table instead. Before delivery, run each O-number once for real (rehearsal). Delete this section if operations are not ongoing.
-
-| Date | O-number | Result (unchanged / updated / pending: signal fired but not fixed yet) | What was done and evidence link | Next check |
-| --- | --- | --- | --- | --- |
+- Writing and other results without code: S1 by reading; for S3, the right people can see it, and nobody's text, photo or real name is used without permission.
+- Extra care (PLAN.md section 2): also go through the OWASP Top 10:2025, and get one security review from someone who has not seen the work.

@@ -1,26 +1,31 @@
 ---
-id: <ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying>
+id: <26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying>
 title: <project name> STUDY
 ---
-# <project name> STUDY
+# <project name>: study
 
-> For each root need (PLAN.md section 2), look for methods already proven first. Copy the conclusion into PLAN.md section 3 as one line. Write the content in the user's language.
+> What we found out before designing. For every question about how to do something: what already works elsewhere, how we would make it new, and which of the two (or which mix) fits our Why best.
 
-## Study by N-number
+## 1. What we decided
+| Question | What already works elsewhere, and what speaks against it | How we would make it new | What we do, and why |
+| --- | --- | --- | --- |
+| Does something already do this, or is something simpler enough? | <one line>, [<name>](<link>), A / B / C | - | <the answer; what speaks against it> |
+| <how to reach What 1> | <one line>, [<name>](<link>), A / B / C | <one line; what would have to be true> | <as it is, adapted, new, or parts of both; why; what speaks against it; the small try, if new> |
 
-### N-1 <need>
-- Proven method: <paper, service, open source> (source link, 2-3 key lines, evidence grade A / B / C)
-- Fits our situation: what fits / what does not
-- Conclusion: adopt / adapt / build new (if new, one line on why existing methods do not work)
-- Counter-evidence:
+A question of fact, of law or of what exists has "-" in the third column. A tested (experiments, measurements) · B in real use (official documentation or several cases) · C weak (one report, or the original could not be opened)
 
-Evidence grade: A verified (controlled experiments, quantitative studies) / B precedent exists (official documentation, large surveys, operating cases) / C weak evidence (a single report or none)
+**Still open:** <what looking it up cannot answer, and when it will show; or "nothing">
 
-## Laws (only when listed in PLAN.md section 0)
-| Law or terms | Obligations that affect the design (retention, consent, notice, labeling) | Effective date, latest amendment, upcoming amendments | Official text link | Date checked |
+## 2. Where someone may doubt
+Only for answers that a reader would question. Delete the section if there are none.
+
+### <question>
+- [<source>](<link>): <what it says, in one line>
+- **Fits us because:** · **does not fit where:**
+
+## 3. Laws and terms
+| Law or terms | What it makes us do | In force since, changes coming | Official text | Looked at on |
 | --- | --- | --- | --- | --- |
+| | | | | |
 
-If the original could not be opened or was confirmed only through news reports, say so and leave the PLAN.md section 0 line as 'human check'.
-
-## Sources
-1.
+Whether something is allowed is for a person to judge. Not opened in the original: say so here.

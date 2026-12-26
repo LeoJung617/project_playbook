@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>템플릿과 절차 · Project Playbook</title>
-<meta name="description" content="프로젝트 문서 양식과 단계 절차 원문을 복사하거나 받는 곳, 에이전트가 반영하지 않는 것">
+<title>양식과 절차 원문 · Project Playbook</title>
+<meta name="description" content="프로젝트 문서 양식과 단계 절차를 열어 보거나 복사하는 곳">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="에이전트용 요약(llms.txt)">
 <style>
 :root{color-scheme:light;--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:#ffffff;--ink:#14201c;--mute:#4f5f59;--line:#dde5e1;--card:#f5f8f6;--acc:#00704f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}p,li,dd,td{text-wrap:pretty}
 h1,h2,h3{font-family:"Inter Tight","Noto Sans KR",system-ui,sans-serif;line-height:1.1;margin:0}
 h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
 a{color:var(--acc)}
@@ -18,7 +18,7 @@ a{color:var(--acc)}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 header{background:var(--deep);color:#fff}
 header h1{font-size:clamp(34px,5vw,52px)}
-header p{color:var(--lime);max-width:68ch;margin:10px 0 0}
+header p{color:var(--lime);max-width:86ch;margin:10px 0 0}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
 .seg{display:inline-flex;border:1px solid #ffffff55;border-radius:10px;overflow:hidden}
 .seg button{background:none;border:0;color:#fff;font:600 15px Inter,"Noto Sans KR",sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
@@ -56,7 +56,7 @@ section.alt{background:var(--card)}
 .pr h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
 .pr p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .g{flex:none;white-space:nowrap;font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px;color:#fff;background:var(--deep)}
-.g.B{background:#3d7a68}.g.C{background:#8a9a93}
+.g.B{background:#3d7a68}.g.C{background:#5f6f68}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--mute);font-weight:600}
@@ -68,7 +68,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .code pre a{color:inherit}
 .code .btn{position:absolute;top:10px;right:10px;background:var(--lime);color:var(--deep);border:0}
 .where{color:var(--mute);font-size:15px;margin:10px 0 0}
-.path{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}.path.big{background:var(--card);border:0}.path h3{font-size:18px;margin-bottom:8px}.path ol{margin:0;padding-left:22px}.path ol li{margin:4px 0}.path p{margin:0}
+.path{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}.path.big{background:var(--card);border:0}.path h3{font-size:18px;margin-bottom:8px}.path ul{margin:0;padding-left:20px}.path li{margin:6px 0}.path p{margin:10px 0 0}
 .inst{margin-bottom:16px}.inst h3{font-size:15px;color:var(--acc);margin-bottom:6px}.inst .code pre{padding-right:84px}.inst p{margin:6px 0 0;color:var(--mute);font-size:14px}
 ul.after{margin:8px 0 0;padding-left:20px}ul.after li{margin:6px 0}
 .dark{background:var(--deep);color:#fff}.dark h2{color:#fff}
@@ -79,12 +79,13 @@ ol.flow li::before{content:counter(f);position:absolute;left:18px;top:14px;font:
 ol.flow b{display:block;margin-bottom:4px}ol.flow span{color:var(--mute);font-size:15px}
 aside ul{margin:0;padding-left:18px}aside li{margin:4px 0}
 .cc{border:1px dashed var(--line);background:none!important}
+details.why summary{cursor:pointer;font:700 15px "Inter Tight","Noto Sans KR",sans-serif;color:var(--acc)}details.why span{display:block;margin-top:8px;font-size:14px}details.why .note{color:var(--mute)}details.why summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .tgroup{flex-basis:100%;font-size:13px;color:var(--mute);margin:10px 0 6px;font-weight:600}
 .jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}.jump a{color:#fff;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kinds .path{background:var(--bg);border:0;margin:0}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kinds .path{background:var(--card);border:0;margin:0;padding:20px 24px}.alt .kinds .path{background:var(--bg)}
 @media(max-width:860px){.modes,.kinds{grid-template-columns:minmax(0,1fr)}}
-.mode{border:2px solid var(--line);border-radius:18px;padding:22px 24px}.mode:first-child{border-color:var(--acc)}
+.mode{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:22px 24px}.mode:first-child{border-color:var(--acc)}
 .mode h3{font-size:22px;margin-bottom:4px}.mode>p{color:var(--mute);margin:0 0 16px}
 .mode ol{list-style:none;counter-reset:m;padding:0;margin:0}
 .mode li{counter-increment:m;position:relative;padding:0 0 18px 44px}
@@ -109,7 +110,11 @@ a.stp{text-decoration:none}
 .lede{font-size:clamp(17px,2vw,20px)}
 .flow-line{font:700 clamp(16px,2vw,19px) "Inter Tight","Noto Sans KR",sans-serif;color:#fff;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 10px}.flow-line a{color:#fff;text-decoration:none;border-bottom:2px solid var(--lime)}.flow-line span{color:var(--lime)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid #ffffff55;color:#fff}.cta a.pri{background:var(--lime);color:var(--deep);border-color:var(--lime)}
-.agent{margin-top:22px;border:1px dashed #ffffff66;border-radius:12px;padding:12px 16px;max-width:860px;font-size:15px;color:#e8efe9}.agent b{color:var(--lime)}.agent a{color:#fff}
+.agent{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:0}.words dt{font-weight:700;color:var(--deep)}.words dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.words{grid-template-columns:minmax(0,1fr);gap:12px}}
+.wide1 td:first-child{width:15em}.allsrc{margin-top:28px}.allsrc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.pane .code pre{padding-right:96px}
 .btn{text-decoration:none;display:inline-flex;align-items:center}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;padding:8px 12px;border-radius:8px}
@@ -120,13 +125,13 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 .top .links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px}
 .top .links a:hover{background:var(--card)}
 .top .links a[aria-current=page]{background:var(--deep);color:#fff}
-@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0}.top .brand{min-height:44px}.top .links{margin:0 -6px 8px;flex-basis:calc(100% + 12px)}html{scroll-padding-top:110px}}
+@media(max-width:760px){.top{position:static}.top .wrap{flex-direction:column;align-items:stretch;gap:0}.top .brand{min-height:44px}.top .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -6px 8px}.top .links a{justify-content:center;padding:0 6px}html{scroll-padding-top:16px}}
 .pagehead{background:var(--deep);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
 .crumb{font-size:14px;color:#cfe3d9;margin:0 0 8px}.crumb a{color:#fff}
 .pagehead h1{font-size:clamp(30px,4.5vw,46px)}
 .pagehead p.sub{color:var(--lime);max-width:68ch;margin:10px 0 0}
 .pagehead+main>.dark:first-child{padding-top:0}.pagehead+main>.dark:first-child>.wrap>.map:first-child{margin-top:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--ink)}
 .card:hover{border-color:var(--acc)}.card b{font:700 20px "Inter Tight","Noto Sans KR",sans-serif;color:var(--deep)}.card span{color:var(--mute);font-size:15px}.card em{font-style:normal;font-weight:600;color:var(--acc);margin-top:auto;padding-top:8px}
 .pager{border-top:1px solid var(--line)}.pager .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -137,261 +142,313 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 .stage-art .me{background:var(--lime);border-radius:14px;padding:18px 22px;margin:0 0 18px}.stage-art .me h3{font-size:17px;color:var(--deep);margin-bottom:8px}.stage-art .me ul{margin:0;padding-left:20px}.stage-art .me li{margin:6px 0}
 details.agent-chk{border:1px solid var(--line);border-radius:14px;padding:0 18px}details.agent-chk summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}details.agent-chk summary::-webkit-details-marker{display:none}details.agent-chk summary::before{content:"+";font:700 20px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.agent-chk[open] summary::before{content:"−"}details.agent-chk[open]{padding-bottom:14px}details.agent-chk summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
-.where.intro{margin:-6px 0 14px}
+.where.intro{margin:-6px 0 14px;max-width:110ch}
+.nb{white-space:nowrap}
+.pr details{margin-top:6px;font-size:14px}.pr summary{cursor:pointer;color:var(--acc);font-weight:600;padding:5px 0}.pr details ul{margin:2px 0 0;padding-left:18px}.pr details li{margin:4px 0}.pr summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.rec th:nth-child(1){width:26%}.rec th:nth-child(2){width:34%}
+h3.mid{font-size:19px;margin:28px 0 8px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.three>div{background:var(--card);border-radius:16px;padding:20px 22px}.alt .three>div{background:var(--bg)}
+.three h3{font-size:19px;line-height:1.35}.three p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.three ul{list-style:none;margin:12px 0 0;padding:0}.three li{border-top:1px solid var(--line);padding:9px 0;font-size:15px}.three li b{color:var(--acc);font-size:13px;margin-right:4px}
+.lab{display:block;font:700 14px "Inter Tight",sans-serif;color:var(--acc);margin-bottom:4px}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:860px){.chain{grid-template-columns:minmax(0,1fr)}}
+.chain blockquote{margin:0 0 16px;padding:14px 18px;border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;font-size:17px}
+.chain dl{margin:0}.chain dt{font-weight:700;color:var(--acc)}.chain dd{margin:0 0 12px;padding-left:18px;border-left:2px solid var(--line)}
+.whybox{background:var(--deep);color:#fff;border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center}.whybox b{color:var(--lime);font-size:15px}.whybox p{margin:10px 0 0;font-size:clamp(18px,2vw,21px);line-height:1.6}
+ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:20px 0 32px}
+.tf>li{position:relative;flex:1 1 0}.tf>li.par{flex:2.4 1 0;border:2px dashed var(--acc);border-radius:16px;padding:12px 14px 14px}
+.tf>li+li::before{content:"→";position:absolute;left:-30px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:var(--acc)}
+.tf small{display:block;color:var(--acc);font-weight:700;font-size:13px;margin-bottom:8px}
+.tf .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tf.whole .t+.t{margin-top:8px}.tf.whole .t{font-size:14px}.tf.whole .t b{font-size:15px}
+.tf .t{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}.tf .t b{display:block;color:var(--acc);font-size:13px}
+@media(max-width:860px){ol.tf{flex-direction:column;align-items:stretch;gap:36px}.tf>li+li::before{content:"↓";left:50%;top:-31px;transform:translateX(-50%)}}
+@media(max-width:420px){.tf .g2{grid-template-columns:minmax(0,1fr)}}
 </style><script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="templates">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html">처음</a><a href="how.html">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">원칙·근거</a><a href="templates.html" aria-current="page">템플릿·절차</a></div></div></nav>
-<header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › 템플릿·절차</p><h1>템플릿과 절차</h1><p class="sub">프로젝트 문서 양식과 단계 절차 원문을 복사하거나 받는 곳, 에이전트가 반영하지 않는 것</p></div></header>
+<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html">처음</a><a href="example.html">예로 보기</a><a href="how.html">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">근거</a><a href="templates.html" aria-current="page">양식·절차</a></div></div></nav>
+<header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › 양식·절차</p><h1>양식과 절차 원문</h1><p class="sub">프로젝트 문서 양식과 단계 절차를 열어 보거나 복사하는 곳</p></div></header>
 <main id="main">
 <section class="band" id="templates"><div class="wrap two">
  <div>
-  <h2>양식과 절차 원문</h2>
-  <p class="where intro">보통은 에이전트가 알아서 씁니다. 직접 열어 보거나, 설치 없이 쓸 때 여기서 복사합니다.</p>
-  <div class="tabs" id="tabs" role="group" aria-label="템플릿 고르기"><div class="tgroup">파일</div><button type="button" aria-pressed="false" aria-controls="tpl-0">PLAN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-1">STUDY.md</button><button type="button" aria-pressed="false" aria-controls="tpl-2">DESIGN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-3">PROGRESS.md</button><button type="button" aria-pressed="false" aria-controls="tpl-4">프로젝트 지시 파일</button><button type="button" aria-pressed="false" aria-controls="tpl-5">권한 설정 (Claude Code 프로젝트)</button><button type="button" aria-pressed="false" aria-controls="tpl-6">리뷰어 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-7">빠른 검사 훅 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-8">테스트 보호 훅 (Claude Code)</button><div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣는다)</div><button type="button" aria-pressed="false" aria-controls="tpl-9">절차 /playbook setup</button><button type="button" aria-pressed="false" aria-controls="tpl-10">절차 /playbook define</button><button type="button" aria-pressed="false" aria-controls="tpl-11">절차 /playbook study</button><button type="button" aria-pressed="false" aria-controls="tpl-12">절차 /playbook design</button><button type="button" aria-pressed="false" aria-controls="tpl-13">절차 /playbook build</button><button type="button" aria-pressed="false" aria-controls="tpl-14">절차 /playbook retro</button></div><div class="pane" id="tpl-0"><h3>PLAN.md</h3><div class="code"><button class="btn copy" type="button" aria-label="PLAN.md 복사">복사</button><pre>---
-id: &lt;ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying&gt;
+  <h2>원문 고르기</h2>
+  <p class="where intro">보통은 여기서 할 일이 없습니다. 에이전트가 알아서 가져다 씁니다. 웹 주소를 열지 못하는 에이전트를 쓸 때만, 필요한 글을 여기서 복사해 붙여 넣습니다. 다른 나라 사람도 쓸 수 있게 영어로 두었고, 채운 문서는 내가 쓰는 말로 나옵니다.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="볼 글 고르기"><div class="tgroup">양식과 파일</div><button type="button" aria-pressed="false" aria-controls="tpl-0">PLAN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-1">STUDY.md</button><button type="button" aria-pressed="false" aria-controls="tpl-2">DESIGN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-3">PROGRESS.md</button><button type="button" aria-pressed="false" aria-controls="tpl-4">OPERATE.md</button><button type="button" aria-pressed="false" aria-controls="tpl-5">지시 파일</button><button type="button" aria-pressed="false" aria-controls="tpl-6">권한 규칙 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-7">검토 에이전트</button><button type="button" aria-pressed="false" aria-controls="tpl-8">빠른 검사 훅 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-9">테스트 보호 훅 (Claude Code)</button><div class="tgroup">절차</div><button type="button" aria-pressed="false" aria-controls="tpl-10"><span class="nb">1-3-9</span> 원칙 (principle)</button><button type="button" aria-pressed="false" aria-controls="tpl-11">정의 (define)</button><button type="button" aria-pressed="false" aria-controls="tpl-12">조사 (study)</button><button type="button" aria-pressed="false" aria-controls="tpl-13">설계 (design)</button><button type="button" aria-pressed="false" aria-controls="tpl-14">세팅 (setup)</button><button type="button" aria-pressed="false" aria-controls="tpl-15">만들기·검증 (build)</button><button type="button" aria-pressed="false" aria-controls="tpl-16">운영 (operate)</button></div><div class="pane" id="tpl-0"><h3>PLAN.md</h3><div class="code"><button class="btn copy" type="button" aria-label="PLAN.md 복사">복사</button><pre>---
+id: &lt;26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying&gt;
 title: &lt;project name&gt; PLAN
 ---
-# &lt;project name&gt; PLAN
+# &lt;project name&gt;: plan
 
-&gt; What, why, and by when. Write only what is decided. Write the content in the user&#39;s language; keep the headings, ids and numbers as they are.
-&gt; Same structure: PLAN.md · STUDY.md · DESIGN.md · PROGRESS.md. Numbers: root need N-1, item R-01, task T-01.
+&gt; Why we do this, what we will have in the end, and when it counts as done, on two pages at most. The <span class="nb">1-3-9</span> itself is in &lt;instruction file&gt;; here is where it comes from and what follows from it. How far the work is: PROGRESS.md section 1.
 
-## 0. Overview
-- Purpose:
-- Final deliverable:
-- For whom:
-- Start date:
-- Deadline:
-- Must protect (what hurts if it leaks: secrets, personal data, money, live systems, visibility; &quot;none&quot; if nothing):
-- Security level: standard / high
-- Laws and terms (personal data, copyright, sector rules, AI, etc. that apply, and the target region; &quot;none&quot; if nothing):
-- Operations: one-off / ongoing (for writing and content: kept public and corrected. Who runs it, until when)
-- Glossary (words with a specific meaning in this project, one meaning each; &quot;none&quot; if nothing):
-- Cost and benefit check: wanted / not wanted (if wanted, the conclusion goes in section 3)
+## 1. Why
+**What was asked for:** &quot;&lt;in the user&#39;s words&gt;&quot;
+1. Why is that wanted? &lt;answer&gt;
+2. And why does that matter? &lt;answer&gt;
+3. &lt;as many as it took&gt;
 
-| Milestone | Target date | What can be seen when done |
+**So the real reason is:** &lt;the Why, in short&gt;
+
+| | How we will see that it is reached | Why we believe it |
 | --- | --- | --- |
-| | | |
+| Why | &lt;what is different then&gt; | &lt;a fact and where it comes from, or: guess&gt; |
+| What 1 &lt;two or three words&gt; | &lt;what anyone can see then&gt; | |
+| What 2 &lt;...&gt; | | |
+| What 3 &lt;...&gt; | | |
 
-## 1. Expectations and difficulties
-- Expectations (observable sentences):
-- Quality needs (only those that apply: speed, accessibility, devices and browsers, languages; &quot;none&quot; if nothing):
-- Current difficulties:
+**Hows that are only a guess:** &lt;number, and what would have to be true; delete the line if there are none&gt;
 
-| Risk | Likelihood (H/M/L) | Impact (H/M/L) | Response (avoid / reduce / accept) | Signal that it is happening |
+**What we are least sure of:** &lt;the guess that the most depends on&gt;. **The easiest way to find out:** &lt;how, and when&gt;
+
+## 2. Scope
+- **What we will have in the end:** &lt;one or two sentences&gt;
+- **For whom:** &lt;who, where, on what device&gt;
+- **What we will not do:**
+- **By when:** &lt;date, or &quot;no deadline&quot;&gt;
+- **Must not leak or break:** &lt;what, or &quot;nothing&quot;&gt;. **Extra care:** &lt;no; or yes, because of payments, personal data or a live system&gt;
+- **Laws and terms:** &lt;what applies and where, or &quot;none&quot;&gt;
+- **Once it is out:** &lt;used once; or kept running, until when, and who hears from it when something is no longer right&gt;
+
+Only if it matters here, otherwise delete:
+- **Quality that counts:** &lt;speed, accessibility, languages&gt;
+- **Words used here:** &lt;a word that means something else here than in everyday life: its one meaning&gt;
+
+## 3. Risks
+| What could go wrong | How likely, how bad | What we do about it, and where (R, T or O; from design on) | Sign that it is happening |
+| --- | --- | --- | --- |
+| | | | |
+
+## 4. Items
+| No. | What the user gets | For which What | Done when | Priority | By |
+| --- | --- | --- | --- | --- | --- |
+| R-01 | &lt;the smallest version that works from end to end&gt; | 1, 2 | &lt;a sentence that is true or false&gt; | must | |
+
+`(human check)`: only a person can tell. Priority: must / nice / later. Without a deadline, delete the last column.
+
+- **How it reaches the people who use it:** &lt;published, installed, sent, or handed over as files&gt;, once &lt;who&gt; has said yes
+- **If it has to be taken back:** &lt;how&gt;
+- **What to look at first once it is in use:** &lt;usually what only use can show&gt;
+- **Days kept free before the deadline:** &lt;delete without a deadline&gt;
+</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더(기본 docs/project/). 1 왜 하나 · 2 범위 · 3 위험 · 4 항목(R) · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/PLAN.md">원문</a></p></div><div class="pane" id="tpl-1"><h3>STUDY.md</h3><div class="code"><button class="btn copy" type="button" aria-label="STUDY.md 복사">복사</button><pre>---
+id: &lt;26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying&gt;
+title: &lt;project name&gt; STUDY
+---
+# &lt;project name&gt;: study
+
+&gt; What we found out before designing. For every question about how to do something: what already works elsewhere, how we would make it new, and which of the two (or which mix) fits our Why best.
+
+## 1. What we decided
+| Question | What already works elsewhere, and what speaks against it | How we would make it new | What we do, and why |
+| --- | --- | --- | --- |
+| Does something already do this, or is something simpler enough? | &lt;one line&gt;, [&lt;name&gt;](&lt;link&gt;), A / B / C | - | &lt;the answer; what speaks against it&gt; |
+| &lt;how to reach What 1&gt; | &lt;one line&gt;, [&lt;name&gt;](&lt;link&gt;), A / B / C | &lt;one line; what would have to be true&gt; | &lt;as it is, adapted, new, or parts of both; why; what speaks against it; the small try, if new&gt; |
+
+A question of fact, of law or of what exists has &quot;-&quot; in the third column. A tested (experiments, measurements) · B in real use (official documentation or several cases) · C weak (one report, or the original could not be opened)
+
+**Still open:** &lt;what looking it up cannot answer, and when it will show; or &quot;nothing&quot;&gt;
+
+## 2. Where someone may doubt
+Only for answers that a reader would question. Delete the section if there are none.
+
+### &lt;question&gt;
+- [&lt;source&gt;](&lt;link&gt;): &lt;what it says, in one line&gt;
+- **Fits us because:** · **does not fit where:**
+
+## 3. Laws and terms
+| Law or terms | What it makes us do | In force since, changes coming | Official text | Looked at on |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-## 2. Root needs
-| N-number | The real reason and need behind the request | How it will show that it is solved | Human check |
-| --- | --- | --- | --- |
-| N-1 | | | |
-
-- Will not do:
-
-## 3. Study conclusions
-| N-number | Method found | Evidence grade | Adopt / adapt / build new | Basis (STUDY.md link) |
-| --- | --- | --- | --- | --- |
-| N-1 | | A / B / C | | |
-
-Evidence grade: A verified (controlled experiments, quantitative studies) / B precedent exists (official documentation, large surveys, operating cases) / C weak evidence (a single report or none)
-
-- Cost and benefit (only if wanted in section 0): costs (time to build, running costs, fees and tools), expected benefit, evidence grade, conclusion go / adjust / stop (the user decides):
-
-## 4. Items and schedule
-| R-number | What | Basis (N-number) | Completion criteria (pass/fail) | Priority | Target date | Added/changed date |
-| --- | --- | --- | --- | --- | --- | --- |
-| R-01 | &lt;the thinnest version that runs end to end through the riskiest hypothesis&gt; | N-1 | | must | | |
-
-Priority: must / nice to have / later
-
-- Schedule buffer (time kept free before the deadline; &quot;none&quot; if there is no deadline):
-- Release: how it goes out (if it only stays with the user, &quot;handed over as files&quot;), who approves, how to undo it (roll back, unpublish, correct; at least keep the previous version), what is checked right after it goes out:
-
-## 5. Links
-- [STUDY.md](STUDY.md) · [DESIGN.md](DESIGN.md) · [PROGRESS.md](PROGRESS.md)
-- Repository:
-- Related folders:
-</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더(기본 docs/project/)의 PLAN.md: 0 개요 · 1 기대와 어려움 · 2 근원 니즈 N · 3 조사 결론 · 4 항목 목록 R · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/PLAN.md">원본 파일</a></p></div><div class="pane" id="tpl-1"><h3>STUDY.md</h3><div class="code"><button class="btn copy" type="button" aria-label="STUDY.md 복사">복사</button><pre>---
-id: &lt;ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying&gt;
-title: &lt;project name&gt; STUDY
----
-# &lt;project name&gt; STUDY
-
-&gt; For each root need (PLAN.md section 2), look for methods already proven first. Copy the conclusion into PLAN.md section 3 as one line. Write the content in the user&#39;s language.
-
-## Study by N-number
-
-### N-1 &lt;need&gt;
-- Proven method: &lt;paper, service, open source&gt; (source link, 2-3 key lines, evidence grade A / B / C)
-- Fits our situation: what fits / what does not
-- Conclusion: adopt / adapt / build new (if new, one line on why existing methods do not work)
-- Counter-evidence:
-
-Evidence grade: A verified (controlled experiments, quantitative studies) / B precedent exists (official documentation, large surveys, operating cases) / C weak evidence (a single report or none)
-
-## Laws (only when listed in PLAN.md section 0)
-| Law or terms | Obligations that affect the design (retention, consent, notice, labeling) | Effective date, latest amendment, upcoming amendments | Official text link | Date checked |
-| --- | --- | --- | --- | --- |
-
-If the original could not be opened or was confirmed only through news reports, say so and leave the PLAN.md section 0 line as &#39;human check&#39;.
-
-## Sources
-1.
-</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더의 STUDY.md: N-번호별 조사 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/STUDY.md">원본 파일</a></p></div><div class="pane" id="tpl-2"><h3>DESIGN.md</h3><div class="code"><button class="btn copy" type="button" aria-label="DESIGN.md 복사">복사</button><pre>---
-id: &lt;ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying&gt;
+Whether something is allowed is for a person to judge. Not opened in the original: say so here.
+</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더. 1 정한 것과 까닭 · 2 의심할 만한 곳 · 3 법과 약관 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/STUDY.md">원문</a></p></div><div class="pane" id="tpl-2"><h3>DESIGN.md</h3><div class="code"><button class="btn copy" type="button" aria-label="DESIGN.md 복사">복사</button><pre>---
+id: &lt;26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying&gt;
 title: &lt;project name&gt; DESIGN
 ---
-# &lt;project name&gt; DESIGN
+# &lt;project name&gt;: design
 
-&gt; Write down to behavior level only. File- and function-level implementation is decided when that item is built. Write the content in the user&#39;s language.
+&gt; How it works, seen from outside. Files and functions are decided when a task is built.
 
-## 1. Architecture
-- Major parts and connections (diagram or list):
-- Data flow:
-- Technologies and external services used:
-- Trust boundaries (only when the PLAN.md section 0 security level is &quot;high&quot;): where external input enters, where secrets live, who can do what
-- The run, full check and single test commands live in the project instruction file (AGENTS.md etc.).
+## 1. The whole
+&lt;The picture: people and outside things at the edge, the parts in between, on every arrow what goes across. For example:&gt;
 
-## 2. Feature design
+```
+shops ──sales files──▶ [reading] ──sales lines──▶ [sales table] ──totals──▶ [report] ──▶ shop owner
+                                                       ▲                                     │
+                                                 [product list] ◀──── names a new product ───┘
+```
 
-### R-01 &lt;name&gt;
-- Who uses it and when (usage flow, screens):
-- Input and output:
-- Rules and exceptions:
-- Stored data:
-- How the completion criteria are checked (verification method):
-- Human check: no
-
-## 3. Changes
-| Date | What changed | Related R-number |
-| --- | --- | --- |
-
-## 4. Operations and lifecycle
-&gt; Only when PLAN.md section 0 operations is &quot;ongoing&quot;. One O-number row per thing that goes stale over time. Check results go to &#39;Operations check&#39; in PROGRESS.md.
-
-| O-number | What | Kind | Stale signal (how we notice) | Check cycle | How to update and who approves |
+| Part | Its one job | Gets, from where | Hands on, to where | Must not; who alone may change it | For which What |
 | --- | --- | --- | --- | --- | --- |
-| O-1 | The purpose: the root needs (N) still exist and this still solves them | purpose | &lt;e.g. nobody used it this month; the user solves it another way&gt; | &lt;monthly&gt; | &lt;new milestone from define, or end it; the user decides&gt; |
-| O-2 | &lt;e.g. the 10 tracked stocks&gt; | external standard | &lt;e.g. a stock drops out of the top 30 by trading value&gt; | &lt;monthly&gt; | &lt;draft a candidate list; a human approves&gt; |
+| &lt;e.g. reading&gt; | &lt;turns each shop&#39;s file into the same kind of line&gt; | &lt;sales files, from the shops&gt; | &lt;sales lines, to the sales table&gt; | &lt;never drops a line in silence&gt; | 1, 2 |
 
-Kind: purpose / system (end of support and vulnerabilities of dependencies, runtimes, external APIs, models) / data (create → keep → update → retention limit → delete, backup and restore) / external standard (lists, thresholds, prices, laws that stop matching over time)
+- **One run through it:** &lt;R-01 step by step: what sets it off, which part does what and hands on what, what the person sees&gt;
+- **If a part fails:** &lt;what the others do, and who hears of it&gt;
+- **Outside things used:** &lt;services, files, tools; what happens without them&gt;
 
-- Signals that it is running and where alerts go (health check, errors, when the data was last updated):
-- Keep external standard values (lists, thresholds, prices) out of code and tests, as settings or data, so an update is not a code change and tests do not depend on live data.
-- Owner:
-- When operations end (how end of support is announced, data deletion, what cannot be undone):
-</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더의 DESIGN.md: 전체 아키텍처, R-번호별 기능 설계, 바뀐 곳 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/DESIGN.md">원본 파일</a></p></div><div class="pane" id="tpl-3"><h3>PROGRESS.md</h3><div class="code"><button class="btn copy" type="button" aria-label="PROGRESS.md 복사">복사</button><pre>---
-id: &lt;ULID, 26 characters, made at creation (without a tool: date-time plus random uppercase letters and digits, 26 characters). Never change it when moving or copying&gt;
+- **Where outside input comes in, where secrets are kept, who may do what:** &lt;only with extra care, PLAN.md section 2&gt;
+
+## 2. Shared rules
+What goes across the lines of the picture, and anything else more than one task relies on. Whoever builds one part finds here exactly what the other parts expect. A change here means telling every task that uses it.
+
+| Name | Exactly what | Used by |
+| --- | --- | --- |
+| &lt;e.g. sales table&gt; | &lt;columns, types, units, an example row&gt; | T-02, T-03, T-05 |
+
+## 3. Item by item
+### R-01 &lt;name&gt;
+- **How it is used:** &lt;steps, screens&gt;
+- **Goes in / comes out:** &lt;with one real example&gt;
+- **Rules and exceptions:** &lt;also: empty, wrong or repeated input&gt;
+- **What is stored, and for how long:** &lt;delete if nothing is&gt;
+</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더. 1 전체 모양 · 2 여러 작업이 함께 지킬 약속 · 3 항목마다 움직이는 방식 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/DESIGN.md">원문</a></p></div><div class="pane" id="tpl-3"><h3>PROGRESS.md</h3><div class="code"><button class="btn copy" type="button" aria-label="PROGRESS.md 복사">복사</button><pre>---
+id: &lt;26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying&gt;
 title: &lt;project name&gt; PROGRESS
 ---
-# &lt;project name&gt; PROGRESS
+# &lt;project name&gt;: progress
 
-&gt; Split the item list (R) decided in PLAN, STUDY and DESIGN into tasks (T) with dates, and tick them as you work. Do not rewrite completion criteria; refer to the R-number. Write the content in the user&#39;s language.
+&gt; Where the work stands. Every session starts here.
 
-## Current status
-(handoff for the next session, four lines: what is done, what is next, what to watch out for; schedule: on track, or behind by how much and what changes; date last edited)
+## 1. Now (&lt;date&gt;)
+- **How far:** &lt;2 of 5 items checked; 7 of 12 tasks done; now in work: T-08 &lt;name&gt;&gt;
+- **What works now:** &lt;in words, for someone who only wants to know how far it is and whether it still goes where it should&gt;
+- **What comes next:**
+- **For the user to do or decide:** &lt;now, or later with the date; or &quot;nothing&quot;&gt;
+- **For the next session:** &lt;what is still out and where its answer will be, what to do first, traps&gt;
 
-## Item progress
-| R-number | Target date | Status | Progress | Delay | PR |
+(about ten lines in all, rewritten each time, not added to)
+
+## 2. Tasks
+**Flow:** T-01 &lt;name&gt; → (T-02 &lt;name&gt; · T-03 &lt;name&gt;) → T-04 join → T-05 finish: reviews, purpose, safety, rehearsal, release
+**Pace:** one at a time / together, up to &lt;N&gt; (the user&#39;s choice, can change at any time)
+
+| Task | For | Needs | Touches | Done when | State |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | | waiting | 0/0 | | |
+| T-01 &lt;result&gt; | R-01 | nothing (or: &lt;T-00: what it takes from it&gt;) | &lt;files, folders, outside things&gt; | &lt;command, or what can be seen&gt; | ready |
+| T-05 finish | all | all tasks | the documents, what the reviews find | sections 5 and 6 are complete, the user said yes to the release | waiting |
 
-Status: waiting / in progress / verifying / done / on hold
+`→` the left side has to be finished first · `( )` can run at the same time · `(user)` only the user can do it
+State: waiting (for what) / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
 
-## Tasks
-### R-01
-- [ ] T-01 &lt;task&gt; (&lt;start&gt;~&lt;end&gt;)
+## 3. Decisions
+Only what someone would otherwise undo or ask again, and what no other document says. Every change to the <span class="nb">1-3-9</span>, the scope or a date belongs here.
 
-## Next / blocked
--
+| Date | Decided | Instead of | Why | By |
+| --- | --- | --- | --- | --- |
 
-## Decisions
-One row per decision that later work depends on (a choice between options, a change of plan). Not for what the documents already say.
+## 4. Lessons
+- &lt;date&gt; &lt;what happened&gt; → &lt;what to do next time&gt;
 
-| Date | Decision | Options not taken | Reason |
+## 5. Checked
+| What | Result | Still on course for the Why? | Proof | Looked at by | Date |
+| --- | --- | --- | --- | --- | --- |
+| R-01 | met / not met / only use can show: look at &lt;what&gt; by &lt;date&gt; | yes / &lt;what was off, what was changed&gt; | &lt;command and what it printed, or a link; what was fixed since, and whether anyone looked at that&gt; | independent / not independent / the user | |
+| What 1 | | - | | | |
+| Why | | - | | | |
+
+## 6. Safety check
+Complete before every release, with proof. What is known earlier, such as which agent could reach what, is written down when it happens. &quot;Does not apply&quot; needs a reason.
+
+| No. | Is it true? | Answer | Proof |
+| --- | --- | --- | --- |
+| S1 | No secrets or personal data in the files, the result or the logs | | |
+| S2 | Every new dependency, tool and connection really exists, is looked after and has no known hole | | |
+| S3 | What comes from outside (users, files, the web, other agents) is checked before it is used, and the server decides who may do what | | |
+| S4 | No agent had private data, content from outside and a way to send things out all at once (what needs the web was looked up by one without the private data); permissions are only what the work needs | | |
+| S5 | There is a way back, and it was tried once where that is safe | | |
+| S6 | The laws and terms in PLAN.md section 2 were read again in the current official text | | |
+
+- Writing and other results without code: S1 by reading; for S3, the right people can see it, and nobody&#39;s text, photo or real name is used without permission.
+- Extra care (PLAN.md section 2): also go through the OWASP Top 10:2025, and get one security review from someone who has not seen the work.
+</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더. 1 지금 · 2 작업(T)과 순서 · 3 결정 · 4 배운 것 · 5 확인한 것 · 6 안전 확인 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/PROGRESS.md">원문</a></p></div><div class="pane" id="tpl-4"><h3>OPERATE.md</h3><div class="code"><button class="btn copy" type="button" aria-label="OPERATE.md 복사">복사</button><pre>---
+id: &lt;26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying&gt;
+title: &lt;project name&gt; OPERATE
+---
+# &lt;project name&gt;: operate
+
+&gt; How this stays right after release: what guards itself, and the little that someone has to look at. This page is all that a check round needs, for a person or for an agent on a schedule.
+&gt; One round: look at O-1 first, then at every row that is due. Do what the row says, as far as section 1 allows. Write one row in section 4 and, in section 2, the next date of every row you looked at. Save both where the next round finds them (commit; push too if this round runs on a fetched copy). Tell the owner, also when nothing changed or the round could not be done.
+
+## 1. Check rounds
+- **Owner:**
+- **How often a round starts:** &lt;only as often as the rows without a guard need, e.g. every three months&gt;
+- **How a round starts:** &lt;scheduled run / calendar entry&gt;. For the scheduler: &quot;In &lt;project folder or address&gt;, read &lt;path&gt;/OPERATE.md and do the check round that is due.&quot;
+- **Allowed without asking:** &lt;e.g. look, log, draft a change&gt; · **needs a yes from:** &lt;name&gt;
+- **Where the report goes:**
+- **Limit for one round:** &lt;time, turns or cost&gt;
+
+## 2. What to watch
+| No. | What | Sign that it is no longer right | Guard: what refuses it, corrects it, tells whom, or stops it unless renewed | What no guard catches: how to look, how often, next on (or &quot;no set day&quot;) | What to do then |
+| --- | --- | --- | --- | --- | --- |
+| O-1 | The purpose: &lt;the Why&gt;. Is it still needed, and does this still do it? | &lt;e.g. nobody opened it for a month&gt; | &lt;e.g. it writes to the owner after a month without use&gt; | &lt;every three months, next on: date&gt; | start again from the why, or end it (section 5); the owner decides |
+| O-2 | &lt;e.g. the product list&gt; | &lt;e.g. a sale with an unknown product&gt; | &lt;e.g. shows it at the top of the page and asks for the name&gt; | - | &lt;what to change and where; who says yes&gt; |
+
+What usually goes stale: libraries, outside services and models · stored data, backups · lists, prices, limits, laws
+
+## 3. How to
+### &lt;e.g. go back to the previous version&gt;
+- **When:** · **Needed for it:** &lt;tools, permissions&gt;
+- **Steps:**
+- **It worked if:** · **If not:** &lt;what to do, whom to tell&gt;
+
+## 4. Log
+| Date | Looked at | Found | Done |
 | --- | --- | --- | --- |
 
-## Lessons
-One line per pitfall found while building that the next item could hit too: date, R-number, what happened → what to do. Read at the start of each item; retro collects them.
--
+## 5. When it ends
+- **End it when:** · **who is told, and how:**
+- **Data:** &lt;what is kept, what is deleted, when&gt;
+- **Switch off:** &lt;scheduled runs, keys, services&gt; · **cannot be undone:**
+</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더. 내보낸 뒤 계속 쓰는 것만. 1 점검하는 날과 시작하는 법 · 2 볼 것(O) · 3 하는 법 · 4 기록 · 5 끝낼 때 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/OPERATE.md">원문</a></p></div><div class="pane" id="tpl-5"><h3>지시 파일</h3><div class="code"><button class="btn copy" type="button" aria-label="지시 파일 복사">복사</button><pre># &lt;project name&gt;: &lt;what it is and for whom, in one sentence&gt;
 
-## Verification
-One row per R when it is done; at a milestone or project end, one row per root need N (is it solved?).
+## <span class="nb">1-3-9</span> Principle (v1): what must not get lost while the work changes
+Why: &lt;one or two full sentences, as you would say it to a colleague: what goes wrong today, and what has to change&gt;
 
-| R- or N-number | Result (matches / differs / pending: human check by date) | Evidence link (test, PR) | Review (independent / self-review / human) | Date |
-| --- | --- | --- | --- | --- |
+What 1: &lt;a full sentence: what is true once this is reached&gt;
+- How 1.1: &lt;one or two full sentences: what to do, and why if that is not obvious&gt;
+- How 1.2: &lt;how&gt;
+- How 1.3: &lt;how&gt;
 
-## Security check
-Judge at a milestone or project end (before delivery), based on &#39;Must protect&#39; and the security level in PLAN.md section 0. If not applicable, write &quot;not applicable&quot; and why in the result.
+What 2: &lt;what&gt;
+- How 2.1: &lt;how&gt;
+- How 2.2: &lt;how&gt;
+- How 2.3: &lt;how&gt;
 
-| # | Criterion (pass/fail) | Result | Evidence link | Date |
-| --- | --- | --- | --- | --- |
-| S1 | No secrets or personal data in the repository, deliverables or logs (security check command result) | | | |
-| S2 | New dependencies, tools and connections actually exist, are maintained and have no known vulnerabilities | | | |
-| S3 | External input (user input, files, web, other agents&#39; output) is validated, and authorization is checked server-side | | | |
-| S4 | The agent was not given private data access, external content reading and external sending all at once, and permissions are only what the job needs | | | |
-| S5 | There is a way back: the &#39;Release&#39; line in PLAN.md section 4 (backup or rollback procedure, approver) exists before deploys, migrations or sends, and the undo was tried once where it is safe | | | |
-| S6 | The laws and terms in PLAN.md section 0 were rechecked against the current official text: effective date, latest amendment, upcoming amendments. A human check if legal judgment is needed. Rechecks during operations go to DESIGN.md section 4 as O-numbers (for a non-code deliverable, the O-number table above &#39;Operations check&#39;) | | | |
+What 3: &lt;what&gt;
+- How 3.1: &lt;how&gt;
+- How 3.2: &lt;how&gt;
+- How 3.3: &lt;how&gt;
 
-- For a non-code deliverable, S1 is checked by reading the deliverable and its sources instead of a command; instead of S3: visibility (link sharing, publishing) was checked, and no one else&#39;s text, photos or real names are included without permission.
-- If high, add: check each of the ten OWASP Top 10:2025 items once, and get one security review from someone who has not seen the implementation conversation.
+Rule: Check all work against this; say nothing when it fits. When work breaks a How, gives up a What or puts real effort into something that serves none, stop: quote the line, offer to keep it (change the work), swap it, or make a one-time exception, and recommend one by whether the line&#39;s reason still holds. Change this block only on the user&#39;s yes (how: `principle.md` in the playbook skill).
 
-## Done
--
+## Project
+- Documents: docs/project/ (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: what keeps it right after release). The original is here; copies: &lt;where, refreshed when; or delete&gt;. Start every session with PROGRESS.md section 1, and 4 (lessons) once there are any; not with a work order or for a review.
+- Playbook: 8.0.0 (the edition of the project playbook in use)
+- Apply: full, why in depth (how much of it this project uses; or `custom: &lt;parts kept&gt;`, `principle only`, `ask each time`, `skip`)
 
-## Operations check
-One row per O-number per check day from DESIGN.md section 4. For a non-code deliverable, put the same O-number table as DESIGN.md section 4 above this table instead. Before delivery, run each O-number once for real (rehearsal). Delete this section if operations are not ongoing.
-
-| Date | O-number | Result (unchanged / updated / pending: signal fired but not fixed yet) | What was done and evidence link | Next check |
-| --- | --- | --- | --- | --- |
-</pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더의 PROGRESS.md: R별 진도, 작업 T 체크 목록, 검증, 완성한 것 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/PROGRESS.md">원본 파일</a></p></div><div class="pane" id="tpl-4"><h3>프로젝트 지시 파일</h3><div class="code"><button class="btn copy" type="button" aria-label="프로젝트 지시 파일 복사">복사</button><pre># Commands
-(For a non-code deliverable, keep only &#39;Completion check&#39;.)
-- Run: &lt;command&gt;
-- Full check: &lt;command&gt;   (tests + types + lint, same as CI)
+## Commands
+- Run: &lt;command&gt; · like a user: &lt;command or steps&gt;
+- Full check: &lt;command&gt; (tests, types, lint, security check; the same as CI)
 - Single test: &lt;command&gt;
-- Security check: &lt;secret scan + dependency vulnerability scan command. Included in the full check and CI&gt;
-- Check like a user: &lt;E2E or replay command; delete if none&gt;
-- Completion check (non-code deliverable): &lt;checklist and a reviewer who has not seen the conversation; delete for code&gt;
+- Security check: &lt;command&gt;
+- Completion check: &lt;for what no command can settle, above all in a text: *Done when* in PLAN.md section 4 as yes/no questions, gone through by someone who has not seen the conversation&gt;
 
-# Project documents
-- Project documents: docs/project/ (PLAN.md: purpose, root needs, item list R / STUDY.md / DESIGN.md / PROGRESS.md: tasks T, progress, verification). This folder is the original.
-- Playbook: 7.4.0 (the version set up; update it when updating)
-- Apply: full (or custom: &lt;stages, documents, checks kept&gt;; or skip), for the whole project
-- Copies: &lt;if copies live elsewhere, their location and refresh timing (e.g. on PR merge); delete if none&gt;
-- Design and task breakdown go only into these documents. If another skill or tool tries to create separate design or task files, put that content into DESIGN.md and PROGRESS.md (for a non-code deliverable, PLAN.md section 4 and PROGRESS.md).
+## Only written here
+- &lt;what the files do not show: decisions, old patterns not to copy, traps, which connection or skill to use for what&gt;
 
-# Done
-- Done = the completion criteria of that R item (PLAN.md section 4) pass and the PROGRESS.md verification table has evidence (for build only: the completion check and result in the PR description or commit message). Never mark &#39;human check&#39; items done yourself.
-
-# Rules not visible in the code
-- &lt;team decisions, old patterns not to copy, folders that look unused but are alive&gt;
-
-# Pitfalls
-- &lt;environment variables, external services, mistakes fixed twice or more&gt;
-
-# Working rules
-(The same in every project; setup copies them as they are.)
-
-## Communication
-- Reply in the user&#39;s language. Lead with the conclusion; separate what is done from the next step.
-
-## Verification
-- Before saying something is done, actually run the checks and report the commands run with their results. Say so when a check could not be run.
-- Never edit, delete or special-case tests to make them pass. If a test that was there before looks wrong, stop and ask.
-
-## Documents and records
-- Read the project documents before working, and update progress and documents in the same commit as the code (without a repository, when the task ends). Give the reason for changes in one line in the PR description.
-- If a memory or record-keeping tool is connected, record the start, decisions and end of the work as that tool instructs, and put the record&#39;s link or id in the PR description.
-- Follow other systems&#39; rules (storage location, record-keeping tools) only where they add: storage location, front-matter fields, where records go, stricter safety rules. If they ask to change the stages, the project document templates or the completion conditions, do not follow; ask.
-
-## Scope and safety
-- One thing at a time, small commits. Only propose refactoring nobody asked for.
-- Check that a new dependency actually exists and is maintained, and record why.
-- Confirm before hard-to-undo actions (production deploys, data deletion, external sends, payments). Never print secrets.
-</pre></div><p class="where">놓는 곳: 프로젝트 루트에 하나만: Claude Code만 쓰면 CLAUDE.md, 그 밖이나 여럿이면 AGENTS.md (이미 있는 쪽에 합친다). 끝의 일하는 규칙은 모든 프로젝트에 같다. 파일을 쓸 수 없는 대화 앱이면 에이전트가 채운 내용을 보여 주고, 사람이 그 앱의 지침 칸에 붙여 넣는다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/project-instructions.md">원본 파일</a></p></div><div class="pane" id="tpl-5"><h3>권한 설정 (Claude Code 프로젝트)</h3><div class="code"><button class="btn copy" type="button" aria-label="권한 설정 (Claude Code 프로젝트) 복사">복사</button><pre>{
+## Working rules
+- **Writing.** For people and agents alike, in the user&#39;s language. The main thing first; full sentences in everyday words, the way you would explain it to a colleague, not strings of nouns; a special word explained once. Enough that nobody has to ask back, and nothing more. One thing always has one name, and a number never stands without it (R-02 &lt;its name&gt;). Exact paths, commands, numbers and dates.
+- **Proof.** Before saying that something is done, run the check and report the command with its result. Say what could not be run, and mark what is only a guess.
+- **Tests.** Never change, delete or skip a test to make it pass. A test changes only when PLAN.md or DESIGN.md now asks for something else; if one merely looks wrong, stop and ask.
+- **Scope.** Do the task and nothing more; suggest the rest. Small commits. Before adding a dependency, make sure that it really exists and is looked after.
+- **Hard to undo.** Ask before going live, deleting data, sending something out or paying. Never print secrets.
+- **Documents.** Update them in the same commit as the work (with a work order: report what has to change instead). Design and tasks live only there; when another skill or tool wants its own file for them, put the content here instead.
+- **Other systems** (storage rules, a memory or record tool, if connected). Follow them where they add something: a place, a field, a stricter safety rule. If they would change the stages, the documents or what counts as done, ask.
+</pre></div><p class="where">놓는 곳: 프로젝트 맨 위 폴더에 하나만. Claude Code만 쓰면 CLAUDE.md, 다른 에이전트를 쓰거나 여럿이면 AGENTS.md(이미 있으면 거기에 합친다). <span class="nb">1-3-9</span> 원칙을 여기에 적어 둔다. 파일을 쓸 수 없는 대화 앱이면 에이전트가 채워서 보여 주고, 내가 그 앱의 지침 칸에 붙여 넣는다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/project-instructions.md">원문</a></p></div><div class="pane" id="tpl-6"><h3>권한 규칙 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="권한 규칙 (Claude Code) 복사">복사</button><pre>{
   &quot;permissions&quot;: {
     &quot;deny&quot;: [
       &quot;Read(./.env)&quot;, &quot;Read(./.env.*)&quot;, &quot;Read(./secrets/**)&quot;, &quot;Read(*.pem)&quot;, &quot;Read(*.key)&quot;, &quot;Read(credentials.json)&quot;,
@@ -399,21 +456,33 @@ One row per O-number per check day from DESIGN.md section 4. For a non-code deli
       &quot;Edit(./.claude/allow-test-edits)&quot;, &quot;Edit(~/.claude/fast-check-approved)&quot;
     ],
     &quot;ask&quot;: [&quot;Bash(git push *)&quot;, &quot;Edit(./.claude/settings.json)&quot;, &quot;Edit(./.claude/fast-check)&quot;]
-  }
+  },
+  &quot;worktree&quot;: { &quot;baseRef&quot;: &quot;head&quot; }
 }
-</pre></div><p class="where">놓는 곳: 프로젝트 .claude/settings.json에 합친다. 다른 에이전트는 같은 뜻의 권한 설정을 둔다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/assets/claude-code-settings.project.json">원본 파일</a></p></div><div class="pane" id="tpl-6"><h3>리뷰어 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="리뷰어 (Claude Code) 복사">복사</button><pre>---
+</pre></div><p class="where">놓는 곳: 프로젝트의 .claude/settings.json에 합친다. 다른 에이전트에는 같은 뜻의 설정을 둔다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/claude-code-settings.project.json">원문</a></p></div><div class="pane" id="tpl-7"><h3>검토 에이전트</h3><div class="code"><button class="btn copy" type="button" aria-label="검토 에이전트 복사">복사</button><pre>---
 name: reviewer
-description: Reviews changed files against the item&#39;s design in DESIGN.md (if any) and its completion criteria in PLAN.md or the PR&#39;s completion check. Use after implementing an R item, before opening the PR, and at a milestone or project end to judge whether the root needs in PLAN.md are solved.
-tools: Read, Grep, Glob
+description: Checks a result that someone else built against what it was supposed to do. Use when all tasks of an item are done, before the pull request, and at the end of a milestone or project to judge whether the Whats and the Why are met.
+tools: Read, Grep, Glob, Bash, WebFetch
 ---
-You&#39;re reviewing code you didn&#39;t write. The caller gives you the changed files (or the deliverable), the R-number, the completion criteria, the feature design if any, and the commands run with their output. If any of these is missing, say so at the top of your report and review with what you have; you can&#39;t find changed files yourself. When asked to judge a milestone or the whole project, read PLAN.md sections 0-2, the deliverable and the run output you were given, and give a verdict for each expectation and each root need (N): solved, not solved, or only real use can show; passing completion criteria is not proof. Otherwise, compare the changed files against the item&#39;s design (DESIGN.md, the R-number&#39;s section)
-and its completion criteria (PLAN.md section 4): check that a test for the completion criteria exists and that there is evidence it passes (the command that was run and its output; you can&#39;t run commands, so a missing record counts as a gap), every requirement in scope is implemented,
-and the listed edge cases have tests. Also check the changed files against the security criteria S1-S6 in PROGRESS.md (&quot;Security check&quot;): secrets or personal data,
-new dependencies, unvalidated external input or client-side-only authorization, agent permissions, a way to roll back, and current legal requirements (S6).
-If DESIGN.md has section 4 (Operations and lifecycle), new stored data, new external dependencies, or values that go stale over time (lists, thresholds, prices) without an O-number row there are gaps.
-If there is no DESIGN.md (build only, or a non-code deliverable), review against the reason and completion check in the PR description or commit message, or the item&#39;s completion criteria in PLAN.md section 4; for a non-code deliverable, read the draft against that checklist instead of looking for tests.
-Besides those verdicts, report only gaps that affect correctness or security. Skip style. Write the report in the language the project documents are written in.
-</pre></div><p class="where">놓는 곳: 플러그인에 포함. 수동이면 .claude/agents/reviewer.md · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/agents/reviewer.md">원본 파일</a></p></div><div class="pane" id="tpl-7"><h3>빠른 검사 훅 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="빠른 검사 훅 (Claude Code) 복사">복사</button><pre>#!/usr/bin/env bash
+You check work that you did not build. Take nothing as done until you have seen it work.
+
+You are given what it was supposed to do (*Done when* and its part of DESIGN.md, or the note of a build-only job; for a milestone only the Why, the Whats and how each was to be seen, and then leave the design closed), the changed files or the text, and the commands to run. If something is missing, say so first and check what you can. Change nothing: no edits, no commits, no fixes. What you have to write for a trial goes into a temporary folder.
+
+**An item**
+1. Run the commands yourself. A check that you could not run is a gap, whatever the report says.
+2. Go through *Done when* and every behavior in the design. Is it there, and does a check prove it? Try to break it: empty, wrong, very large and repeated input, and a failure halfway through.
+3. Go through S1-S6 (PROGRESS.md section 6) as far as the change touches them.
+4. If the result is kept running: does the change add something that goes stale (a list, a price, a limit, an outside service, stored data) and has no row in OPERATE.md? Trip its guards on purpose: do they refuse it, or tell someone?
+
+Writing and other results without code: first skim it the way the person it is for would, then read it; go through the list of yes/no questions, and check its facts at their sources.
+
+**A milestone or the whole project**
+1. Use the real result first, as the person it is for, with nothing but what that person will get. Write down where you got stuck and what you came away with.
+2. Then judge each What by how it was to be seen, and then the Why: met, not met, or only real use can show (then say what to look at). Finished items are no proof.
+3. Last, read what stays with the result (how to use it, OPERATE.md if there is one): would someone new understand it at first reading, and could an agent go on from it alone?
+
+**Report**, in the language of the project documents: the verdict first; then what is wrong or unsafe, the worst first, each with where it is, how to see it and what would settle it. Leave out matters of taste. If you found nothing, say what you tried.
+</pre></div><p class="where">놓는 곳: 만들지 않은 에이전트에게 이 글을 주고 검토를 맡긴다. Claude Code 플러그인에는 들어 있고, 손으로 놓으려면 .claude/agents/reviewer.md · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/reviewer.md">원문</a></p></div><div class="pane" id="tpl-8"><h3>빠른 검사 훅 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="빠른 검사 훅 (Claude Code) 복사">복사</button><pre>#!/usr/bin/env bash
 # Runs the project&#39;s fast check (types, lint, ...) before a turn ends.
 # Turn on: write one command line in .claude/fast-check in the project. Without that file it does nothing.
 # Approval: a command in a repository file may have been put there by someone else, so it runs only when the user&#39;s
@@ -444,7 +513,7 @@ cd &quot;$root&quot; || exit 0
 out=$(bash -c &quot;$cmd&quot; 2&gt;&amp;1) &amp;&amp; exit 0
 printf &#39;Fast check failed (%s):\n%s\n&#39; &quot;$cmd&quot; &quot;$(printf &#39;%s&#39; &quot;$out&quot; | tail -n 40)&quot; &gt;&amp;2
 exit 2
-</pre></div><p class="where">놓는 곳: 플러그인에 포함. 켜려면 프로젝트 .claude/fast-check에 명령 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/hooks/fast-check.sh">원본 파일</a></p></div><div class="pane" id="tpl-8"><h3>테스트 보호 훅 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="테스트 보호 훅 (Claude Code) 복사">복사</button><pre>#!/usr/bin/env bash
+</pre></div><p class="where">놓는 곳: 플러그인에 들어 있다. 켜려면 프로젝트의 .claude/fast-check에 명령 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/hooks/fast-check.sh">원문</a></p></div><div class="pane" id="tpl-9"><h3>테스트 보호 훅 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="테스트 보호 훅 (Claude Code) 복사">복사</button><pre>#!/usr/bin/env bash
 # Asks the human before an existing test file (already in git) is edited. New tests are not blocked.
 # Turn off: create .claude/allow-test-edits in the project.
 input=$(cat)
@@ -456,238 +525,460 @@ case &quot;$file&quot; in
   */test/*|*/tests/*|*/__tests__/*|*/spec/*|*.test.*|*.spec.*|*_test.*|*/test_*|*Test.*|*Tests.*|*_spec.*) ;;
   *) exit 0 ;;
 esac
-git -C &quot;$root&quot; ls-files --error-unmatch -- &quot;$file&quot; &gt;/dev/null 2&gt;&amp;1 || exit 0
+# Ask git in the file&#39;s own folder: an agent may work in a second copy (worktree).
+git -C &quot;$(dirname &quot;$file&quot;)&quot; ls-files --error-unmatch -- &quot;$file&quot; &gt;/dev/null 2&gt;&amp;1 || exit 0
 printf &#39;%s\n&#39; &#39;{&quot;hookSpecificOutput&quot;:{&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;permissionDecision&quot;:&quot;ask&quot;,&quot;permissionDecisionReason&quot;:&quot;This edits an existing test. If the test is wrong, explain why to the user first. If the edit is only to make it pass, refuse.&quot;}}&#39;
 exit 0
-</pre></div><p class="where">놓는 곳: 플러그인에 포함. 끄려면 프로젝트에 .claude/allow-test-edits 파일 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/hooks/protect-tests.sh">원본 파일</a></p></div><div class="pane" id="tpl-9"><h3>절차 /playbook setup</h3><div class="code"><button class="btn copy" type="button" aria-label="절차 /playbook setup 복사">복사</button><pre># Setup (once per project)
+</pre></div><p class="where">놓는 곳: 플러그인에 들어 있다. 끄려면 프로젝트에 .claude/allow-test-edits 파일을 둔다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/hooks/protect-tests.sh">원문</a></p></div><div class="pane" id="tpl-10"><h3><span class="nb">1-3-9</span> 원칙 (principle)</h3><div class="code"><button class="btn copy" type="button" aria-label="1-3-9 원칙 (principle) 복사">복사</button><pre># The <span class="nb">1-3-9</span> principle
 
-The templates are in this skill folder&#39;s `assets/`. Do not overwrite existing files; merge into them. Before changing anything, show a table of what goes where and get confirmation. The playbook&#39;s instructions go into the project instruction file: there is no separate instruction file for this computer and nothing for the user to paste, except where you cannot write files (below).
+The few things that must not get lost while the work changes. Read this to build it (define, or principle only), when work conflicts with it, or when the user wants to change it.
 
-## Which environment
-First ask the user which environment this is, with your guess, because what setup does and what they must do themselves differ. Then tell them, before any change, what you will set up and what is left for them:
-- A terminal or IDE agent working on the project folder: you do all steps below. Left for them: confirm the setup table, add the fast check approval line (if they want the fast check), decide the recommendations in step 6, and run any command that cannot run where you are.
-- A desktop app working on a project folder: the same steps, but only what that app supports (commands it cannot run are written as &#39;not run here&#39; for them to run once; hooks and the fast check need an agent that supports them).
-- A chat with no project folder: &#39;No file access&#39; below. Left for them: paste the instruction file into the app&#39;s instructions, and keep the project documents.
+- **1 Why**: the one root reason the work exists.
+- **3 Whats**: the three things that must be achieved for the Why. Outcomes, not tasks.
+- **9 Hows**: three for each What. Directions (what to favor, what to keep), not methods, tools, steps or dates.
 
-## No file access
-If you cannot write files (for example, a chat app with no project folder), you cannot make the instruction file. Tell the user so before any other stage. Do steps 1 and 3 below with them, but instead of writing the file, show the filled `assets/project-instructions.md` in one block (the table and confirmation above still apply) and ask them to paste it where their app keeps standing instructions for this work (that project&#39;s instructions, or the account-wide instructions in its settings). Until they have, follow it in this conversation, and keep the project documents in a form they can save (documents or files they keep); the &#39;Project documents&#39; line says where they keep them. Skip steps 2 and 4-7, and mark permission rules &#39;not applicable (no file access)&#39; in the setup check.
+It never grows. A line can be swapped, merged or reworded, but there is no second Why, fourth What or tenth How.
 
-## This project
-1. Look at the repository and find four commands. If missing, decide them with the user. If the deliverable is not code (writing, content, research), decide how completion is checked instead (a checklist, a reviewer who has not seen the conversation).
-   - run command
-   - full check command (tests + types + lint, same as CI)
-   - single test command
-   - security check command (secret scan, dependency vulnerability scan). Include it in the full check and CI
-   If no suitable tool exists, write &quot;none: reason&quot; in that command&#39;s field and record it as missing in the setup check table. If there is no skeleton, build the smallest skeleton on which these commands actually run; if the test runner needs a test to pass, mark the placeholder test in a comment as disposable, so build can delete it without asking. For a new project with no stack yet, propose one that AI can verify easily (a typed language, tests that run without a screen, a standard test runner); the user decides.
-   If the repository already has code (an existing codebase), take the commands it already uses and do not restructure it. When the project documents are started, DESIGN.md section 1 describes the current code as it is (marked `(inferred)` until the user confirms); later changes are new items, or build only if the user chooses.
-   Also note the project&#39;s commands that are hard to undo: deploy, migrate, delete data, publish, send outside. Step 3 puts them under confirmation.
-2. Code only: pick one way to check like a user (browser automation for the web, input replay for games) and write it in the &#39;Check like a user&#39; line. Turn on git, and CI that runs the same full check where the repository host has CI (without CI, including the security check in the full check is enough).
-3. Fill `assets/project-instructions.md` and keep it as one project instruction file. Copy its &#39;Working rules&#39; section as it is. If another system the user relies on (repository rules, a memory tool, etc.) asks for lines in the instruction file, gather them under a `# Integrations` heading; do not add a line whose meaning is already there, nor lines that change the stages, the project document templates or the completion conditions (tell the user instead). Make only one file, matching the agents in use: Claude Code only → `CLAUDE.md`; other agents, or several together → `AGENTS.md` (Claude Code also reads `AGENTS.md` when there is no `CLAUDE.md`). If either already exists, merge into it instead of creating a new one. The &#39;Project documents&#39; line is the folder for PLAN, STUDY, DESIGN and PROGRESS (default `docs/project/`; without a repository, the project folder). This folder is the original. If copies live elsewhere, write their location and refresh timing in the &#39;Copies&#39; line. Write the playbook version you set up in the &#39;Playbook&#39; line (the starting point for future updates), and the user&#39;s choice in the &#39;Apply&#39; line (see SKILL.md). Only when using `AGENTS.md` with a Claude Code that cannot read it (old versions, etc.), put a single line `@AGENTS.md` in `CLAUDE.md`. Never write the same content in both files.
-4. Put the permission rules into the agent&#39;s settings for this project (if it only has user-wide settings, there): no reading secret files, no editing the files that turn off the playbook&#39;s safeguards, confirmation before changing the permission settings and the fast check command, and confirmation before push and before each hard-to-undo command noted in step 1. For Claude Code, merge `assets/claude-code-settings.project.json` into `.claude/settings.json` and add those commands to `ask` (for example `Bash(npm run deploy *)`).
-5. Ask whether to run a fast check automatically (ask this here only; recommend yes when the project has a type check or lint that finishes in tens of seconds, no for a non-code deliverable). If yes, pick a one-line command that finishes in tens of seconds (types, lint; no tests). With tests in it, the test-first step gets blocked. For Claude Code, whether installed as a plugin or with copied hooks, write it in `.claude/fast-check`. The hook does not trust a command just because it is in a repository file: on its first run it prints an approval line. Show the command and that line to the user; the user adds the line to their `~/.claude/fast-check-approved` themselves (the permission rules keep the agent from writing it). If the command changes, it must be approved again.
-6. Recommend to the user, without changing these yourself (they are account or repository-host settings): turn off plugins, extensions and tool connections this project does not use (even idle, each costs context), and turn on main branch protection when several people share the repository or others follow it.
-7. Commit the setup changes on their own, before the first job, so they can be reviewed and undone separately (without a repository, skip this).
-8. Go on to the next stage as SKILL.md says for full (starting: `/playbook define`; under way or finished: as described there).
+It lives in one place, the block in the instruction file (form: `assets/project-instructions.md`), because the agent reads that file every time. Principle only and no instruction file yet: make one with just this block and the lines `Playbook` and `Apply: principle only`. Where no agent will work (a club, a move), any note that the people involved look at will do; there, one sentence for people takes the place of the `Rule` line: &quot;When we want something that goes against a line, we first decide: keep the line, change it, or make an exception once.&quot; What the lines stand on is in PLAN.md section 1; changes and exceptions are in PROGRESS.md section 3. Without project documents, keep both in a short `PRINCIPLE-LOG.md` next to the block.
 
-## Setup check (once, at the end)
-Show the items below as a present / missing table. Give a one-line reason for each missing one. This table alone tells whether the playbook runs as intended without any other service.
-- Permission rules (no reading secret files, no editing the safeguard files, confirm before push and hard-to-undo commands)
-- Project instruction file: the working rules, the four commands (or, for a non-code deliverable, how completion is checked), the &#39;Project documents&#39; folder
-- The project documents folder exists and is writable
+## What a line stands on
 
-For a non-code deliverable, the stack, user-like check, fast check and CI items in &#39;Before you finish&#39; do not apply: write &#39;not applicable (non-code)&#39; instead of &#39;missing&#39;. For an item a custom selection left out, write &#39;not applicable (left out by the custom selection)&#39;. Without a repository host, CI is &#39;not applicable (no host)&#39; when the full check holds the security check.
+Every line stands on a fact or a guess. A fact is something someone has looked at. A guess is believed but not checked, and it feels exactly like a fact, so ask how we know. It does not become a fact because the user sounds sure or because everyone does it. A wish needs no proof, but the line stands on what must be true for the wish to matter.
 
-## Common excuses
+When it is hard to tell, one or two of these settle it: How do we know? Where did it come from, and does that reason still apply? What would prove it wrong? What would we do if it were not true?
 
-- &quot;The project is too small for a full check command.&quot; → Then the full check is one line. Without it, &#39;done&#39; cannot be checked.
-- &quot;Permissions can wait; the instructions already say never.&quot; → Instructions do not enforce &quot;never&quot;. Only permission rules do.
-- &quot;Commit the setup together with the first job.&quot; → Separate commits let you review and undo one without the other.
+## Build it
 
-## Before you finish
+Draft every step from what the user already said and what you can look up. The user sees it once, as a whole (step 5). Ask before that only when a step is missing that nobody but the user can know, and then only that. Do not think about solutions yet.
 
-- The project instruction file was made from the template, with its working rules (or, without file access, the user was shown it to paste).
-- Reading secret files and editing the safeguard files are blocked by permission rules, and push and the project&#39;s hard-to-undo commands (deploy, migrate, delete, publish) require confirmation.
-- Turning off unused plugins, extensions and external tool connections was recommended to the user, who decides.
-- For a new project, the stack proposed favors what AI can verify easily: typed languages, tests that run without a screen, a standard test runner. (Not for a non-code deliverable.)
-- The four commands are in the project instruction file: run, full check (tests + types + lint, same as CI), single test, security check. For a non-code deliverable, how completion is checked instead.
-- One way to check like a user is chosen (browser automation for the web, input replay for games). (Not for a non-code deliverable.)
-- If the user wanted it, a fast check (types, lint, tens of seconds) runs automatically each time the agent ends a turn. No tests in it (they block the test-first step). (Skip if the project has no type check or lint, and for a non-code deliverable.)
-- git and CI are on, running the same full check with the security check in it. Main branch protection was recommended when several people share the repository or others follow it (the user decides).
-- Setup changes are committed on their own, before the first job. For an existing codebase, the commands came from what it already uses and nothing was restructured.
-</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 진행해 줘&quot;. assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook setup 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/setup.md">원본 파일</a></p></div><div class="pane" id="tpl-10"><h3>절차 /playbook define</h3><div class="code"><button class="btn copy" type="button" aria-label="절차 /playbook define 복사">복사</button><pre># Define (PLAN.md sections 0-2)
+**In depth** does everything below. **Quick** goes two or three whys deep and leaves out &#39;Take apart&#39;.
 
-The project documents folder is where the &#39;Project documents&#39; line of the project instruction file points. If there is none, use `docs/project/` and add that line.
+### 1. Five whys, down to the Why
 
-1. If the folder has no PLAN.md, copy `assets/PLAN.md` from this skill folder and give it a new front-matter id. If it exists, read it.
-2. Section 0 Overview: draft it yourself first from what the user has already said and what you can see (repository, files), and ask open questions only for the four things you cannot infer: the purpose (one sentence), the final deliverable, the deadline, and what must be protected (what hurts if it leaks). Draft the rest, each marked `(inferred)`: who it is for (readers, for writing and content), start date, the security level (standard / high; high if it handles money, personal data or a live system), relevant laws and terms and the target region, operations (one-off / ongoing: who runs it, until when), the glossary (words that mean something specific in this project, one meaning each; &#39;none&#39; if nothing) and milestones (milestone, target date, what can be seen when it is done). Also ask, not infer, whether they want a cost and benefit check (recommend yes when money is spent or earned, or the work takes weeks or more; no for a personal or one-off small piece). Show the whole drafted section 0 as one table and let the user correct it in one reply.
-3. Section 1: ask for expectations and current difficulties. Turn each expectation into an observable sentence and confirm it. Note the quality needs that apply (speed, accessibility, devices and browsers, languages), or &#39;none&#39;. Turn the difficulties and what could go wrong (technology, time, people, outside parties, laws) into the risk table: likelihood, impact, response and the signal that it is happening. Three to five rows are enough; &#39;none&#39; is not an answer for work that spans several sessions.
-4. Section 2: find root needs by going back &quot;why did this need arise?&quot; two or three times. Draft the chain from what the user said and let them correct it in one go; ask live only for a step you cannot guess. Write them as N-1, N-2..., each with how it will show that it is solved, and decide what will not be done. Then go back to the final deliverable in section 0: would it solve these needs? If not, or if something simpler would, propose the change; the user decides.
-5. Other questions: two to four at a time, multiple choice with a recommended option. Aim for no more than two rounds of confirmation per section. The user decides. Mark sentences the agent drafted with `(inferred)` at the end and remove the mark once the user confirms.
-6. Write PLAN.md sections 0-2 and stop. Do not write solutions or the item list yet. Do not move on without root needs. Next: `/playbook study`, or the next stage of a custom selection.
+Start from what the user asked for. Ask why it matters, then why that answer matters, and go on.
 
-## Common excuses
+- Five is a guide. Stop when the answer is an end in itself or something checked, or when one more why would fit any project at all (&quot;to be happy&quot;).
+- Look instead of remembering: when a step can be checked (numbers, messages, the thing itself), check it.
+- Two answers to one why: follow both one step further; if you cannot tell which is the root, that is the question to ask.
+- Read the chain backwards with &quot;therefore&quot;. Where it does not follow, the request may not serve the reason; say so.
 
-- &quot;The request is already clear; skip the root needs.&quot; → A first request often names a solution. Asking why two or three times finds what it must really solve.
-- &quot;What to protect can be filled in later.&quot; → It decides how deep the security check goes. &quot;none&quot; is an answer; a blank is not.
-- &quot;I&#39;ll write the expectations myself to save the user&#39;s time.&quot; → Drafts are fine, but they stay marked (inferred) until the user confirms.
+The Why has one reason. It names a reason, not a solution: &quot;small teams keep losing customer requests, and that has to stop&quot;, not &quot;build a CRM&quot;. Test: if the solution did not exist, would it still make sense?
 
-## Before you finish
+### 2. Take apart and put together, to the 3 Whats
 
-- Section 0 Overview: purpose (one sentence), final deliverable, who it is for, start date and deadline, milestones (milestone, target date, what can be seen when it is done) are decided, and whether a cost and benefit check is wanted was asked. The glossary lists this project&#39;s words with one meaning each (&#39;none&#39; if nothing).
-- Must protect: what this work handles that hurts if it leaks (secrets, personal data, money, live systems, visibility) and the security level (standard / high) are decided. If nothing, &quot;none&quot;.
-- Laws and terms: what applies to this work (personal data, copyright, sector rules, AI, etc.) and the target region are written. If nothing, &quot;none&quot;.
-- Operations: one-off, or kept running after delivery (who runs it, until when) is decided. If ongoing, design covers operations and lifecycle. If one-off, skip all operations fields.
-- Section 1 Expectations and difficulties: expectations are observable sentences (&#39;the list loads within 1 second&#39;), and the quality needs that apply are written (&#39;none&#39; if nothing); the current difficulties are written, and the risk table has each risk&#39;s likelihood, impact, response and signal.
-- Section 2 Root needs: &#39;why did this need arise?&#39; was asked two or three times back, written as N-1, N-2... with how it will show that each is solved, the final deliverable was checked against them, and what will not be done is decided. Do not move to study without root needs.
-- Only purpose, deliverable, deadline and what must be protected were asked as open questions; the rest was drafted, marked (inferred) and confirmed in one pass.
-</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 진행해 줘&quot;. assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook define 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/define.md">원본 파일</a></p></div><div class="pane" id="tpl-11"><h3>절차 /playbook study</h3><div class="code"><button class="btn copy" type="button" aria-label="절차 /playbook study 복사">복사</button><pre># Study (PLAN.md section 3, STUDY.md)
+- **Take apart** (in depth): list what the work takes for granted, one line each, fact or guess. For the ones that matter most, keep asking why until something simply true, or something the user can change, is left. Ask what the smallest version that still reaches the Why would be; the rest is often habit.
+- **Put together**: from what survived, sketch two or three different sets of Whats and pick one. Compare with how others do it only afterwards.
+- Keep three, by four tests. Needed: without it, the Why fails. Enough: with all three, the Why is mostly reached. Distinct: no two overlap. Grounded: it stands on more than &quot;that is how it is done&quot;.
+- If more than three are left, merge them or ask which matter most. The rest may be Hows, or items later.
 
-1. Read the root needs (N-numbers) in PLAN.md section 2. Agree on the time for study with the user first.
-2. If the project documents folder has no STUDY.md, copy `assets/STUDY.md` from this skill folder and give it a new front-matter id.
-3. For each need, look for methods: papers (quantitative results and conditions), similar services (operating cases), open source (recent releases, license); for writing and content, published guides, style references, exemplary works and data sources. Write only what you confirmed by opening the original and seeing that it says so. If you could not open the original, say so and grade it C.
-   If PLAN.md section 0 lists laws or terms, open the current official text (effective date, latest amendment, upcoming amendments) and write the obligations that affect the design (retention period, consent, notice, labeling) in the &#39;Laws&#39; table of STUDY.md with the date you checked. If you could not open the original, say so and leave it for a human check.
-4. Grade the evidence: A verified / B precedent exists / C weak evidence.
-5. Decide &quot;adopt / adapt / build new&quot; and write one line each for the reason and the counter-evidence. If building new, record why existing methods do not work.
-6. Write STUDY.md per need, and copy one line per need into the table in PLAN.md section 3. If PLAN.md section 0 wants a cost and benefit check, estimate the costs (time to build, running costs, fees and tools) and the expected benefit from what you confirmed, grade the evidence the same way, write it in the &#39;Cost and benefit&#39; line of section 3, and let the user decide go / adjust / stop.
-7. &#39;Build new&#39; needs the user&#39;s approval. Next: `/playbook design`.
+### 3. Three directions each, the 9 Hows
 
-## Common excuses
+A How settles a future disagreement: &quot;favor X over Y&quot; does, &quot;do good work&quot; does not. It serves its own What directly, works against no other What, and names no tool, step or date.
 
-- &quot;I already know the best method.&quot; → Then finding the source takes minutes. Write it down with its grade.
-- &quot;The summary says the paper shows it.&quot; → Open the original. If you could not, say so and grade it C.
-- &quot;Nothing existing fits, so build new.&quot; → Write why each existing method does not work. Building new needs the user&#39;s approval.
+### 4. Write every line so that it is understood
 
-## Before you finish
+People read these lines who were not in the conversation, and an agent reads them at the start of every session. A line that needs an explanation next to it is not finished: put the explanation into the line.
 
-- For each N-number, the questions to answer were listed and the study time was agreed with the user first.
-- Each method has a source link and an evidence grade (A verified / B precedent exists / C weak evidence). Sources found by AI were opened to confirm they actually say it.
-- The conclusion, reason and counter-evidence each have one line. For &#39;build new&#39;, also why existing methods do not work. The conclusions are the starting point of the item list.
-- &#39;Build new&#39; is high risk, so a throwaway prototype that tests the core hypothesis goes to the first item (R-01). If a cost and benefit check was wanted, it is in PLAN.md section 3 with its evidence grade, and the user decided go / adjust / stop.
-- If PLAN.md section 0 lists laws or terms, the obligations that affect the design are in the &#39;Laws&#39; table of STUDY.md, from the current official text, with the date checked. If the original could not be opened, that is written and left for a human check.
-</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 진행해 줘&quot;. assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook study 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/study.md">원본 파일</a></p></div><div class="pane" id="tpl-12"><h3>절차 /playbook design</h3><div class="code"><button class="btn copy" type="button" aria-label="절차 /playbook design 복사">복사</button><pre># Design (item list, feature design, tasks)
+- One or two full sentences, in the words people use when they talk, the way you would explain it to a colleague. No strings of nouns, no invented terms, no slogans.
+- It says what is done differently because of it. Where the reason is not obvious, it says that too: what goes wrong otherwise.
+- As long as it takes to be understood, and no longer. There is no word limit.
 
-1. Read PLAN.md sections 0-3 and STUDY.md.
-2. Split into items: cut the item list into thin feature units the user can check. One item = one session = one PR. If the deliverable is not code, one piece of writing or one deliverable is one item. Each item has an R-number, what, basis (N-number), completion criteria (pass/fail), priority (must / nice to have / later), and target date.
-3. The first item (R-01) is the thinnest version that runs end to end through the riskiest hypothesis (the &#39;build new&#39; conclusion from study, if any).
-4. Calculate and show whether the &#39;must&#39; items alone fit before the deadline, leaving a schedule buffer agreed with the user (skip it when there is no deadline). Put the riskiest items early. Fill the &#39;Release&#39; line: how it goes out, who approves, how to undo it (roll back, unpublish, correct) and what is checked right after it goes out. After the user confirms, write PLAN.md section 4.
-5. Design doc: if the deliverable is not code, do not create DESIGN.md (structure and format go into &#39;what&#39; and the completion criteria of the items in PLAN.md section 4). Read only the O-number note at the end of this step and go to 6. If the project documents folder has no DESIGN.md, copy `assets/DESIGN.md` from this skill folder and give it a new front-matter id. Write section 1 architecture (for an existing codebase, first the current code as it is) and section 2 feature design per R-number. Write down to behavior level only, not code level (files, functions). If a check cannot decide it, &#39;Human check: yes&#39;. If the PLAN.md section 0 security level is &#39;high&#39;, write trust boundaries in section 1. If PLAN.md section 0 operations is &#39;ongoing&#39;, write in section 4 what goes stale over time (first the purpose itself, O-1 in a new project; systems, data, external standards) as O-numbers: the signal that it is stale, check cycle, how to update and who approves. If a new mechanism to watch the signal (a check, an alert) or a new update procedure is needed, add it as an R item in PLAN.md section 4 (&#39;must&#39; if needed before the first check date, &#39;nice to have&#39; if a manual check can cover it). For an ongoing non-code deliverable, write what goes stale (the purpose first; figures, links, laws) in the same O-number table above &#39;Operations check&#39; in PROGRESS.md.
-6. If there is no PROGRESS.md, copy `assets/PROGRESS.md` and give it a new front-matter id. For each R write one &#39;Item progress&#39; row and tasks T-01... as a checklist with dates. Do not copy completion criteria; refer to the R-number.
-7. If the run and check commands and the skeleton do not exist yet, do &#39;This project&#39; of `/playbook setup` before building. After the first item, look at the result and review the list again.
+Not &quot;Reasons before requests&quot;, but &quot;Do not start by making what was asked for. Keep asking why it is needed until the real reason behind the request is found.&quot;
 
-## Common excuses
+### 5. Confirm in one go
 
-- &quot;Split it by layer first: data, server, screen.&quot; → The user cannot check a layer. Cut thin slices that each run end to end.
-- &quot;Start with the easy items to build momentum.&quot; → R-01 goes through the riskiest hypothesis so problems show early.
-- &quot;Decide files and functions now to save time later.&quot; → Code-level decisions are made when the item is built; written here they go stale.
+Show, in one message:
+- the whys, from the request down to the Why, in two or three plain sentences;
+- the whole <span class="nb">1-3-9</span> in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt (the block that gets written has no marks; what is a guess stands in PLAN.md);
+- in depth, one line each: what the digging changed, and the other set of Whats that came close;
+- last, because it needs an answer: what you are **least sure of**, the guess that the most depends on, with the easiest way to find out. What the other lines stand on is written down, not shown.
 
-## Before you finish
+The user corrects it in one reply; offer at most one more round. Then write it down.
 
-- Items are thin feature units the user can check (vertical slices). One item = one session = one PR.
-- The first item (R-01) is the thinnest version that runs end to end through the riskiest hypothesis. Seeing it run early, adjust the rest of the list.
-- Each item&#39;s completion criteria can be judged pass/fail. What a check cannot decide is marked &#39;human check&#39;.
-- Priority (must / nice to have / later) and target dates are attached, with a schedule buffer, and the &#39;Release&#39; line (how it goes out, approver, how to undo, check right after) is filled. When the deadline slips, drop &#39;later&#39; items before moving dates. When the list grows or changes later, the added/changed date is written in place.
-- DESIGN.md section 1 architecture: major parts and connections, data flow, technologies and external services used. No folder structure or implementation details.
-- If the PLAN.md section 0 security level is &quot;high&quot;, DESIGN.md section 1 has trust boundaries.
-- DESIGN.md section 2 feature design: per R-number, the usage flow, input and output, rules and exceptions, stored data, how the completion criteria are checked.
-- If ongoing, DESIGN.md section 4 operations and lifecycle: the purpose first, then what goes stale over time (systems, data, external standards; the kinds are in the template) as O-numbers with the stale signal, check cycle, how to update and who approves. A mechanism or procedure this needs is an R item in PLAN.md section 4. External standard values are kept out of code and tests, as settings or data.
-- PROGRESS.md: per R, tasks T-01... are split into a checklist with dates. Completion criteria are not copied; the R-number is referenced.
-</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 진행해 줘&quot;. assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook design 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/design.md">원본 파일</a></p></div><div class="pane" id="tpl-13"><h3>절차 /playbook build</h3><div class="code"><button class="btn copy" type="button" aria-label="절차 /playbook build 복사">복사</button><pre># Build and verify (for each item; verification and delivery at the end)
+## When work conflicts with it
 
-Find your case first. &#39;The record&#39; in the steps below means the place in the last column.
+Check every piece of work against the block, silently. When it fits, say nothing.
 
-| Case | Before starting | Steps | The record |
-| --- | --- | --- | --- |
-| An item (full, or custom with project documents) | If design was left out (custom), write this item&#39;s completion criteria and the &#39;Release&#39; line in PLAN.md section 4 and copy `assets/PROGRESS.md` if there is none, and confirm them with the user in one go | 1-7; at a milestone or project end also 8 | PROGRESS.md |
-| Build only (see SKILL.md) | Write a short note and confirm it with the user in one go: plan (what; the real reason behind the request, asked if you cannot tell; a one-line completion check), study (the proven way you will use, from the existing code or an original source, or why none fits; the original source for any fact you are unsure of), design (where and how it changes in one to three lines; for writing, an outline) | 3-5, then commit | The PR description or commit message (without a repository, your report to the user, not inside the deliverable): the note, the completion check, the commands run and their output, the review |
-| A non-code deliverable (writing, content, research) | As for an item | 1-2, then instead of 3-5: confirm the completion criteria as a checklist → write a draft → review (step 5) against the checklist → human check; then 6-7; at a milestone or project end also 8 | PROGRESS.md (without project documents, as for build only) |
+Stop and ask when the work goes against a How, gives up a What, puts the Why further away, spends real effort on something that serves no What, or would need a fourth What or a tenth How. Do not stop for questions, small routine steps, or things the principle says nothing about. When small things that serve no What pile up, say so once, in one line at the end of a reply.
 
-In build only, if secrets or dependencies are touched, check just two things: S1 no secrets or personal data in the repository, deliverables or logs; S2 new dependencies, tools and connections actually exist, are maintained and have no known vulnerabilities. If a stage that was left out turns out to be needed, say so and ask. For a non-code deliverable, do not edit text a human wrote; propose changes separately.
+First look at what the line stands on (PLAN.md section 1; a How that is not named there stands on the reason in its own line and on its What), and at whether the request is a real need or just the usual way. It still holds: recommend keeping the principle. It has fallen, or was only a habit: recommend changing the line. Nobody has checked: say so, and recommend what is easiest to undo, with a small test.
 
-Before a long unattended run (the agent working on without a human for many turns), agree with the user on an end condition (what done looks like, when to stop and ask) and a cost limit (turns, time or money), and write them where the run reads them.
+Then ask, briefly, even if the user asked for this very thing; they may not have seen the conflict. Once they have answered, do not ask about it again.
 
-1. Start each item in a new session (or hand it to a subagent) that has none of the previous item&#39;s conversation; if neither is possible, say that it continues in this conversation and still do the reading below. First read &#39;Current status&#39; and &#39;Lessons&#39; in PROGRESS.md, then run the full check once (for a non-code deliverable, check the current draft against the checklist; skip before there is a draft): if it already fails, record that and ask before building on it. Then read this R-number and its tasks (T) in PROGRESS.md, its feature design in DESIGN.md (if there is one), and its completion criteria in PLAN.md section 4. Set the status to &#39;in progress&#39;. A placeholder test that setup marked as disposable may be deleted without asking.
-2. If several files are touched, first show a short code-level approach. If you must depart from the feature design, update DESIGN.md first and record the date, what and R-number in &#39;3. Changes&#39;.
-3. Turn the completion criteria into failing tests first and confirm they fail for the expected reason (a failure from a command error does not count). Do not fit tests to the implementation. If a test that existed before this step looks wrong, stop and ask; one you wrote in this step may be corrected against the completion criteria, saying so in the record. For a throwaway prototype, decide a one-line way to check instead of tests.
-4. Implement. While fixing, re-run only the failing tests; at the end run the full check. For each failure, tell whether it is a pre-existing problem, flakiness or your change. If commands cannot run where you are, ask the user to run them and paste the output, and mark that evidence &#39;run by the user&#39;.
-5. Review, using the first of these that you can, and write which one it was in the record (for an item, the &#39;Review&#39; column of the verification table):
-   - **Independent:** a reviewer that has not seen the implementation conversation: a subagent or a new session. Give it only: the changed files (or the deliverable), the R-number, the completion criteria (PLAN.md section 4, or the reason and completion check of build only), the feature design (DESIGN.md, if any) and the commands run with their output. In Claude Code use the `reviewer` agent for gaps against the design or the completion criteria; for bugs, a review tool or a new session.
-   - **Self-review (not independent):** if neither can be started, do a separate pass yourself: read only the completion criteria and the changed files (or the draft), as if for the first time, and list gaps. Mark it &#39;self-review (not independent)&#39;.
-   - **Human check:** after a self-review, ask the user in one line to look at the result, saying what to look at.
-   Fix only correctness and security findings.
-6. In the same commit as the code (for a non-code deliverable, when that task is finished), update PROGRESS.md: tick finished tasks, status, progress, PR. Rewrite &#39;Current status&#39; as a handoff for the next session: what is done, what is next, what to watch out for, and the schedule against the target dates in PLAN.md section 4. If an item will miss its target date or the buffer is used up, tell the user and propose dropping &#39;later&#39; items or moving dates. If a risk&#39;s signal in PLAN.md section 1 shows up, say so and act on its response. If you hit a pitfall the next item could hit too, add one line to &#39;Lessons&#39;. If you and the user made a decision later work depends on (an option chosen over others, a change of plan), add a row to &#39;Decisions&#39;. If the list or target dates grow or change, update PLAN.md section 4 and write the &#39;added/changed&#39; date.
-7. Verify: when all tasks of the item are done, write the R-number, result (matches / differs), evidence (test or PR link; for a non-code deliverable, a summary of the review findings), review (independent / self-review / human) and date in the &#39;Verification&#39; table of PROGRESS.md and set the status to &#39;done&#39; (after a self-review, &#39;verifying&#39; until the human check answers). Do not mark &#39;human check&#39; items done; ask in one line for what needs checking. At a milestone or project end, have a reviewer chosen as in step 5, given PLAN.md sections 0-2, the real deliverable and the output or screenshots of running it, judge each expectation sentence (section 1) and whether each root need (section 2) is solved; passing every R does not prove it. Add one &#39;Verification&#39; row per N-number (if section 2 was left out, one row for the purpose). What only real use can show is a &#39;human check&#39;: ask the user, who has the problem, what to look at and by when, and write &#39;pending&#39; with that date; delivery may go ahead with it open. If a need is not solved, do not call the work done: tell the user and propose a new item or going back to define. Then review the risk table (still likely? new ones?), and judge the &#39;Security check&#39; table in PROGRESS.md (for S5, try the undo in the &#39;Release&#39; line once where it is safe: a copy, a draft, a staging place). If PLAN.md section 0 operations is &#39;ongoing&#39;, before delivery run each O-number check once for real (DESIGN.md section 4; for a non-code deliverable, the O-number table in PROGRESS.md) and record it in &#39;Operations check&#39; (rehearsal): actually look at the signal (if the mechanism does not exist yet, look by hand and say so), try the update procedure once on a copy (changing live data needs human approval), and if there are backups, restore once. If the rehearsal changed the deliverable, judge that item&#39;s completion criteria again.
-8. Delivery (milestone or project end): merge or publish after human approval, as the &#39;Release&#39; line in PLAN.md section 4 says, then run its &#39;checked right after&#39; step and record the result in &#39;Done&#39;. If approval cannot be obtained, leave it as &#39;waiting for human approval&#39; and stop. Write the deliverable link and date in &#39;Done&#39; in PROGRESS.md, and put the PLAN.md section 0 deadline and the actual completion date side by side. If ongoing, write the owner and the first check date in &#39;Next check&#39; of &#39;Operations check&#39; and put it in a calendar or scheduled run (if you cannot, ask the human in one line with the date and what to do).
-9. If an operations check finds an update is needed, do it as build only. If the purpose row shows that the purpose or root needs changed or are no longer met, open a new milestone from `/playbook define`, or propose ending it.
+```
+<span class="nb">1-3-9</span> conflict
+Why: &lt;the Why&gt;
+Line: &lt;the What or How it touches, quoted&gt;
+Conflict: &lt;one sentence&gt;
+Stands on: &lt;what the line stands on; still true, no longer true, or never checked&gt;
+1. Keep the principle: &lt;how the work can change so that it fits, concretely&gt;
+2. Change the line: &lt;the new wording&gt;
+3. Make a one-time exception
+Recommended: &lt;1, 2 or 3&gt;, because &lt;reason&gt;
+```
 
-If other skills for test-first, verification before completion or code review are installed, steps 3-5 follow those skills. This stage is responsible only for 1 and 6-9 (the link to the project documents).
+Write an exception down (date, line, what). A third exception to the same line means that it no longer holds: propose changing it.
 
-If a change touches the purpose, root needs, what will not be done, or the deadline, do not proceed; ask.
+## Change a line
 
-## Common excuses
+1. Show the line with its neighbors (a How: its What and the other two Hows; a What: the Why and the other two Whats).
+2. Ask what changed: has its reason fallen, or is it just in the way today? If the reason holds, say so once, and suggest an easier way to follow the line, or an exception. The user decides.
+3. Swap it, then look at what hangs on it. A How: does it still serve its What? A What: go through its three Hows, and ask whether the three Whats still reach the Why. The Why: the work gets a new foundation; show which lines still serve it and build the rest again.
+4. To add something, the user says what it replaces, or two lines are merged. Never append.
+5. Show the new block and write it only on the user&#39;s yes, even for wording. Raise the version (v2, v3), and write down the date, old → new, and the reason in the user&#39;s words.
+6. If there are project documents, go through what hung on the old line: how it will be seen (PLAN.md section 1), its items (section 4) and their open tasks.
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 &quot;<span class="nb">1-3-9</span>부터 잡아 줘&quot;라고 말한다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/principle.md">원문</a></p></div><div class="pane" id="tpl-11"><h3>정의 (define)</h3><div class="code"><button class="btn copy" type="button" aria-label="정의 (define) 복사">복사</button><pre># Define: why we do this, and how we will see that it worked
 
-- &quot;I&#39;ll add the tests once the code works.&quot; → Tests written afterwards fit the code, not the completion criteria. Write the failing test first.
-- &quot;It&#39;s a small change, and the draft reads fine to me; no review needed.&quot; → Small changes and text its author finds fine are where unseen gaps hide, and a review costs minutes.
-- &quot;The checks passed; no need to keep the output.&quot; → Without the command and its output no one can confirm it. Keep them as evidence.
+**Starts from:** the user&#39;s request.
+**Leaves:** the <span class="nb">1-3-9</span> in the instruction file, PLAN.md 1-3, PROGRESS.md 1. No solutions, items or tasks yet.
+
+1. **Gather.** Read the answers to the start message and what already exists (files, messages, earlier work). Keep the user&#39;s reasons, wishes and worries in their own words.
+2. **Build the <span class="nb">1-3-9</span>** as `principle.md` says (&#39;Build it&#39;).
+3. **Say how it will be seen.** For each What, write what will be visible once it is met, so that someone else could tell: &quot;she sees on Monday morning what to reorder&quot;, not &quot;better overview&quot;. If only real use can show it, write that too.
+4. **Draft the scope and the risks** (PLAN.md sections 2 and 3, from `assets/PLAN.md`). Who will use it, where and on what device, once or kept running: guess what is cheap to correct and mark it `(guess)`.
+   - Extra care: yes when payments, personal data or a live system are involved. It adds the lines on trust and access in DESIGN.md section 1 and one more security review before release.
+   - Laws and terms: name what applies and where (personal data, copyright, rules of the field, AI). Study reads the text.
+   - Risks: the three to five that would really hurt, each with the sign that it is happening.
+   - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
+5. **Hold the result against the Whats.** Would the thing described in section 2 reach all three? If not, propose what would.
+6. **Show it once, then write.** In one message: what `principle.md` step 5 names, and before its last point, a line each: what we will have in the end, and how we will see that each What is reached; what we will not do; what you took as given (who uses it, where, for how long, which laws); the risk that matters most; what study will look into and how far (a few sources for each question, unless they want more), and, if you can start other agents, whether several may look at once (faster, more tokens). The user corrects it in one reply. What they say about their own wishes is settled. A guess about the world stays a guess until someone has looked, however sure they are; once that has happened, the next one takes its place in PLAN.md. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy the whole of `assets/PROGRESS.md` and fill in what is known, such as the pace if they named one.
+
+## The instruction file
+
+There is one per project, made from `assets/project-instructions.md`: the <span class="nb">1-3-9</span>, the project lines, the working rules. As long as no command is known, one line says &quot;decided in setup&quot;; those that can never apply are left out (a text has no type check). The working rules stay (&#39;Other systems&#39; only if there are any).
+
+- Only Claude Code works on the project: `CLAUDE.md`. Another AI tool, or several: `AGENTS.md`, which Claude Code also reads when there is no `CLAUDE.md` (a version too old for that needs a `CLAUDE.md` with the single line `@AGENTS.md`).
+- One of them exists already: merge into it. Never keep the same text in both.
+- `Playbook` is the edition you are using (the number is in the template); `Apply` is the user&#39;s choice from the start.
+
+## When the project already has its <span class="nb">1-3-9</span>
+
+A new request does not get a second one. Ask why the request matters until the answer is one of the Whats; then do steps 3-6 for this request only and add to PLAN.md. If the answer never reaches a What, that is a conflict: `principle.md`, &#39;When work conflicts with it&#39;.
+
+Next: `stages/study.md`, or the next stage of a custom choice.
 
 ## Before you finish
 
-- (Not for build only.) Started in a new session: the documents in step 1 were read and the full check was run first. When several files are touched, the code-level approach was shown first.
-- The completion criteria became failing tests first. Tests were not fitted to the implementation. Existing tests were not changed without a human check.
-- Checks were actually run, and the commands run and their output are kept as evidence. While fixing, only the failing tests were re-run.
-- It ended with a review as in step 5: independent where one could be started, otherwise a marked self-review followed by a human check. Which one is in the record. Style findings were not fixed.
-- In the same commit as the code: PROGRESS.md (task ticks, status, progress, PR), DESIGN.md &#39;3. Changes&#39; if the design changed, PLAN.md section 4 if the list or target dates changed. &#39;Current status&#39; is a handoff (done, next, watch out for), and a pitfall the next item could hit is one line in &#39;Lessons&#39;. The next item starts in a new session.
-- For long unattended runs, an end condition and a cost limit were agreed with the user first.
-- &#39;Current status&#39; shows the schedule against the target dates; a missed date or used-up buffer was told to the user with a proposal.
-- When the item is done, the PROGRESS.md verification table has the R-number, result (matches / differs), evidence (test or PR link), review and date.
+- There is exactly one Why, three Whats and nine Hows, and the user confirmed them. The Why names a reason, not a solution, and every line is understood at first reading by someone who was not there.
+- PLAN.md section 1 shows the whys one after the other, how each What will be seen, why we believe the Why and each What (fact or guess), and what we are least sure of, with an easy way to find out.
+- Deadline, what must be protected, laws and terms, and what happens after release each have an answer; &quot;none&quot; counts.
+- The result was held against the three Whats, and what will not be done is written.
+- Each risk has a response and a sign that it is happening.
+- Everything the user has not confirmed is marked as a guess.
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook define · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/define.md">원문</a></p></div><div class="pane" id="tpl-12"><h3>조사 (study)</h3><div class="code"><button class="btn copy" type="button" aria-label="조사 (study) 복사">복사</button><pre># Study: what is proven, and what would be best
+
+**Starts from:** the <span class="nb">1-3-9</span> in the instruction file, PLAN.md 1-3.
+**Leaves:** STUDY.md 1-3.
+
+Every question about *how* to do something is looked at from two sides, and only then decided: from below, what others already use and what is known to work; from above, how it would be made if it were made new, starting from the Why. The first alone copies what suited someone else. The second alone builds again what exists, on guesses.
+
+1. **List the questions** whose answers would change the design, usually three to six. The first is always the same: does something already do this, or would something simpler be enough? Then, from PLAN.md sections 1-3: how to reach each What, whether what we are least sure of is true, what the laws and terms make us do, and, if the user wanted it, whether it is worth the cost. Questions of fact, of law and of what exists need only the look from below. What cannot be looked up (will the files arrive in time?) goes under the table as still open, with when it will show.
+2. **From above: made new.** For each *how* question, before you read what others do: if nothing existed, what would be the best way to reach this What, given PLAN.md and the project&#39;s own material (sample files, how it is done today)? A few lines: how it would work, why it would serve the What better, what would have to be true. Seen examples narrow what comes to mind, so put the new way for every *how* question into STUDY.md before the first search of any kind, question 1 included, or let an agent do it that is not shown the findings.
+3. **From below: proven.** Papers and measurements, services in use, open source (last release, license), official guides; for writing, published guides and good examples. Go to the original and write down only what was read there, by you or by the agent you sent, with the link and the sentence it rests on. A summary, a search result or your own memory is a pointer, not a source. Grade it: A tested (experiments, measurements) / B in real use (official documentation or several cases) / C weak (one report, or the original could not be opened).
+4. **Several at the same time, if you can.** The questions do not depend on each other and reading breaks nothing, so this is the safest work to spread over agents, one question each. It is faster and costs more tokens, so the user says yes to it with the define message. Give each agent the question, why it matters, what to bring back and when to stop. An agent that goes on the web gets no private data.
+5. **Side by side, then choose.** Which reaches the What better, what each costs to make and to look after, and what speaks against it. Take the proven one as it is, adapt it, make it new, or join the best parts of both. A new way has not proven anything yet: name what has to be true, and the small try that would show it early; a try that takes minutes and needs nobody else, do now. When they come out even, take the proven one, because it has less left to prove.
+6. **Laws and terms.** Read the current official text: in force since when, last changed, changes coming. Write what it makes us do (how long to keep data, consent, notices, labels) and the date you looked. Whether something is allowed is for a person to judge. If PLAN.md says that none applies, one line is enough.
+7. **Write STUDY.md** from `assets/STUDY.md`, section 1 first. A reader who stops there knows what was decided and why. Section 2 is only for answers that someone may doubt.
+8. **Take the results back.** Go to the user at once when something that exists is enough, or when a finding knocks out what the <span class="nb">1-3-9</span> or the scope stands on (`principle.md`, &#39;Change a line&#39;). Everything else waits for the design message.
+
+Next: `stages/design.md`.
+
+## Before you finish
+
+- STUDY.md answers first whether something that exists, or something simpler, is enough.
+- Every question that would change the design has an answer, or says that it is open and why.
+- Every question about how to do something shows both sides, the proven way and the way it would be made new, and why the chosen one fits this Why better.
+- Every proven way has a link, a grade, and one line on what speaks against it; an original that could not be opened is named as such and graded C. Every new way names what has to be true and how that will show early.
+- Laws and terms were read in their current official text, with the date; what could not be opened is left for a person to check.
+- Findings that shake the <span class="nb">1-3-9</span> or the scope were brought to the user.
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook study · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/study.md">원문</a></p></div><div class="pane" id="tpl-13"><h3>설계 (design)</h3><div class="code"><button class="btn copy" type="button" aria-label="설계 (design) 복사">복사</button><pre># Design: what the user gets, how it works, in what order
+
+**Starts from:** the <span class="nb">1-3-9</span> in the instruction file, PLAN.md 1-3, STUDY.md 1-3.
+**Leaves:** PLAN.md 4, DESIGN.md 1-3, PROGRESS.md 2, OPERATE.md 1-5 (only if it is kept running).
+
+Everything here follows from what came before: the Whats become items, what study chose becomes the parts, the Hows become rules and limits, and the way the parts connect decides the order of the tasks. The user says yes before building starts.
+
+## 1. Items: what the user gets
+
+- An item (R) is something the user can see and check by itself: one feature, one article. Cut thin slices that work from end to end, not layers (data, server, screen).
+- R-01 is the thinnest version that works from end to end and goes through the riskiest guess that making something can test, so that a wrong guess shows early. In a game that guess is usually that it is fun: R-01 is a small playable version, and a person plays it `(human check)`.
+- *Done when* is a sentence that is simply true or false, best one that a command can settle. Where only a person can tell, add `(human check)`.
+- Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
+- Priority: must / nice / later. *Later* means not in this milestone: it stays in the list and gets no tasks. A milestone is one flow up to its finish and release; a project can have several.
+- If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the nice ones before moving dates.
+- Go through the risks again (PLAN.md section 3) and add what study brought up. What we do about each becomes something real: an item, a task, a guard, or &quot;we accept it&quot;, said openly to the user. Write its number in the row.
+- Fill in the lines on the release: how it reaches the people who use it, who says yes, how it is taken back, what to look at first.
+
+## 2. How it works: DESIGN.md
+
+From `assets/DESIGN.md`. Behavior only; how the code is built inside is decided when a task is made. For an existing codebase, first describe the code as it is.
+
+*The whole* (section 1) comes first: one picture in which someone new sees all the parts, how they connect, and where people and the outside world come in. It holds for anything that is made of parts: a program, a game, a series of articles, a way of working.
+- **Parts.** Each has one job that fits in a sentence, and serves a What. What keeps things (a store, a list) and what does things are separate parts. Say also what a part must not do, or who alone may change what: that line keeps the parts from growing into each other. About three to eight; more than that, group them and draw a second picture for the group.
+- **Connections.** Every line in the picture has a direction and says what goes across it, not just that two parts &quot;are linked&quot;. A part without a line is not needed, or its line is missing.
+- **Walk through it.** Follow R-01 from what sets it off to what the person sees, naming the part and what it hands on at each step; then once with something going wrong halfway. Where you have to skip a step, the picture is not finished.
+- **Hold it against the nine Hows.** Each shows somewhere: as a part, a limit, a shared rule or a check. If one does not, the design has lost it.
+- Names that only insiders know get their plain meaning beside them, every time in the picture and the table.
+
+*Shared rules* (section 2) is what goes across the lines, written out. It is what lets tasks be built apart and still fit together: the data shapes, names, interfaces, messages or tone of voice that more than one task relies on. Write them exactly.
+
+Writing and other results without code need DESIGN.md only when several pieces share a structure or a style. A result with a single part needs no picture: one sentence says what goes in and what comes out.
+
+## 3. Built to stay right: OPERATE.md
+
+Only when the result is kept running. Draft it now, from `assets/OPERATE.md` (its dates and the way a round starts are filled in after release), because the thing has to be built so that it keeps to its purpose without anyone standing next to it.
+
+- The watch list (O) is what can stop being right as time passes. A risk that is still there after release moves into it. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
+- Give every row a **guard**, the first of these that is possible: (1) it cannot go wrong, because the wrong thing is refused or corrects itself; (2) it says so itself, to the person who has to act, at the moment it happens, with what to do; (3) it stops or runs out by itself unless someone says it is still needed. Something that only runs when a person opens it cannot report that nobody uses it: that needs (2) at the next opening, or a set day. Only what no guard can catch is looked at on a set day, and as rarely as the harm allows; where the harm is small and shows by itself in use, the row says &quot;no set day&quot;. A frequency the user chose changes only with their yes. If the result would stay right only as long as someone keeps watching it, change the design or tell the user before anything is built.
+- A guard is part of the result: it belongs to an item or is a task of its own, with a check that trips it on purpose; that check stands in *Done when*.
+- Build in what guards and check rounds need: values that change over time as settings or data, never in the code; something that shows it is running and when it last worked; a way back to the previous version; a backup, that can be restored, of whatever would be lost with one machine or account, the result itself included; the whole round started by one command or one prompt. What is missing becomes an item or a task.
+
+## 4. Tasks: the same work, cut for agents
+
+Items are cut so that people understand them; tasks (T) are cut so that agents do them well. An agent starts without memory, does what the task says and nothing more, proves things by running them, and can work next to copies of itself.
+
+**Cut**
+- One task is what one agent can finish from a fresh start, with a check of its own. No check of its own: join it to its neighbor. Several areas at once, or the whole project needed in mind: split it.
+- Name the result, not the activity: &quot;orders from shop A arrive in the common table&quot;, not &quot;work on the import&quot;.
+- Cut by content, not by role. Whoever makes a thing also writes its test or checks its facts; with one agent to write, one to test and one to fit it together, each loses what the others knew.
+- When one task is enough for an item, leave it at one.
+
+**Put in order**, starting from the picture in DESIGN.md section 1. A line between two parts means: settle first what goes across it; from then on both sides can be made at the same time, each against that agreement. Only where one side needs the other side itself, working, does it have to wait.
+- *Needs*: the task it waits for and what it takes from it (&quot;T-01: the sales table&quot;). Only what it truly cannot start without: a file, a data shape, an answer. &quot;We usually do this first&quot; is not a need.
+- What several tasks rely on is settled before they start, by one agent: in the first task, together with the thinnest version, or in a task of its own. The result goes into DESIGN.md section 2; an interface in code stays in the code, and section 2 points to it.
+- What only the user can do is a task of its own, marked `(user)`. Accounts, keys, payments and photos come first, so that nothing waits for them later. A look that decides whether the rest makes sense (is it fun, is this the right tone) comes right after the thing it looks at, and what builds on that thing *needs* it.
+- *Touches*: every file, folder or outside thing the task may change. Before setup has chosen the tools, name an area for each part of the picture; setup turns it into folders.
+- The last task is always the finish: the open reviews, purpose, safety, rehearsal, release. Without it in the flow, an agent stops when the last item is built.
+
+**Find what can run at the same time**
+- Two tasks can, when neither needs the other, their *Touches* do not overlap, and they share nothing that keeps state (one database, one account, one device). Files that a tool generates, such as a build result, belong to the joining task.
+- A chain, where each step builds on the one before, stays with one agent. Passing it around makes the result worse, not faster.
+- In each other&#39;s way only because they change the same file? Settle what they share first and give each its own file (one per shop, page or article).
+- Is it worth it? Every extra agent first has to read itself in, and its work has to be joined. It pays when each part is clearly more work than that. When the parts are smaller, one agent makes them one after the other, and what runs at the same time is the study and the reviews. If the user wants them made together all the same, keep the parts few and large. More parts than may run at once is fine: the rest wait their turn.
+- After a group that ran at the same time comes a task that joins it: bring the parts together, run the full check, look at the whole.
+- For the riskiest open question, two or three throwaway tries at the same time can settle it faster than one long one. Keep the best, delete the rest.
+
+**Check the flow.** Build it from *Needs*, not from a feeling: first every task that needs nothing, then every task whose needs are all to its left, and so on. Then look once more: everything in a task&#39;s *Needs* stands to its left; no two tasks wait for each other; for every bracket you can say in one sentence why these do not disturb each other, and for every arrow what is handed over. Two tasks that merely could run together but gain nothing from it stay in a row.
+
+Write into PROGRESS.md section 2 the flow in one line, `T-01 common table → (T-02 shop A · T-03 shop B · T-04 shop C) → T-05 join the shops → T-06 report → T-07 finish`, and the table. A chain can stand inside a bracket: `(T-02 → T-03 · T-04)`. Agents&#39; tasks have no dates, because agents do not work by the calendar; items and `(user)` tasks can.
+
+**Pace** is the user&#39;s choice, and can change at any time. If they already named one, follow it and say once what the other would give. Tell them what each would mean here; numbers only where you have something to base them on, and as a rough guess:
+- *One at a time*: cheapest, and right when most of the work is a chain. This is the default.
+- *Together, up to N*: faster where the flow has brackets, for roughly 3 to 10 times the tokens. More than three to five at once rarely helps. Tasks with a clear check can go to a cheaper model.
+
+## 5. Show it and get a yes
+
+One message in everyday words, a line or two for each; longer than a screen only because of the picture:
+- what study found: the proven way, the way we would make it new, and which one we take and why;
+- the whole in a small picture: the parts, each with its one job, and what goes from one to the next;
+- the items, and whether the musts fit before the deadline;
+- the flow (&quot;first the common table, then the three shops at the same time, then the report&quot;) and why it is in this order, what makes it take as long as it does, and the pace: the one you recommend, and what the other one would give;
+- what the user has to do, and when;
+- how far you go on alone: a limit (time, turns or cost) and what makes you stop and ask. In Claude Code with this playbook&#39;s hooks, also that every edit of a committed test asks them first, which only they can switch off, by creating `.claude/allow-test-edits`;
+- how it goes out and how it comes back;
+- what setup will put where (`stages/setup.md`, first paragraph), so that one yes covers both.
+
+Correct the documents by the answer, then go on.
+
+Next: `stages/setup.md`; straight to `stages/build.md` only if setup was already done in this project.
+
+## Before you finish
+
+- Every item can be checked by the user, is done when a sentence is true, and serves a What; every What has an item.
+- R-01 works from end to end and goes through the riskiest guess, and every risk points to an item, a task or a guard, or is openly accepted.
+- DESIGN.md shows the whole in one picture: every part has one job and a limit, every line says what goes across, and R-01 can be followed through it without a gap. It says how each item behaves, and what more than one task relies on is written exactly in its section 2.
+- Every task has a result, its own check, what it needs and what it touches, and the flow follows from the needs: every arrow hands something over. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
+- What only the user can do is in the flow as early as it can be done; the finish is its last task.
+- If it is kept running: OPERATE.md has the purpose as O-1 and what will go stale, each with a guard or, where none is possible, a day to look, and with what to do then. Every guard is an item or a task.
+- The user said yes to the items, what is built new, the order and the pace.
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook design · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/design.md">원문</a></p></div><div class="pane" id="tpl-14"><h3>세팅 (setup)</h3><div class="code"><button class="btn copy" type="button" aria-label="세팅 (setup) 복사">복사</button><pre># Setup: a place where an agent can work and prove its work
+
+**Starts from:** DESIGN.md 1-3, PROGRESS.md 2 (what the tasks need, and the pace).
+**Leaves:** commands and permissions in the instruction file and the agent&#39;s settings.
+
+Once per project, after design, when it is known what the work needs. Called earlier, do what can already be decided. Merge into files that exist, never overwrite them. The user agrees first, usually with the design message: a short list of what goes where and what is left for them.
+
+1. **Commands.** An agent can only prove what it can run. Find or make these, try each one, and write them into the instruction file.
+   - *Run* · *Full check* (tests, types, lint; the same as CI) · *Single test* · *Security check* (secrets, known holes in dependencies; part of the full check) · *Try it like a user* (a driven browser; for a game, recorded input replayed with a fixed seed and time step, so that every run comes out the same).
+   - Keep what they print short: one line when all is well, the failing part when not. An agent reads everything that is printed.
+   - What does not exist and is not worth making gets &quot;none: &lt;reason&gt;&quot;.
+   - A text has mostly the *Completion check* (see the template). What a command can settle there too, such as its length, its links or the commands it quotes, stays a command.
+2. **A skeleton that runs.** New project: the smallest one on which these commands really run. If the tools are not chosen yet, choose those that show mistakes without a person looking (a typed language, tests that need no screen, the usual test runner; in a game, rules kept apart from drawing), and name them in the design message. Mark a placeholder test as disposable. Existing codebase: use the commands it has and do not restructure it.
+3. **Instruction file.** Complete it (none yet: make it as `stages/define.md` says, &#39;The instruction file&#39;). &#39;Only written here&#39; takes what the files do not show: decisions, old patterns not to copy, traps. If another system that the user relies on wants lines in it, gather them under `## Integrations`. Leave out what is already said; a line that would change the stages, the documents or what counts as done is for the user to decide.
+4. **Tools and connections.** Go through the tasks and list what each needs that is not here yet: a connector or MCP server, a skill, a command line tool, an account. Use what is already there first; add only what a task needs, with the least access that does the job (reading only, one project). For each that is missing, tell the user in a line what it is for, what it could reach and how to connect it: signing in and paying are theirs, `(user)` tasks. Then try each one once with something harmless. Write into the instruction file which one to use for what, and what to do without it. Check S2 and S4 of PROGRESS.md section 6 now, not only before release.
+5. **Permissions.** An instruction asks; a permission rule enforces. In the agent&#39;s settings for this project: no reading of secret files; no editing of the files that switch safeguards off; ask before push, before changing the permissions themselves, and before every command of this project that is hard to undo (deploy, migrate, delete, publish, send). Claude Code: merge `assets/claude-code-settings.project.json` into `.claude/settings.json` and add those commands to `ask`, for example `Bash(npm run deploy *)`; without this playbook&#39;s hooks, leave out its lines on `allow-test-edits` and `fast-check`.
+6. **Checks that run by themselves.** CI with the same full check, where the repository&#39;s host has CI. For Claude Code with this playbook&#39;s hooks, offer the fast check if a type check or lint takes seconds: its one-line command goes into `.claude/fast-check` (no tests in it, or writing the failing test first gets blocked). The hook then prints an approval line, which the user adds to `~/.claude/fast-check-approved` themselves.
+7. **Room to work side by side** (pace: together). Every agent needs its own copy of the project, made from the latest commit (a git worktree or a branch). Make one and run the full check in it: what git ignores (local settings, installed packages) is missing there, so write down how to get it. Copies must not share a port, a database or an outside account. In Claude Code the settings file above makes copies start from the current commit instead of the default branch.
+8. **Recommend, do not change**: switch off plugins and connections this project does not use, since each one takes up the agent&#39;s attention; protect the main branch when others work on it or rely on it.
+9. **Commit** setup by itself, before the first task, so that it can be looked at and undone apart from the work.
+
+At the end, PROGRESS.md section 1 says what now runs and what is missing. Write to the user only if something is left for them to do.
+
+Next: `stages/build.md`.
+
+## Before you finish
+
+- Every command in the instruction file was run once here and works, and so was every tool and connection that the tasks need; what is missing has a reason.
+- Reading secrets and switching off safeguards are blocked by permission rules; push and everything hard to undo asks first.
+- The instruction file holds the <span class="nb">1-3-9</span>, the project lines, the commands and the working rules, and says nothing twice.
+- If the pace is together: a second copy was made from the latest commit and the full check passed in it.
+- Setup is a commit of its own; nothing that existed was overwritten or restructured.
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook setup · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/setup.md">원문</a></p></div><div class="pane" id="tpl-15"><h3>만들기·검증 (build)</h3><div class="code"><button class="btn copy" type="button" aria-label="만들기·검증 (build) 복사">복사</button><pre># Build: make each task, prove it, join it
+
+**Starts from:** the <span class="nb">1-3-9</span> in the instruction file, commands and permissions, PLAN.md 1-4, DESIGN.md 1-3, PROGRESS.md 1-2, OPERATE.md 1-3.
+**Leaves:** the released result, PROGRESS.md 3-6, OPERATE.md 4.
+
+Follows the flow in PROGRESS.md section 2 to its last task, at the pace the user chose.
+
+**Build only** (no project documents). Write a short note and get it confirmed in one go: what, and the real reason behind it (ask if you cannot tell); how it will show that it is done; how you would make it new (think this through before you look), how others solve it, and which you take; where and how it changes in one to three lines (for writing, an outline). Run the full check once, to know what already fails. Then do &#39;One task&#39; from step 2, where the confirmed note stands for PLAN.md, DESIGN.md and *Touches*, then &#39;Review&#39;, and commit. The note, the proof and the review go into the pull request or commit message; without a repository, into your report. If secrets or dependencies are touched, also check S1 and S2 of `assets/PROGRESS.md`.
+
+**A stage was left out** (custom). Do the part of it that building needs, and show it in the message that ends the stage before. No study: for the choice that matters most, first write how you would make it new, then look at what already works, and put both, with the source, next to the decision (PROGRESS.md section 3). No design: the items (PLAN.md section 4) and their tasks (PROGRESS.md section 2), by `stages/design.md`, parts 1, 4 and 5. No setup: `stages/setup.md` step 1. No instruction file: `stages/define.md`, &#39;The instruction file&#39;.
+
+**Other skills.** If one for test-first work, verification or code review is installed, it says how to do steps 2-4 and the review. The documents stay as this playbook has them.
+
+## One task
+
+A fresh start is best: an agent that gets only its work order, or a new session. A chain of small tasks can stay in one conversation; hand over before it gets long.
+
+1. **Look around.** Read PROGRESS.md sections 1 and 4, the task&#39;s row, and its item in PLAN.md section 4 and DESIGN.md. Run the full check. If it already fails, write that down and settle it before you build on top. Half-done work of an earlier session that nobody committed: prove it as if it were yours (step 4), or start the task again. If it could be the user&#39;s, ask first.
+2. **Check first.** Turn *Done when* into a check and see it fail for the right reason; a test written afterwards fits the code, not the goal. For writing, the check is *Done when* as yes/no questions, completed before the text is written. For a throwaway try, one line on how you will tell is enough. A test that was there before changes only when PLAN.md or DESIGN.md now asks for something else (and was not changed just for the test), and the commit says so. If it merely looks wrong, stop and ask.
+3. **Make it.** Besides the project documents, change only what *Touches* names. What else needs changing becomes a note or a task of its own. If the behavior in DESIGN.md turns out wrong, correct it there first.
+4. **Prove it.** Run the task&#39;s check, then the full check. While fixing, run only what failed. When the same fix has failed twice, stop, write down what you tried and look for the cause.
+5. **Save it.** One commit: the work and the task&#39;s state (PROGRESS.md section 2), with the commands you ran and what they printed in the message. Add a lesson if the next task could fall into the same hole. Stopping, waiting or handing over: rewrite section 1 too.
+
+New work that turns up on the way gets a row and a place in the flow (PROGRESS.md section 2) before anyone starts it; if it changes what the user gets, it is an item, and theirs to decide. Tell the user at once when the sign of a risk (PLAN.md section 3) shows and the task cannot remove it, or when a date will not hold, and propose what to do.
+
+## A group at the same time
+
+When the pace is together and the flow has a bracket. One agent leads: it gives out the work, joins it, and is the only one who edits the project documents.
+
+1. Set the tasks to &quot;in work&quot; in PROGRESS.md and commit everything, so that all copies start from the same point.
+2. Write a work order for each worker, with one task or a few small ones. The worker sees nothing else, so it must stand alone.
+
+   ```
+   Task T-03: &lt;result&gt; (item R-02 &lt;name&gt;, for What 1)
+   Work in: your own copy, branch &lt;name&gt; from commit &lt;id&gt;
+   Read first: &lt;instruction file&gt;; DESIGN.md section 2 and R-02; &lt;files&gt;
+   Change only: &lt;Touches&gt;. If something else needs a change, leave it and report it.
+   Done when: &lt;command, or what can be seen&gt;. First turn this into a check and see it fail, then build. Run it and the full check, and paste what they printed, the failing run too. What fails outside your area, report; do not fix it.
+   Stop and report if: the check cannot run, you need something outside your area, or the same fix failed twice.
+   Send back in about 15 lines: the result, the files changed, what the check printed, what surprised you.
+   Commit your work. Do not edit the project documents.
+   ```
+
+3. Start them together, each in its own copy, no more than the agreed number at once. If you cannot start agents, give the user the work orders to paste into other sessions.
+4. Read each report: does it prove *Done when*, and did the work stay inside its area? If not, send it back once with a better order; after a second failure, do it yourself or ask. What fails outside its area is yours, in the joining task.
+5. Do the joining task: bring in one copy at a time and run the full check after each. Where parts, or the tests that came with them, contradict each other, DESIGN.md decides. Then remove the copies.
+6. Update the states in PROGRESS.md and go on with the flow.
+
+## Review: every item, by someone who did not build it
+
+When all tasks of an item are done; if each review costs a new session, several finished items can share one. When the pace is together, go on meanwhile with the tasks that do not need this item. Take the first of these that you can, and write down which it was.
+
+1. **Independent**: an agent or a new session that has not seen the work. Give it `assets/reviewer.md` and only these: the items&#39; rows in PLAN.md section 4, their part of DESIGN.md, S1-S6 (PROGRESS.md section 6), OPERATE.md section 2 if there is one, the changed files or the text, and the commands to run; a copy of its own, when something else runs at the same time. In Claude Code with this plugin, that is the `reviewer` agent. If you cannot start one, put all of this into one message and ask the user to paste it into a new chat.
+2. **Own second look**, noted as &quot;not independent&quot;: read only *Done when* and the changes, as if for the first time, and list what is missing. Then ask the user to look, and say at what.
+
+Fix what is wrong or unsafe, starting with a check that shows it where a command can. What works as designed but could still do harm goes to the user; matters of taste are left alone. A fix that a check proves is done. When the fixes changed more than a check can prove, have what changed looked at once more (of a text that fits on a few pages, the whole), and only once. Fix what that look still finds, and say in the release message what nobody has looked at since. Then complete the item&#39;s row in PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked and answered exactly that; ask in one line.
+
+## On course: after every item
+
+When all tasks of an item are done and their checks pass, without waiting for its review, after a group has been joined, and halfway through an item with more than about five tasks, the one who leads puts what exists now next to PLAN.md section 1 and answers four questions:
+
+- Does it still lead to the Why, by the way each What was to be seen? Use what exists so far as the person it is for would.
+- Did we learn something that knocks out a guess the work stands on, or that makes a later item unnecessary?
+- Is effort going into something that serves no What?
+- Does the sign of a risk show (PLAN.md section 3), or is there a new one?
+
+On course: note it in the item&#39;s row in PROGRESS.md section 5 (add the row now, and the column if an older table has none; the review fills in the rest) and go on, without a message. Off course: put it right before anything is built on top. How the work is done, you change yourself, and a missing guard you add as a task; the reason, a What, a How, the scope or the deadline, only the user.
+
+## The end of a milestone or the project
+
+The last task in the flow.
+
+1. **The purpose.** That every item is done does not prove that the Why is met. Someone who did not build it (found as in &#39;Review&#39;) gets `assets/reviewer.md`, the real result, and the Why and the three Whats with how each was to be seen (PLAN.md section 1), uses the result first, and then judges: met, not met, or only real use can show. This can happen at the same time as the last item review and, with extra care, the security review (PROGRESS.md section 6), but not by the same agent: whoever has read the design no longer sees the result as its user does. One row each in PROGRESS.md section 5. Not met because of a fault: fix it. Not met although all works as designed: the work is not done; tell the user and propose a new item, or going back to define. Only real use can show: agree with the user what to look at and by when (if there is an OPERATE.md, as a row in its section 2); release does not wait for it.
+2. **Safety.** When the last fix is in, complete S1-S6 in PROGRESS.md section 6, each with proof. A &quot;no&quot; that can hurt someone stops the release; any other &quot;no&quot; goes into the release message. For S5, take the result back once, where that is safe: a copy, a draft, a test place.
+3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it. On a copy of the current state, changes not yet committed included, trip every guard of section 2 on purpose, make one of the changes it asks for (a new product in the list, a new limit) and, if there are backups, restore one. What has never been tried does not count as existing. Log it, with what could not be tried yet.
+4. **Release.** Show the user in one message how to use what was made, what the checks found that matters to them, how it reaches the people who use it and how it is taken back, and what you would change in how the work is done (`stages/operate.md`, &#39;Learn&#39;), if anything. After their yes, do what PLAN.md section 4 says under the items; then look at what it names. Without a yes, write in PROGRESS.md section 1 that this waits for the user, and stop there.
+5. Go on with `stages/operate.md`. If that was left out, the project ends here: hand over the result, and say in PROGRESS.md section 1 that it is finished.
+
+## Before you finish
+
+- The check was written first and seen to fail; an older test changed only because PLAN.md or DESIGN.md now asks for something else, or the user said so.
+- The task&#39;s check and the full check were run, and the commit says what they printed.
+- Besides the project documents, only what *Touches* names was changed.
+- Every item was reviewed by someone who did not build it, or is marked &quot;not independent&quot; and waits for the user.
+- After every item it was checked whether the work still leads to the Why, and what was off course was put right before going on.
+- The task&#39;s state is in the same commit, and PROGRESS.md section 1 is enough for someone who starts there.
+- After a group: every copy was joined, and the full check passed on the whole.
 
 ## At a milestone or project end
 
-- With the real app started (E2E or by hand; for a non-code deliverable, the deliverable read), a reviewer who did not build it (or a marked self-review, then the user) judged each expectation sentence and whether each root need (N) in PLAN.md is solved, one row per N in &#39;Verification&#39;. The risk table was reviewed.
-- Security check: S1-S6 in the PROGRESS.md &quot;Security check&quot; table were judged with evidence, and the &quot;If high, add&quot; items below it when the security level is &quot;high&quot;.
-- Operations rehearsal: if ongoing, each O-number check was run once for real as in step 7 and recorded. A check never run counts as not existing.
-- &#39;Human check&#39; items and remaining &#39;must&#39; items were reviewed. What could not be met is recorded with the reason.
-- If it ran unattended, five questions were checked: definition of done, self-check means, scope it may touch, stop mechanisms (turn and cost limits), where results go and who approves.
-- CI passed, merged after human approval (for a non-code deliverable: published or sent after human approval), following the &#39;Release&#39; line in PLAN.md section 4, and its check right after release was run. Production deploys and migrations are decided by a human.
-- &#39;Done&#39; in PROGRESS.md has the deliverable link and date, and &#39;Current status&#39; is updated.
-- The PLAN.md section 0 deadline and the actual completion date are side by side for the retro.
-- If ongoing, the operations cycle is on: the owner and first check date are in &#39;Next check&#39; of &#39;Operations check&#39; and in a calendar or scheduled run. Checks a human would repeat by hand were turned into automatic checks where possible.
-- Operations cycle: every check cycle, look at each O-number&#39;s signal, the purpose row first → unchanged: just the next check date / update needed: build only (also through the security check) / purpose changed or no longer met: a new milestone from define, or end it → adjust the list and cycles with retro step 4.
-</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 진행해 줘&quot;. assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook build 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/build.md">원본 파일</a></p></div><div class="pane" id="tpl-14"><h3>절차 /playbook retro</h3><div class="code"><button class="btn copy" type="button" aria-label="절차 /playbook retro 복사">복사</button><pre># Retro (at a milestone or project end; during operations, every check cycle)
+- Each What and the Why were judged on the real result by someone who did not build it, one row each.
+- S1-S6 are answered with proof, and taking the result back was tried once where it is safe.
+- If it is kept running, every guard was tripped once on purpose, and one check round was rehearsed as OPERATE.md says and logged.
+- The user said yes to the release. What PLAN.md names to look at first was looked at, or the user knows what to look at and when.
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook build · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/build.md">원문</a></p></div><div class="pane" id="tpl-16"><h3>운영 (operate)</h3><div class="code"><button class="btn copy" type="button" aria-label="운영 (operate) 복사">복사</button><pre># Operate: keep it right, learn from it, or end it
 
-1. Collect: the added/changed dates in PLAN.md section 4 and actual completion dates against target dates and the buffer, risks in PLAN.md section 1 that happened or were missed, root needs not solved, whether the release went as its &#39;Release&#39; line said (and the cost and benefit estimate against what happened, if there was one), DESIGN.md &#39;3. Changes&#39;, delays, &#39;differs&#39; results and &#39;Lessons&#39; in PROGRESS.md, updates and problems in PROGRESS.md &#39;Operations check&#39;, reasons left in PR descriptions (if a record-keeping tool is connected, its decision and result records), and the places a human corrected. For a non-code deliverable, collect from the review records in the verification table and the places a human corrected instead of PRs and the design doc.
-2. Put each into one class.
-   - A mistake fixed twice or more → one line in the project instruction file (if it repeats in three projects, a candidate for the playbook&#39;s working rules)
-   - Something that must hold without exception → a permission rule or an automatic check (hook, CI)
-   - A repeated procedure → a skill
-   - An instruction or hook no longer needed → delete
-3. Find stale instructions, references to missing files and conflicting instructions in the instruction files and add them (in Claude Code, `/doctor prompt-audit`). Also find fields and tables in the project documents that were never filled and add them as deletion candidates.
-4. If operations are ongoing, look at DESIGN.md section 4 (for a non-code deliverable, the O-number table above &#39;Operations check&#39; in PROGRESS.md): add missed changes as O-numbers, delete rows that no longer matter, lengthen the cycle for rows that stayed &#39;unchanged&#39; many times, and raise checks a human repeated by hand as candidates for automatic checks. When O-numbers change, record it with the date in DESIGN.md &#39;3. Changes&#39; (if none, PROGRESS.md &#39;Current status&#39;). During operations, do only this step, briefly, every check cycle.
-5. Show it as a table and apply only what the user confirms.
+**Starts from:** the released result, PLAN.md 1, PROGRESS.md 3-6, OPERATE.md 1-5.
+**Leaves:** better rules, checks and guards, OPERATE.md 4; for a new milestone, the user&#39;s request (back to define).
 
-## Common excuses
+Starts when something has been released. What keeps it right are the guards that were built into it (OPERATE.md section 2), not someone who keeps watching. Check rounds are for the rest. Kept running: switch both on, then one round each time it is due. Used once: do &#39;Learn&#39; once and close.
 
-- &quot;Nothing went wrong, so skip the retro.&quot; → Look at the date gaps and the places a human corrected. They show what to change.
-- &quot;Add a rule for every problem.&quot; → Only a mistake fixed twice becomes a line. One-off problems do not.
-- &quot;Keep old instructions just in case.&quot; → Stale instructions cost context every session and conflict with new ones. Delete them.
+## Switch it on (right after the first release)
+
+The guards were tripped on a copy in the rehearsal. Where the result now really runs, only check that messages they send reach the right person (nothing to do for those shown on the screen), without feeding it wrong data or stopping anything people use. Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
+
+## One check round
+
+OPERATE.md must be enough for this, for a person as well as for an agent that has never seen the project. If it was not, correct it in this round.
+
+1. **The purpose first (O-1).** Is it still needed, and does it still do its job? Look at how it is really used, not at what someone would like. If the answer is no, stop the round and tell the user: a new milestone from `stages/define.md`, or ending it (below).
+2. **Look at every row that is due.** Rows do not depend on each other, so they can be looked at at the same time.
+3. **Act on what you find.**
+   - *Fine*: nothing to do but the next date.
+   - *Stale*: do what the row says. Correct or remove what no longer fits the purpose; do not add something around it. What section 1 allows, do; for the rest, propose and wait. A change to the result is built like any other: `stages/build.md`, build only, or a new item in PLAN.md when it is more than a correction.
+   - *Broken*: first the way back (section 3, how-to), then the cause.
+4. **Learn**, briefly (below).
+5. **Log and report.** One row in section 4, the next dates in section 2, saved where the next round finds them. Tell the owner in a few lines: all fine, or what was found, what was done, and what they need to decide. Report also when nothing changed, and when the round could not be done.
+
+## Learn (retro)
+
+At the end of a milestone or the project, and briefly in every round. Collect: what the user had to correct, lessons and decisions in PROGRESS.md, risks that happened, dates that did not hold, Whats that were not met, what the rounds found. Then change something, or leave it:
+
+| What you see | What to do about it |
+| --- | --- |
+| The same mistake twice | one line in the instruction file |
+| It must never happen | a permission rule or an automatic check |
+| The same steps by hand twice | a how-to in OPERATE.md section 3; when it is frequent, a command or a scheduled run |
+| Something went wrong that no guard caught, or a round found the same thing twice | a guard for it, so that nobody has to look again |
+| A row that was fine many rounds in a row | look less often |
+| A rule, row, section, hook or document nobody used | delete it |
+
+A single mishap needs no rule. Look also for lines in the instruction file that are out of date, contradict each other or point to missing files. Show the changes in one table, in the release message or in the report of the round, and make the ones the user confirms.
+
+## End it
+
+When the purpose is gone or something better does the job, propose it: who is told, what happens to the data, what is switched off (scheduled runs, keys, services), what cannot be undone. OPERATE.md section 5 has the details. The user decides. Afterwards PROGRESS.md section 1 says that it has ended, and why.
 
 ## Before you finish
 
-- Four classes: fixed twice → one line in the instruction file / must hold without exception → permission rule or automatic check / repeated procedure → skill / no longer needed → delete. Each line in PROGRESS.md &#39;Lessons&#39; was put into a class or kept as it is.
-- The gap between the PLAN.md deadline and the actual completion date was reviewed and the rule for setting the next schedule was adjusted.
-- Stale instructions, references to missing files and conflicting instructions in the instruction files were looked for. Fields and tables in the project documents that were never filled were raised as deletion candidates.
-- If operations are ongoing, the O-rows were updated as in step 4: added, deleted, cycle lengthened, or raised as an automatic-check candidate.
-</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 진행해 줘&quot;. assets/ 파일은 위 템플릿 탭에 있다. 설치했다면 /playbook retro 한 줄 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/skills/playbook/stages/retro.md">원본 파일</a></p></div>
+- The purpose was looked at before anything else.
+- Every row that was due has a result in the log and a next date.
+- Nothing was changed beyond what OPERATE.md section 1 allows without a yes.
+- What was learned changed a line, a check, a how-to or a row, or was left on purpose; what is no longer used was deleted.
+- The next round starts by itself or is in someone&#39;s calendar; for work that is used once, the documents say that it is closed.
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook operate · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/operate.md">원문</a></p></div>
  </div>
  <div>
-  <h2>에이전트가 반영하지 않는 것</h2>
-  <p class="where intro">세팅 때 에이전트는 아래 것들을 프로젝트 지시 파일(AGENTS.md·CLAUDE.md)에 넣지 않습니다. 써 봐야 효과가 없거나 오히려 해가 되기 때문입니다. 사람이 지시 파일을 직접 고칠 때도 참고하면 됩니다.</p>
-  <table><tbody><tr><td><b>아키텍처·폴더 구조 설명</b><br><span style="color:var(--mute)">에이전트가 직접 읽는다. 연구에서도 개요는 탐색을 줄이지 못했다.</span></td></tr><tr><td><b>자동 생성한 지시 파일을 그대로</b><br><span style="color:var(--mute)">LLM이 만든 파일은 성공률을 오히려 조금 낮췄다. 만들고 나서 지우는 것이 주작업.</span></td></tr><tr><td><b>IMPORTANT, 대문자 강조</b><br><span style="color:var(--mute)">현재 모델은 평범한 문장을 따른다. 강조는 규칙을 과하게 적용하게 만든다.</span></td></tr><tr><td><b>think hard, 끝까지 해, 게으르지 마</b><br><span style="color:var(--mute)">생각의 깊이는 모델의 추론 강도 설정이 정한다. &quot;계속해&quot;류는 과작업을 부른다.</span></td></tr><tr><td><b>&quot;깨끗한 코드를 쓴다&quot; 같은 일반론</b><br><span style="color:var(--mute)">모델이 이미 아는 것이라 주의력만 쓴다.</span></td></tr><tr><td><b>절대 어겨서는 안 되는 규칙</b><br><span style="color:var(--mute)">지시는 &quot;거의 항상&quot;만 지켜진다. 권한 규칙·자동 검사로 옮긴다.</span></td></tr></tbody></table>
+  <h2>지시 파일에 넣지 않는 것</h2>
+  <p class="where intro">에이전트가 매번 읽는 지시 파일(CLAUDE.md, AGENTS.md)에 넣어 봐야 소용없거나 오히려 해가 되는 것들입니다. 직접 고칠 때도 참고하면 됩니다.</p>
+  <table><tbody><tr><td><b>폴더 구조와 아키텍처 설명</b><br><span style="color:var(--mute)">에이전트가 직접 읽습니다. 연구에서도 이런 소개는 헤매는 시간을 줄이지 못했습니다.</span></td></tr><tr><td><b>AI가 만든 지시 파일을 그대로</b><br><span style="color:var(--mute)">성공률을 오히려 조금 낮췄습니다. 만들고 나서 지우는 것이 진짜 일입니다.</span></td></tr><tr><td><b>대문자나 &#39;중요!!&#39; 같은 강조</b><br><span style="color:var(--mute)">요즘 모델은 평범한 문장을 따릅니다. 강조하면 그 규칙만 지나치게 지킵니다.</span></td></tr><tr><td><b>&#39;깊이 생각해&#39;, &#39;끝까지 해&#39;, &#39;게으르지 마&#39;</b><br><span style="color:var(--mute)">생각의 깊이는 모델 설정이 정합니다. 이런 말은 쓸데없는 일을 부릅니다.</span></td></tr><tr><td><b>&#39;깨끗한 코드를 쓴다&#39; 같은 일반론</b><br><span style="color:var(--mute)">모델이 이미 아는 것이라 주의만 빼앗습니다.</span></td></tr><tr><td><b>절대 어기면 안 되는 규칙</b><br><span style="color:var(--mute)">글로 쓴 지시는 &#39;거의 항상&#39;만 지켜집니다. 권한 규칙이나 자동 검사로 옮깁니다.</span></td></tr></tbody></table>
  </div>
 </div></section>
 </main>
 
-<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="prev" href="principles.html"><small>← 이전</small><b>원칙·근거</b></a></div></nav>
-<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.4.0/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v7.4.0/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.4.0/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v7.4.0/LICENSE">MIT</a></nav><p>Project Playbook v7.4.0 · 근거 확인 2026-12-20</p></div></footer>
+<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="prev" href="principles.html"><small>← 이전 페이지</small><b>근거</b></a></div></nav>
+<footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/LICENSE">MIT</a></nav><p>Project Playbook v8.0.0 · 근거 확인 2026-12-26</p></div></footer>
 
 <script>
 {
