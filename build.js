@@ -30,7 +30,7 @@ D.phases.forEach((p, i) => {
   if (ids.has(p.id)) errs.push('중복 단계 id ' + p.id); ids.add(p.id);
   if (typeof p.n !== 'string' || !p.n) errs.push(`${p.id}: n(단계 표시) 없음`);
   if (D.phases.some((q, j) => j !== i && q.n === p.n)) errs.push(`${p.id}: 단계 표시 ${p.n} 중복`);
-  for (const k of ['name', 'short', 'when', 'goal', 'action', 'setting']) if (!p[k]) errs.push(`${p.id}: ${k} 없음`);
+  for (const k of ['name', 'short', 'when', 'goal', 'steps', 'action', 'setting']) if (!p[k]) errs.push(`${p.id}: ${k} 없음`);
   const en = stageChecks(p.stage); p.checks = p.checks || []; p.finish = p.finish || [];
   if (!en.checks.length) errs.push(`${p.id}: stages/${p.stage}.md에 '## ${CHECK_H}' 목록 없음`);
   if (en.checks.length !== p.checks.length) errs.push(`${p.id}: 화면 checks ${p.checks.length}개 ≠ stages/${p.stage}.md '${CHECK_H}' ${en.checks.length}개 (둘 다 고친다)`);
@@ -41,7 +41,7 @@ D.phases.forEach((p, i) => {
   if (!p.stage || !stageFiles.includes(p.stage)) errs.push(`${p.id}: 없는 단계 절차 ${p.stage}`); else usedStages.add(p.stage);
   if (!p.setting.includes('/playbook ' + p.stage)) errs.push(`${p.id}: setting에 /playbook ${p.stage} 없음`);
 });
-D.principles.forEach(x => { if (!D.grades[x.grade]) errs.push(`${x.id}: 모르는 등급 ${x.grade}`); x.src.forEach(s => { if (!D.sources[s]) errs.push(`${x.id}: 없는 출처 ${s}`) }) });
+D.principles.forEach(x => { if (!x.plain) errs.push(`${x.id}: plain(쉬운 설명) 없음`); if (!D.grades[x.grade]) errs.push(`${x.id}: 모르는 등급 ${x.grade}`); x.src.forEach(s => { if (!D.sources[s]) errs.push(`${x.id}: 없는 출처 ${s}`) }) });
 const usedSrc = new Set([...D.phases.flatMap(p => p.src || []), ...D.principles.flatMap(x => x.src)]);
 Object.keys(D.sources).forEach(s => { if (!usedSrc.has(s)) errs.push('안 쓰는 출처 ' + s) });
 if (skillDirs.join() !== 'playbook') errs.push('skills/에는 playbook 하나만 둔다: ' + skillDirs.join());
@@ -137,21 +137,21 @@ S.kinds = D.kinds.map(k => `<div class="path"><h3>${esc(k.title)}</h3><ul>${ul(k
 S.map = P.map(p => `<a class="stp" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small></a>`).join('');
 S.stages = P.map((p, i) => {
   const items = [...p.checks, ...p.finish];
-  const checks = items.map((t, j) => (j === p.checks.length ? `<li class="sub">마일스톤·프로젝트 끝에</li>` : '') + `<li>${esc(t)}</li>`).join('');
+  const checks = items.map((t, j) => (j === p.checks.length ? `<li class="sub">중간에 한 번 내보낼 때나 프로젝트가 끝날 때</li>` : '') + `<li>${esc(t)}</li>`).join('');
   const prev = P[i - 1], next = P[i + 1];
   const nav = `<div class="nav">${prev ? `<a class="btn" href="#${prev.id}">이전 단계: ${esc(prev.name)}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">다음 단계: ${esc(next.name)}</a>` : ''}</div>`;
   const src = (p.note ? `<span class="note">${esc(p.note)}</span>` : '') + p.src.map(k => `<span>${link(k)}</span>`).join('');
   const me = [].concat(p.action);
   // 사람이 할 일(답할 질문·승인)을 앞에, 에이전트가 스스로 확인하는 목록은 접어 둔다(내용은 HTML에 그대로 있어 스크립트 없이도 읽힌다).
-  return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p>`
+  return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p><h3 class="mid">에이전트(일을 맡은 AI)가 하는 일</h3><ol class="does">${p.steps.map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('')}</ol>`
     + `<div class="me"><h3>내가 할 일</h3><ul>${ul(me)}</ul></div>`
     + `<details class="agent-chk"><summary>에이전트가 확인하고 넘어가는 것 (${items.length}개)</summary><p class="chk-note">이 단계를 끝내기 전에 에이전트가 스스로 확인합니다. 내가 하나씩 볼 필요는 없습니다. 내가 정할 것은 에이전트가 물어봅니다.</p><ul class="chk">${checks}</ul></details>${nav}</div><aside>`
-    + box('이것을 받아 시작', `<p>${esc(p.in)}</p>`) + box('다음 단계로 넘기는 것', `<p>${esc(p.out)}</p>`)
+    + box('앞에서 이것을 받아', `<p>${esc(p.in)}</p>`) + box('다음으로 이것을 넘깁니다', `<p>${esc(p.out)}</p>`)
     + box('직접 부르려면', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원문</a></p>`)
     + (p.game?.length ? box('게임이면', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('글처럼 코드가 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
     + (p.cc?.length ? box('Claude Code를 쓴다면', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + `<details class="box why"><summary>근거</summary><p>${src}</p></details></aside></article>`;
 }).join('\n');
-const oneP = x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)}</p><details class="src"><summary>출처 ${x.src.length}개</summary><ul>${x.src.map(k => `<li>${link(k)}</li>`).join('')}</ul></details></div>`;
+const oneP = x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.plain)}</p><details class="src"><summary>근거와 출처 ${x.src.length}개</summary><p>${esc(x.why)}</p><ul>${x.src.map(k => `<li>${link(k)}</li>`).join('')}</ul></details></div>`;
 // 플레이북 자신의 1-3-9는 AGENTS.md 끝의 블록이 원본이다. 화면은 그것을 그대로 읽어 보여 주고, 일하는 방식을 What마다 묶는다.
 const OWN = r('AGENTS.md').split(/^## 1-3-9 Principle/m)[1] || '';
 const own = k => { const m = OWN.match(new RegExp('^(?:- )?' + k.replace('.', '\\.') + ': (.+)$', 'm')); if (!m) errs.push('AGENTS.md: 1-3-9 줄 없음 ' + k); return m ? esc(m[1]) : '' };
@@ -159,7 +159,7 @@ S['own-why'] = own('Why');
 S['own-whats'] = [1, 2, 3].map(n => `<div><b class="lab">What ${n}</b><h3>${own('What ' + n)}</h3><ul>${[1, 2, 3].map(j => `<li><b>How ${n}.${j}</b> ${own(`How ${n}.${j}`)}</li>`).join('')}</ul></div>`).join('');
 D.principles.forEach(x => { if (![1, 2, 3].includes(x.what)) errs.push(`${x.id}: what(1~3) 없음`) });
 S.principles = [[1, '시작할 때'], [2, '만드는 동안'], [3, '끝난 뒤']].map(([n, t]) => `<h3 class="mid">${t}</h3><div class="pr">${D.principles.filter(x => x.what === n).map(oneP).join('')}</div>`).join('');
-S.grades = `<b>근거 표시</b>: 원칙마다 출처 원문을 열어 그 출처의 종류로 매겼습니다. ` + Object.entries(D.grades).map(([k, v]) => `<span class="g ${k}">${k} ${esc(v.name)}</span> ${esc(v.basis)}`).join(' · ');
+S.grades = `<b>근거 표시</b>: 아래의 일하는 방식마다 출처 원문을 읽고, 근거가 얼마나 단단한지 매겼습니다. ` + Object.entries(D.grades).map(([k, v]) => `<span class="g ${k}">${k} ${esc(v.name)}</span> ${esc(v.basis)}`).join(' · ');
 const row = (cells, labels) => `<tr>${cells.map((c, i) => `<td data-l="${esc(labels[i])}">${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`;
 S.meetings = D.meetings.map(x => row(x, ['언제', '정하는 것'])).join('');
 S.traits = D.traits.map(x => row(x, ['에이전트는', '그래서'])).join('');
@@ -169,7 +169,7 @@ S['ex-glance'] = `<ol class="gl">${X.glance.map(([id, t, x]) => `<li><a href="#$
 S['ex-note'] = esc(X.note);
 S['ex-why'] = `<div class="chain"><div><blockquote>${esc(X.asked)}</blockquote><dl>${X.whys.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('')}</dl></div><div class="whybox"><b>그래서 진짜 이유는 (Why)</b><p>${esc(X.why)}</p></div></div>`;
 S['ex-whats'] = X.whats.map(([w, hows], i) => `<div><b class="lab">What ${i + 1}</b><h3>${esc(w)}</h3><ul>${hows.map((h, j) => `<li><b>How ${i + 1}.${j + 1}</b> ${esc(h)}</li>`).join('')}</ul></div>`).join('');
-S['ex-study'] = X.study.map(x => row(x, ['질문', '확인된 방법', '새로 만든다면', '고른 것'])).join('');
+S['ex-study'] = X.study.map(x => row(x, ['질문', '검증된 방법', '새로 만든다면', '고른 것'])).join('');
 S['ex-items'] = X.items.map(([id, name, what, done]) => row([`${id} ${name}`, what, done], ['항목', '무엇을 위해', '이러면 끝'])).join('');
 S['ex-whole'] = `<ol class="tf whole">${X.whole.map(st => `<li>${st.map(([n, out]) => `<div class="t"><b>${esc(n)}</b>넘기는 것: ${esc(out)}</div>`).join('')}</li>`).join('')}</ol>`;
 S['ex-parts'] = X.parts.map(x => row(x, ['부분', '맡은 일', '받는 것', '넘기는 것', '하지 않는 일'])).join('');
@@ -179,7 +179,7 @@ S['ex-rules'] = ul(X.rules);
 S['ex-pace'] = X.pace.map(c => `<tr>${c.map((v, i) => `<td>${i ? esc(v) : `<b>${esc(v)}</b>`}</td>`).join('')}</tr>`).join('');
 S['ex-pace-note'] = esc(X['pace-note']);
 S['ex-review'] = esc(X.review);
-S['ex-watch'] = X.watch.map(([id, ...c]) => row([`${id} ${c[0]}`, ...c.slice(1)], ['볼 것', '신호', '안전장치', '할 일'])).join('');
+S['ex-watch'] = X.watch.map(([id, ...c]) => row([`${id} ${c[0]}`, ...c.slice(1)], ['볼 것', '이런 일이 생기면', '이렇게 알게 되고', '이렇게 합니다'])).join('');
 S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을"><ul class="lines">${ul([].concat(x[1]))}</ul></td></tr>`).join('');
 const tabBtn = (t, i) => `<button type="button" aria-pressed="false" aria-controls="tpl-${i}">${esc(t.name)}</button>`;
 S.templates = `<div class="tabs" id="tabs" role="group" aria-label="볼 글 고르기"><div class="tgroup">양식과 파일</div>${T.map((t, i) => t.proc ? '' : tabBtn(t, i)).join('')}<div class="tgroup">절차</div>${T.map((t, i) => t.proc ? tabBtn(t, i) : '').join('')}</div>`
