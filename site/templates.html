@@ -50,6 +50,7 @@ aside p{margin:0}
 .btn{font:600 15px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .btn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
 section.alt{background:var(--card)}
+ol.does{list-style:none;counter-reset:d;margin:10px 0 22px;padding:0;max-width:72ch}.does li{counter-increment:d;position:relative;padding:0 0 14px 38px}.does li::before{content:counter(d);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}.does b{display:block}.does span{color:var(--mute)}
 .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
 @media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
 .pr div{border-top:1px solid var(--line);padding:14px 0}
@@ -987,7 +988,7 @@ When the purpose is gone or something better does the job, propose it: who is to
  <div>
   <h2>지시 파일에 넣지 않는 것</h2>
   <p class="where intro">에이전트가 매번 읽는 지시 파일(CLAUDE.md, AGENTS.md)에 넣어 봐야 소용없거나 오히려 해가 되는 것들입니다. 직접 고칠 때도 참고하면 됩니다.</p>
-  <table><tbody><tr><td><b>폴더 구조와 아키텍처 설명</b><br><span style="color:var(--mute)">에이전트가 직접 읽습니다. 연구에서도 이런 소개는 헤매는 시간을 줄이지 못했습니다.</span></td></tr><tr><td><b>AI가 만든 지시 파일을 그대로</b><br><span style="color:var(--mute)">성공률을 오히려 조금 낮췄습니다. 만들고 나서 지우는 것이 진짜 일입니다.</span></td></tr><tr><td><b>대문자나 &#39;중요!!&#39; 같은 강조</b><br><span style="color:var(--mute)">요즘 모델은 평범한 문장을 따릅니다. 강조하면 그 규칙만 지나치게 지킵니다.</span></td></tr><tr><td><b>&#39;깊이 생각해&#39;, &#39;끝까지 해&#39;, &#39;게으르지 마&#39;</b><br><span style="color:var(--mute)">생각의 깊이는 모델 설정이 정합니다. 이런 말은 쓸데없는 일을 부릅니다.</span></td></tr><tr><td><b>&#39;깨끗한 코드를 쓴다&#39; 같은 일반론</b><br><span style="color:var(--mute)">모델이 이미 아는 것이라 주의만 빼앗습니다.</span></td></tr><tr><td><b>절대 어기면 안 되는 규칙</b><br><span style="color:var(--mute)">글로 쓴 지시는 &#39;거의 항상&#39;만 지켜집니다. 권한 규칙이나 자동 검사로 옮깁니다.</span></td></tr></tbody></table>
+  <table><tbody><tr><td><b>폴더 구조와 아키텍처 설명</b><br><span style="color:var(--mute)">에이전트가 직접 보면 아는 것입니다. 연구에서도 이런 소개는 헤매는 시간을 줄이지 못했습니다.</span></td></tr><tr><td><b>AI가 만든 지시 파일을 그대로</b><br><span style="color:var(--mute)">한 연구에서는 성공률이 오히려 조금 낮아졌습니다. 만든 다음 필요 없는 줄을 지워야 합니다.</span></td></tr><tr><td><b>대문자나 &#39;중요!!&#39; 같은 강조</b><br><span style="color:var(--mute)">요즘 모델은 평범한 문장을 따릅니다. 강조하면 그 규칙만 지나치게 지킵니다.</span></td></tr><tr><td><b>&#39;깊이 생각해&#39;, &#39;끝까지 해&#39;, &#39;게으르지 마&#39;</b><br><span style="color:var(--mute)">얼마나 깊이 생각할지는 모델 설정에서 정합니다. 이런 말은 쓸데없는 일을 더 하게 만듭니다.</span></td></tr><tr><td><b>&#39;깨끗한 코드를 쓴다&#39; 같은 당연한 말</b><br><span style="color:var(--mute)">에이전트가 이미 아는 말이라, 정작 중요한 지시를 덜 보게 만듭니다.</span></td></tr><tr><td><b>절대 어기면 안 되는 규칙</b><br><span style="color:var(--mute)">글로 적은 지시는 거의 늘 지켜질 뿐, 항상은 아닙니다. 권한 설정이나 자동 검사로 막습니다.</span></td></tr></tbody></table>
  </div>
 </div></section>
 </main>

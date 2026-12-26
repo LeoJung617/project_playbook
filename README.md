@@ -53,7 +53,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | 단계 | 부르는 법 | 정하는 것 | 남는 것 |
 | --- | --- | --- | --- |
 | 정의 | `/playbook define` | 왜 하는지, 1-3-9 원칙, 범위, 위험 | 지시 파일의 1-3-9 원칙, PLAN.md 1~3 |
-| 조사 | `/playbook study` | 효과가 확인된 방법과 새로 만든다면의 방법을 견줘, 무엇으로 할지 | STUDY.md |
+| 조사 | `/playbook study` | 효과가 검증된 방법과 새로 만든다면의 방법을 비교해, 무엇으로 할지 | STUDY.md |
 | 설계 | `/playbook design` | 받을 것, 전체 구조(부분마다 맡은 일과 주고받는 것), 작업의 순서와 동시에 할 수 있는 것 | PLAN.md 4, DESIGN.md, PROGRESS.md 2, OPERATE.md |
 | 세팅 | `/playbook setup` | 에이전트가 일하고 증명할 수 있는 자리 | 돌아가는 명령, 필요한 도구와 연결(커넥터, MCP, 스킬), 검사, 권한 규칙 |
 | 만들기·검증 | `/playbook build` | 작업마다 만들고 증명하고 합치기. 항목마다 방향대로 가고 있는지, 끝에서 처음의 문제가 풀렸는지 | 결과물, 판정, 내보내기 |
@@ -90,7 +90,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | Why | Why | 이 일을 하는 진짜 이유 하나. 해결책이 아니라 이유 |
 | What | What | Why를 이루려면 꼭 되어야 할 것 셋. 할 일이 아니라 결과 |
 | How | How | What마다 방향 셋. 무엇을 앞세우고 무엇을 지킬지. 도구나 순서가 아니다 |
-| 확인된 방법 / 새로 만든다면 | proven / made new | 조사에서 나란히 놓는 두 가지. 남들이 이미 써서 효과를 아는 것, 그리고 처음의 이유에서 출발해 새로 만든다면 가장 좋을 것 |
+| 검증된 방법 / 새로 만든다면 | proven / made new | 조사에서 나란히 놓는 두 가지. 남들이 이미 써서 효과를 아는 것, 그리고 처음의 이유에서 출발해 새로 만든다면 가장 좋을 것 |
 | 추측 | guess | 믿지만 확인하지 않은 것. `(추측)`이라고 적는다. 누가 직접 본 것만 사실이다 |
 | 계획 | plan | PLAN.md에만 쓰는 말 |
 | 항목 (R-01) | item | 사용자가 받아서 직접 확인할 수 있는 것 하나(기능 하나, 글 한 편) |
