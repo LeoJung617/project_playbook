@@ -74,8 +74,8 @@ Find this out before you promise anything, and tell the user in one line what is
 
 They live in the folder that the instruction file's `Documents` line names (default `docs/project/`). A person must understand them at first reading, and an agent must be able to act on them without having seen this conversation: write them by the 'Writing' rule in `assets/project-instructions.md`.
 
-- **Language.** The user's, headings included. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook`, `Apply`.
+- **Language.** The user's, headings included. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook`, `Apply`. Marks such as `(guess)` are translated, always with the same word.
 - **Length.** Everything the reader needs; leave out what would change nothing for them. PLAN.md, which people read most, stays within two pages. Delete a section, line or column that does not apply, without renumbering the rest. The first list in PLAN.md section 2 always stays; "none" is an answer there.
 - **One place.** Each fact is written once. Everywhere else, point to it by its number.
 - **Guesses.** Mark what is not confirmed `(guess)`. What the user wants is settled when they say so. How the world is, is settled only when someone has looked: a source, a test, a measurement.
-- **Save at every stage's end.** PROGRESS.md section 1 says where the work stands, for someone who starts there tomorrow; commit the documents (no repository yet: start one in the project folder). Then a session that breaks off costs nothing.
+- **Saving.** At the end of every stage and task, and whenever you wait for someone: PROGRESS.md section 1 says where the work stands and what is still out, for someone who starts there tomorrow, and everything is committed (no repository yet: start one in the project folder). Then a session that breaks off costs nothing.

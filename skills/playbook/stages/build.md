@@ -14,9 +14,9 @@ Follows the flow in PROGRESS.md section 2 to its last task, at the pace the user
 
 A fresh start is best: an agent that gets only its work order, or a new session. A chain of small tasks can stay in one conversation; hand over before it gets long.
 
-1. **Look around.** Read PROGRESS.md sections 1 and 4, the task's row, and its item in PLAN.md section 4 and DESIGN.md. Run the full check. If it already fails, write that down and settle it before you build on top.
-2. **Check first.** Turn *Done when* into a check and see it fail for the right reason; a test written afterwards fits the code, not the goal. For writing, the check is a list of yes/no questions, written before the text. For a throwaway try, one line on how you will tell is enough. A test that was there before changes only when PLAN.md or DESIGN.md now asks for something else, and the commit says so. If it merely looks wrong, stop and ask.
-3. **Make it.** Change only what *Touches* names. What else needs changing becomes a note or a task of its own. If the behavior in DESIGN.md turns out wrong, correct it there first.
+1. **Look around.** Read PROGRESS.md sections 1 and 4, the task's row, and its item in PLAN.md section 4 and DESIGN.md. Run the full check. If it already fails, write that down and settle it before you build on top. Half-done work that nobody committed: prove it as if it were yours (step 4), or start the task again.
+2. **Check first.** Turn *Done when* into a check and see it fail for the right reason; a test written afterwards fits the code, not the goal. For writing, the check is *Done when* as yes/no questions, completed before the text is written. For a throwaway try, one line on how you will tell is enough. A test that was there before changes only when PLAN.md or DESIGN.md now asks for something else, and the commit says so. If it merely looks wrong, stop and ask.
+3. **Make it.** Besides the project documents, change only what *Touches* names. What else needs changing becomes a note or a task of its own. If the behavior in DESIGN.md turns out wrong, correct it there first.
 4. **Prove it.** Run the task's check, then the full check. While fixing, run only what failed. When the same fix has failed twice, stop, write down what you tried and look for the cause.
 5. **Save it.** One commit: the work, the task's state, and PROGRESS.md section 1 rewritten for someone who starts here tomorrow. The commit message has the commands you ran and what they printed. Add a lesson if the next task could fall into the same hole.
 
@@ -68,7 +68,7 @@ The last task in the flow.
 
 - The check was written first and seen to fail; an older test changed only because PLAN.md or DESIGN.md now asks for something else, or the user said so.
 - The task's check and the full check were run, and the commit says what they printed.
-- Only what *Touches* names was changed.
+- Besides the project documents, only what *Touches* names was changed.
 - Every item was reviewed by someone who did not build it, or is marked "not independent" and waits for the user.
 - PROGRESS.md is current in the same commit, and section 1 is enough for someone who starts there.
 - After a group: every copy was joined, and the full check passed on the whole.

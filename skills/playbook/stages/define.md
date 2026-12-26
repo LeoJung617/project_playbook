@@ -6,18 +6,18 @@ Ends with the 1-3-9 in the instruction file, PLAN.md sections 1-3 and a first PR
 2. **Build the 1-3-9** as `principle.md` says ('Build it').
 3. **Say how it will be seen.** For each What, write what will be visible once it is met, so that someone else could tell: "she sees on Monday morning what to reorder", not "better overview". If only real use can show it, write that too.
 4. **Draft the scope and the risks** (PLAN.md sections 2 and 3, from `assets/PLAN.md`). Who will use it, where and on what device, once or kept running: guess what is cheap to correct and mark it `(guess)`.
-   - Protection level: high when money, personal data or a live system is involved; otherwise standard. High adds the lines on trust and access in DESIGN.md section 1 and an extra security review before release.
+   - Protection level: high when payments, personal data or a live system are involved; otherwise standard. High adds the lines on trust and access in DESIGN.md section 1 and an extra security review before release.
    - Laws and terms: name what applies and where (personal data, copyright, rules of the field, AI). Study reads the text.
    - Risks: the three to five that would really hurt, each with the sign that it is happening.
    - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
 5. **Hold the result against the Whats.** Would the thing described in section 2 reach all three? If not, propose what would.
-6. **Show it once, then write.** In one message: what `principle.md` step 4 names; what we will have in the end and what we will not do; the one or two risks that matter most; what study will find out, how long it may look, and whether several agents may look at once (faster, more tokens). The user corrects it in one reply. Then write PLAN.md, the instruction file as below, and PROGRESS.md sections 1 and 3 from `assets/PROGRESS.md`; its other sections come when a stage needs them.
+6. **Show it once, then write.** In one message: what `principle.md` step 4 names, and before its last point, a line each: what we will have in the end, what we will not do, the risk that matters most, and what study will find out, how long it may look and whether several agents may look at once (faster, more tokens). The user corrects it in one reply. Then write PLAN.md, the instruction file as below, and PROGRESS.md from `assets/PROGRESS.md` as far as it is known: where the work stands, the decisions, the pace if they named one.
 
 ## The instruction file
 
 There is one per project, made from `assets/project-instructions.md`: the 1-3-9, the project lines, the working rules. Commands that are not known yet stay as "decided in setup"; those that can never apply are left out (a text has no type check). The working rules stay.
 
-- Only Claude Code works on the project: `CLAUDE.md`. Other agents, or several: `AGENTS.md`, which Claude Code also reads when there is no `CLAUDE.md` (a version too old for that needs a `CLAUDE.md` with the single line `@AGENTS.md`).
+- Only Claude Code works on the project: `CLAUDE.md`. Another AI tool, or several: `AGENTS.md`, which Claude Code also reads when there is no `CLAUDE.md` (a version too old for that needs a `CLAUDE.md` with the single line `@AGENTS.md`).
 - One of them exists already: merge into it. Never keep the same text in both.
 - `Playbook` is the edition you are using (the number is in the template); `Apply` is the user's choice from the start.
 

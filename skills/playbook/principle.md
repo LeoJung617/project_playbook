@@ -47,10 +47,10 @@ A How settles a future disagreement: "favor X over Y" does, "do good work" does 
 ### 4. Confirm in one go
 
 Show, on one screen:
-- the chain of whys, from the request to the Why;
+- the chain of whys, from the request to the Why, in one line;
 - the whole 1-3-9 in the form of the block. Say once that it is a draft, and mark `(guess)` only the lines you really doubt;
-- in plain words, what the Why and each What stand on, and the **weakest** of these: the guess that the most depends on, with the cheapest test that would settle it;
-- in depth: what the digging changed, and in one line the other set of Whats that came close.
+- in depth, one line each: what the digging changed, and the other set of Whats that came close;
+- last, because it needs an answer: the **weakest** thing it stands on, the guess that the most depends on, with the cheapest test that would settle it. What the other lines stand on is written down, not shown.
 
 The user corrects it in one reply; offer at most one more round. Then write it down.
 
