@@ -18,26 +18,25 @@ When it is hard to tell, one or two of these settle it: How do we know? Where di
 
 ## Build it
 
-Draft every step from what the user already said and what you can look up, and ask only where you cannot go on. Do not think about solutions yet.
+Draft every step from what the user already said and what you can look up. The user sees it once, as a whole (step 4). Ask before that only when a step is missing that nobody but the user can know, and then only that. Do not think about solutions yet.
 
-**In depth** does everything below and gets the Why confirmed before the rest. **Simple** goes two or three whys deep, leaves out 'Take apart', and confirms everything once.
+**In depth** does everything below. **Quick** goes two or three whys deep and leaves out 'Take apart'.
 
 ### 1. Five whys, down to the Why
 
 Start from what the user asked for. Ask why it matters, then why that answer matters, and go on.
 
 - Five is a guide. Stop when the answer is an end in itself or something checked, or when one more why would fit any project at all ("to be happy").
-- Write the steps you can, marked `(guess)`, and ask at the first one you cannot. Never send five separate questions.
 - Look instead of remembering: when a step can be checked (numbers, messages, the thing itself), check it.
-- Two answers to one why: follow both one step further, then ask which is the root.
+- Two answers to one why: follow both one step further; if you cannot tell which is the root, that is the question to ask.
 - Read the chain backwards with "therefore". Where it does not follow, the request may not serve the reason; say so.
 
-Write the Why as one sentence with one reason. It names a reason, not a solution: "so that small teams stop losing customer requests", not "build a CRM". Test: if the solution did not exist, would the sentence still make sense? In depth: show the chain and get the Why confirmed before going on.
+Write the Why as one sentence with one reason. It names a reason, not a solution: "so that small teams stop losing customer requests", not "build a CRM". Test: if the solution did not exist, would the sentence still make sense?
 
 ### 2. Take apart and put together, to the 3 Whats
 
 - **Take apart** (in depth): list what the work takes for granted, one line each, fact or guess. For the ones that matter most, keep asking why until something simply true, or something the user can change, is left. Ask what the smallest version that still reaches the Why would be; the rest is often habit.
-- **Put together**: from what survived, sketch two or three different sets of Whats and recommend one. Compare with how others do it only afterwards.
+- **Put together**: from what survived, sketch two or three different sets of Whats and pick one. Compare with how others do it only afterwards.
 - Keep three, by four tests. Needed: without it, the Why fails. Enough: with all three, the Why is mostly reached. Distinct: no two overlap. Grounded: it stands on more than "that is how it is done".
 - If more than three are left, merge them or ask which matter most. The rest may be Hows, or items later.
 
@@ -47,9 +46,15 @@ A How settles a future disagreement: "favor X over Y" does, "do good work" does 
 
 ### 4. Confirm in one go
 
-Show the whole 1-3-9 in the form of the block, drafted lines marked `(guess)`. Below it, in plain words: what the Why and each What stand on (fact or guess), and the **weakest** of these, the guess that the most depends on, with the cheapest test that would settle it. In depth: add in a few lines what the digging changed. The user corrects it in one reply; offer at most one more round. Then write it down.
+Show, on one screen:
+- the chain of whys, from the request to the Why;
+- the whole 1-3-9 in the form of the block. Say once that it is a draft, and mark `(guess)` only the lines you really doubt;
+- in plain words, what the Why and each What stand on, and the **weakest** of these: the guess that the most depends on, with the cheapest test that would settle it;
+- in depth: what the digging changed, and in one line the other set of Whats that came close.
 
-Keep it short: Why about 15 words, each What about 6, each How about 8, the whole block under about 500 tokens.
+The user corrects it in one reply; offer at most one more round. Then write it down.
+
+Keep the lines short: the Why about 15 words, a What about 6, a How about 8, fewer where the language packs more into a word. The whole block stays under about 500 tokens.
 
 ## When work conflicts with it
 

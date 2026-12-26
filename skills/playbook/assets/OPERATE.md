@@ -9,7 +9,7 @@ title: <project name> OPERATE
 
 ## 1. Check rounds
 - **Owner:**
-- **How often, and next on:** <every week>, next on <date>
+- **How often, and next on:** <every week>, next on <date, or "one week after release">
 - **How a round starts:** <scheduled run / calendar entry>. For the scheduler: "In <project folder or address>, read <path>/OPERATE.md and do the check round that is due."
 - **Allowed without asking:** <e.g. look, log, draft a change> · **needs a yes from:** <name>
 - **Where the report goes:**

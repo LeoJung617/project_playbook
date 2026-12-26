@@ -7,17 +7,18 @@ title: <project name> STUDY
 > What we found out before designing. Only what was read in the original; proven ways first.
 
 ## 1. What we decided
-| Question | Answer: use as is / adapt / build new | Why | How sure |
-| --- | --- | --- | --- |
-| | | | A / B / C |
+| Question | Answer: use as is / adapt / build new | Why, and what speaks against it | Source | How sure |
+| --- | --- | --- | --- | --- |
+| Does something already do this, or is something simpler enough? | | <one line each> | [<name>](<link>) | A / B / C |
 
 How sure: A tested (experiments, measurements) · B in real use (official documentation, several cases) · C weak (one report, or the original could not be opened)
 
-## 2. What it is based on
+## 2. Where someone may doubt
+Only for answers that a reader would question. Delete the section if there are none.
+
 ### <question>
-- **Found:** <the way others do it>, [<source>](<link>): <what it says, in one to three lines>
-- **Fits us / does not fit:**
-- **What speaks against it:**
+- [<source>](<link>): <what it says, in one line>
+- **Fits us because:** · **does not fit where:**
 
 ## 3. Laws and terms
 | Law or terms | What it makes us do | In force since, changes coming | Official text | Looked at on |

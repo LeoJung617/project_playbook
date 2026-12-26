@@ -4,7 +4,7 @@ Starts when something has been released. Kept running: switch the rounds on, the
 
 ## Switch it on (right after the first release)
 
-OPERATE.md section 1 has the owner, the first date, and how a round starts by itself. A scheduled run is best: give the scheduler the sentence written there. Where that is not possible, ask the user to put the date in their calendar. A round that nobody starts does not exist.
+A round that nobody starts does not exist. Fill in OPERATE.md section 1: the owner, the first date, and how a round starts by itself. A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project and that its report arrived. Where that is not possible, ask the user to put the date in their calendar.
 
 ## One check round
 

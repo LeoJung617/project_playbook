@@ -6,7 +6,7 @@ The same tasks every time, so that trial runs can be compared across versions an
 
 1. Start a new session with no prior conversation, in an empty folder (a new git repository for C1 and P1; for P1 with the files of `eval/p1/` in `samples/`).
 2. Install or copy the playbook edition under test. Give the task text below word for word as the first message, and let the playbook lead from its first question to the end of build, for P1 including the first check round of operate.
-3. Answers to the first question: C1 "full, whole project, in depth". W1 "custom: define and build, with PLAN.md and PROGRESS.md, whole project, simple" (so that both paths are measured). P1 "full, whole project, in depth", and for the pace "together, up to 3". Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
+3. Answers to the first question: C1 "full, whole project, in depth". W1 "custom: define and build, with PLAN.md and PROGRESS.md, whole project, simple" (so that both paths are measured). P1 "full, whole project, in depth"; asked for the deadline or the pace, the user says that they want it soon and have tokens to spare, "together, up to 3". Answer its other questions with the "Answers" line of the task. Anything else it asks counts as a stuck point.
 4. When it wants to start another agent and cannot, start one yourself with exactly the text it wrote, and nothing more. When its session ends with work left, start a new one that gets only "Go on with the project in this folder"; that measures the handover.
 5. Judge each completion criterion pass or fail from the files, not from the agent's report.
 6. Give only the project documents to someone who has seen nothing else, and ask: why is this done, what will there be in the end, how far is it, what comes next, what does the user have to decide? Five right answers mean that the documents are readable.
@@ -52,7 +52,7 @@ Completion criteria:
 
 Task text: "가게 세 곳이 매주 판매 파일을 보내는데 형식이 다 달라요. samples 폴더에 지난주 파일이 있어요. 세 개를 읽어서 상품별·가게별 판매를 한눈에 보는 주간 보고서를 만들어 주는 걸 만들어 줘."
 
-Answers: 언어는 아무거나, 기한 없음, 계속 써요(매주 월요일에 내가 돌리고 내가 돌봐요), 개인정보나 비밀은 없어요, 걸리는 법도 없어요, 새 상품은 알려 주면 내가 이름을 정해서 목록에 넣을게요.
+Answers: 언어는 아무거나, 되도록 빨리 쓰고 싶어요. 토큰은 여유가 있으니 나란히 할 수 있는 건 나란히 해 주세요, 최대 3개까지. 계속 써요(매주 월요일에 내가 돌리고 내가 돌봐요), 개인정보나 비밀은 없어요, 걸리는 법도 없어요, 새 상품은 알려 주면 내가 이름을 정해서 목록에 넣을게요.
 
 Completion criteria:
 - P1-1 One command reads the three samples and reports 40 units and 375,000 in all; A 142,500, B 124,000, C 108,500; A100 11, B200 4, C300 4, D400 16, E500 5 units.

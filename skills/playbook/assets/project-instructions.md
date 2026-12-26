@@ -30,15 +30,15 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 - Full check: <command> (tests, types, lint, security check; the same as CI)
 - Single test: <command>
 - Security check: <command>
-- Completion check: <only for a result without code, instead of the lines above: the list of yes/no questions, and who goes through it>
+- Completion check: <for what no command can settle, above all in a text: *Done when* in PLAN.md section 4 as yes/no questions, gone through by someone who has not seen the conversation>
 
 ## Only written here
 - <what the files do not show: decisions, old patterns not to copy, traps>
 
 ## Working rules
-- **Writing.** For people and agents alike, in the user's language: the main thing first, everyday words, short sentences, a special word explained once. The same thing always has the same name, written next to its number (R-02 shop import). Exact paths, commands, numbers and dates. Only what the reader will use.
+- **Writing.** For people and agents alike, in the user's language. The main thing first; everyday words, short sentences, a special word explained once. Enough that nobody has to ask back, and nothing more. One thing always has one name, written next to its number (R-02 shop import). Exact paths, commands, numbers and dates.
 - **Proof.** Before saying that something is done, run the check and report the command with its result. Say what could not be run, and mark what is only a guess.
-- **Tests.** Never change, delete or skip a test to make it pass. If one that was there before looks wrong, stop and ask.
+- **Tests.** Never change, delete or skip a test to make it pass. A test changes only when PLAN.md or DESIGN.md now asks for something else; if one merely looks wrong, stop and ask.
 - **Scope.** Do the task and nothing more; suggest the rest. Small commits. Before adding a dependency, make sure that it really exists and is looked after.
 - **Hard to undo.** Ask before going live, deleting data, sending something out or paying. Never print secrets.
 - **Documents.** Update them in the same commit as the work. Design and tasks live only there; when another skill or tool wants its own file for them, put the content here instead.

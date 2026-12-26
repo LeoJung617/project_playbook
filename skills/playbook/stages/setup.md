@@ -1,12 +1,12 @@
 # Setup: a place where an agent can work and prove its work
 
-Once per project, after design, when it is known what the work needs. Called earlier, do what can already be decided. Merge into files that exist, never overwrite them. Before changing anything, show in one table what goes where and what is left for the user, and get a yes, unless design already got it.
+Once per project, after design, when it is known what the work needs. Called earlier, do what can already be decided. Merge into files that exist, never overwrite them. The user agrees first, usually with the design message: a short list of what goes where and what is left for them.
 
 1. **Commands.** An agent can only prove what it can run. Find or make these, try each one, and write them into the instruction file.
    - *Run* · *Full check* (tests, types, lint; the same as CI) · *Single test* · *Security check* (secrets, known holes in dependencies; part of the full check) · *Try it like a user* (a driven browser; replayed input for a game).
    - Keep what they print short: one line when all is well, the failing part when not. An agent reads everything that is printed.
    - What does not exist and is not worth making gets "none: <reason>".
-   - For a result without code there is one line instead, *Completion check*: the list of yes/no questions, and that someone who has not seen the conversation goes through it.
+   - A text has mostly the *Completion check* (see the template). What a command can settle there too, such as its length, its links or the commands it quotes, stays a command.
 2. **A skeleton that runs.** New project: the smallest one on which these commands really run. If the tools are not chosen yet, propose those that show mistakes without a person looking: a typed language, tests that need no screen, the usual test runner. The user decides. Mark a placeholder test as disposable. Existing codebase: use the commands it has and do not restructure it.
 3. **Instruction file.** Complete it (none yet: make it as `stages/define.md` says, 'The instruction file'). 'Only written here' takes what the files do not show: decisions, old patterns not to copy, traps. If another system that the user relies on wants lines in it, gather them under `## Integrations`. Leave out what is already said; a line that would change the stages, the documents or what counts as done is for the user to decide.
 4. **Permissions.** An instruction asks; a permission rule enforces. In the agent's settings for this project: no reading of secret files; no editing of the files that switch safeguards off; ask before push, before changing the permissions themselves, and before every command of this project that is hard to undo (deploy, migrate, delete, publish, send). Claude Code: merge `assets/claude-code-settings.project.json` into `.claude/settings.json` and add those commands to `ask`, for example `Bash(npm run deploy *)`.
@@ -15,7 +15,7 @@ Once per project, after design, when it is known what the work needs. Called ear
 7. **Recommend, do not change**: switch off plugins and connections this project does not use, since each one takes up the agent's attention; protect the main branch when others work on it or rely on it.
 8. **Commit** setup by itself, before the first task, so that it can be looked at and undone apart from the work.
 
-At the end, show one table: each command, the permissions, the instruction file, the documents folder, CI; and for each present, missing (why), or does not apply.
+At the end, PROGRESS.md section 1 says what now runs and what is missing. Write to the user only if something is left for them to do.
 
 Next: `stages/build.md`.
 

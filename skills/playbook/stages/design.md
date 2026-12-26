@@ -1,13 +1,13 @@
 # Design: what the user gets, how it works, in what order
 
-Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md section 2) and, for a result that is kept running, OPERATE.md. The user approves before building starts.
+Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md section 2) and, for a result that is kept running, OPERATE.md. The user says yes before building starts.
 
 ## 1. Items: what the user gets
 
 - An item (R) is something the user can see and check by itself: one feature, one article. Cut thin slices that work from end to end, not layers (data, server, screen).
 - R-01 is the thinnest version that works from end to end and goes through the riskiest guess, so that a wrong guess shows early.
 - *Done when* is a sentence that is simply true or false, best one that a command can settle. Where only a person can tell, add `(human check)`.
-- Name the What it serves. An item that serves none is left out; a What without an item will not be reached.
+- Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
 - Priority: must / nice / later. If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the laters before moving dates.
 - Fill in the release lines: how it goes out, who says yes, how to take it back, what to look at right after.
 
@@ -42,22 +42,32 @@ Items are cut so that people understand them; tasks (T) are cut so that agents d
 - What several tasks rely on is a task of its own, first and alone; its result goes into DESIGN.md section 2.
 - What only the user can do (accounts, keys, payments, photos) comes first, marked `(user)`, so that nothing waits for it later.
 - *Touches*: every file, folder or outside thing the task may change.
+- The last task is always the end of the milestone: purpose, safety, rehearsal, release. Without it in the flow, an agent stops when the last item is built.
 
 **Find what can run at the same time**
 - Two tasks can, when neither needs the other, their *Touches* do not overlap, and they share nothing that keeps state (one database, one account, one device).
 - A chain, where each step builds on the one before, stays with one agent. Passing it around makes the result worse, not faster.
+- In each other's way only because they change the same file? When the user wants speed, settle what they share first and give each its own file (one per shop, page or article). For a short chain in one small file, joining costs more than it saves.
 - After a group that ran at the same time comes a task that joins it: bring the parts together, run the full check, look at the whole.
 - For the riskiest open question, two or three throwaway tries at the same time can settle it faster than one long one. Keep the best, delete the rest.
 
-Write it into PROGRESS.md section 2 (from `assets/PROGRESS.md`): the flow in one line, `T-01 common table → (T-02 shop A · T-03 shop B · T-04 shop C) → T-05 report`, and the table. Tasks have no dates, because agents do not work by the calendar; items can.
+Write it into PROGRESS.md section 2 (from `assets/PROGRESS.md`): the flow in one line, `T-01 common table → (T-02 shop A · T-03 shop B · T-04 shop C) → T-05 report → T-06 release`, and the table. Tasks have no dates, because agents do not work by the calendar; items can.
 
-**Pace** is the user's choice, and can change at any time:
+**Pace** is the user's choice, and can change at any time. Tell them what each would mean here, in time and tokens:
 - *One at a time*: cheapest, and right when most of the work is a chain. This is the default.
 - *Together, up to N*: faster where the flow has brackets, for roughly 3 to 10 times the tokens. More than three to five at once rarely helps. Tasks with a clear check can go to a cheaper model.
 
 ## 5. Show it and get a yes
 
-In one message, in everyday words: the items; the flow ("first the common table, then the three shops at the same time, then the report") and what makes it take as long as it does; what the user has to do, and when; whether the musts fit before the deadline; how it goes out and how it comes back; the pace you recommend, and why. If you can already say what setup will put where, show that too, so that one yes covers both. Write the documents after the yes.
+One message, one screen, everyday words:
+- what study found: what we take over, and what has to be built new and why;
+- the items, and whether the musts fit before the deadline;
+- the flow ("first the common table, then the three shops at the same time, then the report"), what makes it take as long as it does, and the pace: the one you recommend, and what the other one would give;
+- what the user has to do, and when;
+- how it goes out and how it comes back;
+- what setup will put where (`stages/setup.md`, first paragraph), so that one yes covers both.
+
+Correct the documents by the answer, then go on.
 
 Next: `stages/setup.md`, or straight to `stages/build.md` when the commands already run.
 
@@ -67,6 +77,6 @@ Next: `stages/setup.md`, or straight to `stages/build.md` when the commands alre
 - R-01 works from end to end and goes through the riskiest guess.
 - DESIGN.md says how each item behaves, and what more than one task relies on is written exactly in its section 2.
 - Every task has a result, its own check, what it needs and what it touches. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
-- What only the user can do is at the front of the flow.
+- What only the user can do is at the front of the flow; the end of the milestone is its last task.
 - If it is kept running: OPERATE.md has the purpose as O-1 and what will go stale, each with a sign, a way to look and what to do, and what the rounds need is an item or a task.
-- The user said yes to the items, the order and the pace.
+- The user said yes to the items, what is built new, the order and the pace.

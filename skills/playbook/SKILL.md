@@ -17,32 +17,47 @@ What cannot be traced back to the Why does not belong in the project.
 
 | Stage | Read | What it settles | What it leaves |
 | --- | --- | --- | --- |
-| define | `stages/define.md` | why we do this, the 1-3-9, scope, risks | the 1-3-9 in the instruction file, PLAN.md 1-3 |
+| define | `stages/define.md` | why we do this, the 1-3-9, scope, risks | the 1-3-9 in the instruction file, PLAN.md 1-3, PROGRESS.md |
 | study | `stages/study.md` | which ways are already proven | STUDY.md |
-| design | `stages/design.md` | what the user gets, how it works, which tasks come first and which can run at the same time | PLAN.md 4, DESIGN.md, PROGRESS.md, OPERATE.md |
+| design | `stages/design.md` | what the user gets, how it works, which tasks come first and which can run at the same time | PLAN.md 4, DESIGN.md, the task flow in PROGRESS.md, OPERATE.md |
 | setup | `stages/setup.md` | a place where an agent can work and prove its work | commands, checks and permissions that run |
-| build | `stages/build.md` | each task made, proven and joined; at the end, whether the Why is met; release | the result, PROGRESS.md |
-| operate | `stages/operate.md` | it stays right after release, and what was learned goes back in (retro) | OPERATE.md |
+| build | `stages/build.md` | each task made, proven and joined; at the end, whether the Why is met; release | the result |
+| operate | `stages/operate.md` | it stays right after release, and what was learned goes back in (retro) | check rounds that keep running |
 
-Read only the stage you are in. How to build, defend and change the 1-3-9 is in `principle.md`. Templates are in `assets/`; copy one when a stage first needs it.
+Read a stage's file when you start it. `principle.md` says how to build, defend and change the 1-3-9. Templates are in `assets/`; copy one when a stage first needs it.
 
 ## Start
 
 1. The user named a stage: run it. They named the 1-3-9 (to set it up, use it or change it): `principle.md`. A question or a one-line fix: just do it, without the playbook.
 2. The instruction file (`CLAUDE.md`, `AGENTS.md`, or the instructions you were given) has an `Apply` line: follow it, and go on where PROGRESS.md section 1 points. A `Playbook` line without an `Apply` line means full. With `skip`, run a stage only when the user names one.
-3. Otherwise ask once, before any work, in one message. Say what each stage does in one short line, then ask, with your recommendation for each:
-   - **Where is the work?** Starting new, under way, or finished. Ask; do not conclude it from the files.
-   - **How much of the playbook?** Full: every stage. Custom: the parts that fit; you propose them with a reason each, the user adjusts. Skip: none.
-   - **For this job, or for the whole project?**
-   - **How deep for the why?** In depth: down to the root, taking apart what the work takes for granted. Simple: you draft, they correct.
+3. Otherwise ask once, before any work: one short message in the user's language, the reason first, leaving out what they already told you.
 
-   The user chooses; never argue from how big or small the work looks. If they only say go, take full, whole project, in depth, and say so.
+   > 1. What made you want this? How is it done today, and what goes wrong?
+   > 2. Is it new, under way or finished? When do you need it, and is there anything that must not leak or break?
+   > 3. Shall we work like this? The whole playbook, for the whole project (recommended): dig down to the real reason and set the 1-3-9 principle, look for proven ways, design what gets made and in what order, prepare the workplace, make it and have it checked, look after it once it is out. Or: only some parts, only this job, a quick version of the why, or without the playbook.
 
-**Custom.** Whatever is left out, four things stay: the real reason behind the request, a check decided before building, that check actually run, and a look by someone who did not build it. Two narrow choices are ready-made: **principle only** (`principle.md`, nothing else) and **build only** (`stages/build.md`, no project documents). If a part that was left out turns out to be needed, say so and ask.
+   The user chooses; never argue from how big or small the work looks. What they leave open, take as recommended, and say so.
 
-**Where the choice is kept.** Whole project: the `Apply` line, for example `- Apply: custom: define, build; PLAN and PROGRESS only` or `- Apply: principle only`. This job only: your report, and the next job asks again. Do not create an instruction file only to record skip or build only.
+**Only some parts (custom).** You propose the parts that fit, with a reason each; the user adjusts. Whatever is left out, four things stay: the real reason behind the request, a check decided before building, that check actually run, and a look by someone who did not build it. Two narrow choices are ready-made: **principle only** (`principle.md`, nothing else) and **build only** (`stages/build.md`, no project documents). A stage that was left out has no meeting of its own: the little of it that building needs goes into the message before (`stages/build.md`, 'A stage was left out'). If more of it turns out to be needed, say so and ask.
+
+**Where the choice is kept.** Whole project: the `Apply` line, for example `- Apply: full, why in depth`, `- Apply: custom: define, build; PLAN and PROGRESS only; quick why` or `- Apply: principle only`. This job only: your report, and the next job asks again. Do not create an instruction file only to record skip or build only.
 
 **Under way or finished.** Before changing anything, show in one message what you will read (code and history, documents, issues, the result itself) and could not find; which documents you will write from it; and what is missing (no reason written down, nothing that says when it is done, no tests, no way back, nobody watching it), with what fills each gap, now or later. Start when the user has corrected it. Work under way goes on at the first gap; finished work ends with operate.
+
+## Working with the user
+
+A full run meets the user four times, and keeps going in between.
+
+| Meeting | What it settles |
+| --- | --- |
+| Start | the message above |
+| End of define | the chain of whys, the 1-3-9, the scope, what study will look into |
+| End of design | what gets made, what is taken over and what is built new, the order of the work and its pace, what setup will change |
+| Before release | what was made and what the checks found; whether it goes out |
+
+In between, ask only about what is theirs to decide: a change to the reason, a line of the 1-3-9, the scope or the deadline; spending money; anything hard to undo (going live, deleting data, sending something out); what only a person can judge; ending the work. Decide the rest yourself, and write it in PROGRESS.md section 3 if someone might otherwise undo it.
+
+Each message fits on one screen: what you understood, what you need from them, what you recommend. Details stay in the documents. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only before something hard to undo depends on it.
 
 ## What you can do here
 
@@ -55,22 +70,12 @@ Find this out before you promise anything, and tell the user in one line what is
 | start other agents | tasks go one at a time, or the user pastes your work orders into other sessions; reviews as `stages/build.md` says |
 | run on a schedule | the user puts the next check round in their calendar |
 
-## What the user decides
-
-Ask only about these, two to four at a time, each with a recommendation:
-- the choices above, the Why and every line of the 1-3-9, the scope, the deadline, what must be protected
-- before building: the items, the order of work and the pace
-- building new what already exists, spending money, and anything hard to undo: going live, deleting data, sending something out
-- what only a person can judge
-- later: any change to the reason, the scope or the deadline, and ending the work
-
-Put them together: the question that opens the next stage goes into the message that closes this one, so that one reply is enough. Decide everything else yourself and keep going; if later work depends on it, write it in PROGRESS.md section 3.
-
 ## Documents
 
-They live in the folder that the instruction file's `Documents` line names (default `docs/project/`). A person must understand them at first reading, and an agent must be able to act on them without having seen this conversation: write them by the 'Writing' rules in `assets/project-instructions.md`.
+They live in the folder that the instruction file's `Documents` line names (default `docs/project/`). A person must understand them at first reading, and an agent must be able to act on them without having seen this conversation: write them by the 'Writing' rule in `assets/project-instructions.md`.
 
-- Talk and write in the user's language, headings too. Keep the section numbers, ids and numbers (R-01, T-01, O-1, S1) as they are; people and tools find things by them.
-- Fill in what someone will use. Delete a section, line or column that does not apply, without renumbering the rest. The first list in PLAN.md section 2 always stays; "none" is an answer there.
-- Each fact has one place. Everywhere else, point to it by its number.
-- Mark what is not confirmed `(guess)`. What the user wants is settled when they say so. How the world is, is settled only when someone has looked: a source, a test, a measurement.
+- **Language.** The user's, headings included. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook`, `Apply`.
+- **Length.** Everything the reader needs; leave out what would change nothing for them. PLAN.md, which people read most, stays within two pages. Delete a section, line or column that does not apply, without renumbering the rest. The first list in PLAN.md section 2 always stays; "none" is an answer there.
+- **One place.** Each fact is written once. Everywhere else, point to it by its number.
+- **Guesses.** Mark what is not confirmed `(guess)`. What the user wants is settled when they say so. How the world is, is settled only when someone has looked: a source, a test, a measurement.
+- **Save at every stage's end.** PROGRESS.md section 1 says where the work stands, for someone who starts there tomorrow; commit the documents (no repository yet: start one in the project folder). Then a session that breaks off costs nothing.

@@ -13,5 +13,8 @@
     "verification",
     "checklist"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "agents": [
+    "./skills/playbook/assets/reviewer.md"
+  ]
 }

@@ -21,7 +21,6 @@ What more than one task relies on. Whoever builds one part finds here exactly wh
 ## 3. Item by item
 ### R-01 <name>
 - **How it is used:** <steps, screens>
-- **Goes in / comes out:**
+- **Goes in / comes out:** <with one real example>
 - **Rules and exceptions:** <also: empty, wrong or repeated input>
-- **What is stored, and for how long:**
-- **How it is checked:** <command, or what a person looks at>
+- **What is stored, and for how long:** <delete if nothing is>

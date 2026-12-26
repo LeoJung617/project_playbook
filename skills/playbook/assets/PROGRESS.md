@@ -12,10 +12,10 @@ title: <project name> PROGRESS
 - **Watch out:**
 - **Waiting for the user:**
 
-(as of <date>)
+(as of <date>; about eight lines in all, rewritten each time, not added to)
 
 ## 2. Tasks
-**Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 <name>
+**Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 <name> → T-05 end of the milestone
 **Pace:** one at a time / together, up to <N> (the user's choice, can change at any time)
 
 | Task | For | Needs | Touches | Done when | State |
@@ -23,10 +23,10 @@ title: <project name> PROGRESS
 | T-01 <result> | R-01 | nothing | <files, folders, outside things> | <command, or what can be seen> | ready |
 
 `→` the left side has to be finished first · `( )` can run at the same time · `(user)` only the user can do it
-State: waiting / ready / in work (who) / done (link) / stuck (why)
+State: waiting / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
 
 ## 3. Decisions
-What later work depends on, and every change to the 1-3-9, the scope, the design or a date.
+Only what someone would otherwise undo or ask again, and what no other document says. Every change to the 1-3-9, the scope or a date belongs here.
 
 | Date | Decided | Instead of | Why | By |
 | --- | --- | --- | --- | --- |
