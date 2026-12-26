@@ -2,7 +2,7 @@
 
 > **In English.** A playbook for running a project with AI agents, from the root reason to keeping the result right after release. One `playbook` skill: it digs with five whys, sets a **1-3-9 principle** (1 Why, 3 Whats, 9 Hows), weighs proven ways against making it new, designs what the user gets and the tasks behind it (what comes first, what can run at the same time), builds with checks and an independent review, and then keeps check rounds running. For code, games and results without code (writing, content, research); any language, engine, OS or agent. Procedures and templates are in English, the documents come out in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
-> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to use the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.1/AGENT_SETUP.md . Then say what you want, or call `/playbook define`. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
+> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to use the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.2/AGENT_SETUP.md . Then say what you want, or call `/playbook define`. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
 AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶었던 문제는 해결되지 않을 때가 있습니다. 이 플레이북은 그럴 때 쓰는 일하는 순서와 문서 양식입니다. AI 에이전트가 읽고 그대로 따릅니다. **'이 일이 왜 필요한가'부터 묻고, 그 답에 맞게 설계하고 만들고, 끝난 뒤에도 목적에서 벗어나지 않게 해 주는 안전장치까지 넣습니다.** 사람은 중요한 질문에 답하고, 결과를 직접 써 보고, 내보낼지 정합니다.
 
@@ -18,7 +18,7 @@ AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정
 
 ```
 이 프로젝트에 project_playbook을 써 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.1/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.2/AGENT_SETUP.md
 ```
 
 주소가 버전에 고정돼 있어서, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다. 끝까지 시험해 본 것은 Claude뿐이고, 다른 에이전트에서 해 본 기록은 아직 없습니다.
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.1/AGENT_SETUP
 | Claude Code | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | 스킬, 검토 에이전트, 자동 검사 훅 둘 |
 | Codex CLI, Antigravity CLI(예전 Gemini CLI), Grok Build(예전 Cursor) 등 | `npx skills add LeoJung617/project_playbook -g` | 스킬 |
 | Claude 데스크톱 앱 | Customize → Plugins → Add → Add marketplace → Add from a repository에 `LeoJung617/project_playbook` → project-playbook 설치(새 메뉴에서는 Customize 대신 Plugins가 바로 보임) | 스킬, 검토 에이전트, 훅(대화만 할 때는 스킬만) |
-| Claude 웹(claude.ai) | [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 Plugins → Add → Upload plugin에 올리기. 메뉴가 Customize로 보이면 Customize → Skills → + → Create skill → Upload a skill(주소는 늘 최신 판을 가리킴) | 스킬 |
+| Claude 웹(claude.ai) | [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 Plugins → Add → Upload skill에 올리기(없으면 Upload plugin). 메뉴가 Customize로 보이면 Customize → Skills → + → Create skill → Upload a skill(주소는 늘 최신 판을 가리킴) | 스킬 |
 
 그다음에는 하고 싶은 일을 말하면 됩니다. 에이전트가 플레이북을 꺼내 첫 질문을 합니다. 질문이나 한 줄 고치기에는 끼어들지 않습니다. 자동으로 꺼내는 것은 에이전트의 판단이라 가끔 놓치니, 그럴 때는 `/playbook define`처럼 직접 부릅니다(플러그인이면 `/project-playbook:playbook define`으로 보일 수 있고, 슬래시가 없는 에이전트에서는 "playbook의 define 단계 하자"라고 말합니다).
 
