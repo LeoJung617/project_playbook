@@ -72,19 +72,15 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .inst{margin-bottom:16px}.inst h3{font-size:15px;color:var(--acc);margin-bottom:6px}.inst .code pre{padding-right:84px}.inst p{margin:6px 0 0;color:var(--mute);font-size:14px}
 ul.after{margin:8px 0 0;padding-left:20px}ul.after li{margin:6px 0}
 .dark{background:var(--deep);color:#fff}.dark h2{color:#fff}
-ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:860px){ol.flow{grid-template-columns:minmax(0,1fr)}}
-ol.flow li{counter-increment:f;background:var(--card);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
-ol.flow li::before{content:counter(f);position:absolute;left:18px;top:14px;font:700 28px/1 "Inter Tight",sans-serif;color:var(--acc)}
-ol.flow b{display:block;margin-bottom:4px}ol.flow span{color:var(--mute);font-size:15px}
 aside ul{margin:0;padding-left:18px}aside li{margin:4px 0}
 .cc{border:1px dashed var(--line);background:none!important}
 details.why summary{cursor:pointer;font:700 15px "Inter Tight","Noto Sans KR",sans-serif;color:var(--acc)}details.why span{display:block;margin-top:8px;font-size:14px}details.why .note{color:var(--mute)}details.why summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .tgroup{flex-basis:100%;font-size:13px;color:var(--mute);margin:10px 0 6px;font-weight:600}
 .jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}.jump a{color:#fff;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.modes{display:grid;gap:16px}
+@media(min-width:861px){div.mode ol{display:grid;grid-template-columns:3fr 2fr 3fr;gap:28px}}
 .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kinds .path{background:var(--card);border:0;margin:0;padding:20px 24px}.alt .kinds .path{background:var(--bg)}
-@media(max-width:860px){.modes,.kinds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.kinds{grid-template-columns:minmax(0,1fr)}}
 .mode{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:22px 24px}.mode:first-child{border-color:var(--acc)}
 .mode h3{font-size:22px;margin-bottom:4px}.mode>p{color:var(--mute);margin:0 0 16px}
 .mode ol{list-style:none;counter-reset:m;padding:0;margin:0}
@@ -108,7 +104,6 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:860px){.stage-art{grid-template-columns:minmax(0,1fr)}}
 a.stp{text-decoration:none}
 .lede{font-size:clamp(17px,2vw,20px)}
-.flow-line{font:700 clamp(16px,2vw,19px) "Inter Tight","Noto Sans KR",sans-serif;color:#fff;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 10px}.flow-line a{color:#fff;text-decoration:none;border-bottom:2px solid var(--lime)}.flow-line span{color:var(--lime)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid #ffffff55;color:#fff}.cta a.pri{background:var(--lime);color:var(--deep);border-color:var(--lime)}
 .agent{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:0}.words dt{font-weight:700;color:var(--deep)}.words dd{margin:2px 0 0;color:var(--mute);font-size:15px}
@@ -167,42 +162,65 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
 .tf .t{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}.tf .t b{display:block;color:var(--acc);font-size:13px}
 @media(max-width:860px){ol.tf{flex-direction:column;align-items:stretch;gap:36px}.tf>li+li::before{content:"↓";left:50%;top:-31px;transform:translateX(-50%)}}
 @media(max-width:420px){.tf .g2{grid-template-columns:minmax(0,1fr)}}
+.me-key{background:var(--lime);color:var(--deep);border-radius:6px;padding:1px 7px;font-weight:600}
+ol.ov{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 22px;align-items:start}
+.ov>li{position:relative;padding-top:36px}.ov .when-g{position:absolute;top:0;left:0;width:calc(var(--n)*100% + (var(--n) - 1)*22px);border-bottom:2px solid var(--acc);padding-bottom:3px;font-weight:700;font-size:14px;line-height:1.4;color:var(--acc)}
+.ov .st{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--mute);text-decoration:none;font-size:14px;line-height:1.5}
+.ov .st:hover{border-color:var(--acc)}.ov .st:focus-visible,.gl a:focus-visible,.mode summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ov .st>b{font:700 18px/1.2 "Inter Tight","Noto Sans KR",sans-serif;color:var(--deep)}
+.ov em{font-style:normal;font-weight:700;color:var(--ink)}
+.ov .loop{color:var(--acc)}.ov .loop::before{content:"↻ "}
+.ov .ask{background:var(--lime);color:#14201c;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}.ov .ask b{display:block;font-size:13px;color:var(--deep)}.ov .st+.ask{margin-top:8px}
+.ov>li+li>.st::before{content:"→";position:absolute;left:-19px;top:48px;color:var(--acc);font-size:17px;line-height:1}
+@media(max-width:1000px){ol.ov{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:14px}.ov>li{padding-top:0}.ov .when-g{position:static;display:block;width:auto;border:0;padding:0 0 3px}
+.ov .st{flex-flow:row wrap;gap:0 10px;padding:7px 12px 8px;align-items:baseline;line-height:1.42}.ov .st>b{font-size:16px}.ov .st>span{flex-basis:100%}
+.ov .ask{padding:5px 12px}.ov .ask b{display:inline;margin-right:8px}.ov .st+.ask{margin-top:4px}
+.ov>li+li>.st::before{content:none}.ov>li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-16px;color:var(--acc);font-size:14px;line-height:1.2}}
+details.mode summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;min-height:32px}details.mode summary::-webkit-details-marker{display:none}details.mode summary::before{content:"+";font:700 22px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.mode[open] summary::before{content:"−"}details.mode{align-self:start}
+ol.gl{list-style:none;margin:16px 0 0;padding:0}.gl li{position:relative}.gl li+li{margin-top:18px}.gl li+li::before{content:"↓";position:absolute;top:-19px;left:24px;color:var(--acc);font-size:15px;line-height:1.3}
+.gl a{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 14px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:15px}.gl a:hover{border-color:var(--acc)}.gl b{color:var(--deep)}
+@media(max-width:560px){.gl a{grid-template-columns:5.4em minmax(0,1fr);padding:9px 12px;font-size:14px}}
 </style><script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="index" data-moved="{&quot;kind&quot;:&quot;how.html&quot;,&quot;records&quot;:&quot;how.html#records&quot;,&quot;stages&quot;:&quot;stages.html&quot;,&quot;stage-sec&quot;:&quot;stages.html&quot;,&quot;principles&quot;:&quot;principles.html&quot;,&quot;upkeep&quot;:&quot;principles.html#upkeep&quot;,&quot;templates&quot;:&quot;templates.html&quot;,&quot;define&quot;:&quot;stages.html#define&quot;,&quot;study&quot;:&quot;stages.html#study&quot;,&quot;design&quot;:&quot;stages.html#design&quot;,&quot;prep&quot;:&quot;stages.html#prep&quot;,&quot;build&quot;:&quot;stages.html#build&quot;,&quot;operate&quot;:&quot;stages.html#operate&quot;,&quot;retro&quot;:&quot;stages.html#operate&quot;}">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html" aria-current="page">처음</a><a href="example.html">예로 보기</a><a href="how.html">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">근거</a><a href="templates.html">양식·절차</a></div></div></nav>
+<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html" aria-current="page">처음</a><a href="stages.html">단계</a><a href="example.html">예로 보기</a><a href="how.html">적용 방식</a><a href="principles.html">근거</a><a href="templates.html">양식·절차</a></div></div></nav>
 
 <header class="band hero">
  <div class="wrap">
   <h1>AI 에이전트와 프로젝트를 단계별로 끝까지</h1>
-  <p class="lede">AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶었던 문제는 해결되지 않을 때가 있습니다. 이 플레이북은 그럴 때 쓰는 일하는 순서와 문서 양식입니다. AI 에이전트(파일을 만들고 고치며 일을 대신 해 주는 AI)가 읽고 그대로 따릅니다. '이 일이 왜 필요한가'부터 묻고, 그 답에 맞게 만들고, 만드는 동안에는 그 방향대로 가고 있는지 확인하고, 끝난 뒤에도 목적에서 벗어나지 않게 해 주는 안전장치까지 넣습니다.</p>
-  <p class="lede">나는 중요한 질문에 답하고, 결과를 직접 써 보고, 내보낼지 정합니다. 대신 AI 사용량이 늘어납니다. 작은 과제 셋으로 시험해 보니 그냥 맡길 때의 4~8배를 썼습니다. 코드에도 글에도 쓸 수 있습니다.</p>
-  <p class="flow-line" aria-label="단계 순서"><a href="stages.html#define">정의</a><span aria-hidden="true">→</span><a href="stages.html#study">조사</a><span aria-hidden="true">→</span><a href="stages.html#design">설계</a><span aria-hidden="true">→</span><a href="stages.html#prep">세팅</a><span aria-hidden="true">→</span><a href="stages.html#build">만들기·검증</a><span aria-hidden="true">→</span><a href="stages.html#operate">운영</a></p>
-  <div class="cta"><a class="pri" href="#start">시작하기</a><a href="example.html">예로 보기</a></div>
+  <p class="lede">AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶었던 문제는 해결되지 않을 때가 있습니다. 이 플레이북을 주면 AI가 '왜 필요한가'부터 찾고, 끝난 뒤까지 그 이유에 맞게 일합니다. 코드에도 글에도 쓸 수 있습니다.</p>
+  <div class="cta"><a class="pri" href="#start">쓰는 법</a><a href="#overview">전체 흐름</a></div>
  </div>
 </header>
 
 <main id="main">
-<section class="band" id="points"><div class="wrap">
- <h2>무엇이 다른가</h2>
- <div class="three"><div><h3>시작할 때: 이유와 목표부터 정합니다</h3><p>부탁받은 것을 바로 만들지 않고 &#39;왜 필요한지&#39;를 여러 번 물어 진짜 이유를 찾습니다. 이유 하나, 이룰 것 셋, 방향 아홉(<span class="nb">1-3-9</span> 원칙)과 무엇이 되면 끝인지를 정합니다. 방법은 이미 효과가 확인된 것과 새로 만든다면 가장 좋을 것을 따로 찾아 비교하고 고릅니다.</p></div><div><h3>만드는 동안: 방향대로 가는지 확인합니다</h3><p>무엇을 먼저 하고 무엇을 동시에 할지 정해 에이전트에게 나눠 맡깁니다. 다 만들고 나서 한꺼번에 보지 않고, 하나가 끝날 때마다 처음의 이유에 맞게 가고 있는지 봅니다. 결과는 만들지 않은 다른 에이전트가 직접 써 보고 확인합니다.</p></div><div><h3>끝난 뒤: 목적을 지키는 장치를 남깁니다</h3><p>나중에 쓰는 동안 무엇이 어긋날 수 있는지 만들기 전에 미리 찾습니다. 어긋나면 저절로 막히거나 나에게 알려 주는 안전장치를 결과물 안에 넣어, 계속 지켜보지 않아도 되게 합니다.</p></div></div>
+<section class="band alt" id="start"><div class="wrap">
+ <h2>쓰는 법</h2>
+ <p class="where intro">둘 중 하나로 시작합니다. 나는 중요한 질문에 답하고, 결과를 써 보고, 내보낼지 정합니다. 꼼꼼한 만큼 AI 사용량은 늘어납니다. 작은 과제 셋으로 시험해 보니 그냥 맡길 때의 4~8배를 썼습니다.</p>
+ <div class="modes"><div class="mode"><h3>A. 에이전트에게 맡기기 (가장 쉬움)</h3><p>내가 설치할 것은 없습니다. 프로젝트에서 쓰는 에이전트에게 아래 문장을 붙여 넣으면, 에이전트가 플레이북 파일을 이 프로젝트 폴더에 넣고 시작합니다.</p><ol><li><b>붙여 넣기</b><div class="code"><button class="btn copy" type="button" aria-label="붙여 넣기 복사">복사</button><pre>이 프로젝트에 project_playbook을 써 줘. 아래 문서를 읽고 그대로 따라 해.
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md</pre></div><p>웹 주소를 열 수 있는 에이전트에서 쓰도록 만들었습니다. 끝까지 시험해 본 것은 Claude뿐이고, Codex, Cursor, Gemini CLI에서 해 본 기록은 아직 없습니다. 새 판이 나오면 이 상자의 주소가 바뀝니다. 그때 새 주소와 함께 &quot;project_playbook을 업데이트해 줘&quot;라고 하면 됩니다.</p></li><li><b>질문에 답하기</b><p>에이전트가 이 일이 왜 필요한지, 언제까지인지, 플레이북을 얼마나 쓸지 묻습니다. 답하면 거기서부터 시작합니다.</p></li><li><b>다음부터는</b><p>하고 싶은 일을 말하면 에이전트가 플레이북을 꺼냅니다. 가끔 놓치면 직접 부릅니다. Claude Code에서는 /playbook define이라고 치고, 다른 에이전트에서는 &quot;playbook의 정의(define) 단계부터 하자&quot;라고 말합니다. 파일을 저장하지 못하는 대화 앱에서는 새 대화를 열 때마다 1번 문장을 다시 붙여 넣습니다.</p></li></ol></div><details class="mode"><summary><h3>B. 내가 설치해서 쓰기</h3></summary><p>한 번 설치하면 모든 프로젝트에서 씁니다. Claude Code와 Codex 등의 설치 명령은 터미널(명령을 글자로 치는 창)에 붙여 넣습니다.</p><ol><li><b>설치</b><div class="who">Claude Code</div><div class="code"><button class="btn copy" type="button" aria-label="Claude Code 복사">복사</button><pre>claude plugin install project-playbook --marketplace LeoJung617/project_playbook</pre></div><div class="who">Codex · Cursor · Gemini CLI 등</div><div class="code"><button class="btn copy" type="button" aria-label="Codex · Cursor · Gemini CLI 등 복사">복사</button><pre>npx skills add LeoJung617/project_playbook -g</pre></div><div class="who">Cowork 데스크톱 앱 (Customize → Plugins → Add marketplace에 이 이름을 넣고 project-playbook 설치)</div><div class="code"><button class="btn copy" type="button" aria-label="Cowork 데스크톱 앱 (Customize → Plugins → Add marketplace에 이 이름을 넣고 project-playbook 설치) 복사">복사</button><pre>LeoJung617/project_playbook</pre></div><div class="who">claude.ai 대화 (이 zip을 받아 설정 → Capabilities → Skills에 올립니다)</div><div class="code"><button class="btn copy" type="button" aria-label="claude.ai 대화 (이 zip을 받아 설정 → Capabilities → Skills에 올립니다) 복사">복사</button><pre><a href="https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip">https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip</a></pre></div><p>어디에 깔든 일하는 순서와 문서 양식(스킬)이 들어갑니다. Claude Code와 Cowork에는 검토 에이전트와, 실수를 붙잡는 자동 장치(훅)가 더 들어갑니다. Windows에서는 Git Bash가 있어야 이 장치가 돕니다.</p></li><li><b>일을 말하기</b><div class="code"><button class="btn copy" type="button" aria-label="일을 말하기 복사">복사</button><pre>/playbook define</pre></div><p>하고 싶은 일을 말하면 에이전트가 플레이북을 꺼내 묻습니다. 꺼내지 않으면 직접 부릅니다. Claude Code에서는 위의 명령을 치고(안 되면 /project-playbook:playbook define), 다른 곳에서는 &quot;playbook의 정의(define) 단계부터 하자&quot;라고 말합니다.</p></li></ol></details></div>
 </div></section>
 
-<section class="band alt" id="start"><div class="wrap">
- <h2>시작하기: 두 길 중 하나</h2>
- <div class="modes"><div class="mode"><h3>A. 에이전트에게 맡기기 (가장 쉬움)</h3><p>내가 설치할 것은 없습니다. 프로젝트에서 쓰는 에이전트에게 아래 문장을 붙여 넣으면, 에이전트가 플레이북 파일을 이 프로젝트 폴더에 넣고 시작합니다.</p><ol><li><b>붙여 넣기</b><div class="code"><button class="btn copy" type="button" aria-label="붙여 넣기 복사">복사</button><pre>이 프로젝트에 project_playbook을 써 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md</pre></div><p>웹 주소를 열 수 있는 에이전트에서 쓰도록 만들었습니다. 끝까지 시험해 본 것은 Claude뿐이고, Codex, Cursor, Gemini CLI에서 해 본 기록은 아직 없습니다. 새 판이 나오면 이 상자의 주소가 바뀝니다. 그때 새 주소와 함께 &quot;project_playbook을 업데이트해 줘&quot;라고 하면 됩니다.</p></li><li><b>질문에 답하기</b><p>에이전트가 이 일이 왜 필요한지, 언제까지인지, 플레이북을 얼마나 쓸지 묻습니다. 답하면 거기서부터 시작합니다.</p></li><li><b>다음부터는</b><p>하고 싶은 일을 말하면 에이전트가 플레이북을 꺼냅니다. 가끔 놓치면 직접 부릅니다. Claude Code에서는 /playbook define이라고 치고, 다른 에이전트에서는 &quot;playbook의 정의(define) 단계부터 하자&quot;라고 말합니다. 파일을 저장하지 못하는 대화 앱에서는 새 대화를 열 때마다 1번 문장을 다시 붙여 넣습니다.</p></li></ol></div><div class="mode"><h3>B. 내가 설치해서 쓰기</h3><p>한 번 설치하면 모든 프로젝트에서 씁니다. Claude Code와 Codex 등의 설치 명령은 터미널(명령을 글자로 치는 창)에 붙여 넣습니다.</p><ol><li><b>설치</b><div class="who">Claude Code</div><div class="code"><button class="btn copy" type="button" aria-label="Claude Code 복사">복사</button><pre>claude plugin install project-playbook --marketplace LeoJung617/project_playbook</pre></div><div class="who">Codex · Cursor · Gemini CLI 등</div><div class="code"><button class="btn copy" type="button" aria-label="Codex · Cursor · Gemini CLI 등 복사">복사</button><pre>npx skills add LeoJung617/project_playbook -g</pre></div><div class="who">Cowork 데스크톱 앱 (Customize → Plugins → Add marketplace에 이 이름을 넣고 project-playbook 설치)</div><div class="code"><button class="btn copy" type="button" aria-label="Cowork 데스크톱 앱 (Customize → Plugins → Add marketplace에 이 이름을 넣고 project-playbook 설치) 복사">복사</button><pre>LeoJung617/project_playbook</pre></div><div class="who">claude.ai 대화 (이 zip을 받아 설정 → Capabilities → Skills에 올립니다)</div><div class="code"><button class="btn copy" type="button" aria-label="claude.ai 대화 (이 zip을 받아 설정 → Capabilities → Skills에 올립니다) 복사">복사</button><pre><a href="https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip">https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip</a></pre></div><p>어디에 깔든 일하는 순서와 문서 양식(스킬)이 들어갑니다. Claude Code와 Cowork에는 검토 에이전트와, 실수를 붙잡는 자동 장치(훅)가 더 들어갑니다. Windows에서는 Git Bash가 있어야 이 장치가 돕니다.</p></li><li><b>일을 말하기</b><div class="code"><button class="btn copy" type="button" aria-label="일을 말하기 복사">복사</button><pre>/playbook define</pre></div><p>하고 싶은 일을 말하면 에이전트가 플레이북을 꺼내 묻습니다. 꺼내지 않으면 직접 부릅니다. Claude Code에서는 위의 명령을 치고(안 되면 /project-playbook:playbook define), 다른 곳에서는 &quot;playbook의 정의(define) 단계부터 하자&quot;라고 말합니다.</p></li></ol></div></div>
+<section class="band" id="overview"><div class="wrap">
+ <h2>전체 흐름 한눈에</h2>
+ <p class="where intro">흰 칸은 에이전트가 하는 일, <span class="me-key">연두색 칸</span>은 내가 답하는 때입니다. 단계 이름을 누르면 자세한 설명이 나옵니다.</p>
+ <ol class="ov"><li class="grp"><small class="when-g" style="--n:5">시작할 때</small><div class="ask"><b>내가 답하기</b>무엇을 원하는지, 왜 필요한지</div></li><li><a class="st" href="stages.html#define"><b>정의</b><em>진짜 이유와 원칙</em><span>&#39;왜 필요한가&#39;를 여러 번 묻고, 이유 하나·이룰 것 셋·방향 아홉(<span class="nb">1-3-9</span>)을 세웁니다.</span></a><div class="ask"><b>내가 답하기</b>원칙과 범위가 맞는지</div></li><li><a class="st" href="stages.html#study"><b>조사</b><em>고른 방법</em><span>확인된 방법과, 새로 만든다면 좋을 방법을 비교합니다.</span></a></li><li><a class="st" href="stages.html#design"><b>설계</b><em>전체 구조와 작업 순서</em><span>무엇을 받을지, 무엇을 먼저 하고 무엇을 동시에 할지 정합니다.</span></a><div class="ask"><b>내가 답하기</b>이대로 만들지, 얼마나 빨리 할지</div></li><li><a class="st" href="stages.html#prep"><b>세팅</b><em>일할 준비</em><span>도구와 연결, 권한을 갖추고 되는지 돌려 봅니다.</span></a></li><li class="grp"><small class="when-g" style="--n:1">만드는 동안</small><a class="st" href="stages.html#build"><b>만들기·검증</b><em>확인을 마친 결과물</em><span>만들고, 만들지 않은 다른 에이전트가 검토합니다.</span><span class="loop">하나 끝날 때마다 처음 이유와 맞는지 봅니다</span></a><div class="ask"><b>내가 답하기</b>써 보니 괜찮은지, 내보낼지</div></li><li class="grp"><small class="when-g" style="--n:1">끝난 뒤</small><a class="st" href="stages.html#operate"><b>운영</b><em>목적에 맞게 계속 쓰임</em><span>넣어 둔 안전장치가 어긋나는 것을 막거나 알려 줍니다.</span><span class="loop">새로 필요한 것이 생기면 정의로 돌아갑니다</span></a></li></ol>
+</div></section>
+
+<section class="band alt" id="points"><div class="wrap">
+ <h2>그냥 맡길 때와 무엇이 다른가</h2>
+ <div class="three"><div><h3>시작할 때: 이유와 목표부터 정합니다</h3><p>부탁받은 것을 바로 만들지 않고 &#39;왜 필요한지&#39;를 여러 번 물어 진짜 이유를 찾습니다. 이유 하나, 이룰 것 셋, 방향 아홉(<span class="nb">1-3-9</span> 원칙)과 무엇이 되면 끝인지를 정합니다. 방법은 이미 효과가 확인된 것과 새로 만든다면 가장 좋을 것을 따로 찾아 비교하고 고릅니다.</p></div><div><h3>만드는 동안: 방향대로 가는지 확인합니다</h3><p>무엇을 먼저 하고 무엇을 동시에 할지 정해 에이전트에게 나눠 맡깁니다. 다 만들고 나서 한꺼번에 보지 않고, 하나가 끝날 때마다 처음의 이유에 맞게 가고 있는지 봅니다. 결과는 만들지 않은 다른 에이전트가 직접 써 보고 확인합니다.</p></div><div><h3>끝난 뒤: 목적을 지키는 장치를 남깁니다</h3><p>나중에 쓰는 동안 무엇이 어긋날 수 있는지 만들기 전에 미리 찾습니다. 어긋나면 저절로 막히거나 나에게 알려 주는 안전장치를 결과물 안에 넣어, 계속 지켜보지 않아도 되게 합니다.</p></div></div>
 </div></section>
 
 <section class="band" id="more"><div class="wrap">
  <h2>더 자세히</h2>
- <div class="cards"><a class="card" href="example.html"><b>예로 보기</b><span>판매 보고서 하나가 이유, <span class="nb">1-3-9</span> 원칙, 항목, 작업 순서, 점검표로 이어지는 모습</span><em>보기 →</em></a><a class="card" href="how.html"><b>적용 방식</b><span>먼저 알아 둘 낱말, 에이전트가 하는 순서, 나에게 묻는 때, 얼마나 쓸지 고르기, 어디에 무엇을 적나</span><em>보기 →</em></a><a class="card" href="stages.html"><b>단계</b><span>단계마다 하는 일과 내가 할 일. 세세한 확인은 에이전트가 스스로 합니다</span><em>보기 →</em></a><a class="card" href="principles.html"><b>근거</b><span>왜 이렇게 일하게 하는지, 근거는 얼마나 단단한지, 플레이북이 낡지 않게 돌보는 법</span><em>보기 →</em></a><a class="card" href="templates.html"><b>양식·절차</b><span>프로젝트 문서 양식과 단계 절차를 열어 보거나 복사하는 곳</span><em>보기 →</em></a></div>
+ <div class="cards"><a class="card" href="stages.html"><b>단계</b><span>전체 흐름의 단계를 하나씩 열어, 무엇을 하고 내가 할 일은 무엇인지 봅니다</span><em>보기 →</em></a><a class="card" href="example.html"><b>예로 보기</b><span>판매 보고서 하나가 이유, <span class="nb">1-3-9</span> 원칙, 항목, 작업 순서, 안전장치로 이어지는 모습</span><em>보기 →</em></a><a class="card" href="how.html"><b>적용 방식</b><span>나에게 묻는 때, 얼마나 쓸지 고르기, 어디에 무엇을 적나, 에이전트에 맞춘 것, 낱말 풀이</span><em>보기 →</em></a><a class="card" href="principles.html"><b>근거</b><span>왜 이렇게 일하게 하는지, 근거는 얼마나 단단한지, 플레이북이 낡지 않게 돌보는 법</span><em>보기 →</em></a><a class="card" href="templates.html"><b>양식·절차</b><span>프로젝트 문서 양식과 단계 절차를 열어 보거나 복사하는 곳</span><em>보기 →</em></a></div>
  <p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원문은 <a href="https://github.com/LeoJung617/project_playbook/tree/v8.0.0/skills/playbook/stages">skills/playbook/stages/</a>, 양식은 <a href="https://github.com/LeoJung617/project_playbook/tree/v8.0.0/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>
 </div></section>
 </main>
 
-<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="next" href="example.html"><small>다음 페이지 →</small><b>예로 보기</b></a></div></nav>
+<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap"><a class="next" href="stages.html"><small>다음 페이지 →</small><b>단계</b></a></div></nav>
 <footer class="band"><div class="wrap"><nav aria-label="저장소 문서"><a href="https://github.com/LeoJung617/project_playbook">GitHub</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/README.md">README</a><a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md">AGENT_SETUP.md</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="https://github.com/LeoJung617/project_playbook/blob/v8.0.0/LICENSE">MIT</a></nav><p>Project Playbook v8.0.0 · 근거 확인 2026-12-26</p></div></footer>
 
 <script>
