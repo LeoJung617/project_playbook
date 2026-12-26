@@ -11,7 +11,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 
 ## Install
 - Claude Code: `claude plugin install project-playbook --marketplace LeoJung617/project_playbook`
-- Other agents (Codex, Cursor, Gemini CLI, ...): `npx skills add LeoJung617/project_playbook -g`
+- Other agents (Codex CLI, Antigravity CLI (formerly Gemini CLI), Grok Build (formerly Cursor), ...): `npx skills add LeoJung617/project_playbook -g`
 - After installing, the skill starts by itself when a new project, feature or deliverable begins (not for questions or one-line fixes). It asks once why the work is wanted and how much of the playbook to use: all, some parts, or none. To call a stage directly: `/playbook define` to start, `/playbook build` alone for build only. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".
 
 ## Start here

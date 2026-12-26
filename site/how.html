@@ -87,7 +87,7 @@ details.why summary{cursor:pointer;font:700 15px "Inter Tight","Noto Sans KR",sa
 .mode li{counter-increment:m;position:relative;padding:0 0 18px 44px}
 .mode li::before{content:counter(m);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font:700 15px/30px "Inter Tight",sans-serif;text-align:center}
 .mode li b{display:block;margin:2px 0 6px}.mode li p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.mode .who{font-size:13px;font-weight:600;color:var(--acc);margin:8px 0 4px}
+.mode .who{font-size:15px;font-weight:700;color:var(--acc);margin:16px 0 4px}.mode li p.how{margin:0 0 6px;font-size:14px}
 .mode .code pre{padding-right:84px}
 .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -227,7 +227,7 @@ ol.gl{list-style:none;margin:16px 0 0;padding:0}.gl li{position:relative}.gl li+
 
 <section class="band" id="words"><div class="wrap">
  <h2>낱말 풀이</h2>
- <dl class="words"><div><dt>에이전트</dt><dd>파일을 만들고 고치고 명령을 실행하며 일을 대신 해 주는 AI입니다. Claude Code나 Codex가 그 예입니다.</dd></div><div><dt>검토 에이전트</dt><dd>그 결과물을 만들지 않은 다른 에이전트입니다. 결과를 따로 살펴보고 잘못을 찾습니다.</dd></div><div><dt>토큰</dt><dd>AI가 읽고 쓰는 글의 양을 세는 단위입니다. 요금과 사용 한도가 이것으로 정해집니다.</dd></div><div><dt>지시 파일</dt><dd>에이전트가 일을 시작할 때마다 읽는 안내문입니다. 이름은 CLAUDE.md나 AGENTS.md입니다.</dd></div><div><dt>스킬과 훅</dt><dd>스킬은 에이전트가 필요할 때 꺼내 읽는 일하는 방법이고, 훅은 정해진 때에 저절로 도는 작은 검사 장치입니다.</dd></div><div><dt>커밋</dt><dd>바꾼 내용을 설명과 함께 저장해 둔 기록입니다.</dd></div><div><dt>안전장치</dt><dd>쓰다가 어긋나는 것을 저절로 막거나, 그 일이 생기면 나에게 알려 주는 장치입니다. 결과물을 만들 때 함께 만듭니다.</dd></div><div><dt>내보내기</dt><dd>만든 것을 쓸 사람에게 전하는 일입니다. 공개, 게시, 발송이 모두 들어갑니다.</dd></div><div><dt>검사, 검토, 점검</dt><dd>검사는 돌려 보면 되는지 안 되는지 나오는 것, 검토는 다른 에이전트가 결과를 살펴보는 것, 점검은 안전장치로 알 수 없는 것을 정한 날에 가끔 보는 것입니다.</dd></div><div><dt>R-01, T-01, O-1</dt><dd>항목(내가 받을 것), 작업(에이전트가 할 일), 내보낸 뒤에 볼 것에 붙이는 번호입니다. &quot;R-02를 고쳐 줘&quot;처럼 부르면 됩니다.</dd></div></dl>
+ <dl class="words"><div><dt>에이전트</dt><dd>파일을 만들고 고치고 명령을 실행하며 일을 대신 해 주는 AI입니다. Claude Code나 Codex CLI가 그 예입니다.</dd></div><div><dt>검토 에이전트</dt><dd>그 결과물을 만들지 않은 다른 에이전트입니다. 결과를 따로 살펴보고 잘못을 찾습니다.</dd></div><div><dt>토큰</dt><dd>AI가 읽고 쓰는 글의 양을 세는 단위입니다. 요금과 사용 한도가 이것으로 정해집니다.</dd></div><div><dt>지시 파일</dt><dd>에이전트가 일을 시작할 때마다 읽는 안내문입니다. 이름은 CLAUDE.md나 AGENTS.md입니다.</dd></div><div><dt>스킬과 훅</dt><dd>스킬은 에이전트가 필요할 때 꺼내 읽는 일하는 방법이고, 훅은 정해진 때에 저절로 도는 작은 검사 장치입니다.</dd></div><div><dt>커밋</dt><dd>바꾼 내용을 설명과 함께 저장해 둔 기록입니다.</dd></div><div><dt>안전장치</dt><dd>쓰다가 어긋나는 것을 저절로 막거나, 그 일이 생기면 나에게 알려 주는 장치입니다. 결과물을 만들 때 함께 만듭니다.</dd></div><div><dt>내보내기</dt><dd>만든 것을 쓸 사람에게 전하는 일입니다. 공개, 게시, 발송이 모두 들어갑니다.</dd></div><div><dt>검사, 검토, 점검</dt><dd>검사는 돌려 보면 되는지 안 되는지 나오는 것, 검토는 다른 에이전트가 결과를 살펴보는 것, 점검은 안전장치로 알 수 없는 것을 정한 날에 가끔 보는 것입니다.</dd></div><div><dt>R-01, T-01, O-1</dt><dd>항목(내가 받을 것), 작업(에이전트가 할 일), 내보낸 뒤에 볼 것에 붙이는 번호입니다. &quot;R-02를 고쳐 줘&quot;처럼 부르면 됩니다.</dd></div></dl>
 </div></section>
 </main>
 
