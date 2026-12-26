@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 
 ## Stages (in order)
 - [Define: why we do this, and how we will see that it worked](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/define.md)
-- [Study: which ways are already proven](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/study.md)
+- [Study: what is proven, and what would be best](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/study.md)
 - [Design: what the user gets, how it works, in what order](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/design.md)
 - [Setup: a place where an agent can work and prove its work](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/setup.md)
 - [Build: make each task, prove it, join it](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/build.md)

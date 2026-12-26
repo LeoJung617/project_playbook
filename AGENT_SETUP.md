@@ -21,18 +21,18 @@ If you cannot write files here, copy nothing: read the files from BASE when you 
 
 ## 2. Reviewer and automatic checks (Claude Code only)
 - Reviewer: copy `skills/playbook/assets/reviewer.md` to `.claude/agents/reviewer.md`.
-- Hooks: copy `hooks/protect-tests.sh` (asks before an existing test is edited) and `hooks/fast-check.sh` (runs a fast check at the end of a turn; does nothing until it is switched on) to `.claude/hooks/`, and register them under `hooks` in `.claude/settings.json`: take `hooks/hooks.json` and replace `${CLAUDE_PLUGIN_ROOT}/hooks/` with `${CLAUDE_PROJECT_DIR}/.claude/hooks/`.
+- Hooks: copy `hooks/protect-tests.sh` (asks before an existing test is edited) and `hooks/fast-check.sh` (runs a fast check at the end of a turn; does nothing until it is switched on) to `.claude/hooks/`, and merge the `hooks` part of `hooks/hooks.json` into `.claude/settings.json`, with `${CLAUDE_PLUGIN_ROOT}/hooks/` replaced by `${CLAUDE_PROJECT_DIR}/.claude/hooks/`.
 
 The permission rules come later, with the setup stage.
 
 ## 3. Start
-Tell the user in two or three lines what you put where, and that from now on it is enough to say what they want: the playbook starts by itself, or a stage can be named (`/playbook build` in Claude Code, "follow the build stage of playbook" elsewhere). Then go on with 'Start' in `skills/playbook/SKILL.md`. Its first message asks for the reason behind the work and how much of the playbook to use; if there is no work to start yet, stop here.
+Go on with 'Start' in `skills/playbook/SKILL.md`. Its first message asks for the reason behind the work and how much of the playbook to use. End that message with one or two lines: what you put where, what could not be put, and that from now on it is enough to say what they want, or to name a stage (`/playbook build` in Claude Code, where a restart may be needed first; "follow the build stage of playbook" elsewhere). If there is no work to start yet, send only those lines and stop. If they choose to go without the playbook, offer to take out what you put in.
 
 ## Update
 When the user asks to update project_playbook:
-1. Read the edition in use from the 'Playbook' line of the instruction file (before 7.0.0: '플레이북'). No such line: infer it. Skill folders named `project-*` → before 5.0.0; several `playbook-*` → before 6.0.0; no '보안 검사' line in the instruction file → before 5.1.0; no '운영 점검' in the progress document → before 5.2.0; all of that present → 5.2.0. Still unsure: ask.
+1. Read the edition in use from the 'Playbook' line of the instruction file (before 7.0.0: '플레이북'). No such line: ask.
 2. From `CHANGELOG.md` in BASE, collect 'To do' and 'Migration' (before 7.0.0: '해야 할 것' and '옮기는 법') of every newer version, oldest first. Where a later version undoes an earlier step, do only the later one.
 3. Show the work as a table and do it after the user's yes. Replace the copied skill folder, the reviewer and the hooks (delete old folders with other names). In the project documents, move text as the migration says and keep its numbers (R, T, O); do not delete anything a person wrote without asking for exactly that.
 4. Update the 'Playbook' line and show which files changed.
 
-Installed as a plugin: first run `claude plugin update project-playbook`, then do 1-4 without replacing the skill folder, the reviewer and the hooks.
+Installed as a plugin: do 1 and 2, ask in 3, and after the yes run `claude plugin update project-playbook` and do 3 and 4 without replacing the skill folder, the reviewer and the hooks.

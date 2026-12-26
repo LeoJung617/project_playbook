@@ -4,14 +4,17 @@ title: <project name> STUDY
 ---
 # <project name>: study
 
-> What we found out before designing. Only what was read in the original; proven ways first.
+> What we found out before designing. For every question about how to do something: what already works elsewhere, how we would make it new, and which of the two (or which mix) fits our Why best.
 
 ## 1. What we decided
-| Question | Answer: use as is / adapt / build new | Why, and what speaks against it | Source | How sure |
-| --- | --- | --- | --- | --- |
-| Does something already do this, or is something simpler enough? | | <one line each> | [<name>](<link>) | A / B / C |
+| Question | What already works elsewhere, and what speaks against it | How we would make it new | What we do, and why |
+| --- | --- | --- | --- |
+| Does something already do this, or is something simpler enough? | <one line>, [<name>](<link>), A / B / C | - | <the answer; what speaks against it> |
+| <how to reach What 1> | <one line>, [<name>](<link>), A / B / C | <one line; what would have to be true> | <as it is, adapted, new, or parts of both; why; what speaks against it; the small try, if new> |
 
-How sure: A tested (experiments, measurements) · B in real use (official documentation, several cases) · C weak (one report, or the original could not be opened)
+Only a question of fact or law leaves the third column empty. A tested (experiments, measurements) · B in real use (official documentation or several cases) · C weak (one report, or the original could not be opened)
+
+**Still open:** <what looking it up cannot answer, and when it will show; or "nothing">
 
 ## 2. Where someone may doubt
 Only for answers that a reader would question. Delete the section if there are none.

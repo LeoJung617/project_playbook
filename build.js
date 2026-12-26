@@ -11,9 +11,9 @@ const TPL = [
   ['DESIGN.md', A + 'DESIGN.md', '프로젝트 문서 폴더. 1 전체 모양 · 2 여러 작업이 함께 지킬 약속 · 3 항목마다 움직이는 방식'],
   ['PROGRESS.md', A + 'PROGRESS.md', '프로젝트 문서 폴더. 1 지금 · 2 작업(T)과 순서 · 3 결정 · 4 배운 것 · 5 확인한 것 · 6 안전 확인'],
   ['OPERATE.md', A + 'OPERATE.md', '프로젝트 문서 폴더. 내보낸 뒤 계속 쓰는 것만. 1 점검하는 날과 시작하는 법 · 2 볼 것(O) · 3 하는 법 · 4 기록 · 5 끝낼 때'],
-  ['지시 파일', A + 'project-instructions.md', '프로젝트 맨 위 폴더에 하나만. Claude Code만 쓰면 CLAUDE.md, 다른 에이전트를 쓰거나 여럿이면 AGENTS.md(이미 있으면 거기에 합친다). 1-3-9 원칙이 여기에 산다. 파일을 쓸 수 없는 대화 앱이면 에이전트가 채워서 보여 주고, 내가 그 앱의 지침 칸에 붙여 넣는다'],
+  ['지시 파일', A + 'project-instructions.md', '프로젝트 맨 위 폴더에 하나만. Claude Code만 쓰면 CLAUDE.md, 다른 에이전트를 쓰거나 여럿이면 AGENTS.md(이미 있으면 거기에 합친다). 1-3-9 원칙을 여기에 적어 둔다. 파일을 쓸 수 없는 대화 앱이면 에이전트가 채워서 보여 주고, 내가 그 앱의 지침 칸에 붙여 넣는다'],
   ['권한 규칙 (Claude Code)', A + 'claude-code-settings.project.json', '프로젝트의 .claude/settings.json에 합친다. 다른 에이전트에는 같은 뜻의 설정을 둔다'],
-  ['검토자', A + 'reviewer.md', '만들지 않은 에이전트에게 이 글을 주고 검토를 맡긴다. Claude Code 플러그인에는 들어 있고, 손으로 놓으려면 .claude/agents/reviewer.md'],
+  ['검토 에이전트', A + 'reviewer.md', '만들지 않은 에이전트에게 이 글을 주고 검토를 맡긴다. Claude Code 플러그인에는 들어 있고, 손으로 놓으려면 .claude/agents/reviewer.md'],
   ['빠른 검사 훅 (Claude Code)', 'hooks/fast-check.sh', '플러그인에 들어 있다. 켜려면 프로젝트의 .claude/fast-check에 명령 한 줄'],
   ['테스트 보호 훅 (Claude Code)', 'hooks/protect-tests.sh', '플러그인에 들어 있다. 끄려면 프로젝트에 .claude/allow-test-edits 파일을 둔다']
 ];
@@ -121,8 +121,8 @@ const box = (t, inner, cls = 'box') => `<div class="${cls}"><h3>${t}</h3>${inner
 const P = D.phases;
 const S = {};
 S.flow = `<p class="flow-line" aria-label="단계 순서">${P.map((p, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<a href="stages.html#${p.id}">${esc(p.name)}</a>`).join('')}</p>`;
-S['repo-link'] = `<a href="${REPO}">GitHub 저장소</a>`;
-S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 양식은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
+S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원문은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 양식은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
+S.words = D.words.map(([t, x]) => `<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join('');
 S.points = D.points.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('');
 S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol></div>`).join('');
 S['apply-flow'] = D.flow.map(x => { const [t, ...r] = x.split(': '); return `<li><b>${esc(t)}</b><span>${esc(r.join(': '))}</span></li>` }).join('');
@@ -132,7 +132,7 @@ S.stages = P.map((p, i) => {
   const items = [...p.checks, ...p.finish];
   const checks = items.map((t, j) => (j === p.checks.length ? `<li class="sub">마일스톤·프로젝트 끝에</li>` : '') + `<li>${esc(t)}</li>`).join('');
   const prev = P[i - 1], next = P[i + 1];
-  const nav = `<div class="nav">${prev ? `<a class="btn" href="#${prev.id}">이전: ${esc(prev.name)}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">다음: ${esc(next.name)}</a>` : ''}</div>`;
+  const nav = `<div class="nav">${prev ? `<a class="btn" href="#${prev.id}">이전 단계: ${esc(prev.name)}</a>` : ''}${next ? `<a class="btn pri" href="#${next.id}">다음 단계: ${esc(next.name)}</a>` : ''}</div>`;
   const src = (p.note ? `<span class="note">${esc(p.note)}</span>` : '') + p.src.map(k => `<span>${link(k)}</span>`).join('');
   const me = [].concat(p.action);
   // 사람이 할 일(답할 질문·승인)을 앞에, 에이전트가 스스로 확인하는 목록은 접어 둔다(내용은 HTML에 그대로 있어 스크립트 없이도 읽힌다).
@@ -140,7 +140,7 @@ S.stages = P.map((p, i) => {
     + `<div class="me"><h3>내가 할 일</h3><ul>${ul(me)}</ul></div>`
     + `<details class="agent-chk"><summary>에이전트가 확인하고 넘어가는 것 (${items.length}개)</summary><p class="chk-note">이 단계를 끝내기 전에 에이전트가 스스로 확인합니다. 내가 하나씩 볼 필요는 없습니다. 내가 정할 것은 에이전트가 물어봅니다.</p><ul class="chk">${checks}</ul></details>${nav}</div><aside>`
     + box('나오는 것', `<p>${esc(p.out)}</p>`)
-    + box('직접 부르려면', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원본</a></p>`)
+    + box('직접 부르려면', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원문</a></p>`)
     + (p.game?.length ? box('게임이면', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('글처럼 코드가 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
     + (p.cc?.length ? box('Claude Code를 쓴다면', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + `<details class="box why"><summary>근거</summary><p>${src}</p></details></aside></article>`;
 }).join('\n');
@@ -154,6 +154,7 @@ const X = D.example;
 S['ex-note'] = esc(X.note);
 S['ex-why'] = `<div class="chain"><div><blockquote>${esc(X.asked)}</blockquote><dl>${X.whys.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('')}</dl></div><div class="whybox"><b>그래서 진짜 이유는 (Why)</b><p>${esc(X.why)}</p></div></div>`;
 S['ex-whats'] = X.whats.map(([w, hows], i) => `<div><b class="lab">What ${i + 1}</b><h3>${esc(w)}</h3><ul>${hows.map((h, j) => `<li><b>How ${i + 1}.${j + 1}</b> ${esc(h)}</li>`).join('')}</ul></div>`).join('');
+S['ex-study'] = X.study.map(x => row(x, ['질문', '확인된 방법', '새로 만든다면', '고른 것'])).join('');
 S['ex-items'] = X.items.map(([id, name, what, done]) => row([`${id} ${name}`, what, done], ['항목', '무엇을 위해', '이러면 끝'])).join('');
 S['ex-legend'] = esc(X.legend);
 S['ex-flow'] = `<ol class="tf">${X.flow.map(st => { const t = st.map(([id, n]) => `<div class="t"><b>${esc(id)}</b> ${esc(n)}</div>`).join(''); return st.length > 1 ? `<li class="par"><small>동시에 할 수 있음</small><div class="g2">${t}</div></li>` : `<li>${t}</li>` }).join('')}</ol>`;
@@ -161,14 +162,15 @@ S['ex-rules'] = ul(X.rules);
 S['ex-pace'] = X.pace.map(c => `<tr>${c.map((v, i) => `<td>${i ? esc(v) : `<b>${esc(v)}</b>`}</td>`).join('')}</tr>`).join('');
 S['ex-pace-note'] = esc(X['pace-note']);
 S['ex-review'] = esc(X.review);
-S['ex-watch'] = X.watch.map(([id, ...c]) => row([`${id} ${c[0]}`, ...c.slice(1)], ['볼 것', '신호', '보는 법', '할 일'])).join('');
-S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을"><ul class="lines">${ul([].concat(x[1]))}</ul></td><td data-l="에이전트 규칙">${esc(x[2])}</td></tr>`).join('');
+S['ex-watch'] = X.watch.map(([id, ...c]) => row([`${id} ${c[0]}`, ...c.slice(1)], ['볼 것', '신호', '안전장치', '할 일'])).join('');
+S.records = D.records.map(x => `<tr><td data-l="어디"><b>${esc(x[0])}</b></td><td data-l="무엇을"><ul class="lines">${ul([].concat(x[1]))}</ul></td></tr>`).join('');
 const tabBtn = (t, i) => `<button type="button" aria-pressed="false" aria-controls="tpl-${i}">${esc(t.name)}</button>`;
-S.templates = `<div class="tabs" id="tabs" role="group" aria-label="볼 글 고르기"><div class="tgroup">양식과 파일</div>${T.map((t, i) => t.proc ? '' : tabBtn(t, i)).join('')}<div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣습니다)</div>${T.map((t, i) => t.proc ? tabBtn(t, i) : '').join('')}</div>`
-  + T.map((t, i) => `<div class="pane" id="tpl-${i}"><h3>${esc(t.name)}</h3>${code(t.text, t.name)}<p class="where">놓는 곳: ${esc(t.where)} · <a href="${RAW}${t.file}">원본 파일</a></p></div>`).join('');
+S.templates = `<div class="tabs" id="tabs" role="group" aria-label="볼 글 고르기"><div class="tgroup">양식과 파일</div>${T.map((t, i) => t.proc ? '' : tabBtn(t, i)).join('')}<div class="tgroup">절차</div>${T.map((t, i) => t.proc ? tabBtn(t, i) : '').join('')}</div>`
+  + T.map((t, i) => `<div class="pane" id="tpl-${i}"><h3>${esc(t.name)}</h3>${code(t.text, t.name)}<p class="where">놓는 곳: ${esc(t.where)} · <a href="${RAW}${t.file}">원문</a></p></div>`).join('');
 S.dont = D.dont.map(x => `<tr><td><b>${esc(x[0])}</b><br><span style="color:var(--mute)">${esc(x[1])}</span></td></tr>`).join('');
 S.upkeep = D.upkeep.map(x => `<tr><td data-l="시점"><b>${esc(x[0])}</b></td><td data-l="할 일">${esc(x[1])}</td></tr>`).join('');
 S.sources = Object.values(D.sources).map(s => `<li><a href="${esc(s[1])}">${esc(s[0])}</a> <span style="color:var(--mute)">${esc(s[2])}</span></li>`).join('');
+S['source-count'] = `출처 ${Object.keys(D.sources).length}개 모두 보기`;
 S.foot = `<nav aria-label="저장소 문서"><a href="${REPO}">GitHub</a><a href="${BLOB}README.md">README</a><a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a><a href="${BLOB}CHANGELOG.md">CHANGELOG</a><a href="llms.txt">llms.txt</a><a href="${BLOB}LICENSE">MIT</a></nav><p>Project Playbook v${esc(D.version)} · 근거 확인 ${esc(D.checked)}</p>`;
 // 페이지마다 같은 틀: 위 메뉴(지금 페이지 표시), 페이지 머리, 본문, 아래 이전/다음.
 const PG = D.pages || [];
@@ -192,7 +194,7 @@ PG.forEach((g, i) => {
     topnav: `<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links">${PG.map(x => `<a href="${x.file}"${x === g ? ' aria-current="page"' : ''}>${esc(x.nav)}</a>`).join('')}</div></div></nav>`,
     pagehead: i ? `<header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › ${esc(g.nav)}</p><h1>${esc(g.title)}</h1><p class="sub">${esc(g.desc)}</p></div></header>` : '',
     main: body,
-    pager: `<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap">${prev ? `<a class="prev" href="${prev.file}"><small>← 이전</small><b>${esc(prev.nav)}</b></a>` : ''}${next ? `<a class="next" href="${next.file}"><small>다음 →</small><b>${esc(next.nav)}</b></a>` : ''}</div></nav>`,
+    pager: `<nav class="band pager" aria-label="이전·다음 페이지"><div class="wrap">${prev ? `<a class="prev" href="${prev.file}"><small>← 이전 페이지</small><b>${esc(prev.nav)}</b></a>` : ''}${next ? `<a class="next" href="${next.file}"><small>다음 페이지 →</small><b>${esc(next.nav)}</b></a>` : ''}</div></nav>`,
     foot: S.foot
   };
   let out = frame;

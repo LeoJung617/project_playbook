@@ -1,10 +1,10 @@
 # Operate: keep it right, learn from it, or end it
 
-Starts when something has been released. Kept running: switch the rounds on, then one round each time it is due. Used once: do 'Learn' once and close.
+Starts when something has been released. What keeps it right are the guards that were built into it (OPERATE.md section 2), not someone who keeps watching. Check rounds are only for what no guard can catch. Kept running: switch both on, then one round each time it is due. Used once: do 'Learn' once and close.
 
 ## Switch it on (right after the first release)
 
-A round that nobody starts does not exist. Fill in OPERATE.md section 1: the owner, the first date, and how a round starts by itself. A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project and that its report arrived. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so, with the date.
+See every guard work once where the result now really runs: does the message arrive, at the right person? Then the rounds: a round that nobody starts does not exist. Fill in OPERATE.md: the owner, how a round starts by itself (section 1) and the first date of every row that has to be looked at (section 2). A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project, that its log row is there in a fresh copy, and that its report arrived. If saving needs a push, the user allows that push for the scheduled run. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so and points to OPERATE.md.
 
 ## One check round
 
@@ -17,7 +17,7 @@ OPERATE.md must be enough for this, for a person as well as for an agent that ha
    - *Stale*: do what the row says. What section 1 allows, do; for the rest, propose and wait. A change to the result is built like any other: `stages/build.md`, build only, or a new item in PLAN.md when it is more than a correction.
    - *Broken*: first the way back (section 3, how-to), then the cause.
 4. **Learn**, briefly (below).
-5. **Log and report.** One row in section 4 with the next date. Tell the owner in a few lines: all fine, or what was found, what was done, and what they need to decide. Report also when nothing changed, and when the round could not be done.
+5. **Log and report.** One row in section 4, the next dates in section 2, saved where the next round finds them. Tell the owner in a few lines: all fine, or what was found, what was done, and what they need to decide. Report also when nothing changed, and when the round could not be done.
 
 ## Learn (retro)
 
@@ -28,6 +28,7 @@ At the end of a milestone or the project, and briefly in every round. Collect: w
 | The same mistake twice | one line in the instruction file |
 | It must never happen | a permission rule or an automatic check |
 | The same steps by hand twice | a how-to in OPERATE.md section 3; when it is frequent, a command or a scheduled run |
+| Something went wrong that no guard caught, or a round found the same thing twice | a guard for it, so that nobody has to look again |
 | A row that was fine many rounds in a row | look less often |
 | A rule, row, section, hook or document nobody used | delete it |
 

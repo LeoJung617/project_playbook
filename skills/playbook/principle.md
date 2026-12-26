@@ -8,7 +8,7 @@ The few things that must not get lost while the work changes. Read this to build
 
 It never grows. A line can be swapped, merged or reworded, but there is no second Why, fourth What or tenth How.
 
-It lives in one place, the block in the instruction file (form: `assets/project-instructions.md`), because the agent reads that file every time. Principle only and no instruction file yet: make one with just this block; where no agent will work (a club, a move), any note that the people involved look at will do. What the lines stand on is in PLAN.md section 1; changes and exceptions are in PROGRESS.md section 3. Without project documents, keep both in a short `PRINCIPLE-LOG.md` next to the block.
+It lives in one place, the block in the instruction file (form: `assets/project-instructions.md`), because the agent reads that file every time. Principle only and no instruction file yet: make one with just this block and the lines `Playbook` and `Apply: principle only`. Where no agent will work (a club, a move), any note that the people involved look at will do; there, one sentence for people takes the place of the `Rule` line: "When we want something that goes against a line, we first decide: keep the line, change it, or make an exception once." What the lines stand on is in PLAN.md section 1; changes and exceptions are in PROGRESS.md section 3. Without project documents, keep both in a short `PRINCIPLE-LOG.md` next to the block.
 
 ## What a line stands on
 
@@ -70,7 +70,7 @@ Check every piece of work against the block, silently. When it fits, say nothing
 
 Stop and ask when the work goes against a How, gives up a What, puts the Why further away, spends real effort on something that serves no What, or would need a fourth What or a tenth How. Do not stop for questions, small routine steps, or things the principle says nothing about. When small things that serve no What pile up, say so once, in one line at the end of a reply.
 
-First look at what the line stands on, and at whether the request is a real need or just the usual way. It still holds: recommend keeping the principle. It has fallen, or was only a habit: recommend changing the line. Nobody has checked: say so, and recommend what is easiest to undo, with a small test.
+First look at what the line stands on (PLAN.md section 1; a How that is not named there stands on the reason in its own line and on its What), and at whether the request is a real need or just the usual way. It still holds: recommend keeping the principle. It has fallen, or was only a habit: recommend changing the line. Nobody has checked: say so, and recommend what is easiest to undo, with a small test.
 
 Then ask, briefly, even if the user asked for this very thing; they may not have seen the conflict. Once they have answered, do not ask about it again.
 

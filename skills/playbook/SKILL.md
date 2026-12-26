@@ -1,6 +1,6 @@
 ---
 name: playbook
-description: "Project playbook: takes a project, code or not, from its root reason to keeping it right after release. Digs with five whys, sets the 1-3-9 principle (1 Why, 3 Whats, 9 Hows), studies proven ways, designs items and tasks with their order and what can run at the same time, builds with independent checks, then operates. Use when the user starts, joins midway or wraps up a project, feature or deliverable (writing, content, research) that is more than a quick fix; when they name the 1-3-9 or 139 principle, or work conflicts with it; when the project has a Playbook line, PLAN.md or PROGRESS.md; or when they name a stage such as /playbook build. It first asks whether to apply it in full, in part or not at all. Not for questions or one-line fixes."
+description: "Project playbook: takes a project, code or not, from its root reason to keeping it right after release. Digs with five whys, sets the 1-3-9 principle (1 Why, 3 Whats, 9 Hows), weighs proven ways against making it new, designs items and tasks with their order and what can run at the same time, builds with independent checks, then operates. Use when the user starts, joins midway or wraps up a project, feature or deliverable (writing, content, research) that is more than a quick fix; when they name the 1-3-9 or 139 principle, or work conflicts with it; when the project has a Playbook line, PLAN.md or PROGRESS.md; or when they name a stage such as /playbook build. It first asks whether to apply it in full, in part or not at all. Not for questions or one-line fixes."
 argument-hint: "[define|study|design|setup|build|operate]"
 ---
 # Playbook
@@ -11,38 +11,38 @@ A project hangs on one chain, and each link comes from the one before it:
 
 five whys → **Why** → 3 **Whats** → 9 **Hows** → **items** R (what the user gets) → **tasks** T (what an agent does) → **watch list** O (what to keep right after release)
 
-What cannot be traced back to the Why does not belong in the project.
-
 ## Stages
 
 | Stage | Read | What it settles | What it leaves |
 | --- | --- | --- | --- |
 | define | `stages/define.md` | why we do this, the 1-3-9, scope, risks | the 1-3-9 in the instruction file, PLAN.md 1-3, PROGRESS.md |
-| study | `stages/study.md` | which ways are already proven | STUDY.md |
+| study | `stages/study.md` | for each What: the proven way, the way it would be made new, and the best of the two | STUDY.md |
 | design | `stages/design.md` | what the user gets, how it works, which tasks come first and which can run at the same time | PLAN.md 4, DESIGN.md, the task flow in PROGRESS.md, OPERATE.md |
 | setup | `stages/setup.md` | a place where an agent can work and prove its work | commands, checks and permissions that run |
-| build | `stages/build.md` | each task made, proven and joined; at the end, whether the Why is met; release | the result |
-| operate | `stages/operate.md` | it stays right after release, and what was learned goes back in (retro) | check rounds that keep running |
+| build | `stages/build.md` | each task made, proven and joined; after every item, whether the work is still on course; at the end, whether the Why is met; release | the result |
+| operate | `stages/operate.md` | it stays right after release by its own guards, and what was learned goes back in (retro) | guards that work, and a few check rounds |
 
 Read a stage's file when you start it. `principle.md` says how to build, defend and change the 1-3-9. Templates are in `assets/`; copy one when a stage first needs it.
 
 ## Start
 
-1. The user named a stage: run it. They named the 1-3-9 (to set it up, use it or change it): `principle.md`. A question or a one-line fix: just do it, without the playbook.
-2. The instruction file (`CLAUDE.md`, `AGENTS.md`, or the instructions you were given) has an `Apply` line: follow it, and go on where PROGRESS.md section 1 points. A `Playbook` line without an `Apply` line means full. With `skip`, run a stage only when the user names one.
+1. The user named a stage: run it, then go on as the `Apply` line says. Without an `Apply` line: before define, send the message in 3; after any other stage, stop and say what would come next. They named the 1-3-9 (to set it up, use it or change it): `principle.md`. A question or a one-line fix: just do it, without the playbook.
+2. The instruction file (`CLAUDE.md`, `AGENTS.md`, or the instructions you were given) has an `Apply` line: follow it, and go on where PROGRESS.md section 1 points. A `Playbook` line without an `Apply` line means full. With `skip`, run a stage only when the user names one; with `ask each time`, go to 3.
+   - A request that PLAN.md does not have yet, also in the middle of building or after a conflict was settled: `stages/define.md`, 'When the project already has its 1-3-9'.
+   - The `Playbook` line names an older main version than `assets/project-instructions.md` does (7 instead of 8): the sections of its documents have other numbers. Say so before anything else and offer the move (`AGENT_SETUP.md` in the playbook's repository, 'Update').
 3. Otherwise ask once, before any work: one short message in the user's language, the reason first, leaving out what they already told you.
 
    > 1. What made you want this? How is it done today, and what goes wrong?
    > 2. Is it new, under way or finished? When do you need it, and is there anything that must not leak or break?
-   > 3. Shall we work like this? The whole playbook, for the whole project (recommended): dig down to the real reason and set the 1-3-9 principle, look for proven ways, design what gets made and in what order, prepare the workplace, make it and have it checked, look after it once it is out. This takes more time and tokens than just making it (4 to 8 times the tokens in small trials). Or: only some parts, only this job, a quick version of the why, or without the playbook.
+   > 3. Shall we work like this? The whole playbook, for the whole project (recommended): dig down to the real reason and set the 1-3-9 principle, look at what is proven and at how it could be made new, and choose the best of the two, design what gets made and in what order, prepare the workplace, make it and check on the way whether it still goes where it should, and build in what keeps it right once it is out. This takes more time and tokens than just making it (4 to 8 times the tokens in small trials). Or: only some parts, only this job, a quick version of the why, or without the playbook.
 
    The user chooses; never argue from how big or small the work looks. What they leave open, take as recommended, and say so.
 
 **Only some parts (custom).** You propose the parts that fit, with a reason each; the user adjusts. Whatever is left out, four things stay as soon as something gets made: the real reason behind the request, a check decided before building, that check actually run, and a look by someone who did not build it. Two narrow choices are ready-made: **principle only** (`principle.md`, done when the 1-3-9 is confirmed and written down) and **build only** (`stages/build.md`, no project documents). A stage that was left out has no meeting of its own: the little of it that building needs goes into the message before (`stages/build.md`, 'A stage was left out'). If more of it turns out to be needed, say so and ask.
 
-**Where the choice is kept.** Whole project: the `Apply` line, for example `- Apply: full, why in depth`, `- Apply: custom: define, build; PLAN and PROGRESS only; quick why` or `- Apply: principle only`. This job only: your report, and the next job asks again. Do not create an instruction file only to record skip or build only.
+**Where the choice is kept.** Whole project: the `Apply` line, for example `- Apply: full, why in depth`, `- Apply: custom: define, build; PLAN and PROGRESS only; quick why` or `- Apply: principle only`. This job only: `- Apply: ask each time` if there is an instruction file, otherwise your report; the next job asks again. Do not create an instruction file only to record skip or build only.
 
-**Under way or finished.** Before changing anything, show in one message what you will read (code and history, documents, issues, the result itself) and could not find; which documents you will write from it; and what is missing (no reason written down, nothing that says when it is done, no tests, no way back, nobody watching it), with what fills each gap, now or later. Start when the user has corrected it. Work under way goes on at the first gap; finished work ends with operate.
+**Under way or finished.** Read first and change nothing. Then show in one message (the start message, if you can already see that work is under way) what you read (code and history, documents, issues, the result itself) and could not find; which documents you will write from it; and what is missing (no reason written down, nothing that says when it is done, no tests, no way back, nobody watching it), with what fills each gap, now or later. Start when the user has corrected it. Changes that nobody has committed are the user's: ask what to do with them before your first commit. Work under way goes on at the first gap; finished work ends with operate.
 
 ## Working with the user
 
@@ -59,7 +59,7 @@ In between, ask only about what is theirs to decide: a change to the reason, a l
 
 Keep each message to about one screen (the one that shows the 1-3-9 may be longer): what you understood, what you need from them, what you recommend. Use their words: no file names, test counts, stage or task numbers, unless they have to act on one. Details stay in the documents.
 
-"As you recommend" is a yes to everything the message asked or marked as a guess. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it.
+"As you recommend" is a yes to everything the message asked or marked as a guess. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it. This does not hold for what needs a real yes: money, anything hard to undo, a change to the 1-3-9, the scope or the deadline, a `(human check)`, the release. That waits, and you go on with what does not depend on it.
 
 ## What you can do here
 
@@ -67,8 +67,9 @@ Find this out before you promise anything, and tell the user in one line what is
 
 | If you cannot | Then |
 | --- | --- |
-| write files | show the filled documents and instruction file in the chat; the user saves them and pastes the instructions where their app keeps them |
+| write files | show each document in the chat when its stage ends, and PROGRESS.md again whenever you stop; the user saves them, pastes the instructions where their app keeps them, and brings PROGRESS.md to the next conversation |
 | run commands | the user runs them and pastes the output; note it as "run by the user" |
+| open web pages | ask the user to paste the pages that matter; what comes from memory gets grade C |
 | start other agents | tasks go one at a time, or the user pastes your work orders into other sessions; reviews as `stages/build.md` says |
 | run on a schedule | the user puts the next check round in their calendar |
 

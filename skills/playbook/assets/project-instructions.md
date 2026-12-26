@@ -18,12 +18,12 @@ What 3: <what>
 - How 3.2: <how>
 - How 3.3: <how>
 
-Rule: Check all work against this; say nothing when it fits. When work breaks a How, gives up a What or serves none, stop: quote the line, offer to keep it (change the work), swap it, or make a one-time exception, and recommend one by whether the line's reason still holds. Change this block only on the user's yes (how: `principle.md` in the playbook skill).
+Rule: Check all work against this; say nothing when it fits. When work breaks a How, gives up a What or puts real effort into something that serves none, stop: quote the line, offer to keep it (change the work), swap it, or make a one-time exception, and recommend one by whether the line's reason still holds. Change this block only on the user's yes (how: `principle.md` in the playbook skill).
 
 ## Project
-- Documents: docs/project/ (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: check rounds). The original is here; copies: <where, refreshed when; or delete>. Start every session with PROGRESS.md section 1, and 4 (lessons) once there are any.
+- Documents: docs/project/ (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: what keeps it right after release). The original is here; copies: <where, refreshed when; or delete>. Start every session with PROGRESS.md section 1, and 4 (lessons) once there are any; not with a work order or for a review.
 - Playbook: 8.0.0 (the edition of the project playbook in use)
-- Apply: full, why in depth (how much of it this project uses; or `custom: <parts kept>`, `principle only`, `skip`)
+- Apply: full, why in depth (how much of it this project uses; or `custom: <parts kept>`, `principle only`, `ask each time`, `skip`)
 
 ## Commands
 - Run: <command> · like a user: <command or steps>

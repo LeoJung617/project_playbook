@@ -20,6 +20,7 @@ title: <project name> PLAN
 | What 1 <two or three words> | <what anyone can see then> | |
 | What 2 <...> | | |
 | What 3 <...> | | |
+| Hows that are only a guess | | <number, and what would have to be true; delete the row if there are none> |
 
 **What we are least sure of:** <the guess that the most depends on>. **The easiest way to find out:** <how, and when>
 
@@ -35,7 +36,6 @@ title: <project name> PLAN
 Only if it matters here, otherwise delete:
 - **Quality that counts:** <speed, accessibility, languages>
 - **Words used here:** <a word that means something else here than in everyday life: its one meaning>
-- **Cost and benefit check:** wanted; the answer is in STUDY.md section 1
 
 ## 3. Risks
 | What could go wrong | How likely, how bad | What we do about it | Sign that it is happening |

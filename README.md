@@ -1,42 +1,42 @@
 # project_playbook
 
-> **In English.** A playbook for running a project with AI agents, from the root reason to keeping the result right after release. One `playbook` skill: it digs with five whys, sets a **1-3-9 principle** (1 Why, 3 Whats, 9 Hows), looks for proven ways, designs what the user gets and the tasks behind it (what comes first, what can run at the same time), builds with checks and an independent review, and then keeps check rounds running. For code, games and results without code (writing, content, research); any language, engine, OS or agent. Procedures and templates are in English, the documents come out in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
+> **In English.** A playbook for running a project with AI agents, from the root reason to keeping the result right after release. One `playbook` skill: it digs with five whys, sets a **1-3-9 principle** (1 Why, 3 Whats, 9 Hows), weighs proven ways against making it new, designs what the user gets and the tasks behind it (what comes first, what can run at the same time), builds with checks and an independent review, and then keeps check rounds running. For code, games and results without code (writing, content, research); any language, engine, OS or agent. Procedures and templates are in English, the documents come out in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
 > Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to use the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md . Then say what you want, or call `/playbook define`. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
-AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶던 문제는 그대로 남기 쉽습니다. 이 플레이북을 쓰면 에이전트가 **왜 필요한지부터 찾고, 그 이유에 맞게 설계하고 만들고, 내보낸 뒤에도 아직 맞는지 돌봅니다.** 사람은 중요한 질문에 답하고 승인합니다.
+AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶었던 문제는 해결되지 않을 때가 있습니다. 이 플레이북은 그럴 때 쓰는 일하는 순서와 문서 양식입니다. AI 에이전트가 읽고 그대로 따릅니다. **'이 일이 왜 필요한가'부터 묻고, 그 답에 맞게 설계하고 만들고, 끝난 뒤에도 목적에서 벗어나지 않게 해 주는 안전장치까지 넣습니다.** 사람은 중요한 질문에 답하고, 결과를 직접 써 보고, 내보낼지 정합니다.
 
 일은 하나의 줄로 이어집니다. 뒤의 것은 언제나 앞의 것에서 나옵니다.
 
-> '왜'를 여러 번 묻기 → 이유 하나(Why) → 이룰 것 셋(What) → 방향 아홉(How) → 받을 것(항목 R) → 할 일의 순서(작업 T) → 내보낸 뒤 볼 것(O)
+> '왜'를 여러 번 묻기 → 이유 하나(Why) → 이룰 것 셋(What) → 방향 아홉(How) → 받을 것(항목 R) → 에이전트가 할 일(작업 T)과 그 순서 → 내보낸 뒤 볼 것(O)
 
 그림과 예로 보려면 화면이 낫습니다: **https://leojung617.github.io/project_playbook/** ([예로 보기](https://leojung617.github.io/project_playbook/example.html)). 저장소를 받았다면 `site/index.html`을 열어도 같습니다.
 
 ## 시작하기
 
-**A. 에이전트에게 맡기기 (가장 쉬움, 설치 없이).** 프로젝트에서 쓰는 에이전트에게 이 문장을 붙여 넣습니다.
+**A. 에이전트에게 맡기기 (가장 쉬움, 설치 없이).** 프로젝트에서 쓰는 에이전트에게 이 문장을 붙여 넣으면, 에이전트가 플레이북 파일을 프로젝트 폴더에 넣고 시작합니다.
 
 ```
 이 프로젝트에 project_playbook을 써 줘. 아래 문서를 읽고 그대로 따라 해.
 https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md
 ```
 
-주소가 버전에 고정돼 있어서, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다.
+주소가 버전에 고정돼 있어서, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다. 끝까지 시험해 본 것은 Claude뿐이고, 다른 에이전트에서 해 본 기록은 아직 없습니다.
 
 **B. 내가 설치하기.** 한 번 설치하면 모든 프로젝트에서 씁니다.
 
 | 쓰는 곳 | 설치 | 깔리는 것 |
 | --- | --- | --- |
-| Claude Code | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | 스킬, 검토자, 자동 검사 훅 둘 |
+| Claude Code | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | 스킬, 검토 에이전트, 자동 검사 훅 둘 |
 | Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_playbook -g` | 스킬 |
-| Cowork (데스크톱 앱) | Customize → Plugins → Add marketplace에 `LeoJung617/project_playbook` → project-playbook 설치 | 스킬, 검토자, 훅 |
+| Cowork (데스크톱 앱) | Customize → Plugins → Add marketplace에 `LeoJung617/project_playbook` → project-playbook 설치 | 스킬, 검토 에이전트, 훅 |
 | claude.ai 대화 | [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 설정 → Capabilities → Skills에 올리기(늘 최신 판을 가리키는 주소) | 스킬 |
 
 그다음에는 하고 싶은 일을 말하면 됩니다. 에이전트가 플레이북을 꺼내 첫 질문을 합니다. 질문이나 한 줄 고치기에는 끼어들지 않습니다. 자동으로 꺼내는 것은 에이전트의 판단이라 가끔 놓치니, 그럴 때는 `/playbook define`처럼 직접 부릅니다(플러그인이면 `/project-playbook:playbook define`으로 보일 수 있고, 슬래시가 없는 에이전트에서는 "playbook의 define 단계 하자"라고 말합니다).
 
 ## 어떻게 적용되나요
 
-**얼마나 쓸지는 사용자가 고릅니다.** 시작할 때 한 번 묻고, 에이전트는 일의 크기를 따지지 않습니다. 꼼꼼한 만큼 토큰은 더 듭니다. 작은 과제 셋으로 시험했을 때, 없이 할 때의 4~8배를 썼습니다.
+**얼마나 쓸지는 사용자가 고릅니다.** 시작할 때 한 번 묻습니다. 에이전트는 '전부'를 추천하지만 따르지 않아도 됩니다. 한두 시간이면 끝날 고치기에는 *만들기만*으로 충분하고, 여러 날 걸리거나, 내보낸 뒤에도 계속 쓰거나, 코드가 아닌 결과물이면 *전부*가 맞습니다. 꼼꼼한 만큼 토큰은 더 듭니다. 작은 과제 셋으로 시험했을 때, 그냥 맡길 때의 4~8배를 썼습니다.
 
 - **전부:** 이유부터 운영까지 모든 단계와 문서.
 - **일부만:** 에이전트가 이 일에 맞는 단계와 문서를 까닭과 함께 제안하고 사용자가 고칩니다. 미리 준비된 좁은 선택이 둘 있습니다. *원칙만*(1-3-9 원칙만 세우고 끝)과 *만들기만*(문서 없이 짧은 메모로 맞추고 바로 만들기).
@@ -52,12 +52,12 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 
 | 단계 | 부르는 법 | 정하는 것 | 남는 것 |
 | --- | --- | --- | --- |
-| 정의 | `/playbook define` | 왜 하나, 1-3-9 원칙, 범위, 위험 | 지시 파일의 1-3-9 원칙, PLAN.md 1~3 |
-| 조사 | `/playbook study` | 이미 검증된 방법 가운데 무엇을 쓰나 | STUDY.md |
+| 정의 | `/playbook define` | 왜 하는지, 1-3-9 원칙, 범위, 위험 | 지시 파일의 1-3-9 원칙, PLAN.md 1~3 |
+| 조사 | `/playbook study` | 효과가 확인된 방법과 새로 만든다면의 방법을 견줘, 무엇으로 할지 | STUDY.md |
 | 설계 | `/playbook design` | 받을 것, 움직이는 방식, 작업의 순서와 동시에 할 수 있는 것 | PLAN.md 4, DESIGN.md, PROGRESS.md 2, OPERATE.md |
 | 세팅 | `/playbook setup` | 에이전트가 일하고 증명할 수 있는 자리 | 돌아가는 명령, 검사, 권한 규칙 |
-| 만들기·검증 | `/playbook build` | 작업마다 만들고 증명하고 합치기. 끝에서 이유가 풀렸는지 | 결과물, 판정, 내보내기 |
-| 운영 | `/playbook operate` | 내보낸 뒤에도 맞게 돌보기, 배운 것 되돌리기 | 이어지는 점검 |
+| 만들기·검증 | `/playbook build` | 작업마다 만들고 증명하고 합치기. 항목마다 방향대로 가고 있는지, 끝에서 처음의 문제가 풀렸는지 | 결과물, 판정, 내보내기 |
+| 운영 | `/playbook operate` | 끝난 뒤에도 안전장치로 목적을 지키기, 배운 것을 규칙과 문서에 적기 | 돌아가는 안전장치, 드문 점검 |
 
 스킬은 `playbook` 하나이고, 단계마다 절차 파일이 하나씩 있습니다(`skills/playbook/stages/`). 1-3-9 원칙을 세우고 지키고 바꾸는 법은 `skills/playbook/principle.md`에 있습니다. 부른 단계의 글만 읽게 하려고 나눴습니다.
 
@@ -70,7 +70,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | 문서 | 담는 것 |
 | --- | --- |
 | 지시 파일 (`CLAUDE.md`나 `AGENTS.md`, 프로젝트마다 하나) | 1-3-9 원칙, 명령, 파일을 봐서는 모르는 것, 일하는 규칙. 에이전트가 매번 읽는다 |
-| `PLAN.md` | 1 왜 하나 · 2 범위 · 3 위험 · 4 항목. 두 쪽을 넘기지 않는다 |
+| `PLAN.md` | 1 왜 하나 · 2 범위 · 3 위험 · 4 항목. 두 페이지를 넘기지 않는다 |
 | `STUDY.md` | 1 정한 것과 까닭 · 2 의심할 만한 곳 · 3 법과 약관 |
 | `DESIGN.md` | 1 전체 모양 · 2 여러 작업이 함께 지킬 약속 · 3 항목마다 움직이는 방식 |
 | `PROGRESS.md` | 1 지금 · 2 작업과 순서 · 3 결정 · 4 배운 것 · 5 확인한 것 · 6 안전 확인 |
@@ -86,10 +86,11 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | --- | --- | --- |
 | 플레이북 | playbook | 이 저장소 전체: 단계, 문서 양식, 스킬, 검사 장치 |
 | 왜를 여러 번 묻기 | five whys | 부탁에서 시작해 진짜 이유가 나올 때까지 묻는 것. 다섯은 어림수 |
-| 1-3-9 원칙 | 1-3-9 principle | 일이 바뀌어도 놓치면 안 되는 것. 지시 파일에 산다. 줄을 바꾸거나 합칠 수는 있어도 늘리지 않는다 |
+| 1-3-9 원칙 | 1-3-9 principle | 일이 바뀌어도 놓치면 안 되는 것. 지시 파일에 적어 둔다. 줄을 바꾸거나 합칠 수는 있어도 늘리지 않는다 |
 | Why | Why | 이 일을 하는 진짜 이유 하나. 해결책이 아니라 이유 |
 | What | What | Why를 이루려면 꼭 되어야 할 것 셋. 할 일이 아니라 결과 |
 | How | How | What마다 방향 셋. 무엇을 앞세우고 무엇을 지킬지. 도구나 순서가 아니다 |
+| 확인된 방법 / 새로 만든다면 | proven / made new | 조사에서 나란히 놓는 두 가지. 남들이 이미 써서 효과를 아는 것, 그리고 처음의 이유에서 출발해 새로 만든다면 가장 좋을 것 |
 | 추측 | guess | 믿지만 확인하지 않은 것. `(추측)`이라고 적는다. 누가 직접 본 것만 사실이다 |
 | 계획 | plan | PLAN.md에만 쓰는 말 |
 | 항목 (R-01) | item | 사용자가 받아서 직접 확인할 수 있는 것 하나(기능 하나, 글 한 편) |
@@ -98,19 +99,22 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | 먼저 있어야 할 것 | needs | 그것 없이는 작업을 정말 시작할 수 없는 것 |
 | 건드리는 곳 | touches | 작업이 바꿔도 되는 파일, 폴더, 바깥의 것 |
 | 흐름 | flow | 작업의 순서를 한 줄로 적은 것. `→`는 왼쪽이 끝나야 시작, `( · )`는 동시에 할 수 있음 |
-| 속도 | pace | 하나씩, 또는 나란히 몇 개까지. 사용자가 고르고 도중에 바꿀 수 있다 |
-| 지시서 | work order | 나란히 일하는 에이전트에게 주는 글. 그것만 읽고도 일할 수 있어야 한다 |
-| 합치는 작업 | joining task | 나란히 한 것을 하나씩 합치고 전체 검사를 돌리는 작업 |
+| 속도 | pace | 하나씩, 또는 동시에 몇 개까지. 사용자가 고르고 도중에 바꿀 수 있다 |
+| 지시서 | work order | 동시에 일하는 에이전트에게 주는 글. 그것만 읽고도 일할 수 있어야 한다 |
+| 합치는 작업 | joining task | 동시에 만든 것을 하나씩 합치고 전체 검사를 돌리는 작업 |
 | 마무리 | finish | 흐름의 마지막 작업: 남은 검토, 이유 확인, 안전 확인, 연습, 내보내기 |
 | 검사 | check | 돌려 보면 되고 안 되고가 나오는 것(테스트, 명령, 예/아니오 질문) |
-| 검토 | review | 만들지 않은 쪽이 보는 것. 그럴 수 없으면 '독립 검토 아님'이라고 적고 사용자가 본다 |
+| 검토 에이전트 | reviewer | 그 결과물을 만들지 않은 다른 에이전트 |
+| 검토 | review | 검토 에이전트가 결과를 살펴보는 것. 그럴 수 없으면 '독립 검토 아님'이라고 적고 사용자가 본다 |
 | 안전 확인 (S1~S6) | safety check | 내보내기 전에 증거와 함께 답하는 여섯 가지. 원본은 PROGRESS.md 양식의 6 |
 | 특별히 조심 | extra care | 결제, 개인정보, 이미 쓰이고 있는 시스템이 걸릴 때 더하는 확인 |
-| 연습 | rehearsal | 내보내기 전에 점검과 되돌리기를 한 번씩 해 보는 것 |
+| 연습 | rehearsal | 내보내기 전에 점검과 되돌리기(이전 상태로 돌려놓기)를 한 번씩 해 보는 것 |
 | 내보내기 | release | 쓰는 사람에게 닿게 하는 것(배포, 게시, 발송, 넘겨주기) |
 | 볼 것 (O-1) | watch list | 시간이 지나면 안 맞게 되는 것. O-1은 늘 목적: 아직 필요한가, 아직 그 일을 하고 있나 |
-| 점검 | check round | 정한 날에 볼 것을 보고, 적힌 대로 하고, 기록하는 것 |
-| 배우기 (회고) | learn (retro) | 마일스톤이나 점검 끝에 배운 것을 규칙, 검사, 하는 법에 되돌리는 것 |
+| 안전장치 | guard | 쓰다가 어긋나는 것을 저절로 막거나 바로잡거나, 할 일이 있는 사람에게 알려 주는 것. 결과물을 만들 때 함께 만든다 |
+| 점검 | check round | 안전장치로 알 수 없는 것을 정한 날에 보고, 적힌 대로 하고, 기록하는 것 |
+| 방향 확인 | on course | 항목이 끝날 때마다, 지금까지 만든 것이 처음의 이유로 가고 있는지 보는 것 |
+| 배우기 (회고) | learn (retro) | 마일스톤이나 점검 끝에 배운 것을 규칙, 검사, 하는 법에 적어 다음에도 지키게 하는 것 |
 | 마일스톤 | milestone | 한 번 내보내고 마무리하는 단위. 프로젝트 하나에 여럿일 수 있다 |
 | 원칙만 / 만들기만 | principle only / build only | 플레이북을 일부만 쓸 때 미리 준비된 좁은 선택 |
 | Apply 줄 | Apply line | 지시 파일에서 이 프로젝트가 플레이북을 얼마나 쓰는지 적은 줄(full / custom: … / principle only / skip). `Playbook` 줄은 쓰고 있는 판 |
@@ -152,7 +156,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 
 공개된 스킬 묶음과 명세 도구는 대부분 **코드를 어떻게 잘 만드나**를 다룹니다. 이 플레이북은 그 위에서 **무엇을 왜 만들고, 어떤 순서로 나눠 맡기고, 끝난 뒤 어떻게 돌보나**를 맡습니다. 같이 쓰면 됩니다.
 
-한두 시간짜리 고치기라면 *만들기만*이나 다른 스킬 하나로 충분합니다. 여러 날에 걸치거나, 내보낸 뒤에도 써야 하거나, 코드가 아닌 결과물이면 이쪽이 맞습니다. 정말 나아지는지는 고정된 과제 셋을 플레이북 있이, 없이 해 보고 어느 쪽인지 모르는 에이전트에게 견주게 해서 잽니다. 8.0.0에서는 셋 다 플레이북 쪽이 나았습니다. 한 번씩뿐이라 아직 약한 근거입니다([eval/TASKS.md](eval/TASKS.md)).
+정말 나아지는지는 고정된 과제 셋을 플레이북을 쓰고 한 번, 안 쓰고 한 번 해 보고, 누가 만든 것인지 모르는 다른 에이전트에게 견주게 해서 잽니다. 8.0.0에서는 셋 다 플레이북을 쓴 결과가 문제를 더 잘 풀었습니다. 다만 짧고 보기 좋은 것은 안 쓴 쪽이었습니다. 한 번씩뿐이고 부탁한 사람 역할과 심사를 모두 AI가 했으니 아직 약한 근거입니다([eval/TASKS.md](eval/TASKS.md)).
 
 ## 업데이트
 

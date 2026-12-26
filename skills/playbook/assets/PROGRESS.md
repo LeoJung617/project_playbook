@@ -15,7 +15,7 @@ title: <project name> PROGRESS
 (about ten lines in all, rewritten each time, not added to)
 
 ## 2. Tasks
-**Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 join → T-05 finish: reviews, safety, rehearsal, release
+**Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 join → T-05 finish: reviews, purpose, safety, rehearsal, release
 **Pace:** one at a time / together, up to <N> (the user's choice, can change at any time)
 
 | Task | For | Needs | Touches | Done when | State |
@@ -36,11 +36,11 @@ Only what someone would otherwise undo or ask again, and what no other document 
 - <date> <what happened> → <what to do next time>
 
 ## 5. Checked
-| What | Result | Proof | Looked at by | Date |
-| --- | --- | --- | --- | --- |
-| R-01 | met / not met / only use can show: look at <what> by <date> | <command and what it printed, or a link; what was fixed since, and whether anyone looked at that> | independent / not independent / the user | |
-| What 1 | | | | |
-| Why | | | | |
+| What | Result | Still on course for the Why? | Proof | Looked at by | Date |
+| --- | --- | --- | --- | --- | --- |
+| R-01 | met / not met / only use can show: look at <what> by <date> | yes / <what was off, what was changed> | <command and what it printed, or a link; what was fixed since, and whether anyone looked at that> | independent / not independent / the user | |
+| What 1 | | - | | | |
+| Why | | - | | | |
 
 ## 6. Safety check
 Complete before every release, with proof. What is known earlier, such as which agent could reach what, is written down when it happens. "Does not apply" needs a reason.
