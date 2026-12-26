@@ -28,9 +28,9 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | 쓰는 곳 | 설치 | 깔리는 것 |
 | --- | --- | --- |
 | Claude Code | `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` | 스킬, 검토 에이전트, 자동 검사 훅 둘 |
-| Codex, Cursor, Gemini CLI 등 | `npx skills add LeoJung617/project_playbook -g` | 스킬 |
-| Cowork (데스크톱 앱) | Customize → Plugins → Add marketplace에 `LeoJung617/project_playbook` → project-playbook 설치 | 스킬, 검토 에이전트, 훅 |
-| claude.ai 대화 | [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 설정 → Capabilities → Skills에 올리기(늘 최신 판을 가리키는 주소) | 스킬 |
+| Codex CLI, Antigravity CLI(예전 Gemini CLI), Grok Build(예전 Cursor) 등 | `npx skills add LeoJung617/project_playbook -g` | 스킬 |
+| Claude 데스크톱 앱 | Customize → Plugins → Add → Add marketplace → Add from a repository에 `LeoJung617/project_playbook` → project-playbook 설치(새 메뉴에서는 Customize 대신 Plugins가 바로 보임) | 스킬, 검토 에이전트, 훅(대화만 할 때는 스킬만) |
+| Claude 웹(claude.ai) | [playbook.zip](https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip)을 받아 Plugins → Add → Upload plugin에 올리기. 메뉴가 Customize로 보이면 Customize → Skills → + → Create skill → Upload a skill(주소는 늘 최신 판을 가리킴) | 스킬 |
 
 그다음에는 하고 싶은 일을 말하면 됩니다. 에이전트가 플레이북을 꺼내 첫 질문을 합니다. 질문이나 한 줄 고치기에는 끼어들지 않습니다. 자동으로 꺼내는 것은 에이전트의 판단이라 가끔 놓치니, 그럴 때는 `/playbook define`처럼 직접 부릅니다(플러그인이면 `/project-playbook:playbook define`으로 보일 수 있고, 슬래시가 없는 에이전트에서는 "playbook의 define 단계 하자"라고 말합니다).
 

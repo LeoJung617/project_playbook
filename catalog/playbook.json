@@ -973,7 +973,7 @@
        "이 프로젝트에 project_playbook을 써 줘. 아래 문서를 읽고 그대로 따라 해.\nhttps://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md"
       ]
      ],
-     "d": "웹 주소를 열 수 있는 에이전트에서 쓰도록 만들었습니다. 끝까지 시험해 본 것은 Claude뿐이고, Codex, Cursor, Gemini CLI에서 해 본 기록은 아직 없습니다. 새 판이 나오면 이 상자의 주소가 바뀝니다. 그때 새 주소와 함께 \"project_playbook을 업데이트해 줘\"라고 하면 됩니다."
+     "d": "웹 주소를 열 수 있는 에이전트에서 쓰도록 만들었습니다. 끝까지 시험해 본 것은 Claude뿐이고, Codex CLI, Antigravity CLI, Grok Build에서 해 본 기록은 아직 없습니다. 새 판이 나오면 이 상자의 주소가 바뀝니다. 그때 새 주소와 함께 \"project_playbook을 업데이트해 줘\"라고 하면 됩니다."
     },
     {
      "t": "질문에 답하기",
@@ -987,7 +987,7 @@
   },
   {
    "title": "B. 내가 설치해서 쓰기",
-   "sub": "한 번 설치하면 모든 프로젝트에서 씁니다. Claude Code와 Codex 등의 설치 명령은 터미널(명령을 글자로 치는 창)에 붙여 넣습니다.",
+   "sub": "한 번 설치하면 모든 프로젝트에서 씁니다. 앞의 두 명령은 터미널(명령을 글자로 치는 창)에 붙여 넣고, Claude 앱은 화면에서 넣습니다.",
    "steps": [
     {
      "t": "설치",
@@ -997,19 +997,21 @@
        "claude plugin install project-playbook --marketplace LeoJung617/project_playbook"
       ],
       [
-       "Codex · Cursor · Gemini CLI 등",
+       "Codex CLI · Antigravity CLI(예전 Gemini CLI) · Grok Build(예전 Cursor) 등",
        "npx skills add LeoJung617/project_playbook -g"
       ],
       [
-       "Cowork 데스크톱 앱 (Customize → Plugins → Add marketplace에 이 이름을 넣고 project-playbook 설치)",
-       "LeoJung617/project_playbook"
+       "Claude 데스크톱 앱",
+       "LeoJung617/project_playbook",
+       "옆 메뉴 Customize → Plugins → Add → Add marketplace → Add from a repository에 이 이름을 넣고 project-playbook을 설치합니다. 메뉴에 Customize가 없고 Plugins가 보이면 거기서 시작합니다."
       ],
       [
-       "claude.ai 대화 (이 zip을 받아 설정 → Capabilities → Skills에 올립니다)",
-       "https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip"
+       "Claude 웹(claude.ai)",
+       "https://github.com/LeoJung617/project_playbook/releases/latest/download/playbook.zip",
+       "이 zip을 받아 옆 메뉴 Plugins → Add → Upload plugin에 올립니다. 메뉴가 Customize로 보이면 Customize → Skills → + → Create skill → Upload a skill에 올립니다."
       ]
      ],
-     "d": "어디에 깔든 일하는 순서와 문서 양식(스킬)이 들어갑니다. Claude Code와 Cowork에는 검토 에이전트와, 실수를 붙잡는 자동 장치(훅)가 더 들어갑니다. Windows에서는 Git Bash가 있어야 이 장치가 돕니다."
+     "d": "어디에 깔든 일하는 순서와 문서 양식(스킬)이 들어갑니다. Claude Code와 Claude 데스크톱 앱에는 검토 에이전트와, 실수를 붙잡는 자동 장치(훅)가 더 들어갑니다. 파일을 다루지 않고 대화만 할 때는 스킬만 쓰입니다. Windows에서는 Git Bash가 있어야 이 장치가 돕니다."
     },
     {
      "t": "일을 말하기",
@@ -1348,7 +1350,7 @@
  "words": [
   [
    "에이전트",
-   "파일을 만들고 고치고 명령을 실행하며 일을 대신 해 주는 AI입니다. Claude Code나 Codex가 그 예입니다."
+   "파일을 만들고 고치고 명령을 실행하며 일을 대신 해 주는 AI입니다. Claude Code나 Codex CLI가 그 예입니다."
   ],
   [
    "검토 에이전트",
