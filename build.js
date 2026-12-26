@@ -122,7 +122,7 @@ const P = D.phases;
 const S = {};
 S.flow = `<p class="flow-line" aria-label="단계 순서">${P.map((p, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<a href="stages.html#${p.id}">${esc(p.name)}</a>`).join('')}</p>`;
 S['repo-link'] = `<a href="${REPO}">GitHub 저장소</a>`;
-S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 템플릿은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
+S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 양식은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
 S.points = D.points.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('');
 S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol></div>`).join('');
 S['apply-flow'] = D.flow.map(x => { const [t, ...r] = x.split(': '); return `<li><b>${esc(t)}</b><span>${esc(r.join(': '))}</span></li>` }).join('');
@@ -144,7 +144,7 @@ S.stages = P.map((p, i) => {
     + (p.game?.length ? box('게임이면', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('글처럼 코드가 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
     + (p.cc?.length ? box('Claude Code를 쓴다면', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + `<details class="box why"><summary>근거</summary><p>${src}</p></details></aside></article>`;
 }).join('\n');
-S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)} ${x.src.map(link).join(' · ')}</p></div>`).join('');
+S.principles = D.principles.map(x => `<div><h3><span class="g ${x.grade}" title="${esc(D.grades[x.grade].basis)}">${x.grade} ${esc(D.grades[x.grade].name)}</span>${esc(x.title)}</h3><p>${esc(x.why)}</p><details class="src"><summary>출처 ${x.src.length}개</summary><ul>${x.src.map(k => `<li>${link(k)}</li>`).join('')}</ul></details></div>`).join('');
 S.grades = `<b>근거 표시</b>: 원칙마다 출처 원문을 열어 그 출처의 종류로 매겼습니다. ` + Object.entries(D.grades).map(([k, v]) => `<span class="g ${k}">${k} ${esc(v.name)}</span> ${esc(v.basis)}`).join(' · ');
 const row = (cells, labels) => `<tr>${cells.map((c, i) => `<td data-l="${esc(labels[i])}">${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`;
 S.meetings = D.meetings.map(x => row(x, ['언제', '정하는 것'])).join('');
@@ -198,6 +198,8 @@ PG.forEach((g, i) => {
   let out = frame;
   for (const [k, v] of Object.entries(F)) { if (!out.includes(`<!--@${k}-->`)) errs.push('template.html: 자리 없음 ' + k); out = out.replace(`<!--@${k}-->`, () => v) }
   for (const [k, v] of Object.entries(S)) if (out.includes(`<!--@${k}-->`)) { used.add(k); out = out.split(`<!--@${k}-->`).join(v) }
+  // '1-3-9'가 줄 끝에서 하이픈 뒤로 갈라지지 않게 묶는다(태그 사이의 글에서만).
+  out = out.replace(/>([^<>]*1-3-9[^<>]*)</g, (_, t) => `>${t.replaceAll('1-3-9', '<span class="nb">1-3-9</span>')}<`);
   if (/<!--@[\w-]+-->/.test(out)) errs.push(`${g.file}: 채우지 않은 자리 ` + out.match(/<!--@[\w-]+-->/)[0]);
   pages.push([g.file, out]);
 });
@@ -214,7 +216,7 @@ const llms = [`# project_playbook`, '', `> ${plugin.description}. v${D.version}.
   `If you were asked to use this playbook in a project, read and follow this document without installing anything (pinned to a version tag):`, `${RAW}AGENT_SETUP.md`, '',
   `## Install`, `- Claude Code: \`claude plugin install project-playbook --marketplace LeoJung617/project_playbook\``, `- Other agents (Codex, Cursor, Gemini CLI, ...): \`npx skills add LeoJung617/project_playbook -g\``, `- After installing, the skill starts by itself when a new project, feature or deliverable begins (not for questions or one-line fixes). It asks once why the work is wanted and how much of the playbook to use: all, some parts, or none. To call a stage directly: \`/playbook define\` to start, \`/playbook build\` alone for build only. If the agent cannot call skills with a slash, say "follow the <stage> stage of playbook".`, '',
   `## Start here`, `- ${RAW}skills/playbook/SKILL.md: how it starts, when it meets the user, how documents are written`, `- ${RAW}skills/playbook/principle.md: how the 1-3-9 principle is built, defended and changed`, '',
-  `## Stages (in order)`, ...P.map(p => `- ${p.stage}: ${title(p.stage)}: ${RAW}skills/playbook/stages/${p.stage}.md`), '',
+  `## Stages (in order)`, ...P.map(p => `- [${title(p.stage)}](${RAW}skills/playbook/stages/${p.stage}.md)`), '',
   `## Templates`, ...fs.readdirSync(path.join(root, A)).filter(f => f.endsWith('.md')).map(f => `- ${RAW}${A}${f}`), '',
   `## More`, `- [CHANGELOG](${BLOB}CHANGELOG.md): per version, what changed, what to do, how to migrate`, `- [README (Korean)](${BLOB}README.md)`, ''].join('\n');
 fs.writeFileSync(path.join(root, 'site/llms.txt'), llms);

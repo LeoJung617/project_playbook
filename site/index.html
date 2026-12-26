@@ -121,7 +121,7 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 .top .links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px}
 .top .links a:hover{background:var(--card)}
 .top .links a[aria-current=page]{background:var(--deep);color:#fff}
-@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0}.top .brand{min-height:44px}.top .links{margin:0 -6px 8px;flex-basis:calc(100% + 12px)}html{scroll-padding-top:110px}}
+@media(max-width:760px){.top{position:static}.top .wrap{flex-direction:column;align-items:stretch;gap:0}.top .brand{min-height:44px}.top .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -6px 8px}.top .links a{justify-content:center;padding:0 6px}html{scroll-padding-top:16px}}
 .pagehead{background:var(--deep);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
 .crumb{font-size:14px;color:#cfe3d9;margin:0 0 8px}.crumb a{color:#fff}
 .pagehead h1{font-size:clamp(30px,4.5vw,46px)}
@@ -139,6 +139,8 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 details.agent-chk{border:1px solid var(--line);border-radius:14px;padding:0 18px}details.agent-chk summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}details.agent-chk summary::-webkit-details-marker{display:none}details.agent-chk summary::before{content:"+";font:700 20px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.agent-chk[open] summary::before{content:"−"}details.agent-chk[open]{padding-bottom:14px}details.agent-chk summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
 .where.intro{margin:-6px 0 14px;max-width:110ch}
+.nb{white-space:nowrap}
+.pr details{margin-top:6px;font-size:14px}.pr summary{cursor:pointer;color:var(--acc);font-weight:600;padding:5px 0}.pr details ul{margin:2px 0 0;padding-left:18px}.pr details li{margin:4px 0}.pr summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .rec th:nth-child(1){width:26%}.rec th:nth-child(2){width:34%}
 h3.mid{font-size:19px;margin-bottom:8px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -172,7 +174,7 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
   <p class="lede">AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶던 문제는 그대로 남기 쉽습니다. 이 플레이북을 쓰면 에이전트가 왜 필요한지부터 찾고, 그 이유에 맞게 설계하고 만들고, 내보낸 뒤에도 아직 맞는지 돌봅니다. 나는 중요한 질문에 답하고 승인만 하면 됩니다. 코드도 글도, 어떤 에이전트에서도 같은 순서로 씁니다.</p>
   <p class="flow-line" aria-label="단계 순서"><a href="stages.html#define">정의</a><span aria-hidden="true">→</span><a href="stages.html#study">조사</a><span aria-hidden="true">→</span><a href="stages.html#design">설계</a><span aria-hidden="true">→</span><a href="stages.html#prep">세팅</a><span aria-hidden="true">→</span><a href="stages.html#build">만들기·검증</a><span aria-hidden="true">→</span><a href="stages.html#operate">운영</a></p>
   <div class="cta"><a class="pri" href="#start">시작하기</a><a href="example.html">예로 보기</a><a href="how.html">어떻게 적용되나</a><a href="https://github.com/LeoJung617/project_playbook">GitHub 저장소</a></div>
-  <p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="https://github.com/LeoJung617/project_playbook/tree/v8.0.0/skills/playbook/stages">skills/playbook/stages/</a>, 템플릿은 <a href="https://github.com/LeoJung617/project_playbook/tree/v8.0.0/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>
+  <p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원본은 <a href="https://github.com/LeoJung617/project_playbook/tree/v8.0.0/skills/playbook/stages">skills/playbook/stages/</a>, 양식은 <a href="https://github.com/LeoJung617/project_playbook/tree/v8.0.0/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>
  </div>
 </header>
 

@@ -34,7 +34,7 @@ Read a stage's file when you start it. `principle.md` says how to build, defend 
 
    > 1. What made you want this? How is it done today, and what goes wrong?
    > 2. Is it new, under way or finished? When do you need it, and is there anything that must not leak or break?
-   > 3. Shall we work like this? The whole playbook, for the whole project (recommended): dig down to the real reason and set the 1-3-9 principle, look for proven ways, design what gets made and in what order, prepare the workplace, make it and have it checked, look after it once it is out. Or: only some parts, only this job, a quick version of the why, or without the playbook.
+   > 3. Shall we work like this? The whole playbook, for the whole project (recommended): dig down to the real reason and set the 1-3-9 principle, look for proven ways, design what gets made and in what order, prepare the workplace, make it and have it checked, look after it once it is out. This takes more time and tokens than just making it (4 to 8 times the tokens in small trials). Or: only some parts, only this job, a quick version of the why, or without the playbook.
 
    The user chooses; never argue from how big or small the work looks. What they leave open, take as recommended, and say so.
 

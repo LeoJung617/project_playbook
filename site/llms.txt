@@ -1,6 +1,6 @@
 # project_playbook
 
-> Project playbook: one playbook skill with stages (setup, define, study, design, build, retro), four project document templates, a path for non-code deliverables, a design-based reviewer, and hooks that protect existing tests and run a fast check. v8.0.0.
+> Project playbook: one skill that takes a project from five whys and a 1-3-9 principle (1 Why, 3 Whats, 9 Hows) through study, design, setup and build to operating it after release, with project document templates, tasks cut and ordered for agents, an independent reviewer, and hooks that protect existing tests and run a fast check. v8.0.0.
 
 A playbook for running a project with AI agents, from the root reason to keeping the result right after release (define → study → design → setup → build → operate). For code and for results without code (writing, content, research); any language, engine, OS or agent. Procedures and templates are in English, the documents come out in the user's language, and the pages for people (index.html and the pages it links to) are in Korean.
 
@@ -19,12 +19,12 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 - https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/principle.md: how the 1-3-9 principle is built, defended and changed
 
 ## Stages (in order)
-- define: Define: why we do this, and how we will see that it worked: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/define.md
-- study: Study: which ways are already proven: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/study.md
-- design: Design: what the user gets, how it works, in what order: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/design.md
-- setup: Setup: a place where an agent can work and prove its work: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/setup.md
-- build: Build: make each task, prove it, join it: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/build.md
-- operate: Operate: keep it right, learn from it, or end it: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/operate.md
+- [Define: why we do this, and how we will see that it worked](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/define.md)
+- [Study: which ways are already proven](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/study.md)
+- [Design: what the user gets, how it works, in what order](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/design.md)
+- [Setup: a place where an agent can work and prove its work](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/setup.md)
+- [Build: make each task, prove it, join it](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/build.md)
+- [Operate: keep it right, learn from it, or end it](https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/operate.md)
 
 ## Templates
 - https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/DESIGN.md

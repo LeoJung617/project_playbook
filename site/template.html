@@ -121,7 +121,7 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 .top .links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px}
 .top .links a:hover{background:var(--card)}
 .top .links a[aria-current=page]{background:var(--deep);color:#fff}
-@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0}.top .brand{min-height:44px}.top .links{margin:0 -6px 8px;flex-basis:calc(100% + 12px)}html{scroll-padding-top:110px}}
+@media(max-width:760px){.top{position:static}.top .wrap{flex-direction:column;align-items:stretch;gap:0}.top .brand{min-height:44px}.top .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -6px 8px}.top .links a{justify-content:center;padding:0 6px}html{scroll-padding-top:16px}}
 .pagehead{background:var(--deep);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
 .crumb{font-size:14px;color:#cfe3d9;margin:0 0 8px}.crumb a{color:#fff}
 .pagehead h1{font-size:clamp(30px,4.5vw,46px)}
@@ -139,6 +139,8 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 details.agent-chk{border:1px solid var(--line);border-radius:14px;padding:0 18px}details.agent-chk summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}details.agent-chk summary::-webkit-details-marker{display:none}details.agent-chk summary::before{content:"+";font:700 20px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.agent-chk[open] summary::before{content:"−"}details.agent-chk[open]{padding-bottom:14px}details.agent-chk summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
 .where.intro{margin:-6px 0 14px;max-width:110ch}
+.nb{white-space:nowrap}
+.pr details{margin-top:6px;font-size:14px}.pr summary{cursor:pointer;color:var(--acc);font-weight:600;padding:5px 0}.pr details ul{margin:2px 0 0;padding-left:18px}.pr details li{margin:4px 0}.pr summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .rec th:nth-child(1){width:26%}.rec th:nth-child(2){width:34%}
 h3.mid{font-size:19px;margin-bottom:8px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}

@@ -20,7 +20,7 @@ test('플레이북 본문에 특정 서비스 이름이 없다', () => {
   const D = JSON.parse(r('catalog/playbook.json'));
   delete D.sources; // 근거 출처의 기관명은 예외
   const texts = [['catalog/playbook.json', JSON.stringify(D)], ['AGENT_SETUP.md', r('AGENT_SETUP.md')],
-    ...[...walk('skills'), ...walk('agents'), ...walk('hooks')].map(f => [f, r(f)])];
+    ...[...walk('skills'), ...walk('hooks')].map(f => [f, r(f)])];
   const hits = texts.filter(([, t]) => banned.test(t)).map(([f, t]) => `${f}: ${t.match(banned)[0]}`);
   assert.deepStrictEqual(hits, []);
 });

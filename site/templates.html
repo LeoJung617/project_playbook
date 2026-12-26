@@ -121,7 +121,7 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 .top .links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px}
 .top .links a:hover{background:var(--card)}
 .top .links a[aria-current=page]{background:var(--deep);color:#fff}
-@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0}.top .brand{min-height:44px}.top .links{margin:0 -6px 8px;flex-basis:calc(100% + 12px)}html{scroll-padding-top:110px}}
+@media(max-width:760px){.top{position:static}.top .wrap{flex-direction:column;align-items:stretch;gap:0}.top .brand{min-height:44px}.top .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -6px 8px}.top .links a{justify-content:center;padding:0 6px}html{scroll-padding-top:16px}}
 .pagehead{background:var(--deep);color:#fff;padding-bottom:clamp(20px,3vw,36px)}
 .crumb{font-size:14px;color:#cfe3d9;margin:0 0 8px}.crumb a{color:#fff}
 .pagehead h1{font-size:clamp(30px,4.5vw,46px)}
@@ -139,6 +139,8 @@ footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;m
 details.agent-chk{border:1px solid var(--line);border-radius:14px;padding:0 18px}details.agent-chk summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}details.agent-chk summary::-webkit-details-marker{display:none}details.agent-chk summary::before{content:"+";font:700 20px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.agent-chk[open] summary::before{content:"−"}details.agent-chk[open]{padding-bottom:14px}details.agent-chk summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 ul.lines{margin:0;padding-left:18px}ul.lines li{margin:2px 0}
 .where.intro{margin:-6px 0 14px;max-width:110ch}
+.nb{white-space:nowrap}
+.pr details{margin-top:6px;font-size:14px}.pr summary{cursor:pointer;color:var(--acc);font-weight:600;padding:5px 0}.pr details ul{margin:2px 0 0;padding-left:18px}.pr details li{margin:4px 0}.pr summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .rec th:nth-child(1){width:26%}.rec th:nth-child(2){width:34%}
 h3.mid{font-size:19px;margin-bottom:8px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -171,13 +173,13 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
  <div>
   <h2>원문 고르기</h2>
   <p class="where intro">보통은 에이전트가 알아서 씁니다. 직접 열어 보거나, 설치 없이 쓸 때 여기서 복사합니다. 에이전트가 읽는 글이라 영어이고, 채운 문서는 내가 쓰는 말로 나옵니다.</p>
-  <div class="tabs" id="tabs" role="group" aria-label="볼 글 고르기"><div class="tgroup">양식과 파일</div><button type="button" aria-pressed="false" aria-controls="tpl-0">PLAN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-1">STUDY.md</button><button type="button" aria-pressed="false" aria-controls="tpl-2">DESIGN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-3">PROGRESS.md</button><button type="button" aria-pressed="false" aria-controls="tpl-4">OPERATE.md</button><button type="button" aria-pressed="false" aria-controls="tpl-5">지시 파일</button><button type="button" aria-pressed="false" aria-controls="tpl-6">권한 규칙 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-7">검토자</button><button type="button" aria-pressed="false" aria-controls="tpl-8">빠른 검사 훅 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-9">테스트 보호 훅 (Claude Code)</button><div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣습니다)</div><button type="button" aria-pressed="false" aria-controls="tpl-10">1-3-9 원칙 (principle)</button><button type="button" aria-pressed="false" aria-controls="tpl-11">정의 (define)</button><button type="button" aria-pressed="false" aria-controls="tpl-12">조사 (study)</button><button type="button" aria-pressed="false" aria-controls="tpl-13">설계 (design)</button><button type="button" aria-pressed="false" aria-controls="tpl-14">세팅 (setup)</button><button type="button" aria-pressed="false" aria-controls="tpl-15">만들기·검증 (build)</button><button type="button" aria-pressed="false" aria-controls="tpl-16">운영 (operate)</button></div><div class="pane" id="tpl-0"><h3>PLAN.md</h3><div class="code"><button class="btn copy" type="button" aria-label="PLAN.md 복사">복사</button><pre>---
+  <div class="tabs" id="tabs" role="group" aria-label="볼 글 고르기"><div class="tgroup">양식과 파일</div><button type="button" aria-pressed="false" aria-controls="tpl-0">PLAN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-1">STUDY.md</button><button type="button" aria-pressed="false" aria-controls="tpl-2">DESIGN.md</button><button type="button" aria-pressed="false" aria-controls="tpl-3">PROGRESS.md</button><button type="button" aria-pressed="false" aria-controls="tpl-4">OPERATE.md</button><button type="button" aria-pressed="false" aria-controls="tpl-5">지시 파일</button><button type="button" aria-pressed="false" aria-controls="tpl-6">권한 규칙 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-7">검토자</button><button type="button" aria-pressed="false" aria-controls="tpl-8">빠른 검사 훅 (Claude Code)</button><button type="button" aria-pressed="false" aria-controls="tpl-9">테스트 보호 훅 (Claude Code)</button><div class="tgroup">절차 (설치 없이 쓸 때 붙여 넣습니다)</div><button type="button" aria-pressed="false" aria-controls="tpl-10"><span class="nb">1-3-9</span> 원칙 (principle)</button><button type="button" aria-pressed="false" aria-controls="tpl-11">정의 (define)</button><button type="button" aria-pressed="false" aria-controls="tpl-12">조사 (study)</button><button type="button" aria-pressed="false" aria-controls="tpl-13">설계 (design)</button><button type="button" aria-pressed="false" aria-controls="tpl-14">세팅 (setup)</button><button type="button" aria-pressed="false" aria-controls="tpl-15">만들기·검증 (build)</button><button type="button" aria-pressed="false" aria-controls="tpl-16">운영 (operate)</button></div><div class="pane" id="tpl-0"><h3>PLAN.md</h3><div class="code"><button class="btn copy" type="button" aria-label="PLAN.md 복사">복사</button><pre>---
 id: &lt;26 letters and digits, made once (a ULID; without a tool: date-time plus random capitals and digits). Never change it when moving or copying&gt;
 title: &lt;project name&gt; PLAN
 ---
 # &lt;project name&gt;: plan
 
-&gt; Why we do this, what we will have in the end, and when it counts as done, on two pages at most. The 1-3-9 itself is in &lt;instruction file&gt;; here is where it comes from and what follows from it. How far the work is: PROGRESS.md section 1.
+&gt; Why we do this, what we will have in the end, and when it counts as done, on two pages at most. The <span class="nb">1-3-9</span> itself is in &lt;instruction file&gt;; here is where it comes from and what follows from it. How far the work is: PROGRESS.md section 1.
 
 ## 1. Why
 **What was asked for:** &quot;&lt;in the user&#39;s words&gt;&quot;
@@ -309,7 +311,7 @@ title: &lt;project name&gt; PROGRESS
 State: waiting (for what) / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
 
 ## 3. Decisions
-Only what someone would otherwise undo or ask again, and what no other document says. Every change to the 1-3-9, the scope or a date belongs here.
+Only what someone would otherwise undo or ask again, and what no other document says. Every change to the <span class="nb">1-3-9</span>, the scope or a date belongs here.
 
 | Date | Decided | Instead of | Why | By |
 | --- | --- | --- | --- | --- |
@@ -379,7 +381,7 @@ What usually goes stale: libraries, outside services and models · stored data, 
 - **Switch off:** &lt;scheduled runs, keys, services&gt; · **cannot be undone:**
 </pre></div><p class="where">놓는 곳: 프로젝트 문서 폴더. 내보낸 뒤 계속 쓰는 것만. 1 점검하는 날과 시작하는 법 · 2 볼 것(O) · 3 하는 법 · 4 기록 · 5 끝낼 때 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/OPERATE.md">원본 파일</a></p></div><div class="pane" id="tpl-5"><h3>지시 파일</h3><div class="code"><button class="btn copy" type="button" aria-label="지시 파일 복사">복사</button><pre># &lt;project name&gt;: &lt;what it is and for whom, in one sentence&gt;
 
-## 1-3-9 Principle (v1): what must not get lost while the work changes
+## <span class="nb">1-3-9</span> Principle (v1): what must not get lost while the work changes
 Why: &lt;one or two full sentences, as you would say it to a colleague: what goes wrong today, and what has to change&gt;
 
 What 1: &lt;a full sentence: what is true once this is reached&gt;
@@ -422,7 +424,7 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 - **Hard to undo.** Ask before going live, deleting data, sending something out or paying. Never print secrets.
 - **Documents.** Update them in the same commit as the work (with a work order: report what has to change instead). Design and tasks live only there; when another skill or tool wants its own file for them, put the content here instead.
 - **Other systems** (storage rules, a memory or record tool, if connected). Follow them where they add something: a place, a field, a stricter safety rule. If they would change the stages, the documents or what counts as done, ask.
-</pre></div><p class="where">놓는 곳: 프로젝트 맨 위 폴더에 하나만. Claude Code만 쓰면 CLAUDE.md, 다른 에이전트를 쓰거나 여럿이면 AGENTS.md(이미 있으면 거기에 합친다). 1-3-9 원칙이 여기에 산다. 파일을 쓸 수 없는 대화 앱이면 에이전트가 채워서 보여 주고, 내가 그 앱의 지침 칸에 붙여 넣는다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/project-instructions.md">원본 파일</a></p></div><div class="pane" id="tpl-6"><h3>권한 규칙 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="권한 규칙 (Claude Code) 복사">복사</button><pre>{
+</pre></div><p class="where">놓는 곳: 프로젝트 맨 위 폴더에 하나만. Claude Code만 쓰면 CLAUDE.md, 다른 에이전트를 쓰거나 여럿이면 AGENTS.md(이미 있으면 거기에 합친다). <span class="nb">1-3-9</span> 원칙이 여기에 산다. 파일을 쓸 수 없는 대화 앱이면 에이전트가 채워서 보여 주고, 내가 그 앱의 지침 칸에 붙여 넣는다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/assets/project-instructions.md">원본 파일</a></p></div><div class="pane" id="tpl-6"><h3>권한 규칙 (Claude Code)</h3><div class="code"><button class="btn copy" type="button" aria-label="권한 규칙 (Claude Code) 복사">복사</button><pre>{
   &quot;permissions&quot;: {
     &quot;deny&quot;: [
       &quot;Read(./.env)&quot;, &quot;Read(./.env.*)&quot;, &quot;Read(./secrets/**)&quot;, &quot;Read(*.pem)&quot;, &quot;Read(*.key)&quot;, &quot;Read(credentials.json)&quot;,
@@ -501,7 +503,7 @@ esac
 git -C &quot;$root&quot; ls-files --error-unmatch -- &quot;$file&quot; &gt;/dev/null 2&gt;&amp;1 || exit 0
 printf &#39;%s\n&#39; &#39;{&quot;hookSpecificOutput&quot;:{&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;permissionDecision&quot;:&quot;ask&quot;,&quot;permissionDecisionReason&quot;:&quot;This edits an existing test. If the test is wrong, explain why to the user first. If the edit is only to make it pass, refuse.&quot;}}&#39;
 exit 0
-</pre></div><p class="where">놓는 곳: 플러그인에 들어 있다. 끄려면 프로젝트에 .claude/allow-test-edits 파일을 둔다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/hooks/protect-tests.sh">원본 파일</a></p></div><div class="pane" id="tpl-10"><h3>1-3-9 원칙 (principle)</h3><div class="code"><button class="btn copy" type="button" aria-label="1-3-9 원칙 (principle) 복사">복사</button><pre># The 1-3-9 principle
+</pre></div><p class="where">놓는 곳: 플러그인에 들어 있다. 끄려면 프로젝트에 .claude/allow-test-edits 파일을 둔다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/hooks/protect-tests.sh">원본 파일</a></p></div><div class="pane" id="tpl-10"><h3><span class="nb">1-3-9</span> 원칙 (principle)</h3><div class="code"><button class="btn copy" type="button" aria-label="1-3-9 원칙 (principle) 복사">복사</button><pre># The <span class="nb">1-3-9</span> principle
 
 The few things that must not get lost while the work changes. Read this to build it (define, or principle only), when work conflicts with it, or when the user wants to change it.
 
@@ -561,7 +563,7 @@ Not &quot;Reasons before requests&quot;, but &quot;Do not start by making what w
 
 Show, in one message:
 - the whys, from the request down to the Why, in two or three plain sentences;
-- the whole 1-3-9 in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt (the block that gets written has no marks; what is a guess stands in PLAN.md);
+- the whole <span class="nb">1-3-9</span> in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt (the block that gets written has no marks; what is a guess stands in PLAN.md);
 - in depth, one line each: what the digging changed, and the other set of Whats that came close;
 - last, because it needs an answer: what you are **least sure of**, the guess that the most depends on, with the easiest way to find out. What the other lines stand on is written down, not shown.
 
@@ -578,7 +580,7 @@ First look at what the line stands on, and at whether the request is a real need
 Then ask, briefly, even if the user asked for this very thing; they may not have seen the conflict. Once they have answered, do not ask about it again.
 
 ```
-1-3-9 conflict
+<span class="nb">1-3-9</span> conflict
 Why: &lt;the Why&gt;
 Line: &lt;the What or How it touches, quoted&gt;
 Conflict: &lt;one sentence&gt;
@@ -599,12 +601,12 @@ Write an exception down (date, line, what). A third exception to the same line m
 4. To add something, the user says what it replaces, or two lines are merged. Never append.
 5. Show the new block and write it only on the user&#39;s yes, even for wording. Raise the version (v2, v3), and write down the date, old → new, and the reason in the user&#39;s words.
 6. If there are project documents, go through what hung on the old line: how it will be seen (PLAN.md section 1), its items (section 4) and their open tasks.
-</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 &quot;1-3-9부터 잡아 줘&quot;라고 말한다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/principle.md">원본 파일</a></p></div><div class="pane" id="tpl-11"><h3>정의 (define)</h3><div class="code"><button class="btn copy" type="button" aria-label="정의 (define) 복사">복사</button><pre># Define: why we do this, and how we will see that it worked
+</pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 &quot;<span class="nb">1-3-9</span>부터 잡아 줘&quot;라고 말한다 · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/principle.md">원본 파일</a></p></div><div class="pane" id="tpl-11"><h3>정의 (define)</h3><div class="code"><button class="btn copy" type="button" aria-label="정의 (define) 복사">복사</button><pre># Define: why we do this, and how we will see that it worked
 
-Ends with the 1-3-9 in the instruction file, PLAN.md sections 1-3 and a first PROGRESS.md. No solutions, items or tasks yet.
+Ends with the <span class="nb">1-3-9</span> in the instruction file, PLAN.md sections 1-3 and a first PROGRESS.md. No solutions, items or tasks yet.
 
 1. **Gather.** Read the answers to the start message and what already exists (files, messages, earlier work). Keep the user&#39;s reasons, wishes and worries in their own words.
-2. **Build the 1-3-9** as `principle.md` says (&#39;Build it&#39;).
+2. **Build the <span class="nb">1-3-9</span>** as `principle.md` says (&#39;Build it&#39;).
 3. **Say how it will be seen.** For each What, write what will be visible once it is met, so that someone else could tell: &quot;she sees on Monday morning what to reorder&quot;, not &quot;better overview&quot;. If only real use can show it, write that too.
 4. **Draft the scope and the risks** (PLAN.md sections 2 and 3, from `assets/PLAN.md`). Who will use it, where and on what device, once or kept running: guess what is cheap to correct and mark it `(guess)`.
    - Extra care: yes when payments, personal data or a live system are involved. It adds the lines on trust and access in DESIGN.md section 1 and one more security review before release.
@@ -616,13 +618,13 @@ Ends with the 1-3-9 in the instruction file, PLAN.md sections 1-3 and a first PR
 
 ## The instruction file
 
-There is one per project, made from `assets/project-instructions.md`: the 1-3-9, the project lines, the working rules. As long as no command is known, one line says &quot;decided in setup&quot;; those that can never apply are left out (a text has no type check). The working rules stay (&#39;Other systems&#39; only if there are any).
+There is one per project, made from `assets/project-instructions.md`: the <span class="nb">1-3-9</span>, the project lines, the working rules. As long as no command is known, one line says &quot;decided in setup&quot;; those that can never apply are left out (a text has no type check). The working rules stay (&#39;Other systems&#39; only if there are any).
 
 - Only Claude Code works on the project: `CLAUDE.md`. Another AI tool, or several: `AGENTS.md`, which Claude Code also reads when there is no `CLAUDE.md` (a version too old for that needs a `CLAUDE.md` with the single line `@AGENTS.md`).
 - One of them exists already: merge into it. Never keep the same text in both.
 - `Playbook` is the edition you are using (the number is in the template); `Apply` is the user&#39;s choice from the start.
 
-## When the project already has its 1-3-9
+## When the project already has its <span class="nb">1-3-9</span>
 
 A new request does not get a second one. Ask why the request matters until the answer is one of the Whats; then do steps 3-6 for this request only and add to PLAN.md. If the answer never reaches a What, that is a conflict: `principle.md`, &#39;When work conflicts with it&#39;.
 
@@ -646,7 +648,7 @@ Ends with STUDY.md. Proven ways come first, so that only what nobody has solved 
 4. **Grade and decide.** A tested (experiments, measurements) / B in real use (official documentation, several cases) / C weak (one report, or the original could not be opened). For each question: use as is, adapt, or build new, with one line for why and one for what speaks against it. For build new, also why nothing that exists fits.
 5. **Laws and terms.** Read the current official text: in force since when, last changed, changes coming. Write what it makes us do (how long to keep data, consent, notices, labels) and the date you looked. Whether something is allowed is for a person to judge.
 6. **Write STUDY.md** from `assets/STUDY.md`, section 1 first. A reader who stops there knows what was decided and why. Section 2 is only for answers that someone may doubt.
-7. **Take the results back.** Go to the user at once when something that exists is enough, or when a finding knocks out what the 1-3-9 or the scope stands on (`principle.md`, &#39;Change a line&#39;). Everything else, also what should be built new, waits for the design message.
+7. **Take the results back.** Go to the user at once when something that exists is enough, or when a finding knocks out what the <span class="nb">1-3-9</span> or the scope stands on (`principle.md`, &#39;Change a line&#39;). Everything else, also what should be built new, waits for the design message.
 
 Next: `stages/design.md`.
 
@@ -657,7 +659,7 @@ Next: `stages/design.md`.
 - Every answer has a link to an original that was opened, a grade, and one line on what speaks against it.
 - What should be built new has the reason why nothing that exists fits, and goes to the user with the design.
 - Laws and terms were read in their current official text, with the date; what could not be opened is left for a person to check.
-- Findings that shake the 1-3-9 or the scope were brought to the user.
+- Findings that shake the <span class="nb">1-3-9</span> or the scope were brought to the user.
 </pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook study · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/study.md">원본 파일</a></p></div><div class="pane" id="tpl-13"><h3>설계 (design)</h3><div class="code"><button class="btn copy" type="button" aria-label="설계 (design) 복사">복사</button><pre># Design: what the user gets, how it works, in what order
 
 Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md section 2) and, for a result that is kept running, OPERATE.md. The user says yes before building starts.
@@ -766,7 +768,7 @@ Next: `stages/build.md`.
 
 - Every command in the instruction file was run once here and works; what is missing has a reason.
 - Reading secrets and switching off safeguards are blocked by permission rules; push and everything hard to undo asks first.
-- The instruction file holds the 1-3-9, the project lines, the commands and the working rules, and says nothing twice.
+- The instruction file holds the <span class="nb">1-3-9</span>, the project lines, the commands and the working rules, and says nothing twice.
 - If the pace is together: a second copy was made from the latest commit and the full check passed in it.
 - Setup is a commit of its own; nothing that existed was overwritten or restructured.
 </pre></div><p class="where">놓는 곳: 설치 없이: 에이전트에게 붙여 넣고 &quot;이 절차대로 해 줘&quot;. 글에 나오는 assets/ 파일은 위의 양식에 있다. 설치했다면 /playbook setup · <a href="https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/skills/playbook/stages/setup.md">원본 파일</a></p></div><div class="pane" id="tpl-15"><h3>만들기·검증 (build)</h3><div class="code"><button class="btn copy" type="button" aria-label="만들기·검증 (build) 복사">복사</button><pre># Build: make each task, prove it, join it
