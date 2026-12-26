@@ -11,7 +11,7 @@ Ends with the 1-3-9 in the instruction file, PLAN.md sections 1-3 and a first PR
    - Risks: the three to five that would really hurt, each with the sign that it is happening.
    - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
 5. **Hold the result against the Whats.** Would the thing described in section 2 reach all three? If not, propose what would.
-6. **Show it once, then write.** In one message: what `principle.md` step 4 names, and before its last point, a line each: what we will have in the end, what we will not do, the risk that matters most, and what study will find out, how long it may look and whether several agents may look at once (faster, more tokens). The user corrects it in one reply. Then write PLAN.md, the instruction file as below, and PROGRESS.md from `assets/PROGRESS.md` as far as it is known: where the work stands, the decisions, the pace if they named one.
+6. **Show it once, then write.** In one message: what `principle.md` step 4 names, and before its last point, a line each: what we will have in the end, what we will not do, the risk that matters most, and what study will find out, how long it may look and whether several agents may look at once (faster, more tokens). The user corrects it in one reply. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy `assets/PROGRESS.md` whole and fill in what is known by now (where the work stands, the decisions, the pace if they named one).
 
 ## The instruction file
 

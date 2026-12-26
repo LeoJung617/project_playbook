@@ -55,9 +55,9 @@ A full run meets the user four times, and keeps going in between.
 | End of design | what gets made, what is taken over and what is built new, the order of the work and its pace, what setup will change |
 | Before release | what was made and what the checks found; whether it goes out |
 
-In between, ask only about what is theirs to decide: a change to the reason, a line of the 1-3-9, the scope or the deadline; spending money; anything hard to undo (going live, deleting data, sending something out); what only a person can judge; ending the work. Decide the rest yourself, and write it in PROGRESS.md section 3 if someone might otherwise undo it.
+In between, ask only about what is theirs to decide: a change to the reason, a line of the 1-3-9, the scope or the deadline; spending money; anything hard to undo (going live, deleting data, sending something out); what only a person can judge; ending the work. Decide the rest yourself, and write it in PROGRESS.md section 3 if someone might otherwise undo it. When something they approved turns out wrong and is easy to change back, change it and say so at the next meeting.
 
-Each message fits on one screen: what you understood, what you need from them, what you recommend. Details stay in the documents. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only before something hard to undo depends on it.
+Each message fits on one screen: what you understood, what you need from them, what you recommend. Details stay in the documents. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it.
 
 ## What you can do here
 
@@ -75,7 +75,7 @@ Find this out before you promise anything, and tell the user in one line what is
 They live in the folder that the instruction file's `Documents` line names (default `docs/project/`). A person must understand them at first reading, and an agent must be able to act on them without having seen this conversation: write them by the 'Writing' rule in `assets/project-instructions.md`.
 
 - **Language.** The user's, headings included. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook`, `Apply`. Marks such as `(guess)` are translated, always with the same word.
-- **Length.** Everything the reader needs; leave out what would change nothing for them. PLAN.md, which people read most, stays within two pages. Delete a section, line or column that does not apply, without renumbering the rest. The first list in PLAN.md section 2 always stays; "none" is an answer there.
+- **Length.** Everything the reader needs; leave out what would change nothing for them. PLAN.md, which people read most, stays within two pages (about 1,000 words). Delete a section, line or column that will never apply, without renumbering the rest; what only waits to be filled stays. The first list in PLAN.md section 2 always stays; "none" is an answer there.
 - **One place.** Each fact is written once. Everywhere else, point to it by its number.
 - **Guesses.** Mark what is not confirmed `(guess)`. What the user wants is settled when they say so. How the world is, is settled only when someone has looked: a source, a test, a measurement.
-- **Saving.** At the end of every stage and task, and whenever you wait for someone: PROGRESS.md section 1 says where the work stands and what is still out, for someone who starts there tomorrow, and everything is committed (no repository yet: start one in the project folder). Then a session that breaks off costs nothing.
+- **Saving.** Commit after every stage and every task, with the task's state in PROGRESS.md (no repository yet: start one in the project folder). At the end of a stage, and whenever you stop, wait or hand over, rewrite PROGRESS.md section 1: where the work stands and what is still out, for someone who starts there tomorrow. Then a session that breaks off costs nothing.

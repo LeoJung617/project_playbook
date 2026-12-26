@@ -5,7 +5,7 @@ Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md s
 ## 1. Items: what the user gets
 
 - An item (R) is something the user can see and check by itself: one feature, one article. Cut thin slices that work from end to end, not layers (data, server, screen).
-- R-01 is the thinnest version that works from end to end and goes through the riskiest guess, so that a wrong guess shows early.
+- R-01 is the thinnest version that works from end to end and goes through the riskiest guess that making something can test, so that a wrong guess shows early.
 - *Done when* is a sentence that is simply true or false, best one that a command can settle. Where only a person can tell, add `(human check)`.
 - Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
 - Priority: must / nice / later. If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the laters before moving dates.
@@ -13,7 +13,7 @@ Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md s
 
 ## 2. How it works: DESIGN.md
 
-From `assets/DESIGN.md`. Behavior only; files and functions are decided when a task is built. For an existing codebase, first describe the code as it is.
+From `assets/DESIGN.md`. Behavior only; how the code is built inside is decided when a task is made. For an existing codebase, first describe the code as it is.
 
 *Shared rules* (section 2) is what lets tasks be built apart and still fit together: the data shapes, names, interfaces, messages or tone of voice that more than one task relies on. Write them exactly.
 
@@ -24,7 +24,7 @@ Writing and other results without code need DESIGN.md only when several pieces s
 Only when the result is kept running. Draft it now, from `assets/OPERATE.md`, because the thing has to be built so that it can be looked after.
 
 - The watch list (O) is what stops being right as time passes. O-1 is the purpose: is it still needed, does it still do its job? Then the parts it depends on (libraries, outside services, models), the data (how long it is kept, backup), and the outside world (lists, prices, limits, laws).
-- Each row needs a sign that can be seen, a way to look (best a command), how often, and what to do then.
+- Each row needs a sign that can be seen, the simplest way to look (a command where there is one, or where the looking comes round often), how often, and what to do then.
 - Build in what the rounds will need: values that change over time as settings or data, never in the code; something that shows it is running and when it last worked; a way back to the previous version; a backup that can be restored; the whole round started by one command or one prompt. What is missing from this list becomes an item or a task.
 
 ## 4. Tasks: the same work, cut for agents
@@ -39,15 +39,16 @@ Items are cut so that people understand them; tasks (T) are cut so that agents d
 
 **Put in order**
 - *Needs*: only what the task truly cannot start without: a file, a data shape, an answer. "We usually do this first" is not a need.
-- What several tasks rely on is a task of its own, first and alone; its result goes into DESIGN.md section 2.
+- What several tasks rely on is settled before they start, by one agent: in the first task, together with the thinnest version, or in a task of its own. The result goes into DESIGN.md section 2; an interface in code stays in the code, and section 2 points to it.
 - What only the user can do (accounts, keys, payments, photos) comes first, marked `(user)`, so that nothing waits for it later.
 - *Touches*: every file, folder or outside thing the task may change.
-- The last task is always the end of the milestone: purpose, safety, rehearsal, release. Without it in the flow, an agent stops when the last item is built.
+- The last task is always the end of the milestone: the open reviews, purpose, safety, rehearsal, release. Without it in the flow, an agent stops when the last item is built.
 
 **Find what can run at the same time**
-- Two tasks can, when neither needs the other, their *Touches* do not overlap, and they share nothing that keeps state (one database, one account, one device).
+- Two tasks can, when neither needs the other, their *Touches* do not overlap, and they share nothing that keeps state (one database, one account, one device). Files that a tool generates, such as a build result, belong to the joining task.
 - A chain, where each step builds on the one before, stays with one agent. Passing it around makes the result worse, not faster.
-- In each other's way only because they change the same file? When the user wants speed, settle what they share first and give each its own file (one per shop, page or article). For a short chain in one small file, joining costs more than it saves.
+- In each other's way only because they change the same file? Settle what they share first and give each its own file (one per shop, page or article).
+- Is it worth it? Every extra agent first has to read itself in, and its work has to be joined. It pays when each part is clearly more work than that. When the parts are smaller, one agent makes them one after the other, and what runs at the same time is the study and the reviews. If the user wants them made together all the same, cut as many parts as agents may run at once, not more.
 - After a group that ran at the same time comes a task that joins it: bring the parts together, run the full check, look at the whole.
 - For the riskiest open question, two or three throwaway tries at the same time can settle it faster than one long one. Keep the best, delete the rest.
 
@@ -59,7 +60,7 @@ Write it into PROGRESS.md section 2 (from `assets/PROGRESS.md`): the flow in one
 
 ## 5. Show it and get a yes
 
-One message, one screen, everyday words:
+One message, one screen, everyday words, a line or two for each:
 - what study found: what we take over, and what has to be built new and why;
 - the items, and whether the musts fit before the deadline;
 - the flow ("first the common table, then the three shops at the same time, then the report"), what makes it take as long as it does, and the pace: the one you recommend, and what the other one would give;

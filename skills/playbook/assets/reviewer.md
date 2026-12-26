@@ -17,6 +17,6 @@ Writing and other results without code: read it as the person it is for, go thro
 
 **A milestone or the whole project**
 1. Use the real result first, as the person it is for, with nothing but what that person will get. Write down where you got stuck and what you came away with.
-2. Then read PLAN.md sections 1 and 2. Judge each What by how it was to be seen, then the Why: met, not met, or only real use can show (then say what to look at). Finished items are no proof.
+2. Then judge each What by how it was to be seen, and then the Why: met, not met, or only real use can show (then say what to look at). Finished items are no proof.
 
 **Report**, in the language of the project documents: the verdict first; then what is wrong or unsafe, the worst first, each with where it is, how to see it and what would settle it. Leave out matters of taste. If you found nothing, say what you tried.

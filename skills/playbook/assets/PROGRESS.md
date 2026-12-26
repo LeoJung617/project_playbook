@@ -12,7 +12,7 @@ title: <project name> PROGRESS
 - **Watch out:**
 - **Waiting for the user:**
 
-(as of <date>; about eight lines in all, rewritten each time, not added to)
+(as of <date>; about ten lines in all, rewritten each time, not added to)
 
 ## 2. Tasks
 **Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 <name> → T-05 end of the milestone
@@ -23,7 +23,7 @@ title: <project name> PROGRESS
 | T-01 <result> | R-01 | nothing | <files, folders, outside things> | <command, or what can be seen> | ready |
 
 `→` the left side has to be finished first · `( )` can run at the same time · `(user)` only the user can do it
-State: waiting / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
+State: waiting (for what) / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
 
 ## 3. Decisions
 Only what someone would otherwise undo or ask again, and what no other document says. Every change to the 1-3-9, the scope or a date belongs here.
@@ -37,19 +37,19 @@ Only what someone would otherwise undo or ask again, and what no other document 
 ## 5. Checked
 | What | Result | Proof | Looked at by | Date |
 | --- | --- | --- | --- | --- |
-| R-01 | met / not met | <command and what it printed, or a link> | independent / not independent / the user | |
-| What 1 | met / not met / only use can show: look at <what> by <date> | | | |
+| R-01 | met / not met / only use can show: look at <what> by <date> | <command and what it printed, or a link; what was fixed since> | independent / not independent / the user | |
+| What 1 | | | | |
 | Why | | | | |
 
 ## 6. Safety check
-Answered before every release, with proof. "Does not apply" needs a reason.
+Complete before every release, with proof. What is known earlier, such as which agent could reach what, is written down when it happens. "Does not apply" needs a reason.
 
 | No. | Is it true? | Answer | Proof |
 | --- | --- | --- | --- |
 | S1 | No secrets or personal data in the files, the result or the logs | | |
 | S2 | Every new dependency, tool and connection really exists, is looked after and has no known hole | | |
 | S3 | What comes from outside (users, files, the web, other agents) is checked before it is used, and the server decides who may do what | | |
-| S4 | No agent had private data, content from outside and a way to send things out all at once; its permissions are only what the work needs | | |
+| S4 | No agent had private data, content from outside and a way to send things out all at once (what needs the web was looked up by one without the private data); permissions are only what the work needs | | |
 | S5 | There is a way back, and it was tried once where that is safe | | |
 | S6 | The laws and terms in PLAN.md section 2 were read again in the current official text | | |
 
