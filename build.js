@@ -122,11 +122,12 @@ const box = (t, inner, cls = 'box') => `<div class="${cls}"><h3>${t}</h3>${inner
 const P = D.phases;
 const S = {};
 // 전체 흐름 한 장: 부탁에서 운영까지. 단계마다 하는 일, 넘기는 것, 내가 답하는 때(ask), 되돌아가는 때(loop). 원본은 catalog의 phases[].map.
-const head = (g, n) => g ? `<small class="when-g" style="--n:${n}">${esc(g)}</small>` : '';
-const later = P.findIndex(p => p.map?.group);
-S.overview = `<ol class="ov"><li class="grp">${head('시작할 때', later + 1)}<div class="ask"><b>내가 답하기</b>무엇을 원하는지, 왜 필요한지</div></li>${P.map(p => {
+const head = g => g ? `<small class="when-g">${esc(g)}</small>` : '';
+// 휴대폰에서는 그림이 한 화면을 넘으니, 맨 위에 단계 이름만 이은 짧은 줄을 먼저 보여 준다.
+const runs = P.reduce((a, p) => (p.map?.group || !a.length ? a.push([p.map?.group || '시작할 때', [p.name]]) : a[a.length - 1][1].push(p.name), a), []);
+S.overview = `<div class="ov-line" aria-hidden="true">${runs.map(([g, n]) => `<p><small>${esc(g)}</small>${n.map(esc).join(' <i>→</i> ')}</p>`).join('')}</div><ol class="ov"><li class="grp">${head('시작할 때')}<div class="ask first"><b>내가 답하기</b>무엇을 원하는지, 왜 필요한지, 언제까지인지</div></li>${P.map(p => {
   const m = p.map || {};
-  return `<li${m.group ? ' class="grp"' : ''}>${head(m.group, 1)}<a class="st" href="stages.html#${p.id}"><b>${esc(p.name)}</b><em>${esc(m.leaves)}</em><span>${esc(m.do)}</span>${m.loop ? `<span class="loop">${esc(m.loop)}</span>` : ''}</a>${m.ask ? `<div class="ask"><b>내가 답하기</b>${esc(m.ask)}</div>` : ''}</li>`;
+  return `<li${m.group ? ' class="grp"' : ''}>${head(m.group)}<a class="st" href="stages.html#${p.id}"><b>${esc(p.name)}</b><em>${esc(m.leaves)}</em><span>${esc(m.do)}</span>${m.loop ? `<span class="loop">${esc(m.loop)}</span>` : ''}</a>${m.ask ? `<div class="ask"><b>내가 답하기</b>${esc(m.ask)}</div>` : ''}</li>`;
 }).join('')}</ol>`;
 S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원문은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 양식은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
 S.words = D.words.map(([t, x]) => `<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join('');
