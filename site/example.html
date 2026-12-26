@@ -163,6 +163,7 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
 .tf>li+li::before{content:"→";position:absolute;left:-30px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:var(--acc)}
 .tf small{display:block;color:var(--acc);font-weight:700;font-size:13px;margin-bottom:8px}
 .tf .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tf.whole .t+.t{margin-top:8px}.tf.whole .t{font-size:14px}.tf.whole .t b{font-size:15px}
 .tf .t{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}.tf .t b{display:block;color:var(--acc);font-size:13px}
 @media(max-width:860px){ol.tf{flex-direction:column;align-items:stretch;gap:36px}.tf>li+li::before{content:"↓";left:50%;top:-31px;transform:translateX(-50%)}}
 @media(max-width:420px){.tf .g2{grid-template-columns:minmax(0,1fr)}}
@@ -197,8 +198,15 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
  <table class="stack"><thead><tr><th>항목</th><th>무엇을 위해</th><th>이러면 끝</th></tr></thead><tbody><tr><td data-l="항목"><b>R-01 한 장으로 합치기</b></td><td data-l="무엇을 위해">What 1, 2, 3</td><td data-l="이러면 끝">지난주 파일 셋을 넣으면 미리 계산해 둔 답(40개, 375,000원)과 같은 합계가 나온다. 한 가게 파일이 빠지면 무엇이 빠졌는지 적힌다.</td></tr><tr><td data-l="항목"><b>R-02 이상한 것 알려 주기</b></td><td data-l="무엇을 위해">What 2</td><td data-l="이러면 끝">일부러 망가뜨린 파일을 넣으면, 망가뜨린 것이 하나도 빠짐없이 맨 위에 적힌다.</td></tr><tr><td data-l="항목"><b>R-03 숫자 되짚어 보기</b></td><td data-l="무엇을 위해">What 2</td><td data-l="이러면 끝">표의 숫자를 누르면 그 숫자를 이룬 판매 기록이 나오고, 그 기록을 더하면 누른 숫자와 같다.</td></tr><tr><td data-l="항목"><b>R-04 주문할 개수 적기</b></td><td data-l="무엇을 위해">What 3</td><td data-l="이러면 끝">상품마다 주문할 개수를 적는 칸이 있고, 상품이 30개여도 한 장에 다 보인다. 보고서만 보고 주문을 정할 수 있다(사람이 확인).</td></tr></tbody></table>
 </div></section>
 
-<section class="band" id="tasks"><div class="wrap">
- <h2>항목에서 작업 순서로</h2>
+<section class="band" id="whole"><div class="wrap">
+ <h2>전체 구조를 한 장으로</h2>
+ <p class="where intro">항목을 만들려면 어떤 부분이 있어야 하고, 부분끼리 무엇을 주고받는지를 먼저 그립니다. 부분마다 맡은 일은 하나이고, 하지 않을 일도 적습니다. 그래야 나중에 여러 에이전트가 나눠 만들어도 서로 섞이거나 어긋나지 않습니다.</p>
+ <ol class="tf whole"><li><div class="t"><b>가게 세 곳</b>넘기는 것: 판매 파일</div></li><li><div class="t"><b>가게별로 읽기</b>넘기는 것: 한 모양의 판매 기록</div></li><li><div class="t"><b>판매 기록 모음</b>넘기는 것: 판매 기록 (보고서에도)</div><div class="t"><b>상품 목록</b>넘기는 것: 상품 이름</div></li><li><div class="t"><b>이상한 것 찾기</b>넘기는 것: 확인할 것</div></li><li><div class="t"><b>보고서</b>넘기는 것: 개수와 확인할 것</div></li><li><div class="t"><b>사장님</b>넘기는 것: 새 상품의 이름 (상품 목록에)</div></li></ol>
+ <table class="stack"><thead><tr><th>부분</th><th>맡은 일</th><th>받는 것</th><th>넘기는 것</th><th>하지 않는 일</th></tr></thead><tbody><tr><td data-l="부분"><b>가게별로 읽기</b></td><td data-l="맡은 일">가게가 보낸 파일을 읽어 모두 같은 모양의 기록으로 바꾼다</td><td data-l="받는 것">가게의 판매 파일</td><td data-l="넘기는 것">판매 기록, 읽지 못한 줄</td><td data-l="하지 않는 일">파일을 고치거나 줄을 조용히 빼지 않는다</td></tr><tr><td data-l="부분"><b>판매 기록 모음</b></td><td data-l="맡은 일">세 가게의 기록을 한곳에 둔다</td><td data-l="받는 것">읽기가 넘긴 기록</td><td data-l="넘기는 것">보고서와 이상한 것 찾기가 쓸 기록</td><td data-l="하지 않는 일">계산하지 않는다. 한 모양만 받는다</td></tr><tr><td data-l="부분"><b>상품 목록</b></td><td data-l="맡은 일">상품 번호와 이름을 둔다</td><td data-l="받는 것">사장님이 적은 이름</td><td data-l="넘기는 것">상품 이름</td><td data-l="하지 않는 일">사장님만 고친다</td></tr><tr><td data-l="부분"><b>이상한 것 찾기</b></td><td data-l="맡은 일">빠진 가게, 지난 파일, 모르는 상품을 찾는다</td><td data-l="받는 것">판매 기록, 상품 목록</td><td data-l="넘기는 것">확인할 것</td><td data-l="하지 않는 일">스스로 고치지 않고 알리기만 한다</td></tr><tr><td data-l="부분"><b>보고서</b></td><td data-l="맡은 일">사장님이 주문을 정할 수 있게 보여 준다</td><td data-l="받는 것">판매 기록, 확인할 것</td><td data-l="넘기는 것">한 장의 화면</td><td data-l="하지 않는 일">가게 파일을 직접 읽지 않고, 주문을 대신 정하지 않는다</td></tr></tbody></table>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>전체 구조에서 작업 순서로</h2>
  <p class="where intro">작업은 에이전트 하나가 한 대화 안에서 끝낼 수 있는 일입니다. 화살표 앞이 끝나야 뒤를 시작하고, 점선 안의 여섯은 서로 기다리지 않아 동시에 할 수 있습니다. 판매 기록을 어떤 모양으로 주고받을지 T-01에서 먼저 정해 두기 때문에, 파일을 읽는 일이 끝나지 않아도 그 기록을 보여 주는 일을 만들 수 있습니다. R-01은 T-01~T-04, R-02는 T-02~T-05, R-03은 T-06, R-04는 T-07에서 만들어지고, T-08에서 맞춥니다.</p>
  <ol class="tf"><li><div class="t"><b>T-01</b> 공통 틀 만들기</div></li><li class="par"><small>동시에 할 수 있음</small><div class="g2"><div class="t"><b>T-02</b> A 가게 읽기</div><div class="t"><b>T-03</b> B 가게 읽기</div><div class="t"><b>T-04</b> C 가게 읽기</div><div class="t"><b>T-05</b> 이상한 것 알려 주기</div><div class="t"><b>T-06</b> 숫자 되짚어 보기</div><div class="t"><b>T-07</b> 주문할 개수 적는 칸</div></div></li><li><div class="t"><b>T-08</b> 만든 조각 맞추기</div></li><li><div class="t"><b>T-09</b> 마무리: 검토, 안전 확인, 연습 점검, 내보내기</div></li></ol>
  <div class="two">
@@ -214,7 +222,7 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
  </div>
 </div></section>
 
-<section class="band alt" id="review"><div class="wrap two">
+<section class="band" id="review"><div class="wrap two">
  <div>
   <h2>다른 에이전트가 검토</h2>
   <p>만든 에이전트의 검사는 모두 통과했습니다. 그런데 다른 에이전트가 따로 보니 18,000원을 18원으로 읽는 것 같은 잘못이 여섯 개 나왔습니다. 고친 뒤 한 번 더 보게 하니, 고치다 새로 생긴 잘못도 나왔습니다. 그래서 검토는 만든 에이전트가 아니라 다른 에이전트(검토 에이전트)에게 맡깁니다. 에이전트를 하나 더 띄울 수 없는 앱에서는, 에이전트가 써 준 지시서를 내가 새 대화에 붙여 넣어 맡깁니다.</p>
@@ -225,7 +233,7 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
  </div>
 </div></section>
 
-<section class="band" id="watch"><div class="wrap">
+<section class="band alt" id="watch"><div class="wrap">
  <h2>끝난 뒤에도 목적을 지키는 안전장치</h2>
  <p class="where intro">시간이 지나면 어긋날 수 있는 것을 골라 둔 표입니다. 맨 앞은 늘 처음의 이유이고, 나머지는 원칙에서 나옵니다. 가게가 보내는 파일을 그대로 받기로 했으니(How 1.2) 가게가 양식을 바꾸지 않았는지 보고, 모르는 상품도 빼지 않고 보여 주기로 했으니(How 2.1) 상품 목록에 빠진 것이 없는지 봅니다. 사람이나 에이전트가 계속 지켜보지 않아도 되게, 어긋나면 보고서가 스스로 알려 주도록 만들 때 넣어 둡니다. 장치로 알 수 없는 것만 가끔 묻습니다.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>볼 것</th><th>안 맞게 됐다는 신호</th><th>안전장치</th><th>그러면 할 일</th></tr></thead><tbody><tr><td data-l="볼 것"><b>O-1 처음의 이유: 주문이 늦어 물건이 떨어지는 일을 막는다</b></td><td data-l="신호">보고서를 쓰는데도 떨어진 물건이 있다</td><td data-l="안전장치">장치로는 알 수 없어, 석 달에 한 번 사장님께 묻는다</td><td data-l="할 일">까닭부터 찾는다. 도구로 될 일이 아니면 처음부터 다시 정하거나 끝낸다</td></tr><tr><td data-l="볼 것"><b>O-2 가게 파일의 모양</b></td><td data-l="신호">못 읽은 줄이나 모르는 칸이 있다</td><td data-l="안전장치">보고서 맨 위에 어느 가게의 몇째 줄인지 저절로 나온다</td><td data-l="할 일">적어 둔 &#39;가게가 양식을 바꿨을 때&#39; 하는 법대로 한다</td></tr><tr><td data-l="볼 것"><b>O-3 상품 목록</b></td><td data-l="신호">목록에 없는 상품이 팔렸다</td><td data-l="안전장치">보고서 맨 위에 저절로 나오고, 이름을 적으라고 한다</td><td data-l="할 일">목록에 한 줄 더한다</td></tr></tbody></table></div>

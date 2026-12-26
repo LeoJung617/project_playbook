@@ -1,6 +1,7 @@
 # Define: why we do this, and how we will see that it worked
 
-Ends with the 1-3-9 in the instruction file, PLAN.md sections 1-3 and a first PROGRESS.md. No solutions, items or tasks yet.
+**Starts from:** the user's request.
+**Leaves:** the 1-3-9 in the instruction file, PLAN.md 1-3, PROGRESS.md 1. No solutions, items or tasks yet.
 
 1. **Gather.** Read the answers to the start message and what already exists (files, messages, earlier work). Keep the user's reasons, wishes and worries in their own words.
 2. **Build the 1-3-9** as `principle.md` says ('Build it').

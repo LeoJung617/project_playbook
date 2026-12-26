@@ -40,3 +40,31 @@ test("README '함부로 바꾸면 안 되는 부분' 표대로 파일과 고정�
     }
   }
 });
+
+// 단계가 앞뒤로 이어지는지: 'Starts from'에 적힌 것은 모두 앞 단계의 'Leaves'에 있어야 한다.
+const STAGES = ['define', 'study', 'design', 'setup', 'build', 'operate'];
+const THINGS = ['the 1-3-9 in the instruction file', 'commands and permissions', 'the released result', "the user's request"];
+const ends = (stage, label) => {
+  const m = r(`skills/playbook/stages/${stage}.md`).match(new RegExp(`^\\*\\*${label}:\\*\\* (.+)$`, 'm'));
+  assert.ok(m, `${stage}.md: '${label}' 줄 없음`);
+  const out = new Set(THINGS.filter(t => m[1].includes(t)));
+  for (const [, doc, a, b] of m[1].matchAll(/([A-Z]+\.md) (\d)(?:-(\d))?/g)) for (let n = +a; n <= +(b || a); n++) out.add(`${doc} ${n}`);
+  assert.ok(out.size, `${stage}.md: '${label}' 줄에서 읽은 것이 없다`);
+  return out;
+};
+
+test('단계마다 앞 단계가 남긴 것에서 시작하고, 남긴 것은 뒤에서 쓰인다', () => {
+  const left = new Set(["the user's request"]), used = new Set();
+  for (const s of STAGES) {
+    for (const x of ends(s, 'Starts from')) { assert.ok(left.has(x), `${s}: '${x}'를 남긴 앞 단계가 없다`); used.add(x); }
+    for (const x of ends(s, 'Leaves')) left.add(x);
+  }
+  assert.deepStrictEqual([...left].filter(x => !used.has(x)), [], '남겼는데 아무 단계도 쓰지 않는 것');
+});
+
+test('시작과 남기는 것에 적힌 문서의 장이 양식에 있다', () => {
+  for (const s of STAGES) for (const l of ['Starts from', 'Leaves']) for (const x of ends(s, l)) {
+    const m = x.match(/^([A-Z]+\.md) (\d)$/);
+    if (m) assert.match(r(`skills/playbook/assets/${m[1]}`), new RegExp(`^## ${m[2]}\\. `, 'm'), `${s}: ${x}`);
+  }
+});

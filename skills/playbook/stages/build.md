@@ -1,5 +1,8 @@
 # Build: make each task, prove it, join it
 
+**Starts from:** the 1-3-9 in the instruction file, commands and permissions, PLAN.md 1-4, DESIGN.md 1-3, PROGRESS.md 1-2, OPERATE.md 1-3.
+**Leaves:** the released result, PROGRESS.md 3-6, OPERATE.md 4.
+
 Follows the flow in PROGRESS.md section 2 to its last task, at the pace the user chose.
 
 **Build only** (no project documents). Write a short note and get it confirmed in one go: what, and the real reason behind it (ask if you cannot tell); how it will show that it is done; how you would make it new (think this through before you look), how others solve it, and which you take; where and how it changes in one to three lines (for writing, an outline). Run the full check once, to know what already fails. Then do 'One task' from step 2, where the confirmed note stands for PLAN.md, DESIGN.md and *Touches*, then 'Review', and commit. The note, the proof and the review go into the pull request or commit message; without a repository, into your report. If secrets or dependencies are touched, also check S1 and S2 of `assets/PROGRESS.md`.

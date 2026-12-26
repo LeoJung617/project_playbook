@@ -139,7 +139,7 @@ S.stages = P.map((p, i) => {
   return `<article class="stage-art" id="${p.id}" aria-labelledby="${p.id}-h"><div><div class="shead"><h2 class="n" id="${p.id}-h">${esc(p.name)}</h2><p class="when">${esc(p.when)}</p></div><p class="goal">${esc(p.goal)}</p>`
     + `<div class="me"><h3>내가 할 일</h3><ul>${ul(me)}</ul></div>`
     + `<details class="agent-chk"><summary>에이전트가 확인하고 넘어가는 것 (${items.length}개)</summary><p class="chk-note">이 단계를 끝내기 전에 에이전트가 스스로 확인합니다. 내가 하나씩 볼 필요는 없습니다. 내가 정할 것은 에이전트가 물어봅니다.</p><ul class="chk">${checks}</ul></details>${nav}</div><aside>`
-    + box('나오는 것', `<p>${esc(p.out)}</p>`)
+    + box('이것을 받아 시작', `<p>${esc(p.in)}</p>`) + box('다음 단계로 넘기는 것', `<p>${esc(p.out)}</p>`)
     + box('직접 부르려면', `<p><code>${esc(p.setting)}</code> · <a href="${BLOB}skills/playbook/stages/${p.stage}.md">절차 원문</a></p>`)
     + (p.game?.length ? box('게임이면', `<ul>${ul(p.game)}</ul>`) : '') + (p.doc?.length ? box('글처럼 코드가 없는 결과물이면', `<ul>${ul(p.doc)}</ul>`) : '')
     + (p.cc?.length ? box('Claude Code를 쓴다면', `<ul>${ul(p.cc)}</ul>`, 'box cc') : '') + `<details class="box why"><summary>근거</summary><p>${src}</p></details></aside></article>`;
@@ -163,6 +163,8 @@ S['ex-why'] = `<div class="chain"><div><blockquote>${esc(X.asked)}</blockquote><
 S['ex-whats'] = X.whats.map(([w, hows], i) => `<div><b class="lab">What ${i + 1}</b><h3>${esc(w)}</h3><ul>${hows.map((h, j) => `<li><b>How ${i + 1}.${j + 1}</b> ${esc(h)}</li>`).join('')}</ul></div>`).join('');
 S['ex-study'] = X.study.map(x => row(x, ['질문', '확인된 방법', '새로 만든다면', '고른 것'])).join('');
 S['ex-items'] = X.items.map(([id, name, what, done]) => row([`${id} ${name}`, what, done], ['항목', '무엇을 위해', '이러면 끝'])).join('');
+S['ex-whole'] = `<ol class="tf whole">${X.whole.map(st => `<li>${st.map(([n, out]) => `<div class="t"><b>${esc(n)}</b>넘기는 것: ${esc(out)}</div>`).join('')}</li>`).join('')}</ol>`;
+S['ex-parts'] = X.parts.map(x => row(x, ['부분', '맡은 일', '받는 것', '넘기는 것', '하지 않는 일'])).join('');
 S['ex-legend'] = esc(X.legend);
 S['ex-flow'] = `<ol class="tf">${X.flow.map(st => { const t = st.map(([id, n]) => `<div class="t"><b>${esc(id)}</b> ${esc(n)}</div>`).join(''); return st.length > 1 ? `<li class="par"><small>동시에 할 수 있음</small><div class="g2">${t}</div></li>` : `<li>${t}</li>` }).join('')}</ol>`;
 S['ex-rules'] = ul(X.rules);

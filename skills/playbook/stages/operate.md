@@ -1,5 +1,8 @@
 # Operate: keep it right, learn from it, or end it
 
+**Starts from:** the released result, PLAN.md 1, PROGRESS.md 3-6, OPERATE.md 1-5.
+**Leaves:** better rules, checks and guards, OPERATE.md 4; for a new milestone, the user's request (back to define).
+
 Starts when something has been released. What keeps it right are the guards that were built into it (OPERATE.md section 2), not someone who keeps watching. Check rounds are for the rest. Kept running: switch both on, then one round each time it is due. Used once: do 'Learn' once and close.
 
 ## Switch it on (right after the first release)

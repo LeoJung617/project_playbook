@@ -1,6 +1,9 @@
 # Study: what is proven, and what would be best
 
-Ends with STUDY.md. Every question about *how* to do something is looked at from two sides, and only then decided: from below, what others already use and what is known to work; from above, how it would be made if it were made new, starting from the Why. The first alone copies what suited someone else. The second alone builds again what exists, on guesses.
+**Starts from:** the 1-3-9 in the instruction file, PLAN.md 1-3.
+**Leaves:** STUDY.md 1-3.
+
+Every question about *how* to do something is looked at from two sides, and only then decided: from below, what others already use and what is known to work; from above, how it would be made if it were made new, starting from the Why. The first alone copies what suited someone else. The second alone builds again what exists, on guesses.
 
 1. **List the questions** whose answers would change the design, usually three to six. The first is always the same: does something already do this, or would something simpler be enough? Then, from PLAN.md sections 1-3: how to reach each What, whether what we are least sure of is true, what the laws and terms make us do, and, if the user wanted it, whether it is worth the cost. Questions of fact, of law and of what exists need only the look from below. What cannot be looked up (will the files arrive in time?) goes under the table as still open, with when it will show.
 2. **From above: made new.** For each *how* question, before you read what others do: if nothing existed, what would be the best way to reach this What, given PLAN.md and the project's own material (sample files, how it is done today)? A few lines: how it would work, why it would serve the What better, what would have to be true. Seen examples narrow what comes to mind, so put the new way for every *how* question into STUDY.md before the first search of any kind, question 1 included, or let an agent do it that is not shown the findings.

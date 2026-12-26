@@ -9,7 +9,7 @@ Stage: $ARGUMENTS
 
 A project hangs on one chain, and each link comes from the one before it:
 
-five whys → **Why** → 3 **Whats** → 9 **Hows** → **items** R (what the user gets) → **tasks** T (what an agent does) → **watch list** O (what to keep right after release)
+five whys → **Why** → 3 **Whats** → 9 **Hows** → **items** R (what the user gets) → **the whole** (the parts and what passes between them) → **tasks** T (what an agent does) → **watch list** O (what to keep right after release)
 
 ## Stages
 
@@ -17,7 +17,7 @@ five whys → **Why** → 3 **Whats** → 9 **Hows** → **items** R (what the u
 | --- | --- | --- | --- |
 | define | `stages/define.md` | why we do this, the 1-3-9, scope, risks | the 1-3-9 in the instruction file, PLAN.md 1-3, PROGRESS.md |
 | study | `stages/study.md` | for each What: the proven way, the way it would be made new, and the best of the two | STUDY.md |
-| design | `stages/design.md` | what the user gets, how it works, which tasks come first and which can run at the same time | PLAN.md 4, DESIGN.md, the task flow in PROGRESS.md, OPERATE.md |
+| design | `stages/design.md` | what the user gets, the whole in one picture, how it works, which tasks come first and which can run at the same time | PLAN.md 4, DESIGN.md, the task flow in PROGRESS.md, OPERATE.md |
 | setup | `stages/setup.md` | a place where an agent can work and prove its work | commands, checks and permissions that run |
 | build | `stages/build.md` | each task made, proven and joined; after every item, whether the work is still on course; at the end, whether the Why is met; release | the result |
 | operate | `stages/operate.md` | it stays right after release by its own guards, and what was learned goes back in (retro) | guards that work, and a few check rounds |
@@ -57,7 +57,7 @@ A full run meets the user four times, and keeps going in between.
 
 In between, ask only about what is theirs to decide: a change to the reason, a line of the 1-3-9, the scope or the deadline; spending money; anything hard to undo (going live, deleting data, sending something out); what only a person can judge; ending the work. Decide the rest yourself, and write it in PROGRESS.md section 3 if someone might otherwise undo it. When something they approved turns out wrong and is easy to change back, change it and say so at the next meeting.
 
-Keep each message to about one screen (the one that shows the 1-3-9 may be longer): what you understood, what you need from them, what you recommend. Use their words: no file names, test counts, stage or task numbers, unless they have to act on one. Details stay in the documents.
+Keep each message to about one screen (the ones that show the 1-3-9 or the picture of the whole may be longer): what you understood, what you need from them, what you recommend. Use their words: no file names, test counts, stage or task numbers, unless they have to act on one. Details stay in the documents.
 
 "As you recommend" is a yes to everything the message asked or marked as a guess. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it. This does not hold for what needs a real yes: money, anything hard to undo, a change to the 1-3-9, the scope or the deadline, a `(human check)`, the release. That waits, and you go on with what does not depend on it.
 

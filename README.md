@@ -8,7 +8,7 @@ AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정
 
 일은 하나의 줄로 이어집니다. 뒤의 것은 언제나 앞의 것에서 나옵니다.
 
-> '왜'를 여러 번 묻기 → 이유 하나(Why) → 이룰 것 셋(What) → 방향 아홉(How) → 받을 것(항목 R) → 에이전트가 할 일(작업 T)과 그 순서 → 내보낸 뒤 볼 것(O)
+> '왜'를 여러 번 묻기 → 이유 하나(Why) → 이룰 것 셋(What) → 방향 아홉(How) → 받을 것(항목 R) → 전체 구조(부분과 연결) → 에이전트가 할 일(작업 T)과 그 순서 → 내보낸 뒤 볼 것(O)
 
 그림과 예로 보려면 화면이 낫습니다: **https://leojung617.github.io/project_playbook/** ([예로 보기](https://leojung617.github.io/project_playbook/example.html)). 저장소를 받았다면 `site/index.html`을 열어도 같습니다.
 
@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | --- | --- | --- | --- |
 | 정의 | `/playbook define` | 왜 하는지, 1-3-9 원칙, 범위, 위험 | 지시 파일의 1-3-9 원칙, PLAN.md 1~3 |
 | 조사 | `/playbook study` | 효과가 확인된 방법과 새로 만든다면의 방법을 견줘, 무엇으로 할지 | STUDY.md |
-| 설계 | `/playbook design` | 받을 것, 움직이는 방식, 작업의 순서와 동시에 할 수 있는 것 | PLAN.md 4, DESIGN.md, PROGRESS.md 2, OPERATE.md |
+| 설계 | `/playbook design` | 받을 것, 전체 구조(부분마다 맡은 일과 주고받는 것), 작업의 순서와 동시에 할 수 있는 것 | PLAN.md 4, DESIGN.md, PROGRESS.md 2, OPERATE.md |
 | 세팅 | `/playbook setup` | 에이전트가 일하고 증명할 수 있는 자리 | 돌아가는 명령, 필요한 도구와 연결(커넥터, MCP, 스킬), 검사, 권한 규칙 |
 | 만들기·검증 | `/playbook build` | 작업마다 만들고 증명하고 합치기. 항목마다 방향대로 가고 있는지, 끝에서 처음의 문제가 풀렸는지 | 결과물, 판정, 내보내기 |
 | 운영 | `/playbook operate` | 끝난 뒤에도 안전장치로 목적을 지키기, 배운 것을 규칙과 문서에 적기 | 돌아가는 안전장치, 드문 점검 |
@@ -72,7 +72,7 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | 지시 파일 (`CLAUDE.md`나 `AGENTS.md`, 프로젝트마다 하나) | 1-3-9 원칙, 명령, 파일을 봐서는 모르는 것, 일하는 규칙. 에이전트가 매번 읽는다 |
 | `PLAN.md` | 1 왜 하나 · 2 범위 · 3 위험 · 4 항목. 두 페이지를 넘기지 않는다 |
 | `STUDY.md` | 1 정한 것과 까닭 · 2 의심할 만한 곳 · 3 법과 약관 |
-| `DESIGN.md` | 1 전체 모양 · 2 여러 작업이 함께 지킬 약속 · 3 항목마다 움직이는 방식 |
+| `DESIGN.md` | 1 전체 구조 · 2 여러 작업이 함께 지킬 약속 · 3 항목마다 움직이는 방식 |
 | `PROGRESS.md` | 1 지금 · 2 작업과 순서 · 3 결정 · 4 배운 것 · 5 확인한 것 · 6 안전 확인 |
 | `OPERATE.md` (계속 쓰는 것만) | 1 점검하는 날과 시작하는 법 · 2 볼 것 · 3 하는 법 · 4 기록 · 5 끝낼 때 |
 
@@ -94,6 +94,8 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.0/AGENT_SETUP
 | 추측 | guess | 믿지만 확인하지 않은 것. `(추측)`이라고 적는다. 누가 직접 본 것만 사실이다 |
 | 계획 | plan | PLAN.md에만 쓰는 말 |
 | 항목 (R-01) | item | 사용자가 받아서 직접 확인할 수 있는 것 하나(기능 하나, 글 한 편) |
+| 전체 구조 | the whole | 결과물이 어떤 부분으로 되어 있고 무엇을 주고받는지 한 장에 그린 것. DESIGN.md의 1 |
+| 부분 | part | 전체 구조에서 맡은 일 하나를 하는 것. 하지 않을 일도 정해 둔다 |
 | 이러면 끝 | done when | 항목이나 작업이 끝났는지 가르는 한 문장. 사실이거나 아니거나 둘 중 하나 |
 | 작업 (T-01) | task | 에이전트가 새로 시작해 한 번에 끝내고 스스로 검사할 수 있는 일 하나 |
 | 먼저 있어야 할 것 | needs | 그것 없이는 작업을 정말 시작할 수 없는 것 |

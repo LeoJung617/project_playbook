@@ -1,5 +1,8 @@
 # Setup: a place where an agent can work and prove its work
 
+**Starts from:** DESIGN.md 1-3, PROGRESS.md 2 (what the tasks need, and the pace).
+**Leaves:** commands and permissions in the instruction file and the agent's settings.
+
 Once per project, after design, when it is known what the work needs. Called earlier, do what can already be decided. Merge into files that exist, never overwrite them. The user agrees first, usually with the design message: a short list of what goes where and what is left for them.
 
 1. **Commands.** An agent can only prove what it can run. Find or make these, try each one, and write them into the instruction file.

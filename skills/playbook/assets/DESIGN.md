@@ -7,12 +7,26 @@ title: <project name> DESIGN
 > How it works, seen from outside. Files and functions are decided when a task is built.
 
 ## 1. The whole
-<A small diagram or list: the parts, what goes from one to the next, which outside services are used.>
+<The picture: people and outside things at the edge, the parts in between, on every arrow what goes across. For example:>
+
+```
+shops ──sales files──▶ [reading] ──sales lines──▶ [sales table] ──totals──▶ [report] ──▶ shop owner
+                                                       ▲                                     │
+                                                 [product list] ◀──── names a new product ───┘
+```
+
+| Part | Its one job | Gets, from where | Hands on, to where | Must not; who alone may change it | For which What |
+| --- | --- | --- | --- | --- | --- |
+| <e.g. reading> | <turns each shop's file into the same kind of line> | <sales files, from the shops> | <sales lines, to the sales table> | <never drops a line in silence> | 1, 2 |
+
+- **One run through it:** <R-01 step by step: what sets it off, which part does what and hands on what, what the person sees>
+- **If a part fails:** <what the others do, and who hears of it>
+- **Outside things used:** <services, files, tools; what happens without them>
 
 - **Where outside input comes in, where secrets are kept, who may do what:** <only with extra care, PLAN.md section 2>
 
 ## 2. Shared rules
-What more than one task relies on. Whoever builds one part finds here exactly what the other parts expect. A change here means telling every task that uses it.
+What goes across the lines of the picture, and anything else more than one task relies on. Whoever builds one part finds here exactly what the other parts expect. A change here means telling every task that uses it.
 
 | Name | Exactly what | Used by |
 | --- | --- | --- |
