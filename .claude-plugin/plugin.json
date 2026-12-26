@@ -1,7 +1,7 @@
 {
   "name": "project-playbook",
   "displayName": "project_playbook",
-  "version": "8.0.0",
+  "version": "8.0.1",
   "description": "Project playbook: one skill that takes a project from five whys and a 1-3-9 principle (1 Why, 3 Whats, 9 Hows) through study, design, setup and build to operating it after release, with project document templates, tasks cut and ordered for agents, an independent reviewer, and hooks that protect existing tests and run a fast check",
   "author": {
     "name": "LeoJung617"

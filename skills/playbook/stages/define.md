@@ -6,13 +6,13 @@
 1. **Gather.** Read the answers to the start message and what already exists (files, messages, earlier work). Keep the user's reasons, wishes and worries in their own words.
 2. **Build the 1-3-9** as `principle.md` says ('Build it').
 3. **Say how it will be seen.** For each What, write what will be visible once it is met, so that someone else could tell: "she sees on Monday morning what to reorder", not "better overview". If only real use can show it, write that too.
-4. **Draft the scope and the risks** (PLAN.md sections 2 and 3, from `assets/PLAN.md`). Who will use it, where and on what device, once or kept running: guess what is cheap to correct and mark it `(guess)`.
+4. **Draft the scope and the risks** (PLAN.md sections 2 and 3, from `assets/PLAN.md`). Who will use it, where and on what device, once or kept running: guess what is cheap to correct and mark it `(guess)`. Ask in the message of step 6, do not guess, about a program, device or habit that the user's own daily part will depend on (what they open their files with, whether there is a printer).
    - Extra care: yes when payments, personal data or a live system are involved. It adds the lines on trust and access in DESIGN.md section 1 and one more security review before release.
    - Laws and terms: name what applies and where (personal data, copyright, rules of the field, AI). Study reads the text.
    - Risks: the three to five that would really hurt, each with the sign that it is happening.
    - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
 5. **Hold the result against the Whats.** Would the thing described in section 2 reach all three? If not, propose what would.
-6. **Show it once, then write.** In one message: what `principle.md` step 5 names, and before its last point, a line each: what we will have in the end, and how we will see that each What is reached; what we will not do; what you took as given (who uses it, where, for how long, which laws); the risk that matters most; what study will look into and how far (a few sources for each question, unless they want more), and, if you can start other agents, whether several may look at once (faster, more tokens). The user corrects it in one reply. What they say about their own wishes is settled. A guess about the world stays a guess until someone has looked, however sure they are; once that has happened, the next one takes its place in PLAN.md. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy the whole of `assets/PROGRESS.md` and fill in what is known, such as the pace if they named one.
+6. **Show it once, then write.** In one message: what `principle.md` step 5 lists, with what we are least sure of kept for the very end. Before that end, a line each: what we will have in the end, and how we will see that each What is reached; what we will not do; what you took as given (who uses it, where, for how long, which laws); the risk that matters most; what study will look into and how far (a few sources for each question, unless they want more), and, if you can start other agents, whether several may look at once (faster, more tokens). The user corrects it in one reply. What they say about their own wishes is settled. A guess about the world stays a guess until someone has looked, however sure they are. Once someone has, name the next most uncertain guess as the one we are least sure of in PLAN.md. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy the whole of `assets/PROGRESS.md` and fill in what is known, such as the pace if they named one.
 
 ## The instruction file
 
@@ -24,7 +24,7 @@ There is one per project, made from `assets/project-instructions.md`: the 1-3-9,
 
 ## When the project already has its 1-3-9
 
-A new request does not get a second one. Ask why the request matters until the answer is one of the Whats; then do steps 3-6 for this request only and add to PLAN.md. If the answer never reaches a What, that is a conflict: `principle.md`, 'When work conflicts with it'.
+A new request does not get a second one. Ask why the request matters until the answer is one of the Whats; then do steps 3-6 for this request only, showing only what it adds and not the 1-3-9 again, and add to PLAN.md. If the answer never reaches a What, or the request goes against a How, that is a conflict: settle it first (`principle.md`, 'When work conflicts with it'). Study and design follow for what is new in it, not for the whole again: a request that opens no question about how to do it needs only its item and its tasks (`stages/design.md`, parts 1 and 4), and they go into this same message.
 
 Next: `stages/study.md`, or the next stage of a custom choice.
 
@@ -35,4 +35,4 @@ Next: `stages/study.md`, or the next stage of a custom choice.
 - Deadline, what must be protected, laws and terms, and what happens after release each have an answer; "none" counts.
 - The result was held against the three Whats, and what will not be done is written.
 - Each risk has a response and a sign that it is happening.
-- Everything the user has not confirmed is marked as a guess.
+- Everything the user has not confirmed is marked as a guess, and so is everything about the world that nobody has looked at, even if the user is sure.

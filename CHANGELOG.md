@@ -4,6 +4,24 @@ Per version: **Changed**, **To do** (split by how you use it: plugin / copied fi
 
 Major = the external contract (README '함부로 바꾸면 안 되는 부분' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
 
+## 8.0.1 (2026-12-26)
+- Changed: Places where an agent that had only the skill got stuck or could go wrong. No heading, path or number changed.
+  - Moving between modes: from `principle only` to making something, a new request in the middle of building (study and design only for what is new in it), a changed Why (which documents and tasks to go through again), and finished work (no new study or design).
+  - Without other agents: the review is offered to the user once and nobody waits for it, and the user is asked to use the result before the release, because the builder cannot judge the purpose.
+  - An open `(human check)` does not stop a release the user has clearly said yes to; it gets a day.
+  - What a silent user does not decide now includes a change to an existing test that merely looks wrong.
+  - A finding that knocks out what the Why or a What stands on goes to the user at once, also in the middle of a task.
+  - Programs, devices and habits that the user's own daily part depends on are asked, not guessed.
+  - OPERATE.md alone is enough for a check round: when to stop, going back to what worked first, correcting instead of adding.
+  - Uncommitted changes: which are the user's and which are the agent's own.
+  - Sentences that had to be read twice.
+- To do:
+  - Plugin → `claude plugin update project-playbook`.
+  - Copied files or an uploaded account skill → replace the whole `playbook` folder (or upload the new playbook.zip).
+  - Projects already set up, project documents in progress → nothing.
+- Migration: Update the `Playbook` line. If you like, replace the 'One round' lines at the top of OPERATE.md with those of the new form.
+- Evidence: two trial runs on 2026-12-26 with nothing but the 8.0.0 skill (`eval/TASKS.md`, results log): a use-by list for a small restaurant from the first message to the release, and 15 situations answered from the files alone.
+
 ## 8.0.0 (2026-12-26)
 - Changed: The 1-3-9 Principle, until now a skill of its own, and the playbook are one, reviewed again from zero.
   - **Reason first.** A project starts with five whys down to its real reason, and from there 1 Why, 3 Whats and 9 Hows, written in full everyday sentences without a length limit. They live in the instruction file, all work is held against them, and they change only on the user's yes (`principle.md`). The three Whats take the place of the root needs (N-numbers).

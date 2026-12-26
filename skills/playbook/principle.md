@@ -8,7 +8,7 @@ The few things that must not get lost while the work changes. Read this to build
 
 It never grows. A line can be swapped, merged or reworded, but there is no second Why, fourth What or tenth How.
 
-It lives in one place, the block in the instruction file (form: `assets/project-instructions.md`), because the agent reads that file every time. Principle only and no instruction file yet: make one with just this block and the lines `Playbook` and `Apply: principle only`. Where no agent will work (a club, a move), any note that the people involved look at will do; there, one sentence for people takes the place of the `Rule` line: "When we want something that goes against a line, we first decide: keep the line, change it, or make an exception once." What the lines stand on is in PLAN.md section 1; changes and exceptions are in PROGRESS.md section 3. Without project documents, keep both in a short `PRINCIPLE-LOG.md` next to the block.
+It lives in one place, the block in the instruction file (form: `assets/project-instructions.md`), because the agent reads that file every time. Principle only and no instruction file yet: make one with just this block and the lines `Playbook` and `Apply: principle only`. Where no agent will work (a club, a move), any note that the people involved look at will do; there, one sentence for people takes the place of the `Rule` line: "When we want something that goes against a line, we first decide: keep the line, change it, or make an exception once." What the lines stand on is in PLAN.md section 1; changes and exceptions are in PROGRESS.md section 3. Without project documents, keep both in a short `PRINCIPLE-LOG.md` next to the block, and name that file in a line under it, so that the next session finds it.
 
 ## What a line stands on
 
@@ -58,7 +58,7 @@ Not "Reasons before requests", but "Do not start by making what was asked for. K
 
 Show, in one message:
 - the whys, from the request down to the Why, in two or three plain sentences;
-- the whole 1-3-9 in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt (the block that gets written has no marks; what is a guess stands in PLAN.md);
+- the whole 1-3-9 in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt. These marks are for this message: the block in the instruction file has none, because PLAN.md section 1 says what is a guess;
 - in depth, one line each: what the digging changed, and the other set of Whats that came close;
 - last, because it needs an answer: what you are **least sure of**, the guess that the most depends on, with the easiest way to find out. What the other lines stand on is written down, not shown.
 
@@ -90,9 +90,9 @@ Write an exception down (date, line, what). A third exception to the same line m
 
 ## Change a line
 
-1. Show the line with its neighbors (a How: its What and the other two Hows; a What: the Why and the other two Whats).
+1. Show the line with its neighbors (a How: its What and the other two Hows; a What: the Why and the other two Whats; the Why: the whole block).
 2. Ask what changed: has its reason fallen, or is it just in the way today? If the reason holds, say so once, and suggest an easier way to follow the line, or an exception. The user decides.
 3. Swap it, then look at what hangs on it. A How: does it still serve its What? A What: go through its three Hows, and ask whether the three Whats still reach the Why. The Why: the work gets a new foundation; show which lines still serve it and build the rest again.
 4. To add something, the user says what it replaces, or two lines are merged. Never append.
 5. Show the new block and write it only on the user's yes, even for wording. Raise the version (v2, v3), and write down the date, old → new, and the reason in the user's words.
-6. If there are project documents, go through what hung on the old line: how it will be seen (PLAN.md section 1), its items (section 4) and their open tasks.
+6. If there are project documents, go through what hung on the old line: how it will be seen (PLAN.md section 1), its items (section 4), what study and design chose because of it, their tasks, finished ones too, and the purpose in OPERATE.md (O-1). A new Why or What: go back to `stages/define.md` step 3 and take again only what no longer fits; what still serves stays.
