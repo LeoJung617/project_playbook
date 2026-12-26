@@ -35,6 +35,7 @@ D.phases.forEach((p, i) => {
   if (!en.checks.length) errs.push(`${p.id}: stages/${p.stage}.md에 '## ${CHECK_H}' 목록 없음`);
   if (en.checks.length !== p.checks.length) errs.push(`${p.id}: 화면 checks ${p.checks.length}개 ≠ stages/${p.stage}.md '${CHECK_H}' ${en.checks.length}개 (둘 다 고친다)`);
   if (en.finish.length !== p.finish.length) errs.push(`${p.id}: 화면 finish ${p.finish.length}개 ≠ stages/${p.stage}.md '${FINISH_H}' ${en.finish.length}개 (둘 다 고친다)`);
+  for (const k of ['do', 'leaves']) if (!(p.map || {})[k]) errs.push(`${p.id}: map.${k}(전체 흐름 그림) 없음`);
   if (!(p.src || []).length && !p.note) errs.push(`${p.id}: 출처도 근거 없음 메모도 없음`);
   (p.src || []).forEach(s => { if (!D.sources[s]) errs.push(`${p.id}: 없는 출처 ${s}`) });
   if (!p.stage || !stageFiles.includes(p.stage)) errs.push(`${p.id}: 없는 단계 절차 ${p.stage}`); else usedStages.add(p.stage);
@@ -120,12 +121,17 @@ const ul = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
 const box = (t, inner, cls = 'box') => `<div class="${cls}"><h3>${t}</h3>${inner}</div>`;
 const P = D.phases;
 const S = {};
-S.flow = `<p class="flow-line" aria-label="단계 순서">${P.map((p, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<a href="stages.html#${p.id}">${esc(p.name)}</a>`).join('')}</p>`;
+// 전체 흐름 한 장: 부탁에서 운영까지. 단계마다 하는 일, 넘기는 것, 내가 답하는 때(ask), 되돌아가는 때(loop). 원본은 catalog의 phases[].map.
+const head = (g, n) => g ? `<small class="when-g" style="--n:${n}">${esc(g)}</small>` : '';
+const later = P.findIndex(p => p.map?.group);
+S.overview = `<ol class="ov"><li class="grp">${head('시작할 때', later + 1)}<div class="ask"><b>내가 답하기</b>무엇을 원하는지, 왜 필요한지</div></li>${P.map(p => {
+  const m = p.map || {};
+  return `<li${m.group ? ' class="grp"' : ''}>${head(m.group, 1)}<a class="st" href="stages.html#${p.id}"><b>${esc(p.name)}</b><em>${esc(m.leaves)}</em><span>${esc(m.do)}</span>${m.loop ? `<span class="loop">${esc(m.loop)}</span>` : ''}</a>${m.ask ? `<div class="ask"><b>내가 답하기</b>${esc(m.ask)}</div>` : ''}</li>`;
+}).join('')}</ol>`;
 S.agent = `<p class="agent"><b>에이전트라면</b>: 이 화면은 사람용 요약입니다. 적용은 <a href="${RAW}AGENT_SETUP.md">AGENT_SETUP.md</a>를 읽고 그대로 따릅니다. 단계 절차 원문은 <a href="${REPO}/tree/v${D.version}/skills/playbook/stages">skills/playbook/stages/</a>, 양식은 <a href="${REPO}/tree/v${D.version}/skills/playbook/assets">skills/playbook/assets/</a>, 짧은 텍스트 요약은 <a href="llms.txt">llms.txt</a>.</p>`;
 S.words = D.words.map(([t, x]) => `<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join('');
 S.points = D.points.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('');
-S.modes = D.start.map(m => `<div class="mode"><h3>${esc(m.title)}</h3><p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol></div>`).join('');
-S['apply-flow'] = D.flow.map(x => { const [t, ...r] = x.split(': '); return `<li><b>${esc(t)}</b><span>${esc(r.join(': '))}</span></li>` }).join('');
+S.modes = D.start.map(m => `${m.install ? '<details class="mode"><summary>' : '<div class="mode">'}<h3>${esc(m.title)}</h3>${m.install ? '</summary>' : ''}<p>${esc(m.sub)}</p><ol>${m.steps.map(x => `<li><b>${esc(x.t)}</b>${(x.cmds || []).map(([w, c]) => `${w ? `<div class="who">${esc(w)}</div>` : ''}${code(c, w || x.t)}`).join('')}<p>${esc(x.d)}</p></li>`).join('')}</ol>${m.install ? '</details>' : '</div>'}`).join('');
 S.kinds = D.kinds.map(k => `<div class="path"><h3>${esc(k.title)}</h3><ul>${ul(k.steps)}</ul><p class="where">${esc(k.note)}</p></div>`).join('');
 S.map = P.map(p => `<a class="stp" href="#${p.id}" aria-current="false"><b>${esc(p.n)}</b><span${p.name.includes(p.n) ? ' hidden' : ''}>${esc(p.name)}</span><small>${esc(p.short)}</small></a>`).join('');
 S.stages = P.map((p, i) => {
@@ -158,6 +164,7 @@ S.meetings = D.meetings.map(x => row(x, ['언제', '정하는 것'])).join('');
 S.traits = D.traits.map(x => row(x, ['에이전트는', '그래서'])).join('');
 // 예로 보기: 부탁 → 왜 → 1-3-9 → 받을 것 → 작업 순서 → 검토 → 점검표가 한 줄로 이어지는 모습. 원본은 catalog의 example 하나.
 const X = D.example;
+S['ex-glance'] = `<ol class="gl">${X.glance.map(([id, t, x]) => `<li><a href="#${esc(id)}"><b>${esc(t)}</b><span>${esc(x)}</span></a></li>`).join('')}</ol>`;
 S['ex-note'] = esc(X.note);
 S['ex-why'] = `<div class="chain"><div><blockquote>${esc(X.asked)}</blockquote><dl>${X.whys.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('')}</dl></div><div class="whybox"><b>그래서 진짜 이유는 (Why)</b><p>${esc(X.why)}</p></div></div>`;
 S['ex-whats'] = X.whats.map(([w, hows], i) => `<div><b class="lab">What ${i + 1}</b><h3>${esc(w)}</h3><ul>${hows.map((h, j) => `<li><b>How ${i + 1}.${j + 1}</b> ${esc(h)}</li>`).join('')}</ul></div>`).join('');

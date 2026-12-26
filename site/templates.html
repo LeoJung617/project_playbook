@@ -72,19 +72,15 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .inst{margin-bottom:16px}.inst h3{font-size:15px;color:var(--acc);margin-bottom:6px}.inst .code pre{padding-right:84px}.inst p{margin:6px 0 0;color:var(--mute);font-size:14px}
 ul.after{margin:8px 0 0;padding-left:20px}ul.after li{margin:6px 0}
 .dark{background:var(--deep);color:#fff}.dark h2{color:#fff}
-ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:860px){ol.flow{grid-template-columns:minmax(0,1fr)}}
-ol.flow li{counter-increment:f;background:var(--card);border-radius:14px;padding:16px 18px 16px 58px;position:relative}
-ol.flow li::before{content:counter(f);position:absolute;left:18px;top:14px;font:700 28px/1 "Inter Tight",sans-serif;color:var(--acc)}
-ol.flow b{display:block;margin-bottom:4px}ol.flow span{color:var(--mute);font-size:15px}
 aside ul{margin:0;padding-left:18px}aside li{margin:4px 0}
 .cc{border:1px dashed var(--line);background:none!important}
 details.why summary{cursor:pointer;font:700 15px "Inter Tight","Noto Sans KR",sans-serif;color:var(--acc)}details.why span{display:block;margin-top:8px;font-size:14px}details.why .note{color:var(--mute)}details.why summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .tgroup{flex-basis:100%;font-size:13px;color:var(--mute);margin:10px 0 6px;font-weight:600}
 .jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}.jump a{color:#fff;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.modes{display:grid;gap:16px}
+@media(min-width:861px){div.mode ol{display:grid;grid-template-columns:3fr 2fr 3fr;gap:28px}}
 .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kinds .path{background:var(--card);border:0;margin:0;padding:20px 24px}.alt .kinds .path{background:var(--bg)}
-@media(max-width:860px){.modes,.kinds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.kinds{grid-template-columns:minmax(0,1fr)}}
 .mode{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:22px 24px}.mode:first-child{border-color:var(--acc)}
 .mode h3{font-size:22px;margin-bottom:4px}.mode>p{color:var(--mute);margin:0 0 16px}
 .mode ol{list-style:none;counter-reset:m;padding:0;margin:0}
@@ -108,7 +104,6 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:860px){.stage-art{grid-template-columns:minmax(0,1fr)}}
 a.stp{text-decoration:none}
 .lede{font-size:clamp(17px,2vw,20px)}
-.flow-line{font:700 clamp(16px,2vw,19px) "Inter Tight","Noto Sans KR",sans-serif;color:#fff;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 10px}.flow-line a{color:#fff;text-decoration:none;border-bottom:2px solid var(--lime)}.flow-line span{color:var(--lime)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid #ffffff55;color:#fff}.cta a.pri{background:var(--lime);color:var(--deep);border-color:var(--lime)}
 .agent{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:0}.words dt{font-weight:700;color:var(--deep)}.words dd{margin:2px 0 0;color:var(--mute);font-size:15px}
@@ -167,11 +162,29 @@ ol.tf{list-style:none;display:flex;align-items:center;gap:36px;padding:0;margin:
 .tf .t{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}.tf .t b{display:block;color:var(--acc);font-size:13px}
 @media(max-width:860px){ol.tf{flex-direction:column;align-items:stretch;gap:36px}.tf>li+li::before{content:"↓";left:50%;top:-31px;transform:translateX(-50%)}}
 @media(max-width:420px){.tf .g2{grid-template-columns:minmax(0,1fr)}}
+.me-key{background:var(--lime);color:var(--deep);border-radius:6px;padding:1px 7px;font-weight:600}
+ol.ov{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 22px;align-items:start}
+.ov>li{position:relative;padding-top:36px}.ov .when-g{position:absolute;top:0;left:0;width:calc(var(--n)*100% + (var(--n) - 1)*22px);border-bottom:2px solid var(--acc);padding-bottom:3px;font-weight:700;font-size:14px;line-height:1.4;color:var(--acc)}
+.ov .st{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--mute);text-decoration:none;font-size:14px;line-height:1.5}
+.ov .st:hover{border-color:var(--acc)}.ov .st:focus-visible,.gl a:focus-visible,.mode summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ov .st>b{font:700 18px/1.2 "Inter Tight","Noto Sans KR",sans-serif;color:var(--deep)}
+.ov em{font-style:normal;font-weight:700;color:var(--ink)}
+.ov .loop{color:var(--acc)}.ov .loop::before{content:"↻ "}
+.ov .ask{background:var(--lime);color:#14201c;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}.ov .ask b{display:block;font-size:13px;color:var(--deep)}.ov .st+.ask{margin-top:8px}
+.ov>li+li>.st::before{content:"→";position:absolute;left:-19px;top:48px;color:var(--acc);font-size:17px;line-height:1}
+@media(max-width:1000px){ol.ov{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:14px}.ov>li{padding-top:0}.ov .when-g{position:static;display:block;width:auto;border:0;padding:0 0 3px}
+.ov .st{flex-flow:row wrap;gap:0 10px;padding:7px 12px 8px;align-items:baseline;line-height:1.42}.ov .st>b{font-size:16px}.ov .st>span{flex-basis:100%}
+.ov .ask{padding:5px 12px}.ov .ask b{display:inline;margin-right:8px}.ov .st+.ask{margin-top:4px}
+.ov>li+li>.st::before{content:none}.ov>li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-16px;color:var(--acc);font-size:14px;line-height:1.2}}
+details.mode summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;min-height:32px}details.mode summary::-webkit-details-marker{display:none}details.mode summary::before{content:"+";font:700 22px/1 "Inter Tight",sans-serif;color:var(--acc);width:16px}details.mode[open] summary::before{content:"−"}details.mode{align-self:start}
+ol.gl{list-style:none;margin:16px 0 0;padding:0}.gl li{position:relative}.gl li+li{margin-top:18px}.gl li+li::before{content:"↓";position:absolute;top:-19px;left:24px;color:var(--acc);font-size:15px;line-height:1.3}
+.gl a{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 14px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:15px}.gl a:hover{border-color:var(--acc)}.gl b{color:var(--deep)}
+@media(max-width:560px){.gl a{grid-template-columns:5.4em minmax(0,1fr);padding:9px 12px;font-size:14px}}
 </style><script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="templates">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html">처음</a><a href="example.html">예로 보기</a><a href="how.html">적용 방식</a><a href="stages.html">단계</a><a href="principles.html">근거</a><a href="templates.html" aria-current="page">양식·절차</a></div></div></nav>
+<nav class="top" aria-label="페이지"><div class="wrap"><a class="brand" href="index.html">Project Playbook</a><div class="links"><a href="index.html">처음</a><a href="stages.html">단계</a><a href="example.html">예로 보기</a><a href="how.html">적용 방식</a><a href="principles.html">근거</a><a href="templates.html" aria-current="page">양식·절차</a></div></div></nav>
 <header class="band pagehead"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › 양식·절차</p><h1>양식과 절차 원문</h1><p class="sub">프로젝트 문서 양식과 단계 절차를 열어 보거나 복사하는 곳</p></div></header>
 <main id="main">
 <section class="band" id="templates"><div class="wrap two">
