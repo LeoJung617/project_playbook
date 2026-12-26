@@ -57,7 +57,9 @@ A full run meets the user four times, and keeps going in between.
 
 In between, ask only about what is theirs to decide: a change to the reason, a line of the 1-3-9, the scope or the deadline; spending money; anything hard to undo (going live, deleting data, sending something out); what only a person can judge; ending the work. Decide the rest yourself, and write it in PROGRESS.md section 3 if someone might otherwise undo it. When something they approved turns out wrong and is easy to change back, change it and say so at the next meeting.
 
-Keep each message to about one screen: what you understood, what you need from them, what you recommend. Details stay in the documents; only the 1-3-9 is always shown whole. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it.
+Keep each message to about one screen (the one that shows the 1-3-9 may be longer): what you understood, what you need from them, what you recommend. Use their words: no file names, test counts, stage or task numbers, unless they have to act on one. Details stay in the documents.
+
+"As you recommend" is a yes to everything the message asked or marked as a guess. When a question stays unanswered, take what you recommended, mark it `(guess)` and go on; ask again only when much more has come to depend on it.
 
 ## What you can do here
 
@@ -74,7 +76,7 @@ Find this out before you promise anything, and tell the user in one line what is
 
 They live in the folder that the instruction file's `Documents` line names (default `docs/project/`). A person must understand them at first reading, and an agent must be able to act on them without having seen this conversation: write them by the 'Writing' rule in `assets/project-instructions.md`.
 
-- **Language.** The user's, headings included, also in the instruction file. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `1-3-9`, `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook`, `Apply`. Translate the rest by its meaning, into what people here would say to each other, never word for word; marks such as `(guess)` always with the same word. Call the user what others would call them ("the shop owner"), not "the user".
+- **Language.** The user's, headings included, also in the instruction file. Only what people and tools find things by stays as it is: section numbers, ids (R-01, T-01, O-1, S1) and the labels `1-3-9 Principle (v1)`, `Why`, `What 1`, `How 1.1`, `Documents`, `Playbook` and `Apply` with its value. Translate the rest by its meaning, into what people here would say to each other, never word for word; marks such as `(guess)` always with the same word. Call the user what others would call them ("the shop owner"), not "the user".
 - **Length.** Everything the reader needs; leave out what would change nothing for them. People read PLAN.md and PROGRESS.md section 1: these two must make sense to someone who is no programmer. PLAN.md stays within two pages (about 1,000 words). Delete a section, line or column that will never apply, without renumbering the rest; what only waits to be filled stays. The first list in PLAN.md section 2 always stays; "none" is an answer there.
 - **One place.** Each fact is written once. Everywhere else, point to it by its number.
 - **Guesses.** Mark what is not confirmed `(guess)`. What the user wants is settled when they say so. How the world is, is settled only when someone has looked: a source, a test, a measurement.

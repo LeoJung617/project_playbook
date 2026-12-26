@@ -57,8 +57,8 @@ Not "Reasons before requests", but "Do not start by making what was asked for. K
 ### 5. Confirm in one go
 
 Show, in one message:
-- the chain of whys, from the request to the Why, in one line;
-- the whole 1-3-9 in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt;
+- the whys, from the request down to the Why, in two or three plain sentences;
+- the whole 1-3-9 in full sentences, also when it takes more than a screen (the `Rule` line is for the agent; leave it out here). Say once that it is a draft, and mark `(guess)` only the lines you really doubt (the block that gets written has no marks; what is a guess stands in PLAN.md);
 - in depth, one line each: what the digging changed, and the other set of Whats that came close;
 - last, because it needs an answer: what you are **least sure of**, the guess that the most depends on, with the easiest way to find out. What the other lines stand on is written down, not shown.
 

@@ -5,7 +5,7 @@ Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md s
 ## 1. Items: what the user gets
 
 - An item (R) is something the user can see and check by itself: one feature, one article. Cut thin slices that work from end to end, not layers (data, server, screen).
-- R-01 is the thinnest version that works from end to end and goes through the riskiest guess that making something can test, so that a wrong guess shows early.
+- R-01 is the thinnest version that works from end to end and goes through the riskiest guess that making something can test, so that a wrong guess shows early. In a game that guess is usually that it is fun: R-01 is a small playable version, and a person plays it `(human check)`.
 - *Done when* is a sentence that is simply true or false, best one that a command can settle. Where only a person can tell, add `(human check)`.
 - Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
 - Priority: must / nice / later. If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the laters before moving dates.
