@@ -6,22 +6,22 @@ title: <project name> PROGRESS
 
 > Where the work stands. Every session starts here.
 
-## 1. Now
-- **Done:**
-- **Next:**
-- **Watch out:**
-- **Waiting for the user:**
+## 1. Now (<date>)
+- **What works now:** <in words, for someone who only wants to know how far it is>
+- **What comes next:**
+- **For the user to do or decide:** <now, or later with the date; or "nothing">
+- **For the next session:** <what is still out and where its answer will be, what to do first, traps>
 
-(as of <date>; about ten lines in all, rewritten each time, not added to)
+(about ten lines in all, rewritten each time, not added to)
 
 ## 2. Tasks
-**Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 <name> → T-05 end of the milestone
+**Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 join → T-05 finish: reviews, safety, rehearsal, release
 **Pace:** one at a time / together, up to <N> (the user's choice, can change at any time)
 
 | Task | For | Needs | Touches | Done when | State |
 | --- | --- | --- | --- | --- | --- |
 | T-01 <result> | R-01 | nothing | <files, folders, outside things> | <command, or what can be seen> | ready |
-| T-05 end of the milestone | all | all tasks | the documents, what the reviews find | sections 5 and 6 are complete, the user said yes to the release | waiting |
+| T-05 finish | all | all tasks | the documents, what the reviews find | sections 5 and 6 are complete, the user said yes to the release | waiting |
 
 `→` the left side has to be finished first · `( )` can run at the same time · `(user)` only the user can do it
 State: waiting (for what) / ready / in work (who) / done (its check passed) / stuck (why). An item counts as done only when section 5 says so.
@@ -38,7 +38,7 @@ Only what someone would otherwise undo or ask again, and what no other document 
 ## 5. Checked
 | What | Result | Proof | Looked at by | Date |
 | --- | --- | --- | --- | --- |
-| R-01 | met / not met / only use can show: look at <what> by <date> | <command and what it printed, or a link; what was fixed since> | independent / not independent / the user | |
+| R-01 | met / not met / only use can show: look at <what> by <date> | <command and what it printed, or a link; what was fixed since, and whether anyone looked at that> | independent / not independent / the user | |
 | What 1 | | | | |
 | Why | | | | |
 
@@ -55,4 +55,4 @@ Complete before every release, with proof. What is known earlier, such as which 
 | S6 | The laws and terms in PLAN.md section 2 were read again in the current official text | | |
 
 - Writing and other results without code: S1 by reading; for S3, the right people can see it, and nobody's text, photo or real name is used without permission.
-- Protection level high: also go through the OWASP Top 10:2025, and get one security review from someone who has not seen the work.
+- Extra care (PLAN.md section 2): also go through the OWASP Top 10:2025, and get one security review from someone who has not seen the work.

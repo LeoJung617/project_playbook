@@ -4,7 +4,7 @@ Starts when something has been released. Kept running: switch the rounds on, the
 
 ## Switch it on (right after the first release)
 
-A round that nobody starts does not exist. Fill in OPERATE.md section 1: the owner, the first date, and how a round starts by itself. A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project and that its report arrived. Where that is not possible, ask the user to put the date in their calendar.
+A round that nobody starts does not exist. Fill in OPERATE.md section 1: the owner, the first date, and how a round starts by itself. A scheduled run is best: give the scheduler the sentence written there, let it do one trial run, and check that it could read the project and that its report arrived. Where that is not possible, ask the user to put the date in their calendar. Then this work is finished until the next round: PROGRESS.md section 1 says so, with the date.
 
 ## One check round
 
@@ -31,7 +31,7 @@ At the end of a milestone or the project, and briefly in every round. Collect: w
 | A row that was fine many rounds in a row | look less often |
 | A rule, row, section, hook or document nobody used | delete it |
 
-A single mishap needs no rule. Look also for lines in the instruction file that are out of date, contradict each other or point to missing files. Show the changes in one table and make the ones the user confirms.
+A single mishap needs no rule. Look also for lines in the instruction file that are out of date, contradict each other or point to missing files. Show the changes in one table, in the release message or in the report of the round, and make the ones the user confirms.
 
 ## End it
 

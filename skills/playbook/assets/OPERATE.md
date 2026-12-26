@@ -18,7 +18,7 @@ title: <project name> OPERATE
 ## 2. What to watch
 | No. | What | Sign that it is no longer right | How to look | How often | What to do then |
 | --- | --- | --- | --- | --- | --- |
-| O-1 | The purpose: <the Why>. Is it still needed, does this still do it? | <e.g. nobody opened it this month> | | | new start from define, or end it (section 5); the owner decides |
+| O-1 | The purpose: <the Why>. Is it still needed, and does this still do it? | <e.g. nobody opened it this month> | | | start again from the why, or end it (section 5); the owner decides |
 | O-2 | <e.g. the product list> | <e.g. a sale with an unknown product> | <command> | | <what to change and where; who says yes> |
 
 What usually goes stale: libraries, outside services and models · stored data, backups · lists, prices, limits, laws

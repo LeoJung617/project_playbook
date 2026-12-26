@@ -1,6 +1,6 @@
 # <project name>: <what it is and for whom, in one sentence>
 
-## 1-3-9 Principle (v1)
+## 1-3-9 Principle (v1): what must not get lost while the work changes
 Why: <one or two full sentences, as you would say it to a colleague: what goes wrong today, and what has to change>
 
 What 1: <a full sentence: what is true once this is reached>
@@ -22,8 +22,8 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 
 ## Project
 - Documents: docs/project/ (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: check rounds). The original is here; copies: <where, refreshed when; or delete>. Start every session with PROGRESS.md sections 1 and 4.
-- Playbook: 8.0.0 (the edition in use)
-- Apply: full, why in depth (or `custom: <parts kept>`, `principle only`, `skip`)
+- Playbook: 8.0.0 (the edition of the project playbook in use)
+- Apply: full, why in depth (how much of it this project uses; or `custom: <parts kept>`, `principle only`, `skip`)
 
 ## Commands
 - Run: <command> · like a user: <command or steps>
@@ -36,10 +36,10 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 - <what the files do not show: decisions, old patterns not to copy, traps>
 
 ## Working rules
-- **Writing.** For people and agents alike, in the user's language. The main thing first; full sentences in everyday words, the way you would explain it to a colleague, not strings of nouns; a special word explained once. Enough that nobody has to ask back, and nothing more. One thing always has one name, written next to its number (R-02 shop import). Exact paths, commands, numbers and dates.
+- **Writing.** For people and agents alike, in the user's language. The main thing first; full sentences in everyday words, the way you would explain it to a colleague, not strings of nouns; a special word explained once. Enough that nobody has to ask back, and nothing more. One thing always has one name, and a number never stands without it (R-02 <its name>). Exact paths, commands, numbers and dates.
 - **Proof.** Before saying that something is done, run the check and report the command with its result. Say what could not be run, and mark what is only a guess.
 - **Tests.** Never change, delete or skip a test to make it pass. A test changes only when PLAN.md or DESIGN.md now asks for something else; if one merely looks wrong, stop and ask.
 - **Scope.** Do the task and nothing more; suggest the rest. Small commits. Before adding a dependency, make sure that it really exists and is looked after.
 - **Hard to undo.** Ask before going live, deleting data, sending something out or paying. Never print secrets.
-- **Documents.** Update them in the same commit as the work. Design and tasks live only there; when another skill or tool wants its own file for them, put the content here instead.
+- **Documents.** Update them in the same commit as the work (with a work order: report what has to change instead). Design and tasks live only there; when another skill or tool wants its own file for them, put the content here instead.
 - **Other systems** (storage rules, a memory or record tool, if connected). Follow them where they add something: a place, a field, a stricter safety rule. If they would change the stages, the documents or what counts as done, ask.

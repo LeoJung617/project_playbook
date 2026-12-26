@@ -15,7 +15,7 @@ Follows the flow in PROGRESS.md section 2 to its last task, at the pace the user
 A fresh start is best: an agent that gets only its work order, or a new session. A chain of small tasks can stay in one conversation; hand over before it gets long.
 
 1. **Look around.** Read PROGRESS.md sections 1 and 4, the task's row, and its item in PLAN.md section 4 and DESIGN.md. Run the full check. If it already fails, write that down and settle it before you build on top. Half-done work that nobody committed: prove it as if it were yours (step 4), or start the task again.
-2. **Check first.** Turn *Done when* into a check and see it fail for the right reason; a test written afterwards fits the code, not the goal. For writing, the check is *Done when* as yes/no questions, completed before the text is written. For a throwaway try, one line on how you will tell is enough. A test that was there before changes only when PLAN.md or DESIGN.md now asks for something else, and the commit says so. If it merely looks wrong, stop and ask.
+2. **Check first.** Turn *Done when* into a check and see it fail for the right reason; a test written afterwards fits the code, not the goal. For writing, the check is *Done when* as yes/no questions, completed before the text is written. For a throwaway try, one line on how you will tell is enough. A test that was there before changes only when PLAN.md or DESIGN.md now asks for something else (and was not changed just for the test), and the commit says so. If it merely looks wrong, stop and ask.
 3. **Make it.** Besides the project documents, change only what *Touches* names. What else needs changing becomes a note or a task of its own. If the behavior in DESIGN.md turns out wrong, correct it there first.
 4. **Prove it.** Run the task's check, then the full check. While fixing, run only what failed. When the same fix has failed twice, stop, write down what you tried and look for the cause.
 5. **Save it.** One commit: the work and the task's state (PROGRESS.md section 2), with the commands you ran and what they printed in the message. Add a lesson if the next task could fall into the same hole. Stopping, waiting or handing over: rewrite section 1 too.
@@ -34,15 +34,15 @@ When the pace is together and the flow has a bracket. One agent leads: it gives 
    Work in: your own copy, branch <name> from commit <id>
    Read first: <instruction file>; DESIGN.md section 2 and R-02; <files>
    Change only: <Touches>. If something else needs a change, leave it and report it.
-   Done when: <command, or what can be seen>. Run it and paste what it printed.
+   Done when: <command, or what can be seen>. Run it and the full check, and paste what they printed. What fails outside your area, report; do not fix it.
    Stop and report if: the check cannot run, you need something outside your area, or the same fix failed twice.
    Send back in about 15 lines: the result, the files changed, what the check printed, what surprised you.
    Commit your work. Do not edit the project documents.
    ```
 
 3. Start them together, each in its own copy, no more than the agreed number at once. If you cannot start agents, give the user the work orders to paste into other sessions.
-4. Read each report: does it prove *Done when*, and did the work stay inside its area? If not, send it back once with a better order. After a second failure, do it yourself or ask.
-5. Do the joining task: bring in one copy at a time, run the full check after each, and settle clashes by DESIGN.md.
+4. Read each report: does it prove *Done when*, and did the work stay inside its area? If not, send it back once with a better order; after a second failure, do it yourself or ask. What fails outside its area is yours, in the joining task.
+5. Do the joining task: bring in one copy at a time and run the full check after each. Where parts, or the tests that came with them, contradict each other, DESIGN.md decides. Then remove the copies.
 6. Update the states in PROGRESS.md and go on with the flow.
 
 ## Review: every item, by someone who did not build it
@@ -52,7 +52,7 @@ When all tasks of an item are done; if each review costs a new session, several 
 1. **Independent**: an agent or a new session that has not seen the work. Give it `assets/reviewer.md` and only these: the items' rows in PLAN.md section 4, their part of DESIGN.md, S1-S6 (PROGRESS.md section 6), OPERATE.md section 2 if there is one, the changed files or the text, and the commands to run; a copy of its own, when something else runs at the same time. In Claude Code with this plugin, that is the `reviewer` agent.
 2. **Own second look**, noted as "not independent": read only *Done when* and the changes, as if for the first time, and list what is missing. Then ask the user to look, and say at what.
 
-Fix what is wrong or unsafe, starting with a check that shows it where a command can. What works as designed but could still do harm goes to the user; matters of taste are left alone. A fix that a check proves is done. When the fixes changed more than a check can prove, have what changed looked at once more (of a text that fits on a few pages, the whole), and only once. Fix what that look still finds, and say in the release message what nobody has looked at since. Then add the item's row to PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked; ask for it in one line.
+Fix what is wrong or unsafe, starting with a check that shows it where a command can. What works as designed but could still do harm goes to the user; matters of taste are left alone. A fix that a check proves is done. When the fixes changed more than a check can prove, have what changed looked at once more (of a text that fits on a few pages, the whole), and only once. Fix what that look still finds, and say in the release message what nobody has looked at since. Then add the item's row to PROGRESS.md section 5. An item marked `(human check)` is done only when the person has looked and answered exactly that; ask in one line.
 
 ## The end of a milestone or the project
 
@@ -60,8 +60,8 @@ The last task in the flow.
 
 1. **The purpose.** That every item is done does not prove that the Why is met. Someone who did not build it gets `assets/reviewer.md`, the real result, and the Why and the three Whats with how each was to be seen (PLAN.md section 1), uses the result first, and then judges: met, not met, or only real use can show. This can happen at the same time as the last item review, but not by the same agent: whoever has read the design no longer sees the result as its user does. One row each in PROGRESS.md section 5. Not met because of a fault: fix it. Not met although all works as designed: the work is not done; tell the user and propose a new item, or going back to define. Only real use can show: agree with the user what to look at and by when; release does not wait for it.
 2. **Safety.** When the last fix is in, complete S1-S6 in PROGRESS.md section 6, each with proof. A "no" that can hurt someone stops the release; any other "no" goes into the release message. For S5, take the result back once, where that is safe: a copy, a draft, a test place.
-3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it, with a trial change on a copy and, if there are backups, one restore. What has never been tried does not count as existing. Log it.
-4. **Release.** Show the user in one message what was made, what the checks found, and how it goes out and comes back. After their yes, do what the release lines in PLAN.md section 4 say; then look at what they name. Without a yes, write "waiting for the user" in PROGRESS.md section 1 and stop there.
+3. **Rehearsal** (kept running). Do one check round exactly as OPERATE.md says, as far as it can be done before anyone uses it. On a copy, make one of the changes that section 2 asks for (a new product in the list, a new limit) and, if there are backups, restore one. What has never been tried does not count as existing. Log it.
+4. **Release.** Show the user in one message what was made, what the checks found, how it reaches the people who use it and how it is taken back, and what you would change in how the work is done (`stages/operate.md`, 'Learn'), if anything. After their yes, do what PLAN.md section 4 says under the items; then look at what it names. "As you recommend" is a yes when you recommended the release. Without a yes, write in PROGRESS.md section 1 that this waits for the user, and stop there.
 5. Go on with `stages/operate.md`. If that was left out, the project ends here: hand over the result, and say in PROGRESS.md section 1 that it is finished.
 
 ## Before you finish
@@ -78,4 +78,4 @@ The last task in the flow.
 - Each What and the Why were judged on the real result by someone who did not build it, one row each.
 - S1-S6 are answered with proof, and taking the result back was tried once where it is safe.
 - If it is kept running, one check round was rehearsed as OPERATE.md says and logged.
-- The user said yes to the release. What the release lines name was looked at right after, or the user knows what to look at and when.
+- The user said yes to the release. What PLAN.md names to look at first was looked at, or the user knows what to look at and when.

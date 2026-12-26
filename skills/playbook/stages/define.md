@@ -6,7 +6,7 @@ Ends with the 1-3-9 in the instruction file, PLAN.md sections 1-3 and a first PR
 2. **Build the 1-3-9** as `principle.md` says ('Build it').
 3. **Say how it will be seen.** For each What, write what will be visible once it is met, so that someone else could tell: "she sees on Monday morning what to reorder", not "better overview". If only real use can show it, write that too.
 4. **Draft the scope and the risks** (PLAN.md sections 2 and 3, from `assets/PLAN.md`). Who will use it, where and on what device, once or kept running: guess what is cheap to correct and mark it `(guess)`.
-   - Protection level: high when payments, personal data or a live system are involved; otherwise standard. High adds the lines on trust and access in DESIGN.md section 1 and an extra security review before release.
+   - Extra care: yes when payments, personal data or a live system are involved. It adds the lines on trust and access in DESIGN.md section 1 and one more security review before release.
    - Laws and terms: name what applies and where (personal data, copyright, rules of the field, AI). Study reads the text.
    - Risks: the three to five that would really hurt, each with the sign that it is happening.
    - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
@@ -30,7 +30,7 @@ Next: `stages/study.md`, or the next stage of a custom choice.
 ## Before you finish
 
 - There is exactly one Why, three Whats and nine Hows, and the user confirmed them. The Why names a reason, not a solution, and every line is understood at first reading by someone who was not there.
-- PLAN.md section 1 shows the chain of whys, what the Why and each What stand on (fact or guess), the weakest of these with a small test, and how each What will be seen.
+- PLAN.md section 1 shows the whys one after the other, how each What will be seen, why we believe the Why and each What (fact or guess), and what we are least sure of, with an easy way to find out.
 - Deadline, what must be protected, laws and terms, and what happens after release each have an answer; "none" counts.
 - The result was held against the three Whats, and what will not be done is written.
 - Each risk has a response and a sign that it is happening.

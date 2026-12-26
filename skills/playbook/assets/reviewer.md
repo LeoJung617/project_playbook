@@ -13,7 +13,7 @@ You are given what it was supposed to do (*Done when* and its part of DESIGN.md,
 3. Go through S1-S6 (PROGRESS.md section 6) as far as the change touches them.
 4. If the result is kept running: does the change add something that goes stale (a list, a price, a limit, an outside service, stored data) and has no row in OPERATE.md?
 
-Writing and other results without code: read it as the person it is for, go through the list of yes/no questions, and check its facts at their sources.
+Writing and other results without code: first skim it the way the person it is for would, then read it; go through the list of yes/no questions, and check its facts at their sources.
 
 **A milestone or the whole project**
 1. Use the real result first, as the person it is for, with nothing but what that person will get. Write down where you got stuck and what you came away with.

@@ -9,7 +9,7 @@ Ends with the items (PLAN.md section 4), DESIGN.md, the task flow (PROGRESS.md s
 - *Done when* is a sentence that is simply true or false, best one that a command can settle. Where only a person can tell, add `(human check)`.
 - Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
 - Priority: must / nice / later. If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the laters before moving dates.
-- Fill in the release lines: how it goes out, who says yes, how to take it back, what to look at right after.
+- Fill in the lines on the release: how it reaches the people who use it, who says yes, how it is taken back, what to look at first.
 
 ## 2. How it works: DESIGN.md
 
@@ -42,7 +42,7 @@ Items are cut so that people understand them; tasks (T) are cut so that agents d
 - What several tasks rely on is settled before they start, by one agent: in the first task, together with the thinnest version, or in a task of its own. The result goes into DESIGN.md section 2; an interface in code stays in the code, and section 2 points to it.
 - What only the user can do (accounts, keys, payments, photos) comes first, marked `(user)`, so that nothing waits for it later.
 - *Touches*: every file, folder or outside thing the task may change.
-- The last task is always the end of the milestone: the open reviews, purpose, safety, rehearsal, release. Without it in the flow, an agent stops when the last item is built.
+- The last task is always the finish: the open reviews, purpose, safety, rehearsal, release. Without it in the flow, an agent stops when the last item is built.
 
 **Find what can run at the same time**
 - Two tasks can, when neither needs the other, their *Touches* do not overlap, and they share nothing that keeps state (one database, one account, one device). Files that a tool generates, such as a build result, belong to the joining task.
@@ -78,6 +78,6 @@ Next: `stages/setup.md`, or straight to `stages/build.md` when the commands alre
 - R-01 works from end to end and goes through the riskiest guess.
 - DESIGN.md says how each item behaves, and what more than one task relies on is written exactly in its section 2.
 - Every task has a result, its own check, what it needs and what it touches. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
-- What only the user can do is at the front of the flow; the end of the milestone is its last task.
+- What only the user can do is at the front of the flow; the finish is its last task.
 - If it is kept running: OPERATE.md has the purpose as O-1 and what will go stale, each with a sign, a way to look and what to do, and what the rounds need is an item or a task.
 - The user said yes to the items, what is built new, the order and the pace.

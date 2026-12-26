@@ -9,7 +9,7 @@ title: <project name> DESIGN
 ## 1. The whole
 <A small diagram or list: the parts, what goes from one to the next, which outside services are used.>
 
-- **Where outside input comes in, where secrets are kept, who may do what:** <only when the protection level is high>
+- **Where outside input comes in, where secrets are kept, who may do what:** <only with extra care, PLAN.md section 2>
 
 ## 2. Shared rules
 What more than one task relies on. Whoever builds one part finds here exactly what the other parts expect. A change here means telling every task that uses it.
