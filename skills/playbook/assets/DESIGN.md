@@ -23,7 +23,7 @@ shops ──sales files──▶ [reading] ──sales lines──▶ [sales tab
 - **If a part fails:** <what the others do, and who hears of it>
 - **Outside things used:** <services, files, tools; what happens without them>
 
-- **Where outside input comes in, where secrets are kept, who may do what:** <only with extra care, PLAN.md section 2>
+- **Where outside input comes in, where secrets are kept, who may do what, what someone could be after, what we do not protect against and why:** <only with extra care, PLAN.md section 2>
 
 ## 2. Shared rules
 What goes across the lines of the picture, and anything else more than one task relies on. Whoever builds one part finds here exactly what the other parts expect. A change here means telling every task that uses it.

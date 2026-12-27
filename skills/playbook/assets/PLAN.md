@@ -35,7 +35,7 @@ title: <project name> PLAN
 - **Once it is out:** <used once; or kept running, until when, and who hears from it when something is no longer right>
 
 Only if it matters here, otherwise delete:
-- **Quality that counts:** <speed, accessibility, languages>
+- **Quality that counts:** <speed, accessibility, languages; as a number where it can be measured, and how: "a page opens within half a second on her phone", not "fast">
 - **Words used here:** <a word that means something else here than in everyday life: its one meaning>
 
 ## 3. Risks

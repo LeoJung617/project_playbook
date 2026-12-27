@@ -1,7 +1,7 @@
 # Define: why we do this, and how we will see that it worked
 
 **Starts from:** the user's request.
-**Leaves:** the 1-3-9 in the instruction file, PLAN.md 1-3, PROGRESS.md 1. No solutions, items or tasks yet.
+**Leaves:** the 1-3-9 in the instruction file, PLAN.md 1-3, PROGRESS.md 1. No solutions, items or tasks yet, unless the stages that make them were left out (`stages/build.md`, 'A stage was left out').
 
 1. **Gather.** Read the answers to the start message and what already exists (files, messages, earlier work). Keep the user's reasons, wishes and worries in their own words.
 2. **Build the 1-3-9** as `principle.md` says ('Build it').
@@ -12,7 +12,7 @@
    - Risks: the three to five that would really hurt, each with the sign that it is happening.
    - Offer a cost and benefit check when money is spent or earned, or the work takes weeks. If they want it, it becomes a question for study.
 5. **Hold the result against the Whats.** Would the thing described in section 2 reach all three? If not, propose what would.
-6. **Show it once, then write.** In one message: what `principle.md` step 5 lists, with what we are least sure of kept for the very end. Before that end, a line each: what we will have in the end, and how we will see that each What is reached; what we will not do; what you took as given (who uses it, where, for how long, which laws); the risk that matters most; what study will look into and how far (a few sources for each question, unless they want more), and, if you can start other agents, whether several may look at once (faster, more tokens). The user corrects it in one reply. What they say about their own wishes is settled. A guess about the world stays a guess until someone has looked, however sure they are. Once someone has, name the next most uncertain guess as the one we are least sure of in PLAN.md. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy the whole of `assets/PROGRESS.md` and fill in what is known, such as the pace if they named one.
+6. **Show it once, then write.** In one message: what `principle.md` step 5 lists, with what we are least sure of kept for the very end. Before that end, a line each: what we will have in the end, and how we will see that each What is reached; what we will not do; what you took as given (who uses it, where, for how long, which laws); the risk that matters most; what study will look into and how far (a few sources for each question, unless they want more), and, if you can start other agents, whether several may look at once (faster, more tokens). The user corrects it in one reply. Once someone has looked at a guess, name the next most uncertain one as the one we are least sure of in PLAN.md. Then write PLAN.md, the instruction file as below, and PROGRESS.md: copy the whole of `assets/PROGRESS.md` and fill in what is known, such as the pace if they named one.
 
 ## The instruction file
 

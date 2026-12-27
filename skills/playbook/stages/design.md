@@ -42,11 +42,11 @@ Only when the result is kept running. Draft it now, from `assets/OPERATE.md` (it
 
 ## 4. Tasks: the same work, cut for agents
 
-Items are cut so that people understand them; tasks (T) are cut so that agents do them well. An agent starts without memory, does what the task says and nothing more, proves things by running them, and can work next to copies of itself.
+Items are cut so that people understand them; tasks (T) are cut so that agents do them well. An agent starts without memory, proves things by running them, and can work next to copies of itself.
 
 **Cut**
 - One task is what one agent can finish from a fresh start, with a check of its own. No check of its own: join it to its neighbor. Several areas at once, or the whole project needed in mind: split it.
-- Name the result, not the activity: "orders from shop A arrive in the common table", not "work on the import".
+- Name the result, not the activity: "orders from shop A arrive in the common table", not "work on the import". Say also where to look and what must hold, and leave the steps to whoever does it; a step belongs in the task only when it is a rule itself.
 - Cut by content, not by role. Whoever makes a thing also writes its test or checks its facts; with one agent to write, one to test and one to fit it together, each loses what the others knew.
 - When one task is enough for an item, leave it at one.
 
@@ -65,7 +65,7 @@ Items are cut so that people understand them; tasks (T) are cut so that agents d
 - After a group that ran at the same time comes a task that joins it: bring the parts together, run the full check, look at the whole.
 - For the riskiest open question, two or three throwaway tries at the same time can settle it faster than one long one. Keep the best, delete the rest.
 
-**Check the flow.** Build it from *Needs*, not from a feeling: first every task that needs nothing, then every task whose needs are all to its left, and so on. Then look once more: everything in a task's *Needs* stands to its left; no two tasks wait for each other; for every bracket you can say in one sentence why these do not disturb each other, and for every arrow what is handed over. Two tasks that merely could run together but gain nothing from it stay in a row.
+**Check the flow.** Everything in a task's *Needs* stands to its left; no two tasks wait for each other; for every bracket you can say in one sentence why these do not disturb each other, and for every arrow what is handed over. Two tasks that merely could run together but gain nothing from it stay in a row.
 
 Write into PROGRESS.md section 2 the flow in one line, `T-01 common table → (T-02 shop A · T-03 shop B · T-04 shop C) → T-05 join the shops → T-06 report → T-07 finish`, and the table. A chain can stand inside a bracket: `(T-02 → T-03 · T-04)`. Agents' tasks have no dates, because agents do not work by the calendar; items and `(user)` tasks can.
 

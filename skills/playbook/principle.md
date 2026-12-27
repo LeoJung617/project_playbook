@@ -36,7 +36,7 @@ The Why has one reason. It names a reason, not a solution: "small teams keep los
 ### 2. Take apart and put together, to the 3 Whats
 
 - **Take apart** (in depth): list what the work takes for granted, one line each, fact or guess. For the ones that matter most, keep asking why until something simply true, or something the user can change, is left. Ask what the smallest version that still reaches the Why would be; the rest is often habit.
-- **Put together**: from what survived, sketch two or three different sets of Whats and pick one. Compare with how others do it only afterwards.
+- **Put together**: from what survived (quick: from the whys), sketch two or three different sets of Whats and pick one. Compare with how others do it only afterwards.
 - Keep three, by four tests. Needed: without it, the Why fails. Enough: with all three, the Why is mostly reached. Distinct: no two overlap. Grounded: it stands on more than "that is how it is done".
 - If more than three are left, merge them or ask which matter most. The rest may be Hows, or items later.
 

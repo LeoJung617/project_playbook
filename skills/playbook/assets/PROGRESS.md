@@ -40,7 +40,7 @@ Only what someone would otherwise undo or ask again, and what no other document 
 | What | Result | Still on course for the Why? | Proof | Looked at by | Date |
 | --- | --- | --- | --- | --- | --- |
 | R-01 | met / not met / only use can show: look at <what> by <date> | yes / <what was off, what was changed> | <command and what it printed, or a link; what was fixed since, and whether anyone looked at that> | independent / not independent / the user | |
-| What 1 | | - | | | |
+| What 1 (one row for each What) | | - | | | |
 | Why | | - | | | |
 
 ## 6. Safety check
