@@ -4,6 +4,19 @@ Per version: **Changed**, **To do** (split by how you use it: plugin / copied fi
 
 Major = the external contract (README '함부로 바꾸면 안 되는 부분' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
 
+## 8.2.0 (2026-12-28)
+- Changed: Checked against Anthropic's guide to Opus 5.6. Most of it was already here; two things were not.
+  - **How often the full check runs.** It ran before and after every task. Now a task runs the checks of what it changed, once, and the full check runs at the end of an item, at every joining and after the last fix. It still runs at the start when nothing shows that the last state passed, and after every task where a mistake is costly or a fault is not understood. Workers in a group leave it to the joining task.
+  - From the trial runs: the full check runs once after the fixes of a review, and an edit of the documents alone needs no new run.
+  - **Findings of a review are checked first.** The builder confirms a finding before fixing it. It is set aside only on proof, which is written down; what can be neither confirmed nor disproved goes to the user, and the release waits when it could hurt someone or lose money or data.
+- To do:
+  - Plugin → `claude plugin update project-playbook`.
+  - Copied files or an uploaded account skill → replace the whole `playbook` folder (or upload the new playbook.zip).
+  - Projects already set up → replace the *Proof* rule in the instruction file with the one in `assets/project-instructions.md`.
+  - Project documents in progress → nothing.
+- Migration: Update the `Playbook` line. No heading, path or number changed.
+- Evidence: [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) (the model checks more by default, so say how much; an example with the changed tests once and the full suite once at the end, and as much as needed for a migration or a bug that is hard to reproduce; it sometimes stops at another agent's objection that is not valid). The guide gives examples, not measurements. Running the full check at the end of each item, and not only at the very end, is our own choice: the next item builds on this one. Trial runs (`eval/TASKS.md`): all three tasks met every criterion; a wrong finding planted in a review was set aside with its reason while the real ones were fixed. Both runs with code still ran the full check 15 and 16 times, several of them needlessly, so the sentences that caused it were made clearer. How much time the change saves was not measured.
+
 ## 8.1.0 (2026-12-27)
 - Changed: Checked against 12 tips by the creator of Claude Code (2026-12-23) and what has been tried and written about them. Most were already here; these were not.
   - **Permissions where the work runs.** Setup has the agent run into one rule where the work will really run. Where the rules do not hold (in Claude Code: a project's cloud threads, cloud sessions with several repositories), the limit moves to a place no agent gets past, and the user is told. 'Switch it on' checks the same for scheduled runs.

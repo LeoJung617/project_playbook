@@ -22,7 +22,7 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 
 ## Project
 - Documents: docs/project/ (PLAN: why, scope, items R · STUDY: what was found · DESIGN: how it works · PROGRESS: tasks T, where the work stands · OPERATE: what keeps it right after release). The original is here; copies: <where, refreshed when; or delete>. Start every session with PROGRESS.md section 1, and 4 (lessons) once there are any; not with a work order or for a review.
-- Playbook: 8.1.0 (the edition of the project playbook in use)
+- Playbook: 8.2.0 (the edition of the project playbook in use)
 - Apply: full, why in depth (how much of it this project uses; or `custom: <parts kept>`, `principle only`, `ask each time`, `skip`)
 
 ## Commands
@@ -37,7 +37,7 @@ Rule: Check all work against this; say nothing when it fits. When work breaks a 
 
 ## Working rules
 - **Writing.** For people and agents alike, in the user's language. The main thing first; full sentences in everyday words, the way you would explain it to a colleague, not strings of nouns; a special word explained once. Enough that nobody has to ask back, and nothing more. One thing always has one name, and a number never stands without it (R-02 <its name>). Exact paths, commands, numbers and dates.
-- **Proof.** Before saying that something is done, run the check and report the command with its result. Say what could not be run, and mark what is only a guess.
+- **Proof.** Before saying that something is done, run the checks of what changed, and the full check once when an item or a request is finished or copies were joined; more only where a mistake is costly or the cause of a fault is unknown. Report the command with its result. Say what could not be run, and mark what is only a guess.
 - **Tests.** Never change, delete or skip a test to make it pass. A test changes only when PLAN.md or DESIGN.md now asks for something else; if one merely looks wrong, stop and ask.
 - **Scope.** Do the task and nothing more; suggest the rest. Small commits. Before adding a dependency, make sure that it really exists and is looked after.
 - **Hard to undo.** Ask before going live, deleting data, sending something out or paying. Never print secrets.
