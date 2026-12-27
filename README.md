@@ -2,7 +2,7 @@
 
 > **In English.** A playbook for running a project with AI agents, from the root reason to keeping the result right after release. One `playbook` skill: it digs with five whys, sets a **1-3-9 principle** (1 Why, 3 Whats, 9 Hows), weighs proven ways against making it new, designs what the user gets and the tasks behind it (what comes first, what can run at the same time), builds with checks and an independent review, and then keeps check rounds running. For code, games and results without code (writing, content, research); any language, engine, OS or agent. Procedures and templates are in English, the documents come out in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
-> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to use the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.2/AGENT_SETUP.md . Then say what you want, or call `/playbook define`. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
+> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to use the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.1.0/AGENT_SETUP.md . Then say what you want, or call `/playbook define`. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
 AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶었던 문제는 해결되지 않을 때가 있습니다. 이 플레이북은 그럴 때 쓰는 일하는 순서와 문서 양식입니다. AI 에이전트가 읽고 그대로 따릅니다. **'이 일이 왜 필요한가'부터 묻고, 그 답에 맞게 설계하고 만들고, 끝난 뒤에도 목적에서 벗어나지 않게 해 주는 안전장치까지 넣습니다.** 사람은 중요한 질문에 답하고, 결과를 직접 써 보고, 내보낼지 정합니다.
 
@@ -18,7 +18,7 @@ AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정
 
 ```
 이 프로젝트에 project_playbook을 써 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.2/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.1.0/AGENT_SETUP.md
 ```
 
 주소가 버전에 고정돼 있어서, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다. 끝까지 시험해 본 것은 Claude뿐이고, 다른 에이전트에서 해 본 기록은 아직 없습니다.
@@ -130,7 +130,9 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.0.2/AGENT_SETUP
 
 훅은 bash로 돕니다. Windows에서는 Git Bash가 있어야 하고, 없으면 훅만 건너뜁니다.
 
-권한 규칙 양식은 비밀 파일을 읽는 것과 안전장치를 끄는 파일을 고치는 것을 막고, push와 설정 변경은 먼저 묻게 합니다. 세팅 단계가 이 프로젝트의 배포·삭제·발송 명령을 물어볼 목록에 더합니다. 셸 명령(`cat .env`)까지 막지는 못하니, 비밀값은 저장소 밖에 두는 것이 먼저입니다.
+권한 규칙 양식은 비밀 파일을 읽는 것과 안전장치를 끄는 파일을 고치는 것을 막고, push와 설정 변경은 먼저 묻게 합니다. 세팅 단계가 이 프로젝트의 배포·삭제·발송 명령을 물어볼 목록에 더합니다. `cat .env`처럼 알아볼 수 있는 셸 명령은 함께 막지만, 파일을 스스로 여는 스크립트까지 막지는 못합니다. 그래서 비밀값은 저장소 밖에 두는 것이 먼저입니다.
+
+클라우드에서는 이 규칙과 훅이 통하지 않을 때가 있습니다. Claude Code 프로젝트의 클라우드 스레드와, 저장소를 여럿 연 클라우드 세션은 저장소의 `.claude/settings.json`에 적은 권한 규칙과 훅을 쓰지 않습니다([공식 문서](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions)). 그래서 세팅 단계는 실제로 일할 곳에서 규칙이 정말 막는지 한 번 봅니다. 막지 않으면 에이전트에게 키를 아예 주지 않거나 main 브랜치를 보호하는 것처럼, 에이전트가 넘을 수 없는 곳에서 막습니다.
 
 ## 함부로 바꾸면 안 되는 부분
 

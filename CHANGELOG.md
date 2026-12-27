@@ -4,6 +4,25 @@ Per version: **Changed**, **To do** (split by how you use it: plugin / copied fi
 
 Major = the external contract (README '함부로 바꾸면 안 되는 부분' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
 
+## 8.1.0 (2026-12-27)
+- Changed: Checked against 12 tips by the creator of Claude Code (2026-12-23) and what has been tried and written about them. Most were already here; these were not.
+  - **Permissions where the work runs.** Setup has the agent run into one rule where the work will really run. Where the rules do not hold (in Claude Code: a project's cloud threads, cloud sessions with several repositories), the limit moves to a place no agent gets past, and the user is told. 'Switch it on' checks the same for scheduled runs.
+  - **Checks that are worth something.** Build compares with something the work did not produce itself, on input as it really comes, and the builder uses the result once and tries to break it before saving. The review by someone else stays.
+  - **Searching.** Study searches with the question, not with the answer it expects (proposal 4 of issue 46).
+  - **What, not how.** A task says the result, where to look and what must hold; the steps are left to whoever does it.
+  - Learn: a mistake made twice first gets the question what the agent could not see; lines that agents follow without being told are deleted.
+  - Templates: quality as a number with how it is measured (PLAN), what is not protected against and why (DESIGN, extra care only), tests that fail only sometimes and parts nobody uses (OPERATE).
+  - README: permission rules also cover shell commands such as `cat .env`; it said they did not.
+  - From the trial runs: for a text, the official page behind each fact and command is what to compare with, and breaking it means following it in the situations a reader can be in; a commit comes right after a check that passed on exactly that state (two of three runs had recorded a pass that was not one); what to do when permission rules do not hold and there is nothing to protect.
+  - Taken out: sentences that said the same thing twice in define, design, setup and build.
+- To do:
+  - Plugin → `claude plugin update project-playbook`.
+  - Copied files or an uploaded account skill → replace the whole `playbook` folder (or upload the new playbook.zip).
+  - Projects already set up → if agents work in the cloud, do step 5 of `stages/setup.md` there once.
+  - Project documents in progress → nothing.
+- Migration: Update the `Playbook` line. No heading, path or number changed.
+- Evidence: [settings in cloud sessions](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions) and [permissions](https://code.claude.com/docs/en/permissions) (Claude Code Docs); [goal or steps, 20 runs](https://sotaaz.com/post/boris-cherny-claude-code-tips-en) (same result, 2.2 to 2.5 times the cost with the steps written out; one task); [a port that passed its tests](https://sotaaz.com/post/claude-rust-port-tests-en) (in 9 of 45 runs 186 of 1,000 realistic requests were wrong); [Built on Broken Assumptions](https://arxiv.org/abs/2611.02207) (agents stop when their own tests pass, and judge an implementation right 53% of the time); [the 12 tips and replies](https://vanja.io/boris-cherny-claude-code-setup/), read in a write-up because the original post could not be opened. Not taken over: doing without a separate verifier, since [Anthropic's own code review](https://claude.dev/blog/solving-code-review-at-anthropic/) separates finding from verifying. Searching: [search smuggling](https://www.danshapiro.com/blog/2026/12/search-smuggling/), one person's experiment with mostly one question, so weak. Trial runs (`eval/TASKS.md`): in both that have permission rules, the rule did not refuse where the work ran, and the user was told.
+
 ## 8.0.2 (2026-12-27)
 - Changed: Fixes from the weekly check of 2026-12-27. No procedure, heading, path or number changed.
   - `AGENT_SETUP.md` names the eight template files, because a web address cannot list a folder; a test keeps the list complete.
