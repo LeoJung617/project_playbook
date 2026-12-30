@@ -42,7 +42,7 @@ The schedule and what the run does live here, so the run can be set up again in 
 
 | Run | When (Asia/Seoul) | Prompt to give the scheduler |
 | --- | --- | --- |
-| Weekly check | Every Sunday 07:30 | "In the repository LeoJung617/project_playbook, read UPKEEP.md on main and do the run 'Weekly check' in 'Scheduled run'." |
+| Weekly check | Every Sunday 05:30 | "In the repository LeoJung617/project_playbook, read UPKEEP.md on main and do the run 'Weekly check' in 'Scheduled run'." |
 
 **Weekly check:** two parts in one run, in this order.
 
