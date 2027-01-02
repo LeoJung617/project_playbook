@@ -70,6 +70,17 @@ test('나중으로 미룬 항목은 할 일이 빠졌다고 하지 않고, 칸�
   assert.match(block(p.doc('DESIGN')), /Stock \| left for later/); assert.match(o, /has no column that says where/);
 });
 
+test('확인이 남은 항목은 끝난 것으로 보이지 않고, 사용자가 정할 것이 맨 앞에 선다', () => {
+  const P = DOCS.PROGRESS.replace('## 2.', '- **For the user to do or decide:**\n  - Compare the page with your numbers\n\n## 2.').replace('| file is there | waiting |', '| file is there | done |') + '\n## 5. Checked\n| What | Result |\n| --- | --- |\n| R-01 | only use can show: look on Monday |\n';
+  const p = project({ PROGRESS: P }); p.run(); const h = p.page();
+  assert.match(h, /tasks done, still to be confirmed/); assert.match(h, /1 wait for the user/); assert.ok(h.indexOf('Compare the page') < h.indexOf('Ready to start'));
+});
+
+test('할 일이 사라지면 옛 표도 지우고, 다른 말로 된 인용이 있어도 말이 바뀌지 않는다', () => {
+  const p = project({ STUDY: DOCS.STUDY + '\n"공백 제외 2000자"\n' }); p.run(); assert.match(p.page(), /lang="en"/);
+  p.write('PROGRESS', p.doc('PROGRESS').split('\n').filter(l => !/^\| T-0/.test(l)).join('\n')); p.run(); assert.equal(block(p.doc('PROGRESS')), '');
+});
+
 test('정의만 끝난 프로젝트에서도 돈다', () => {
   const p = project({ STUDY: '', DESIGN: '', OPERATE: '', PROGRESS: '# Shop: progress\n\n## 1. Now (2027-01-02)\n- **How far:** the why is settled\n', PLAN: DOCS.PLAN.split('## 4.')[0] }), r = p.run();
   assert.equal(r.status, 0, r.stderr); assert.equal(p.run('--check').status, 0);

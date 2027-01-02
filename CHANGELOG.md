@@ -4,7 +4,7 @@ Per version: **Changed**, **To do** (split by how you use it: plugin / copied fi
 
 Major = the external contract (README '함부로 바꾸면 안 되는 부분' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
 
-## 8.3.0 (not released)
+## 8.3.0 (2027-01-02)
 - Changed: The documents show how everything hangs together, and a person sees all of them on one page.
   - **Codes and links.** Study questions get a code (ST-1), and so do the parts of the whole (P-1) and the user flows (F-1), beside R, T and O. Every row says, in one column, which earlier code it comes from. An item added later says when and why.
   - **Link tables.** `assets/view.js` writes into every document a table of where each row comes from, what it is and what it leads to, code and sentence together. With `--check` it fails when a table is old, a code points nowhere or a row does not say where it comes from.
@@ -14,14 +14,9 @@ Major = the external contract (README '함부로 바꾸면 안 되는 부분' ta
   - Plugin → `claude plugin update project-playbook`.
   - Copied files or an uploaded account skill → replace the whole `playbook` folder (or upload the new playbook.zip).
   - Projects already set up → the `Playbook` line, and in the `Documents` line where people find the page.
-  - Project documents in progress → Migration, at the next stop in the work. Finished projects: only if someone still reads them.
-- Migration: No heading, path or existing number changed, and nothing written is taken away; only columns and codes are added. In this order, each from what the documents already say:
-  1. STUDY 1: a first column with ST-1, ST-2 …, and *From* with the How each question came from. Studied without such a table: one row for each thing that was found out and changed what was made.
-  2. PLAN 4: *Comes from* after *For which What*, with the ST codes; for an item added on the way, `added <date>: <why>`.
-  3. DESIGN 1: the picture as mermaid (one arrow in a line), P-1, P-2 … in it and in front of the rows of the part table, *For* with the items as its last column; the ways people use it as user flows F-1 with their items in brackets.
-  4. OPERATE 2: *For* after *What*. PROGRESS 2 already has it; PROGRESS 1 gets its lists when it is next rewritten.
-  5. Run `view.js`. A link you only believe gets `(guess)`; what nobody knows stays empty and is shown as not written. Until this is done the page opens all the same and says what is missing.
-- Evidence: The user of a real project could not see from five files where the work stood, and asked for a screen; three earlier samples showed that codes alone, and links that appear only on a tap, were not enough (2027-01-02). One trial in a new session (`eval/TASKS.md`). Not shown yet: whether people find things faster with it.
+  - Project documents in progress → write them anew from the new templates at the next stop in the work (the agent does it by itself: `SKILL.md`, 'Start' 2). Finished projects: only if someone still reads them.
+- Migration: No heading, path or existing number changed. Carry over what was decided, found, done and still open, with its numbers; add ST, P and F codes and the column that says where each row comes from; run `view.js`. A link you only believe gets `(guess)`, what nobody knows stays open. Until then the page opens all the same and says what is missing.
+- Evidence: The user of a real project could not see from five files where the work stood, and asked for a screen; three earlier samples showed that codes alone, and links that appear only on a tap, were not enough (2027-01-02). Trial runs in new sessions (`eval/TASKS.md`): all links were filled in and every page came out; where the page misled (an open human check shown as finished, what the user has to do missing) it was corrected. No independent reviewer and no parallel workers could be started in them; those parts did not change. Not shown yet: whether people find things faster with it.
 
 ## 8.2.0 (2026-12-28)
 - Changed: Checked against Anthropic's guide to Opus 5.6. Most of it was already here; two things were not.
