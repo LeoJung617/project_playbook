@@ -58,6 +58,18 @@ test('화면에는 문서 내용과 번호가 있고, 안에서 가리키는 곳
   assert.ok(!h.includes('href="#undefined"') && !h.includes('>undefined<'));
 });
 
+test('사용자를 부르는 말을 기억하고, 괄호 안의 그 말을 사용자가 할 일로 읽는다', () => {
+  const ko = { ...Object.fromEntries(Object.keys(DOCS).map(k => [k, ''])), PROGRESS: '# 가게: 진행\n\n> 지금.\n\n## 2. 할 일\n| 할 일 | 위한 것 | 먼저 있어야 하는 것 | 고치는 곳 | 이러면 끝 | 상태 |\n| --- | --- | --- | --- | --- | --- |\n| T-01 주문을 적어 본다 (사장님) | 모두 | 없음 | 없음 | 답이 있다 | 기다림 |\n| T-02 표를 고친다 | 모두 | T-01: 사장님의 답 | 표 | 통과한다 | 기다림 |\n' };
+  const p = project(ko); assert.match(p.run('--user', '사장님').stdout, /1 for 사장님/);
+  assert.match(block(p.doc('PROGRESS')), /T-01\*\* 주문을 적어 본다 \(사장님\) \(사장님을 기다림\)<br>\*\*T-02\*\* 표를 고친다 \(앞일을 기다림\)/);
+  assert.equal(p.run('--check').status, 0, '--user 없이도 같은 표여야 한다');
+});
+
+test('나중으로 미룬 항목은 할 일이 빠졌다고 하지 않고, 칸이 없으면 알린다', () => {
+  const p = project({ PLAN: DOCS.PLAN + '| R-03 | Stock | 1 | ST-1 | shown | later |\n', STUDY: DOCS.STUDY.replace('| From |', '| Notes |').replace('| ST-1 | Is', '| ST-1 | Is').replace(/ \| How we would make it new/, '').replace(/\| - \| We/, '| We').replace('| --- | --- | --- | --- | --- | --- |', '| --- | --- | --- | --- | --- |') }), o = p.run().stdout;
+  assert.match(block(p.doc('DESIGN')), /Stock \| left for later/); assert.match(o, /has no column that says where/);
+});
+
 test('정의만 끝난 프로젝트에서도 돈다', () => {
   const p = project({ STUDY: '', DESIGN: '', OPERATE: '', PROGRESS: '# Shop: progress\n\n## 1. Now (2027-01-02)\n- **How far:** the why is settled\n', PLAN: DOCS.PLAN.split('## 4.')[0] }), r = p.run();
   assert.equal(r.status, 0, r.stderr); assert.equal(p.run('--check').status, 0);

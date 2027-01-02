@@ -15,7 +15,8 @@ const MARK = /\n?<!-- links:start[\s\S]*?<!-- links:end -->\n?/;
 const raw = Object.fromEntries(['PLAN', 'STUDY', 'DESIGN', 'PROGRESS', 'OPERATE'].map(n => [n, read(file(n))]));
 if (!raw.PROGRESS && !raw.PLAN) { console.error('no PLAN.md or PROGRESS.md in ' + dir); process.exit(1); }
 const KO = /[가-힣]/.test(Object.values(raw).join('')), T = (ko, en) => KO ? ko : en; // the page speaks Korean for Korean documents, otherwise English
-const user = opt.user || T('사용자', 'the user'), out = opt.out || 'project-view.html';
+// whom the documents call the user: given once with --user, then remembered in the link tables
+const user = opt.user || Object.values(raw).join('\n').match(/<!-- links:start[^\n]*\buser="([^"]+)"/)?.[1] || T('사용자', 'the user'), out = opt.out || 'project-view.html';
 const DOCS = [['PLAN', T('왜, 무엇을', 'Why and what'), 'why'], ['STUDY', T('스터디', 'Study'), 'study'], ['DESIGN', T('디자인', 'Design'), 'design'], ['PROGRESS', T('할 일', 'Tasks'), 'work'], ['OPERATE', T('운영', 'Operate'), 'operate']];
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const plain = s => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').trim();
@@ -53,7 +54,7 @@ function tables(lines = []) {
 // The tables whose rows start with a code. A column is found by its heading, or else by its place in the template.
 const coded = d => (docs[d]?.secs || []).flatMap(s => tables(s.lines).filter(t => t.rows.some(r => idOf(r[0]))).map(t => ({ ...t, sec: s })));
 const col = (t, re) => t.head.findIndex(h => re.test(plain(h)));
-const at = (t, re, place, len) => { const i = col(t, re); return i > -1 ? i : [len].flat().includes(t.head.length) ? place : -1; };
+const at = (t, re, place, len) => { const i = col(t, re), k = i > -1 ? i : [len].flat().includes(t.head.length) ? place : -1; if (k < 0 && (re === FROM || re === FOR)) problems.push(T(`'${plain(t.head.join(' | '))}' 표에서 어디서 나왔는지 적는 칸을 찾지 못했다(양식의 칸과 차례를 그대로 둔다)`, `the table '${plain(t.head.join(' | '))}' has no column that says where a row comes from (keep the columns of the template, in their order)`)); return k; };
 const home = new Map(); // code -> tab that holds its row
 for (const [n, , tab] of DOCS) for (const t of coded(n)) for (const r of t.rows) { const id = idOf(r[0]); if (id && !home.has(id)) home.set(id, { tab, name: plain(r[1] || '') }); }
 
@@ -72,6 +73,7 @@ const whats = [...prin.matchAll(/^What \d+: (.+)\n((?:- How .+\n?)*)/gm)].map(m 
 need(whats.length, 'PLAN', T('1-3-9를 찾지 못했다(--principle로 지시 파일을 알려 준다)', 'the 1-3-9 was not found (name the instruction file with --principle)'));
 const ws = (sec('PLAN', 1)?.lines || []).map(l => l.match(/^\d+\.\s+(.+?\?)\s+(.+)/)).filter(Boolean);
 
+const josa = w => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? '을' : '를'); }; // 사장님을, 레오를
 const isUser = s => s.includes(user) || /\((user|사용자)\)|사용자/.test(s);
 const FROM = /^(어디서|왜 알아|Comes from|From$)/i, FOR = /^(항목|무엇을 위|위한|어느 항목|어느 것을 지키|For\b)/i, OPEN = /^(알아본 것|물음|Question)/i;
 const stTables = coded('STUDY').filter(t => t.rows.some(r => /^ST-/.test(plain(r[0]))));
@@ -81,8 +83,8 @@ const studies = stTables.flatMap(t => {
 });
 if (docs.STUDY) need(studies.length, 'STUDY', T('ST-1처럼 번호가 붙은 줄이 없다', 'no row has a code such as ST-1'));
 const items = coded('PLAN').filter(t => t.sec.no === 4).flatMap(t => {
-  const wh = at(t, /^For which|^What$|이룰 것/i, 2, [6, 7]), fr = at(t, FROM, 3, [6, 7]), end = at(t, /끝$|Done when/i, 4, [6, 7]), by = col(t, /언제|^By$/i);
-  return t.rows.map(r => ({ id: idOf(r[0]), name: r[1], what: plain(r[wh] || ''), from: refs(r[fr]), added: late(r[fr]), end: r[end] || '', by: r[by] || '' })).filter(i => i.id);
+  const wh = at(t, /^For which|^What$|이룰 것/i, 2, [6, 7]), fr = at(t, FROM, 3, [6, 7]), end = at(t, /끝$|Done when/i, 4, [6, 7]);
+  return t.rows.map(r => ({ id: idOf(r[0]), name: r[1], what: plain(r[wh] || ''), from: refs(r[fr]), added: late(r[fr]), end: r[end] || '', later: r.some((c, i) => i > 3 && /^(later|나중|나중에)$/i.test(plain(c))) })).filter(i => i.id);
 });
 const fromTable = (d, re, pos, len, pre) => coded(d).filter(t => pre.test(plain(t.rows[0][0]))).flatMap(t => { const k = at(t, re, pos, len); return t.rows.map(r => ({ id: idOf(r[0]), name: r[1], from: refs(r[k]), more: t.head.map((h, i) => [h, r[i]]).filter(([, v], i) => i > 1 && i !== k && v) })).filter(x => x.id); });
 const parts = fromTable('DESIGN', FOR, 6, 7, /^P-/), keeps = fromTable('OPERATE', FOR, 2, 7, /^O-/);
@@ -90,14 +92,14 @@ const parts = fromTable('DESIGN', FOR, 6, 7, /^P-/), keeps = fromTable('OPERATE'
 const flows = (docs.DESIGN?.secs || []).flatMap(s => s.lines).map(l => l.match(/^#{3,4} (F-\d+)[.:]? (.+?)\s*(?:\(([^()]*(?:\((?:짐작|guess)\)[^()]*)*)\))?\s*$/)).filter(Boolean).map(m => ({ id: m[1], name: m[2], from: refs(m[3]) }));
 const tasks = [], workSec = sec('PROGRESS', 2);
 for (const t of tables(workSec?.lines)) {
-  const nd = at(t, /먼저|Needs/i, 2, 6), st = at(t, /상태|State/i, 5, 6), fo = at(t, FOR, 1, 6), end = at(t, /끝$|Done when/i, 4, 6), tc = at(t, /건드리|고치는 곳|Touches/i, 3, 6), one = fo === 1;
+  const nd = at(t, /먼저|Needs/i, 2, 6), end = at(t, /끝$|Done when/i, 4, 6), st0 = at(t, /상태|State/i, 5, 6), st = st0 === end ? -1 : st0, fo = at(t, FOR, 1, 6), tc = at(t, /건드리|고치는 곳|Touches/i, 3, 6), one = fo === 1;
   for (const r of t.rows) {
     const id = idOf(r[0]); if (!id) continue;
     const rest = r[0].replace(/[*]/g, '').replace(id, '').trim(), tail = one ? '' : plain(rest).replace(/^\(|\)$/g, ''), name = one ? rest : r[1];
-    const state = [tail, plain(r[st] || '')].filter(Boolean).join(' · '), done = /^(끝|완료|다 됨|done)/i.test(state), need0 = r[nd] || '';
+    const state = [tail, plain(r[st] || '')].filter(Boolean).join(' · '), done = /^(끝|완료|다 됨|done)/i.test(state), need0 = r[nd] || '', own = need0.split(/,\s+/).filter(x => !idOf(x)).join(', '); // what another task hands over is not the user's to give
     const say = plain(r[st] || ''), note = /^(기다림|waiting|ready|준비|준비됨|할 수 있음|하는 중|진행 중|in work|끝|완료|done)[.]?$/i.test(say) ? '' : r[st] || '';
     tasks.push({ id, name, need: need0, ask: need0.split(/,\s+/).filter(isUser).join(', ') || (isUser(tail) || isUser(rest) ? T(`${user}가 직접 하는 일`, `only ${user} can do it`) : tail), end: r[end] || '', touch: r[tc] || '', note, done, work: /^(하는 중|진행 중|in work)/i.test(state), stuck: /^(막힘|stuck)/i.test(state),
-      mine: !done && (isUser(tail) || isUser(state) || isUser(need0) || (one && /\((user|사용자)\)/.test(rest))), all: /^(all|모두|전부|전체)/i.test(plain(r[fo] || '')), from: refs(r[fo]) });
+      mine: !done && (isUser(tail) || isUser(state) || isUser(own) || (one && (rest.match(/\([^()]*\)/g) || []).some(x => [user, 'user', '사용자'].includes(x.slice(1, -1).trim())))), all: /^(all|모두|전부|전체)/i.test(plain(r[fo] || '')), from: refs(r[fo]) });
   }
 }
 for (const i of items) { i.ts = tasks.filter(t => t.from.some(f => f.id === i.id)); i.late = !!i.added; i.ps = parts.flatMap(p => p.from.filter(f => f.id === i.id).map(f => ({ ...p, g: f.g }))); i.fs = flows.filter(f => f.from.some(x => x.id === i.id)); }
@@ -153,7 +155,7 @@ const keptBy = id => keeps.flatMap(k => k.from.filter(f => f.id === id).map(f =>
 const studyOf = id => studies.find(x => x.id === id), itemOf = id => items.find(i => i.id === id);
 const first = t => t.split(/(?<=[.])\s/)[0];
 const howText = id => id === 'Y' ? why : /^W/.test(id) ? whats[id[1] - 1]?.w || '' : first(whats[id[1] - 1]?.h[id[3] - 1] || '');
-const stateOf = t => t.done ? T('끝', 'done') : t.mine ? T(`${user}를 기다림`, `waits for ${user}`) : t.work ? T('하는 중', 'in work') : t.stuck ? T('막힘', 'stuck') : t.ready ? T('할 수 있음', 'ready') : T('앞일을 기다림', 'waits for other tasks');
+const stateOf = t => t.done ? T('끝', 'done') : t.mine ? T(`${josa(user)} 기다림`, `waits for ${user}`) : t.work ? T('하는 중', 'in work') : t.stuck ? T('막힘', 'stuck') : t.ready ? T('할 수 있음', 'ready') : T('앞일을 기다림', 'waits for other tasks');
 
 // ---- the link table in each document: where a row comes from -> what it is -> what it leads to
 const links = (() => {
@@ -166,7 +168,7 @@ const links = (() => {
     ...w.h.map((h, j) => { const id = `H${i + 1}.${j + 1}`; return [j ? `**What ${i + 1}**` : c('W' + (i + 1), w.w), c(id, first(h)), br(next(from(id))) || (studies.length || items.length ? no(T('이 방법을 위해 알아본 것', 'what was looked into for it')) : '')]; }),
     ...(from('W' + (i + 1)).length ? [[`**What ${i + 1}**`, T('(이 목표 전체)', '(the whole of it)'), br(next(from('W' + (i + 1))))]] : [])])];
   r.STUDY = [[T('왜 알아봤나', 'Why we looked'), T('알아본 것과 그래서 정한 것', 'What we asked, and what we do'), T('그래서 만들 것', 'What gets made from it')], studies.map(x => [up(x), `${c(x.id, x.q)}<br>→ ${plain(x.so)}`, br(next(from(x.id))) || (items.length ? no(T('무엇으로 이어졌는지', 'what it led to')) : '')])];
-  r.DESIGN = [[T('왜 만드나', 'Why it is made'), T('만들 것과 맡는 부분', 'What gets made, and by which parts'), T('그것을 만드는 할 일', 'The tasks that make it')], items.filter(i => i.ps.length || i.fs.length || i.ts.length || parts.length).map(i => [up(i), br([c(i.id, i.name), ...i.ps.map(p => c(p.id, p.name, p.g)), ...i.fs.map(f => c(f.id, f.name))]), br(i.ts.map(t => `${c(t.id, t.name)} (${stateOf(t)})`)) || (tasks.length ? no(T('할 일', 'a task')) : '')])];
+  r.DESIGN = [[T('왜 만드나', 'Why it is made'), T('만들 것과 맡는 부분', 'What gets made, and by which parts'), T('그것을 만드는 할 일', 'The tasks that make it')], items.filter(i => i.ps.length || i.fs.length || i.ts.length || parts.length).map(i => [up(i), br([c(i.id, i.name), ...i.ps.map(p => c(p.id, p.name, p.g)), ...i.fs.map(f => c(f.id, f.name))]), br(i.ts.map(t => `${c(t.id, t.name)} (${stateOf(t)})`)) || (i.later ? T('나중에 하기로 함', 'left for later') : tasks.length ? no(T('할 일', 'a task')) : '')])];
   const all = tasks.filter(t => t.all), line = t => `${c(t.id, t.name)} (${stateOf(t)})`;
   r.PROGRESS = [[T('무엇을 위해', 'What for'), T('하는 일과 지금', 'Tasks and their state'), T('이러면 끝, 그다음 지킬 것', 'Done when, and what to keep right after')], [...items.filter(i => i.ts.length).map(i => [br([c(i.id, i.name), ...(i.from.length || i.added ? [i.from.length ? `${T('까닭', 'because')}: ${up(i)}` : up(i)] : [])]), br(i.ts.map(line)), br([plain(i.end), ...next(keptBy(i.id))].filter(Boolean))]), ...(all.length ? [[T('만들 것 모두', 'everything above'), br(all.map(line)), br(all.map(t => plain(t.end)))]] : [])]];
   r.OPERATE = [[T('무엇을 지키려고', 'What it protects'), T('지킬 것', 'What to watch'), T('어긋나면', 'If it is no longer right')], keeps.map(k => [k.from.length ? br(k.from.map(f => itemOf(f.id)?.end ? `${src(f)}<br>${T('기준', 'done when')}: ${plain(itemOf(f.id).end)}` : src(f))) : up(k), c(k.id, k.name), plain(k.more.at(-1)?.[1] || '')])];
@@ -174,7 +176,7 @@ const links = (() => {
 })();
 function withLinks(n) {
   const t = raw[n], [h, rows] = links[n] || [, []]; if (!t || !rows.length) return t;
-  const block = `<!-- links:start (${T('아래 표는 view.js가 쓴다. 손으로 고치지 않는다', 'view.js writes this table; do not edit it')}) -->\n**${T('앞뒤 연결', 'How it hangs together')}**\n\n| ${h.join(' → | ')} |\n| ${h.map(() => '---').join(' | ')} |\n${rows.map(r => `| ${r.map(x => x.replace(/\|/g, '\\|').replace(/<(?!br>)/g, '&lt;')).join(' | ')} |`).join('\n')}\n<!-- links:end -->`;
+  const block = `<!-- links:start (${T('아래 표는 view.js가 쓴다. 손으로 고치지 않는다', 'view.js writes this table; do not edit it')}; user="${user.replace(/["\n]|--/g, '')}") -->\n**${T('앞뒤 연결', 'How it hangs together')}**\n\n| ${h.join(' → | ')} |\n| ${h.map(() => '---').join(' | ')} |\n${rows.map(r => `| ${r.map(x => x.replace(/\|/g, '\\|').replace(/<(?!br>)/g, '&lt;')).join(' | ')} |`).join('\n')}\n<!-- links:end -->`;
   if (MARK.test(t)) return t.replace(MARK, () => `\n${block}\n`);
   const i = n === 'PROGRESS' && /\n## 3\./.test(t) ? t.search(/\n## 3\./) : t.search(/\n## /);
   return i < 0 ? `${t.trimEnd()}\n\n${block}\n` : `${t.slice(0, i).trimEnd()}\n\n${block}\n${t.slice(i)}`;
@@ -193,7 +195,7 @@ function picture(src) {
   const colOf = id => groups.findIndex(g => g.ids.includes(id)), near = id => Math.max(0, colOf(E.filter(e => e.a === id || e.b === id).map(e => e.a === id ? e.b : e.a).find(x => colOf(x) > -1)));
   const io = (h, l) => l.length ? `<dt>${h}</dt><dd>${l.map(esc).join('<br>')}</dd>` : '';
   const card = (id, st = '') => { const p = N.get(id), x = parts.find(x => x.id === p.id), own = p.id && !seen.has(p.id); if (own) seen.add(p.id); return `<div class="part ${p.c}" data-id="${id}"${own ? ` id="${p.id}"` : ''}${st}>${p.id ? cd(p.id) : ''}<b>${esc(p.n)}</b><span>${esc(p.d)}</span>${p.c === 'todo' ? `<em>${T('아직 없음', 'not there yet')}</em>` : ''}${(x?.from || []).map(f => `<a class="for${f.g ? ' g' : ''}" href="#m-${f.id}"><b class="cd">${code(f.id)}</b> ${esc(plain(itemOf(f.id)?.name || howText(f.id)))}${f.g ? T(' (짐작)', ' (guess)') : ''}</a>`).join('')}</div>`; };
-  return `<p class="hint">${T('그림은 옆으로 밀어서 봅니다.', 'Slide the drawing sideways.')}</p><div class="pan"><div class="arch" style="--n:${groups.length}" data-e="${esc(JSON.stringify(E))}"><svg aria-hidden="true"></svg><div class="row">${top.map(id => card(id)).join('')}</div><div class="cols">${groups.map(g => `<div class="col">${g.t ? `<h3>${esc(g.t)}</h3>` : ''}${g.ids.map(id => card(id)).join('')}</div>`).join('')}</div><div class="cols low">${low.map(id => card(id, ` style="grid-column:${near(id) + 1}"`)).join('')}</div></div></div>${fold(T('부분마다 받는 것과 주는 것', 'What each part gets and hands on'), `<div class="ios">${[...N.values()].map(p => `<div><b>${esc(nm(p))}</b><dl>${io(T('받는 것', 'gets'), p.in)}${io(T('주는 것', 'hands on'), p.out)}</dl></div>`).join('')}</div>`, 0)}`;
+  return `<p class="hint">${T('그림은 옆으로 밀어서 봅니다.', 'Slide the drawing sideways.')}</p><div class="pan"><div class="arch" style="--n:${groups.length}${groups.length > 5 ? `;min-width:${groups.length * 230}px` : ''}" data-e="${esc(JSON.stringify(E))}"><svg aria-hidden="true"></svg><div class="row">${top.map(id => card(id)).join('')}</div><div class="cols">${groups.map(g => `<div class="col">${g.t ? `<h3>${esc(g.t)}</h3>` : ''}${g.ids.map(id => card(id)).join('')}</div>`).join('')}</div><div class="cols low">${low.map(id => card(id, ` style="grid-column:${near(id) + 1}"`)).join('')}</div></div></div>${fold(T('부분마다 받는 것과 주는 것', 'What each part gets and hands on'), `<div class="ios">${[...N.values()].map(p => `<div><b>${esc(nm(p))}</b><dl>${io(T('받는 것', 'gets'), p.in)}${io(T('주는 것', 'hands on'), p.out)}</dl></div>`).join('')}</div>`, 0)}`;
 }
 
 // ---- md to html
@@ -263,7 +265,7 @@ const noA = h => h.replace(/<\/?a\b[^>]*>/g, '');
 const taskRow = t => { const id = seen.has(t.id) ? '' : ` id="${t.id}"`, sub = (h, v) => v ? `<p class="sub">${h}${inline(v)}</p>` : ''; seen.add(t.id);
   return `<div class="task ${tone(t)}"${id}>${cd(t.id)}<div><p>${inline(t.name)}</p>${sub(T('먼저 있어야 하는 것: ', 'Needs: '), t.done ? '' : t.need)}${sub(T('이러면 끝: ', 'Done when: '), t.end)}${sub(T('고치는 곳: ', 'Touches: '), t.touch)}${sub(t.done ? '' : T('언제, 상태: ', 'State: '), t.note)}</div><small>${esc(stateOf(t))}</small></div>`; };
 const bar = ts => `<i class="bar">${[...ts].sort((a, b) => b.done - a.done || b.mine - a.mine).map(t => `<b class="${t.done ? 'd' : t.mine || t.stuck ? 'm' : ''}"></b>`).join('') || '<b></b>'}</i>`;
-const key = `<p class="key"><span class="dot d"></span>${T('끝', 'done')} <span class="dot m"></span>${esc(T(`${user}를 기다림`, `waits for ${user}`))} <span class="dot"></span>${T('남음', 'left')}</p>`;
+const key = `<p class="key"><span class="dot d"></span>${T('끝', 'done')} <span class="dot m"></span>${esc(T(`${josa(user)} 기다림`, `waits for ${user}`))} <span class="dot"></span>${T('남음', 'left')}</p>`;
 const nOf = ts => ts.length ? T(`${ts.length}개 중 ${ts.filter(t => t.done).length}개 끝`, `${ts.filter(t => t.done).length} of ${ts.length} done`) : T('아직 할 일 없음', 'no task yet');
 
 // ---- first tab: the whole way in one strip, then how far each item is and what comes next
@@ -275,7 +277,7 @@ const way = [['why', T('왜, 무엇을', 'Why and what'), whats.length ? ['Why',
   ['operate', T('운영', 'Operate'), range(keeps), T('만든 것이 계속 맞게 돌도록 지킨다', 'keeps what was made right')]].filter(([k]) => DOCS.some(([n, , t]) => t === k && docs[n]));
 const strip = `<ol class="stages" style="--n:${way.length}">${way.map(([k, h, ids, d, b]) => `<li class="${k === (leftN || !docs.OPERATE ? 'work' : 'operate') ? 'on' : ''}"><a href="#${k}"><b>${h}</b><span>${d}</span>${ids ? `<small>${ids}</small>` : ''}${b || ''}</a></li>`).join('')}</ol>`;
 const line = t => { const w = t.mine ? t.ask : t.need; return `<li><a href="#${t.id}">${cd(t.id)} ${noA(inline(t.name))}</a>${t.from.length ? `<small>${T('위한 것', 'for')}: ${t.from.map(f => `${code(f.id)} ${esc(plain(itemOf(f.id)?.name || howText(f.id)))}`).join(', ')}</small>` : ''}${t.done || t.ready || t.work || !w ? '' : `<small>${T('기다리는 것', 'waits for')}: ${noA(inline(w))}</small>`}</li>`; };
-const next = [[T('지금 하는 일', 'In work'), tasks.filter(t => t.work || t.stuck), 'r'], [T('바로 할 수 있는 일', 'Ready to start'), tasks.filter(t => t.ready), 'r'], [T(`${user}를 기다리는 일`, `Waits for ${user}`), tasks.filter(t => t.mine && !t.work && !t.stuck), 'm'], [T('앞일을 기다리는 일', 'Waits for other tasks'), tasks.filter(t => !t.done && !t.mine && !t.ready && !t.work && !t.stuck), '']];
+const next = [[T('지금 하는 일', 'In work'), tasks.filter(t => t.work || t.stuck), 'r'], [T('바로 할 수 있는 일', 'Ready to start'), tasks.filter(t => t.ready), 'r'], [T(`${josa(user)} 기다리는 일`, `Waits for ${user}`), tasks.filter(t => t.mine && !t.work && !t.stuck), 'm'], [T('앞일을 기다리는 일', 'Waits for other tasks'), tasks.filter(t => !t.done && !t.mine && !t.ready && !t.work && !t.stuck), '']];
 const glance = `${strip}<div class="two"><section><h2>${T('만들 것마다 어디까지 했나', 'How far each item is')}</h2><div class="items">${items.map(i => `<a href="#g-${i.id}"><span>${cd(i.id)} ${noA(inline(i.name))}</span><small>${nOf(i.ts)}</small>${bar(i.ts)}</a>`).join('')}</div>${key}</section>
 <section><h2>${T('이제 할 일', 'What comes next')}</h2>${next.filter(n => n[1].length).map(([h, l, c]) => `<h3 class="nx"><span class="dot ${c}"></span>${esc(h)} ${l.length}${T('개', '')}</h3><ul class="next">${l.map(line).join('')}</ul>`).join('') || `<p>${T('남은 일이 없습니다.', 'Nothing is left.')}</p>`}</section></div>
 ${lists.length ? `<div class="two able">${lists.map(l => `<section><h2>${inline(l.h)}</h2><ul>${l.sub.map(x => `<li>${inline(x)}</li>`).join('')}</ul></section>`).join('')}</div>` : memo.join('').trim() ? `<section class="able"><h2>${T('지금 상태', 'Where it stands')}</h2>${md(memo)}</section>` : ''}`;
@@ -315,7 +317,7 @@ const pan = {
   design: () => {
     const pics = docs.DESIGN.secs.filter(s => s.lines.some(l => /^```mermaid/.test(l) || WHO.test(l)));
     const gs = items.map(i => ({ l: i.from.length || i.added ? [...i.from.map(srcBox), ...(i.added ? [lateBox(i)] : [])] : [none(T('어디서 나왔는지 문서에 없습니다.', 'The documents do not say where this comes from.'))],
-      ms: [{ m: box(T('만들 것', 'gets made'), i.id, i.name, `${i.what ? `<p>${T('이루려는 것', 'serves')}: ${(i.what.match(/\d/g) || []).map(n => `<a href="#n-W${n}">What ${n}</a>`).join(', ')}</p>` : ''}${i.ps.length ? `<p>${T('그림에서 맡는 부분', 'parts in the drawing')}</p><p>${partBoxes(i)}</p>` : parts.length ? gap(T('어느 부분인지 안 적힘', 'no part named')) : ''}${i.fs.length ? `<p>${T('쓰는 흐름', 'how it is used')}: ${i.fs.map(f => `<a href="#${f.id}">${f.id} ${esc(plain(f.name))}</a>`).join(', ')}</p>` : ''}`, { id: 'm-' + i.id }), r: i.ts.length ? i.ts.map(taskBox) : [none(T('아직 할 일이 없습니다.', 'No task yet.'))] }] }));
+      ms: [{ m: box(T('만들 것', 'gets made'), i.id, i.name, `${i.what ? `<p>${T('이루려는 것', 'serves')}: ${(i.what.match(/\d/g) || []).map(n => `<a href="#n-W${n}">What ${n}</a>`).join(', ')}</p>` : ''}${i.ps.length ? `<p>${T('그림에서 맡는 부분', 'parts in the drawing')}</p><p>${partBoxes(i)}</p>` : parts.length ? gap(T('어느 부분인지 안 적힘', 'no part named')) : ''}${i.fs.length ? `<p>${T('쓰는 흐름', 'how it is used')}: ${i.fs.map(f => `<a href="#${f.id}">${f.id} ${esc(plain(f.name))}</a>`).join(', ')}</p>` : ''}`, { id: 'm-' + i.id }), r: i.ts.length ? i.ts.map(taskBox) : [i.later ? box('', '', T('나중에 하기로 했습니다.', 'Left for later.')) : none(T('아직 할 일이 없습니다.', 'No task yet.'))] }] }));
     return (items.length ? `<h2 class="big">${T('스터디 결론이 무엇이 되고, 어떤 할 일로 갔나', 'What the study became, and the tasks for it')}</h2>${pics.length ? `<p class="jump">${pics.map((s, n) => `<a href="#pic-${n}">${esc(plain(s.title).split(/[:：]/)[0])} ${T('그림 보기', '(drawing)')}</a>`).join('')}</p>` : ''}` + groups3([[T('스터디에서 온 것', 'From the study'), T('그래서 하기로 한 것', 'so we do this'), 'study'], [T('만들 것과 시스템의 부분', 'What gets made, and its parts'), T('이 탭에서 정한 것', 'settled in this tab')], [T('할 일로 간 것', 'Went to the tasks'), T('만들려고 하는 일과 지금 상태', 'the work for it, and its state'), 'work']], gs) : '') +
       pics.map((s, n) => `<section class="pic" id="pic-${n}"><h2 class="big">${inline(s.title)}</h2>${md(without(s, parts).lines)}</section>`).join('') + more + docs.DESIGN.secs.filter(s => !pics.includes(s) || without(s, parts).cut).map(s => pics.includes(s) ? { ...s, title: T('부분마다 맡은 일', 'What each part does'), lines: tables(s.lines).filter(t => t.rows.some(r => parts.some(p => p.id === idOf(r[0])))).flatMap(t => s.lines.slice(t.from, t.to)) } : s).map(s => fold(s.title, md(s.lines), 0, count(s))).join('');
   },
@@ -397,7 +399,7 @@ const box=id=>{const el=A.querySelector('[data-id="'+id+'"]'),r=el.getBoundingCl
 L.forEach(l=>{const{a,b}=l;if(a.c&&a.c===b.c)[l.p,l.q]=b.i===a.i+1?['b','t']:b.i===a.i-1?['t','b']:['r','r'];else if(a.y+a.h+30<b.y&&!(a.c&&b.c))[l.p,l.q]=a.c&&a.i<a.c.children.length-1?['r','t']:!b.c||b.i===1||!a.c?['b','t']:['b','l'];else if(b.y+b.h+30<a.y&&!(a.c&&b.c))[l.p,l.q]=['t','b'];else[l.p,l.q]=a.cx<b.cx?['r','l']:['l','r'];for(const[id,s,o]of[[l.e.a,l.p,b],[l.e.b,l.q,a]])(ends[id+s]=ends[id+s]||[]).push({l,o,s})});
 for(const k in ends){const v=ends[k],s=k.slice(-1),h=s==='t'||s==='b';v.sort((m,n)=>h?m.o.cx-n.o.cx:m.o.cy-n.o.cy).forEach((m,i)=>{const own=m.o===m.l.a?m.l.b:m.l.a,f=s==='t'&&own.c&&own.i===1?.45+.5*(i+1)/(v.length+1):(i+1)/(v.length+1),pt=h?[own.x+own.w*f,s==='t'?own.y:own.y+own.h]:[s==='l'?own.x:own.x+own.w,own.y+own.h*f];m.l[m.o===m.l.a?'Q':'P']=pt})}
 const D={t:[0,-1],b:[0,1],l:[-1,0],r:[1,0]};S.innerHTML='<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#4f5f59;stroke:none"/></marker></defs>'+L.map(({e,p,q,P,Q})=>{const k=Math.max(26,Math.min(110,Math.hypot(P[0]-Q[0],P[1]-Q[1])*.42)),c=[P[0]+D[p][0]*k,P[1]+D[p][1]*k],d=[Q[0]+D[q][0]*k,Q[1]+D[q][1]*k];const g=!box(e.a).c&&q==='t'&&box(e.b).c,y=g&&g.getBoundingClientRect().top-R.top,w=g?P+'C'+P[0]+' '+(y-4)+' '+Q[0]+' '+(P[1]+4)+' '+Q[0]+' '+y+'L'+Q:P+'C'+c+' '+d+' '+Q;return '<path data-a="'+e.a+'" data-b="'+e.b+'" class="'+(e.dot?'dot':'')+'" marker-end="url(#ar)"'+(e.two?' marker-start="url(#ar)"':'')+' d="M'+w+'"/>'}).join('');
-[...S.querySelectorAll('path[data-a]')].forEach((h,i)=>{const t=L[i].e.t;if(!t)return;const m=h.getPointAtLength(h.getTotalLength()*(L[i].b.c&&!L[i].a.c?.38:.5)),x=document.createElementNS(S.namespaceURI,'text');x.textContent=t;x.dataset.a=L[i].e.a;x.dataset.b=L[i].e.b;x.setAttribute('x',m.x);x.setAttribute('y',m.y+4);S.append(x);const q=x.getBBox(),z=document.createElementNS(S.namespaceURI,'rect');for(const[k,v]of Object.entries({x:q.x-3,y:q.y,width:q.width+6,height:q.height,rx:3,fill:'#fff'}))z.setAttribute(k,v);z.dataset.a=x.dataset.a;z.dataset.b=x.dataset.b;S.insertBefore(z,x)});
+[...S.querySelectorAll('path[data-a]')].forEach((h,i)=>{const t=L[i].e.t;if(!t)return;const m=h.getPointAtLength(h.getTotalLength()*(L[i].b.c&&!L[i].a.c?.38:L[i].a.c&&L[i].b.c&&Math.abs(L[i].a.cx-L[i].b.cx)>L[i].a.w*1.9?.12:.5)),x=document.createElementNS(S.namespaceURI,'text');x.textContent=t;x.dataset.a=L[i].e.a;x.dataset.b=L[i].e.b;x.setAttribute('x',m.x);x.setAttribute('y',m.y+4);S.append(x);const q=x.getBBox(),z=document.createElementNS(S.namespaceURI,'rect');for(const[k,v]of Object.entries({x:q.x-3,y:q.y,width:q.width+6,height:q.height,rx:3,fill:'#fff'}))z.setAttribute(k,v);z.dataset.a=x.dataset.a;z.dataset.b=x.dataset.b;S.insertBefore(z,x)});
 A.querySelectorAll('.part').forEach(n=>{n.onmouseenter=n.onclick=()=>S.querySelectorAll('[data-a]').forEach(h=>{const on=h.dataset.a===n.dataset.id||h.dataset.b===n.dataset.id;h.classList.toggle('off',!on);h.classList.toggle('hot',on)});n.onmouseleave=()=>S.querySelectorAll('[data-a]').forEach(h=>h.classList.remove('off','hot'))})});
 addEventListener('resize',wire);document.fonts.ready.then(wire);const tabs=[...document.querySelectorAll('[role=tab]')],pans=[...document.querySelectorAll('[role=tabpanel]')];
 const show=k=>{tabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',on);if(on&&k==='design')requestAnimationFrame(wire);t.tabIndex=on?0:-1;if(on)t.scrollIntoView({block:'nearest',inline:'center'})});pans.forEach(p=>p.hidden=p.id!=='p-'+k);const w=document.getElementById('why1');if(w)w.hidden=k!=='now'};
@@ -409,7 +411,7 @@ addEventListener('hashchange',go);go()}`;
 const html = `<!DOCTYPE html>
 <html lang="${T('ko', 'en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} ${T('한눈에', 'at a glance')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap"><style>${css}</style></head><body>
-<header><h1>${esc(title)}</h1>${tasks.length ? `<strong>${esc(T(`할 일 ${tasks.length}개 중 ${doneN}개가 끝났습니다. 바로 할 수 있는 일이 ${tasks.filter(t => t.ready).length}개, ${user}를 기다리는 일이 ${tasks.filter(t => t.mine).length}개입니다.`, `${doneN} of ${tasks.length} tasks are done. ${tasks.filter(t => t.ready).length} can start now, ${tasks.filter(t => t.mine).length} wait for ${user}.`))}</strong>` : ''}${why ? `<p id="why1">${inline(why)}</p>` : ''}<small>${date ? T(`${date} 기준. `, `As of ${date}. `) : ''}${T('문서에서 자동으로 만든 화면', 'Made from the project documents')}</small></header>
+<header><h1>${esc(title)}</h1>${tasks.length ? `<strong>${esc(T(`할 일 ${tasks.length}개 중 ${doneN}개가 끝났습니다. 바로 할 수 있는 일이 ${tasks.filter(t => t.ready).length}개, ${josa(user)} 기다리는 일이 ${tasks.filter(t => t.mine).length}개입니다.`, `${doneN} of ${tasks.length} tasks are done. ${tasks.filter(t => t.ready).length} can start now, ${tasks.filter(t => t.mine).length} wait for ${user}.`))}</strong>` : ''}${why ? `<p id="why1">${inline(why)}</p>` : ''}<small>${date ? T(`${date} 기준. `, `As of ${date}. `) : ''}${T('문서에서 자동으로 만든 화면', 'Made from the project documents')}</small></header>
 <nav><div role="tablist">${tabs.map(([k, t]) => `<button role="tab" id="t-${k}" data-k="${k}" aria-controls="p-${k}">${t}</button>`).join('')}</div></nav>
 <main>${tabs.map(([k, , b]) => `<div role="tabpanel" id="p-${k}" aria-labelledby="t-${k}"${k === 'now' ? '' : ' hidden'}>${k === 'now' ? '' : `<button class="all" type="button">${T('모두 펼치기', 'Open all')}</button>`}${b}</div>`).join('\n')}</main>
 <script>${js}</script></body></html>

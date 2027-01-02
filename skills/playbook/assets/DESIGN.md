@@ -7,7 +7,7 @@ title: <project name> DESIGN
 > How it works, seen from outside. Files and functions are decided when a task is built.
 
 ## 1. The whole
-<The picture: people and outside things at the edge, the parts in between, on every arrow what goes across. One arrow in a line. More than about six parts: group them with `subgraph X["name"]` ... `end`. For example:>
+<The picture: people and outside things at the edge, the parts in between, on every arrow what goes across. One arrow in a line. More than about four parts in a row: group them with `subgraph X["name"]` ... `end`. For example:>
 
 ```mermaid
 flowchart LR
