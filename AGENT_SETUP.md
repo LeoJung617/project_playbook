@@ -2,7 +2,7 @@
 
 The user gave you this document to start using the playbook here, or to update it. To start, do 1-3 in order; for an update, go to 'Update'. Read files by appending their path to `BASE`.
 
-BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.2.0/
+BASE = https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.3.0/
 
 BASE is pinned to a version tag, so you follow the same edition even if the original changes while you read. If you read this document from a local copy, a fork or an archive, BASE is the folder it is in (or that repository's address); that works offline too.
 
@@ -13,7 +13,7 @@ Copy the whole `skills/playbook/` folder into the project's skills folder, under
 - `skills/playbook/SKILL.md`: how to start, when to meet the user, how documents are written
 - `skills/playbook/principle.md`: the 1-3-9 principle: building it, defending it, changing it
 - `skills/playbook/stages/`: one procedure per stage (define, study, design, setup, build, operate)
-- `skills/playbook/assets/`: the templates `PLAN.md`, `STUDY.md`, `DESIGN.md`, `PROGRESS.md`, `OPERATE.md`, `project-instructions.md`, `reviewer.md` and `claude-code-settings.project.json`
+- `skills/playbook/assets/`: the templates `PLAN.md`, `STUDY.md`, `DESIGN.md`, `PROGRESS.md`, `OPERATE.md`, `project-instructions.md`, `reviewer.md` and `claude-code-settings.project.json`, and `view.js`, which makes the page of the documents (run it with Node; it needs nothing else)
 
 If the agent does not support skills, add one line to the project's instruction file: "The project playbook is in .agents/skills/playbook/SKILL.md. Read it and follow it when a project, feature or deliverable begins, or when the user names one of its stages."
 
@@ -32,7 +32,7 @@ Go on with 'Start' in `skills/playbook/SKILL.md`. Its first message asks for the
 When the user asks to update project_playbook:
 1. Read the edition in use from the 'Playbook' line of the instruction file (before 7.0.0: '플레이북'). No such line: ask.
 2. From `CHANGELOG.md` in BASE, collect 'To do' and 'Migration' (before 7.0.0: '해야 할 것' and '옮기는 법') of every newer version, oldest first. Where a later version undoes an earlier step, do only the later one.
-3. Show the work as a table and do it after the user's yes. Replace the copied skill folder, the reviewer and the hooks (delete old folders with other names). In the project documents, move text as the migration says and keep its numbers (R, T, O); do not delete anything a person wrote without asking for exactly that.
+3. Show the work as a table and do it after the user's yes. Replace the copied skill folder, the reviewer and the hooks (delete old folders with other names). In the project documents, move text as the migration says and keep its numbers (ST, R, P, F, T, O); do not delete anything a person wrote without asking for exactly that.
 4. Update the 'Playbook' line and show which files changed.
 
 Installed as a plugin: do 1 and 2, ask in 3, and after the yes run `claude plugin update project-playbook` and do 3 and 4 without replacing the skill folder, the reviewer and the hooks.

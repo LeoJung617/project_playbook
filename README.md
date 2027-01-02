@@ -2,13 +2,13 @@
 
 > **In English.** A playbook for running a project with AI agents, from the root reason to keeping the result right after release. One `playbook` skill: it digs with five whys, sets a **1-3-9 principle** (1 Why, 3 Whats, 9 Hows), weighs proven ways against making it new, designs what the user gets and the tasks behind it (what comes first, what can run at the same time), builds with checks and an independent review, and then keeps check rounds running. For code, games and results without code (writing, content, research); any language, engine, OS or agent. Procedures and templates are in English, the documents come out in your language; this README and the [page](https://leojung617.github.io/project_playbook/) are in Korean.
 >
-> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to use the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.2.0/AGENT_SETUP.md . Then say what you want, or call `/playbook define`. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
+> Install: Claude Code `claude plugin install project-playbook --marketplace LeoJung617/project_playbook` · other agents `npx skills add LeoJung617/project_playbook -g` · or give any agent this file and ask it to use the playbook: https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.3.0/AGENT_SETUP.md . Then say what you want, or call `/playbook define`. Changes per version: [CHANGELOG.md](CHANGELOG.md). License: MIT.
 
 AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정작 풀고 싶었던 문제는 해결되지 않을 때가 있습니다. 이 플레이북은 그럴 때 쓰는 일하는 순서와 문서 양식입니다. AI 에이전트가 읽고 그대로 따릅니다. **'이 일이 왜 필요한가'부터 묻고, 그 답에 맞게 설계하고 만들고, 끝난 뒤에도 목적에서 벗어나지 않게 해 주는 안전장치까지 넣습니다.** 사람은 중요한 질문에 답하고, 결과를 직접 써 보고, 내보낼지 정합니다.
 
 일은 하나의 줄로 이어집니다. 뒤의 것은 언제나 앞의 것에서 나옵니다.
 
-> '왜'를 여러 번 묻기 → 이유 하나(Why) → 이룰 것 셋(What) → 방향 아홉(How) → 받을 것(항목 R) → 전체 구조(부분과 연결) → 에이전트가 할 일(작업 T)과 그 순서 → 내보낸 뒤 볼 것(O)
+> '왜'를 여러 번 묻기 → 이유 하나(Why) → 이룰 것 셋(What) → 방향 아홉(How) → 알아볼 것(물음 ST)과 그래서 정한 것 → 받을 것(항목 R) → 전체 구조(부분 P, 사용자 흐름 F) → 에이전트가 할 일(작업 T)과 그 순서 → 내보낸 뒤 볼 것(O)
 
 그림과 예로 보려면 화면이 낫습니다: **https://leojung617.github.io/project_playbook/** ([예로 보기](https://leojung617.github.io/project_playbook/example.html)). 저장소를 받았다면 `site/index.html`을 열어도 같습니다.
 
@@ -18,7 +18,7 @@ AI에게 일을 맡기면 시킨 것은 그럴듯하게 만들어 오는데, 정
 
 ```
 이 프로젝트에 project_playbook을 써 줘. 아래 문서를 읽고 그대로 따라 해.
-https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.2.0/AGENT_SETUP.md
+https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.3.0/AGENT_SETUP.md
 ```
 
 주소가 버전에 고정돼 있어서, 따라 하는 도중에 원본이 바뀌어도 같은 판을 따릅니다. 끝까지 시험해 본 것은 Claude뿐이고, 다른 에이전트에서 해 본 기록은 아직 없습니다.
@@ -76,6 +76,10 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.2.0/AGENT_SETUP
 | `PROGRESS.md` | 1 지금 · 2 작업과 순서 · 3 결정 · 4 배운 것 · 5 확인한 것 · 6 안전 확인 |
 | `OPERATE.md` (계속 쓰는 것만) | 1 점검하는 날과 시작하는 법 · 2 볼 것 · 3 하는 법 · 4 기록 · 5 끝낼 때 |
 
+**앞뒤가 번호로 이어집니다.** 줄마다 그것이 어디서 나왔는지를 앞 문서의 번호로 적습니다(예: T-03은 R-02를 만들려고, R-02는 ST-4에서 알아낸 것 때문에). 그것을 모아 문서마다 '앞뒤 연결' 표가 생기고, 표에는 번호와 문장이 함께 나옵니다.
+
+**문서를 하나씩 열지 않아도 됩니다.** 단계가 끝날 때와 일을 멈출 때마다 에이전트가 문서들을 탭이 있는 화면 한 장으로 만들어 보여 줍니다. '한눈에' 탭에는 어디까지 왔고 다음에 무엇을 하는지가, 나머지 탭에는 앞 단계에서 온 것, 여기서 정한 것, 다음 단계로 간 것이 선으로 이어져 나옵니다. 화면은 문서에서 만들어지니 직접 고치지 않고, 나만 볼 수 있는 곳에 둡니다. 만드는 것은 `skills/playbook/assets/view.js`이고 Node만 있으면 됩니다.
+
 원본은 한 곳입니다. 코드가 있으면 저장소가, 없으면 그 프로젝트 폴더가 원본입니다. 다른 곳에 사본을 두면 지시 파일의 `Documents` 줄에 어디에 있고 언제 새로 맞추는지 적고, 사본에서는 고치지 않습니다. 문서마다 머리말의 `id`가 있어 옮겨도 같은 문서로 알아봅니다.
 
 ## 용어
@@ -93,9 +97,11 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.2.0/AGENT_SETUP
 | 검증된 방법 / 새로 만든다면 | proven / made new | 조사에서 나란히 놓는 두 가지. 남들이 이미 써서 효과를 아는 것, 그리고 처음의 이유에서 출발해 새로 만든다면 가장 좋을 것 |
 | 추측 | guess | 믿지만 확인하지 않은 것. `(추측)`이라고 적는다. 누가 직접 본 것만 사실이다 |
 | 계획 | plan | PLAN.md에만 쓰는 말 |
+| 물음 (ST-1) | study question | 답에 따라 설계가 달라지는 것 하나와, 그래서 하기로 한 것. 조사에서 번호를 붙인다 |
 | 항목 (R-01) | item | 사용자가 받아서 직접 확인할 수 있는 것 하나(기능 하나, 글 한 편) |
 | 전체 구조 | the whole | 결과물이 어떤 부분으로 되어 있고 무엇을 주고받는지 한 장에 그린 것. DESIGN.md의 1 |
-| 부분 | part | 전체 구조에서 맡은 일 하나를 하는 것. 하지 않을 일도 정해 둔다 |
+| 부분 (P-1) | part | 전체 구조에서 맡은 일 하나를 하는 것. 하지 않을 일도 정해 둔다 |
+| 사용자 흐름 (F-1) | user flow | 쓰는 사람이 무엇을 하고 그때 어느 부분이 무엇을 하는지 차례로 적은 것. 작업의 순서인 '흐름'과 다르다 |
 | 이러면 끝 | done when | 항목이나 작업이 끝났는지 가르는 한 문장. 사실이거나 아니거나 둘 중 하나 |
 | 작업 (T-01) | task | 에이전트가 새로 시작해 한 번에 끝내고 스스로 검사할 수 있는 일 하나 |
 | 먼저 있어야 할 것 | needs | 그것 없이는 작업을 정말 시작할 수 없는 것 |
@@ -117,6 +123,8 @@ https://raw.githubusercontent.com/LeoJung617/project_playbook/v8.2.0/AGENT_SETUP
 | 점검 | check round | 안전장치로 알 수 없는 것을 정한 날에 보고, 적힌 대로 하고, 기록하는 것 |
 | 방향 확인 | on course | 항목이 끝날 때마다, 지금까지 만든 것이 처음에 정한 이유에 맞게 가고 있는지 보는 것 |
 | 배우기 (회고) | learn (retro) | 마일스톤이나 점검 끝에 배운 것을 규칙, 검사, 하는 법에 적어 다음에도 지키게 하는 것 |
+| 앞뒤 연결 | links | 줄마다 어디서 나왔고 무엇으로 이어졌는지를 번호와 문장으로 모은 표. 문서마다 하나씩 저절로 만들어진다 |
+| 화면 | page | 프로젝트 문서를 탭으로 나눠 한 장으로 보여 주는 것. 원본은 문서다 |
 | 마일스톤 | milestone | 한 번 내보내고 마무리하는 단위. 프로젝트 하나에 여럿일 수 있다 |
 | 원칙만 / 만들기만 | principle only / build only | 플레이북을 일부만 쓸 때 미리 준비된 좁은 선택 |
 | Apply 줄 | Apply line | 지시 파일에서 이 프로젝트가 플레이북을 얼마나 쓰는지 적은 줄(full / custom: … / principle only / skip). `Playbook` 줄은 쓰고 있는 판 |

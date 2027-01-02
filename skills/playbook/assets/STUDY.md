@@ -7,12 +7,12 @@ title: <project name> STUDY
 > What we found out before designing. For every question about how to do something: what already works elsewhere, how we would make it new, and which of the two (or which mix) fits our Why best.
 
 ## 1. What we decided
-| Question | What already works elsewhere, and what speaks against it | How we would make it new | What we do, and why |
-| --- | --- | --- | --- |
-| Does something already do this, or is something simpler enough? | <one line>, [<name>](<link>), A / B / C | - | <the answer; what speaks against it> |
-| <how to reach What 1> | <one line>, [<name>](<link>), A / B / C | <one line; what would have to be true> | <as it is, adapted, new, or parts of both; why; what speaks against it; the small try, if new> |
+| No. | Question | From | What already works elsewhere, and what speaks against it | How we would make it new | What we do, and why |
+| --- | --- | --- | --- | --- | --- |
+| ST-1 | Does something already do this, or is something simpler enough? | Why | <one line>, [<name>](<link>), A / B / C | - | <the answer; what speaks against it> |
+| ST-2 | <how to reach What 1> | How 1.2, How 1.3 | <one line>, [<name>](<link>), A / B / C | <one line; what would have to be true> | <as it is, adapted, new, or parts of both; why; what speaks against it; the small try, if new> |
 
-A question of fact, of law or of what exists has "-" in the third column. A tested (experiments, measurements) · B in real use (official documentation or several cases) · C weak (one report, or the original could not be opened)
+*From*: the How (or What, or the Why) that we could not settle without this answer. A question of fact, of law or of what exists has "-" where we would make it new. A tested (experiments, measurements) · B in real use (official documentation or several cases) · C weak (one report, or the original could not be opened)
 
 **Still open:** <what looking it up cannot answer, and when it will show; or "nothing">
 

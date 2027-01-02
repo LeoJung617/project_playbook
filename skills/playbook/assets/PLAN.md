@@ -44,11 +44,11 @@ Only if it matters here, otherwise delete:
 | | | | |
 
 ## 4. Items
-| No. | What the user gets | For which What | Done when | Priority | By |
-| --- | --- | --- | --- | --- | --- |
-| R-01 | <the smallest version that works from end to end> | 1, 2 | <a sentence that is true or false> | must | |
+| No. | What the user gets | For which What | Comes from | Done when | Priority | By |
+| --- | --- | --- | --- | --- | --- | --- |
+| R-01 | <the smallest version that works from end to end> | 1, 2 | ST-1, ST-3 (or: How 2.1; or: added <date>: <why>) | <a sentence that is true or false> | must | |
 
-`(human check)`: only a person can tell. Priority: must / nice / later. Without a deadline, delete the last column.
+*Comes from*: the answers in STUDY.md section 1 that led to it; for an item that was not there when the design was settled, `added`, the date and why. `(human check)`: only a person can tell. Priority: must / nice / later. Without a deadline, delete the last column.
 
 - **How it reaches the people who use it:** <published, installed, sent, or handed over as files>, once <who> has said yes
 - **If it has to be taken back:** <how>
