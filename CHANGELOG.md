@@ -13,9 +13,14 @@ Major = the external contract (README '함부로 바꾸면 안 되는 부분' ta
 - To do:
   - Plugin → `claude plugin update project-playbook`.
   - Copied files or an uploaded account skill → replace the whole `playbook` folder (or upload the new playbook.zip).
-  - Projects already set up → nothing in the instruction file but the `Playbook` line.
-  - Project documents in progress → add the codes and the link columns when you next work on them; what nobody knows stays open or gets `(guess)`. Then run `view.js` once.
-- Migration: No heading, path or existing number changed. Without the new columns the page still opens and lists what is missing.
+  - Projects already set up → the `Playbook` line, and in the `Documents` line where people find the page.
+  - Project documents in progress → Migration, at the next stop in the work. Finished projects: only if someone still reads them.
+- Migration: No heading, path or existing number changed, and nothing written is taken away; only columns and codes are added. In this order, each from what the documents already say:
+  1. STUDY 1: a first column with ST-1, ST-2 …, and *From* with the How each question came from. Studied without such a table: one row for each thing that was found out and changed what was made.
+  2. PLAN 4: *Comes from* after *For which What*, with the ST codes; for an item added on the way, `added <date>: <why>`.
+  3. DESIGN 1: the picture as mermaid (one arrow in a line), P-1, P-2 … in it and in front of the rows of the part table, *For* with the items as its last column; the ways people use it as user flows F-1 with their items in brackets.
+  4. OPERATE 2: *For* after *What*. PROGRESS 2 already has it; PROGRESS 1 gets its lists when it is next rewritten.
+  5. Run `view.js`. A link you only believe gets `(guess)`; what nobody knows stays empty and is shown as not written. Until this is done the page opens all the same and says what is missing.
 - Evidence: The user of a real project could not see from five files where the work stood, and asked for a screen; three earlier samples showed that codes alone, and links that appear only on a tap, were not enough (2027-01-02). One trial in a new session (`eval/TASKS.md`). Not shown yet: whether people find things faster with it.
 
 ## 8.2.0 (2026-12-28)

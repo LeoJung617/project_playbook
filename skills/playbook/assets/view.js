@@ -23,7 +23,7 @@ const plain = s => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, ''
 const ID = /\b[A-Z]{1,3}-\d{1,3}\b/g, AT = /^[A-Z]{1,3}-\d{1,3}\b/;
 const idOf = s => plain(s || '').match(AT)?.[0];
 const cells = l => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
-const problems = [];
+const problems = [], bare = new Set(); // bare: codes in a table that has no column for where a row comes from; the table is named once, not every row
 
 // ---- reading
 function parse(name) {
@@ -54,7 +54,8 @@ function tables(lines = []) {
 // The tables whose rows start with a code. A column is found by its heading, or else by its place in the template.
 const coded = d => (docs[d]?.secs || []).flatMap(s => tables(s.lines).filter(t => t.rows.some(r => idOf(r[0]))).map(t => ({ ...t, sec: s })));
 const col = (t, re) => t.head.findIndex(h => re.test(plain(h)));
-const at = (t, re, place, len) => { const i = col(t, re), k = i > -1 ? i : [len].flat().includes(t.head.length) ? place : -1; if (k < 0 && (re === FROM || re === FOR)) problems.push(T(`'${plain(t.head.join(' | '))}' 표에서 어디서 나왔는지 적는 칸을 찾지 못했다(양식의 칸과 차례를 그대로 둔다)`, `the table '${plain(t.head.join(' | '))}' has no column that says where a row comes from (keep the columns of the template, in their order)`)); return k; };
+const OTHER = /끝$|Done when|^상태|^State|먼저|^Needs|언제|^By$|^꼭|^Priority|건드리|고치는 곳|^Touches|^Sign|알아채/i; // a heading that says it is another column
+const at = (t, re, place, len) => { const i = col(t, re), k = i > -1 ? i : [len].flat().includes(t.head.length) && !OTHER.test(plain(t.head[place])) ? place : -1; if (k < 0 && (re === FROM || re === FOR)) { for (const r of t.rows) bare.add(idOf(r[0])); problems.push(T(`'${plain(t.head.join(' | '))}' 표에서 어디서 나왔는지 적는 칸을 찾지 못했다(양식의 칸과 차례를 그대로 둔다)`, `the table '${plain(t.head.join(' | '))}' has no column that says where a row comes from (keep the columns of the template, in their order)`)); } return k; };
 const home = new Map(); // code -> tab that holds its row
 for (const [n, , tab] of DOCS) for (const t of coded(n)) for (const r of t.rows) { const id = idOf(r[0]); if (id && !home.has(id)) home.set(id, { tab, name: plain(r[1] || '') }); }
 
@@ -111,7 +112,7 @@ const known = new Set(['Y', ...whats.flatMap((w, i) => ['W' + (i + 1), ...w.h.ma
 for (const [doc, l] of [['STUDY', studies], ['PLAN', items], ['DESIGN', parts], ['DESIGN', flows], ['PROGRESS', tasks], ['OPERATE', keeps]]) {
   const ids = l.map(x => x.id);
   for (const x of l) {
-    need(x.from.length || x.added || x.all, doc, T(`${x.id}: 어디서 나왔는지 안 적혀 있다`, `${x.id} does not say where it comes from`));
+    need(x.from.length || x.added || x.all || bare.has(x.id), doc, T(`${x.id}: 어디서 나왔는지 안 적혀 있다`, `${x.id} does not say where it comes from`));
     for (const f of x.from) need(known.has(f.id) || (/^[HW]/.test(f.id) && !whats.length), doc, T(`${x.id}: 여기서 가리키는 ${code(f.id)} 줄이 없다`, `${x.id} points to ${code(f.id)}, which does not exist`));
   }
   for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) need(false, doc, T(`번호 ${id}를 두 번 썼다`, `the code ${id} is used twice`));
@@ -165,7 +166,7 @@ const links = (() => {
   const up = x => x.from.length || x.added ? br([...x.from.map(src), ...(x.added ? [plain(x.added)] : [])]) : no(T('어디서 나왔는지', 'where it comes from'));
   const r = {};
   if (whats.length) r.PLAN = [[T('이루려는 것', 'What we want to reach'), T('그 방법', 'How'), T('그래서 알아본 것과 만들 것', 'What was looked into or made for it')], whats.flatMap((w, i) => [
-    ...w.h.map((h, j) => { const id = `H${i + 1}.${j + 1}`; return [j ? `**What ${i + 1}**` : c('W' + (i + 1), w.w), c(id, first(h)), br(next(from(id))) || (studies.length || items.length ? no(T('이 방법을 위해 알아본 것', 'what was looked into for it')) : '')]; }),
+    ...w.h.map((h, j) => { const id = `H${i + 1}.${j + 1}`; return [j ? `**What ${i + 1}**` : c('W' + (i + 1), w.w), c(id, first(h)), br(next(from(id))) || (studies.length || items.length ? no(T('이 방법에서 나온 것', 'what came of it')) : '')]; }),
     ...(from('W' + (i + 1)).length ? [[`**What ${i + 1}**`, T('(이 목표 전체)', '(the whole of it)'), br(next(from('W' + (i + 1))))]] : [])])];
   r.STUDY = [[T('왜 알아봤나', 'Why we looked'), T('알아본 것과 그래서 정한 것', 'What we asked, and what we do'), T('그래서 만들 것', 'What gets made from it')], studies.map(x => [up(x), `${c(x.id, x.q)}<br>→ ${plain(x.so)}`, br(next(from(x.id))) || (items.length ? no(T('무엇으로 이어졌는지', 'what it led to')) : '')])];
   r.DESIGN = [[T('왜 만드나', 'Why it is made'), T('만들 것과 맡는 부분', 'What gets made, and by which parts'), T('그것을 만드는 할 일', 'The tasks that make it')], items.filter(i => i.ps.length || i.fs.length || i.ts.length || parts.length).map(i => [up(i), br([c(i.id, i.name), ...i.ps.map(p => c(p.id, p.name, p.g)), ...i.fs.map(f => c(f.id, f.name))]), br(i.ts.map(t => `${c(t.id, t.name)} (${stateOf(t)})`)) || (i.later ? T('나중에 하기로 함', 'left for later') : tasks.length ? no(T('할 일', 'a task')) : '')])];
@@ -183,7 +184,7 @@ function withLinks(n) {
 }
 for (const [n] of DOCS) {
   const t = withLinks(n); if (t === raw[n]) continue;
-  if (opt.check) problems.push(`${n}.md: ${T('앞뒤 연결 표가 지금 내용과 다르다. --check 없이 한 번 돌린다', 'the link table is not up to date; run once without --check')}`); else fs.writeFileSync(file(n), t);
+  if (opt.check) problems.push(`${n}.md: ${T('앞뒤 연결 표가 지금 내용과 다르다. --check 없이 한 번 돌린다', 'the link table is not up to date; run once without --check')}`); else fs.writeFileSync(file(n), /\r\n/.test(fs.readFileSync(file(n), 'utf8')) ? t.replace(/\n/g, '\r\n') : t);
 }
 if (opt.check) { console.log(problems.length ? problems.join('\n') : 'links ok'); process.exit(problems.length ? 1 : 0); }
 
@@ -303,7 +304,7 @@ const pan = {
     const s1 = sec('PLAN', 1), rest = s1 && ws.length ? { ...s1, lines: s1.lines.filter(l => !/^\d+\.\s+.+?\?\s/.test(l)) } : s1, started = studies.length || items.length;
     const look = id => from(id).map(({ x, g }) => x.q ? box(T('알아본 것', 'looked into'), x.id, x.q, `<p>${T('그래서', 'so')}: ${inline(x.so)}</p>`, { g, to: x.id }) : itemBox(x, g, 'm-' + x.id));
     const gs = whats.map((w, i) => { const W = 'W' + (i + 1);
-      return { l: [box(T('이룰 것', 'what to reach'), W, w.w, '', { id: 'n-' + W, c: 'big1' })], ms: [...w.h.map((h, j) => { const id = `H${i + 1}.${j + 1}`, k = look(id), t = first(h); return { m: box(T('방법', 'how'), id, t, h.length > t.length ? `<p>${inline(h.slice(t.length).trim())}</p>` : '', { id: 'n-' + id }), r: k.length ? k : [started ? none(T('이 방법을 위해 무엇을 알아봤는지 문서에 없습니다.', 'The documents do not say what was looked into for this.')) : box('', '', T('아직 알아보기 전입니다.', 'Not looked into yet.'))] }; }),
+      return { l: [box(T('이룰 것', 'what to reach'), W, w.w, '', { id: 'n-' + W, c: 'big1' })], ms: [...w.h.map((h, j) => { const id = `H${i + 1}.${j + 1}`, k = look(id), t = first(h); return { m: box(T('방법', 'how'), id, t, h.length > t.length ? `<p>${inline(h.slice(t.length).trim())}</p>` : '', { id: 'n-' + id }), r: k.length ? k : [started ? none(T('이 방법에서 무엇이 나왔는지 문서에 없습니다.', 'The documents do not say what came of this.')) : box('', '', T('아직 알아보기 전입니다.', 'Not looked into yet.'))] }; }),
         ...(from(W).length ? [{ m: box('', '', T(`방법 하나가 아니라 What ${i + 1} 전체를 위해`, `For What ${i + 1} as a whole`)), r: look(W) }] : [])] }; });
     return (ws.length ? `<h2 class="big">${T('왜를 거듭 물어 찾은 이유', 'Asked why, again and again')}</h2><ol class="whys">${ws.map(w => `<li><b>${inline(w[1])}</b><span>${inline(w[2])}</span></li>`).join('')}</ol>` : '') +
       (whats.length ? `<section class="prin" id="n-Y"><small>${cd('Y')} ${T('그래서 진짜 이유', 'so the real reason is')}</small><p class="whytext">${inline(why)}</p></section><p class="down">${T(`이 이유에서 이룰 것 ${whats.length}가지가 나왔습니다`, 'What has to be reached for it')}</p>` + groups3([[T('이룰 것', 'What to reach'), T('진짜 이유에서 나온 목표', 'comes from the real reason')], [T('그것을 이루는 방법', 'How'), T('이 탭에서 정한 것', 'settled in this tab')], [T('스터디로 간 것', 'Went to the study'), T('방법이 통하는지 알아본 것', 'whether the how works'), 'study']], gs) : '') + more + docs.PLAN.secs.map(s => s === s1 ? rest : s).map(s => fold(s.title, md(s.lines), 0, count(s))).join('');

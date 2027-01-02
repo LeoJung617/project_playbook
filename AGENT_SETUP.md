@@ -32,7 +32,7 @@ Go on with 'Start' in `skills/playbook/SKILL.md`. Its first message asks for the
 When the user asks to update project_playbook:
 1. Read the edition in use from the 'Playbook' line of the instruction file (before 7.0.0: '플레이북'). No such line: ask.
 2. From `CHANGELOG.md` in BASE, collect 'To do' and 'Migration' (before 7.0.0: '해야 할 것' and '옮기는 법') of every newer version, oldest first. Where a later version undoes an earlier step, do only the later one.
-3. Show the work as a table and do it after the user's yes. Replace the copied skill folder, the reviewer and the hooks (delete old folders with other names). In the project documents, move text as the migration says and keep its numbers (ST, R, P, F, T, O); do not delete anything a person wrote without asking for exactly that.
+3. Show the work as a table and do it after the user's yes. Replace the copied skill folder, the reviewer and the hooks (delete old folders with other names). In the project documents, move text as the migration says and keep its numbers (ST, R, P, F, T, O); do not delete anything a person wrote without asking for exactly that. End with `assets/view.js` (`SKILL.md`, 'The page') and show the user the page.
 4. Update the 'Playbook' line and show which files changed.
 
 Installed as a plugin: do 1 and 2, ask in 3, and after the yes run `claude plugin update project-playbook` and do 3 and 4 without replacing the skill folder, the reviewer and the hooks.
