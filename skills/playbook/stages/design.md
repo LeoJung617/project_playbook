@@ -10,7 +10,7 @@ Everything here follows from what came before: the Whats become items, what stud
 - An item (R) is something the user can see and check by itself: one feature, one article. Cut thin slices that work from end to end, not layers (data, server, screen).
 - R-01 is the thinnest version that works from end to end and goes through the riskiest guess that making something can test, so that a wrong guess shows early. In a game that guess is usually that it is fun: R-01 is a small playable version, and a person plays it `(human check)`.
 - *Done when* is a sentence that is simply true or false, best one that a command can settle. Where only a person can tell, add `(human check)`.
-- Name the Whats it serves. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
+- Name the Whats it serves, and the study questions whose answers led to it (*Comes from*); an item added later says when and why. An item that serves none is left out, unless the user wants it anyway; a What without an item will not be reached.
 - Priority: must / nice / later. *Later* means not in this milestone: it stays in the list and gets no tasks. A milestone is one flow up to its finish and release; a project can have several.
 - If there is a deadline, set dates for the items, keep some time free before it, and show whether the musts alone fit. When time runs short, drop the nice ones before moving dates.
 - Go through the risks again (PLAN.md section 3) and add what study brought up. What we do about each becomes something real: an item, a task, a guard, or "we accept it", said openly to the user. Write its number in the row.
@@ -21,9 +21,9 @@ Everything here follows from what came before: the Whats become items, what stud
 From `assets/DESIGN.md`. Behavior only; how the code is built inside is decided when a task is made. For an existing codebase, first describe the code as it is.
 
 *The whole* (section 1) comes first: one picture in which someone new sees all the parts, how they connect, and where people and the outside world come in. It holds for anything that is made of parts: a program, a game, a series of articles, a way of working.
-- **Parts.** Each has one job that fits in a sentence, and serves a What. What keeps things (a store, a list) and what does things are separate parts. Say also what a part must not do, or who alone may change what: that line keeps the parts from growing into each other. About three to eight; more than that, group them and draw a second picture for the group.
+- **Parts.** Each has one job that fits in a sentence, and is there for an item. What keeps things (a store, a list) and what does things are separate parts. Say also what a part must not do, or who alone may change what: that line keeps the parts from growing into each other. About three to eight; more than that, group them and draw a second picture for the group.
 - **Connections.** Every line in the picture has a direction and says what goes across it, not just that two parts "are linked". A part without a line is not needed, or its line is missing.
-- **Walk through it.** Follow R-01 from what sets it off to what the person sees, naming the part and what it hands on at each step; then once with something going wrong halfway. Where you have to skip a step, the picture is not finished.
+- **Walk through it.** Write each way people use it as a user flow (F-1), numbered "who: what", from what sets it off to what the person sees, naming the part and what it hands on at each step. Start with R-01; then once with something going wrong halfway. Where you have to skip a step, the picture is not finished.
 - **Hold it against the nine Hows.** Each shows somewhere: as a part, a limit, a shared rule or a check. If one does not, the design has lost it.
 - Names that only insiders know get their plain meaning beside them, every time in the picture and the table.
 
@@ -91,9 +91,9 @@ Next: `stages/setup.md`; straight to `stages/build.md` only if setup was already
 
 ## Before you finish
 
-- Every item can be checked by the user, is done when a sentence is true, and serves a What; every What has an item.
+- Every item can be checked by the user, is done when a sentence is true, serves a What and says what it comes from; every What has an item.
 - R-01 works from end to end and goes through the riskiest guess, and every risk points to an item, a task or a guard, or is openly accepted.
-- DESIGN.md shows the whole in one picture: every part has one job and a limit, every line says what goes across, and R-01 can be followed through it without a gap. It says how each item behaves, and what more than one task relies on is written exactly in its section 2.
+- DESIGN.md shows the whole in one picture: every part has one job, a limit and the items it is there for, every line says what goes across, and R-01 can be followed through it without a gap. It says how each item behaves, and what more than one task relies on is written exactly in its section 2.
 - Every task has a result, its own check, what it needs and what it touches, and the flow follows from the needs: every arrow hands something over. Tasks in the same brackets need nothing from each other and touch nothing in common, and a joining task follows them.
 - What only the user can do is in the flow as early as it can be done; the finish is its last task.
 - If it is kept running: OPERATE.md has the purpose as O-1 and what will go stale, each with a guard or, where none is possible, a day to look, and with what to do then. Every guard is part of an item or a task of its own.

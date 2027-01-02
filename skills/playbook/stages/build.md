@@ -82,7 +82,7 @@ The last task in the flow.
 - Besides the project documents, only what *Touches* names was changed.
 - Every item was reviewed by someone who did not build it, or is marked "not independent" and waits for the user. Each finding was confirmed before it was fixed, and what was not fixed has its reason written down.
 - After every item it was checked whether the work still leads to the Why, and what was off course was put right before going on.
-- The task's state is in the same commit, and PROGRESS.md section 1 is enough for someone who starts there.
+- The task's state is in the same commit, and PROGRESS.md section 1 is enough for someone who starts there; the link tables and the page show this state (`SKILL.md`, 'The page').
 - After a group: every copy was joined, and the full check passed on the whole.
 
 ## At a milestone or project end

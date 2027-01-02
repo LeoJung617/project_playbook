@@ -8,12 +8,16 @@ title: <project name> PROGRESS
 
 ## 1. Now (<date>)
 - **How far:** <2 of 5 items checked; 7 of 12 tasks done; now in work: T-08 <name>>
-- **What works now:** <in words, for someone who only wants to know how far it is and whether it still goes where it should>
+- **What works now:**
+  - <in words, for someone who only wants to know how far it is and whether it still goes where it should>
+- **What does not work yet:**
+  - <what they would expect and not find; the task that brings it>
 - **What comes next:**
-- **For the user to do or decide:** <now, or later with the date; or "nothing">
+- **For the user to do or decide:**
+  - <one line each: the question or the thing to do, why, what you recommend, by when; or "nothing">
 - **For the next session:** <what is still out and where its answer will be, what to do first, traps>
 
-(about ten lines in all, rewritten each time, not added to)
+(about fifteen lines in all, rewritten each time, not added to)
 
 ## 2. Tasks
 **Flow:** T-01 <name> → (T-02 <name> · T-03 <name>) → T-04 join → T-05 finish: reviews, purpose, safety, rehearsal, release

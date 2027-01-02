@@ -4,6 +4,20 @@ Per version: **Changed**, **To do** (split by how you use it: plugin / copied fi
 
 Major = the external contract (README '함부로 바꾸면 안 되는 부분' table) or the structure users see changed; minor = fields or rules added; patch = fixes.
 
+## 8.3.0 (2027-01-02)
+- Changed: The documents show how everything hangs together, and a person sees all of them on one page.
+  - **Codes and links.** Study questions get a code (ST-1), and so do the parts of the whole (P-1) and the user flows (F-1), beside R, T and O. Every row says, in one column, which earlier code it comes from. An item added later says when and why.
+  - **Link tables.** `assets/view.js` writes into every document a table of where each row comes from, what it is and what it leads to, code and sentence together. With `--check` it fails when a table is old, a code points nowhere or a row does not say where it comes from.
+  - **The page.** The same script makes one page with a tab for each document: first how far it is and what comes next, then each tab as 'from the stage before, settled here, went to the next one', joined by lines. The documents stay the original.
+  - **Templates.** STUDY 1: No. and From. PLAN 4: Comes from. DESIGN 1: the picture as mermaid, the part table with No. and For (an item, no longer a What), user flows as numbered steps. PROGRESS 1: what does not work yet; what the user has to decide, with why and a recommendation. OPERATE 2: For.
+- To do:
+  - Plugin → `claude plugin update project-playbook`.
+  - Copied files or an uploaded account skill → replace the whole `playbook` folder (or upload the new playbook.zip).
+  - Projects already set up → the `Playbook` line, and in the `Documents` line where people find the page.
+  - Project documents in progress → write them anew from the new templates at the next stop in the work (the agent does it by itself: `SKILL.md`, 'Start' 2). Finished projects: only if someone still reads them.
+- Migration: No heading, path or existing number changed. Carry over what was decided, found, done and still open, with its numbers; add ST, P and F codes and the column that says where each row comes from; run `view.js`. A link you only believe gets `(guess)`, what nobody knows stays open. Until then the page opens all the same and says what is missing.
+- Evidence: The user of a real project could not see from five files where the work stood, and asked for a screen; three earlier samples showed that codes alone, and links that appear only on a tap, were not enough (2027-01-02). Trial runs in new sessions (`eval/TASKS.md`): all links were filled in and every page came out; where the page misled (an open human check shown as finished, what the user has to do missing) it was corrected. No independent reviewer and no parallel workers could be started in them; those parts did not change. Not shown yet: whether people find things faster with it.
+
 ## 8.2.0 (2026-12-28)
 - Changed: Checked against Anthropic's guide to Opus 5.6. Most of it was already here; two things were not.
   - **How often the full check runs.** It ran before and after every task. Now a task runs the checks of what it changed, once, and the full check runs at the end of an item, at every joining and after the last fix. It still runs at the start when nothing shows that the last state passed, and after every task where a mistake is costly or a fault is not understood. Workers in a group leave it to the joining task.
